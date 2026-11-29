@@ -18,10 +18,9 @@ public class AiService {
     private final RestClient restClient = RestClient.create();
     private final ObjectMapper mapper = new ObjectMapper();
 
-    // Valid, active model identifiers on the v1beta endpoint
     private static final List<String> MODEL_CANDIDATES = List.of(
-            "gemini-flash-latest",
-            "gemini-1.5-flash-8b"
+            "gemini-2.5-flash",
+            "gemini-flash-latest"
     );
 
     public Map<String, Object> analyzeError(String errorSnippet) {
@@ -100,16 +99,16 @@ public class AiService {
         Map<String, Object> contentObj = Map.of("parts", List.of(textPart));
         Map<String, Object> requestBody = Map.of("contents", List.of(contentObj));
 
+        String trimmedKey = apiKey != null ? apiKey.trim() : "";
         Exception lastException = null;
 
-        // Try candidate models with a short backoff on transient spikes
         for (String model : MODEL_CANDIDATES) {
-String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
+            String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
                     String rawResponse = restClient.post()
                             .uri(endpoint)
-                            .header("X-goog-api-key", apiKey.trim())
+                            .header("X-goog-api-key", trimmedKey)
                             .contentType(MediaType.APPLICATION_JSON)
                             .body(requestBody)
                             .retrieve()
@@ -137,7 +136,7 @@ String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemin
                     lastException = e;
                     System.err.println("Attempt " + attempt + " with [" + model + "] failed: " + e.getMessage());
                     try {
-                        Thread.sleep(600); // Brief pause before retry
+                        Thread.sleep(600);
                     } catch (InterruptedException ignored) {}
                 }
             }
