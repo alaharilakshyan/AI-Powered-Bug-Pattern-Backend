@@ -55,7 +55,7 @@ const SHELL_COMMANDS = [
 let commandHistory = [];
 let historyIndex = -1;
 let activeProvider = 'ollama';
-let activeModel = 'qwen2.5-coder:7b';
+let activeModel = 'qwen2.5-coder:3b';
 let activeTemperature = 0.2;
 let activeMaxTokens = 2048;
 let sanitizeEnabled = true;
@@ -257,7 +257,7 @@ async function checkInitialStatus() {
 
     if (data.config) {
       activeProvider = data.config.provider || 'ollama';
-      activeModel = data.config.model || 'qwen2.5-coder:7b';
+      activeModel = data.config.model || 'qwen2.5-coder:3b';
       activeTemperature = data.config.temperature ?? 0.2;
       activeMaxTokens = data.config.maxTokens || 2048;
       sanitizeEnabled = Boolean(data.config.sanitizeEnabled);
@@ -279,6 +279,9 @@ async function checkInitialStatus() {
       connectionFeedbackEl.textContent = `LM Studio detected: ${data.localModels.lmstudio.models.length} models.`;
       connectionFeedbackEl.className = 'feedback-text online';
       populateModelDropdown(data.localModels.lmstudio.models);
+    } else if (data.localModels?.llmService?.online) {
+      connectionFeedbackEl.textContent = `LLM+RAG Service online (${data.localModels.llmService.ragQuestionsCached} RAG Qs • ${data.localModels.llmService.model}).`;
+      connectionFeedbackEl.className = 'feedback-text online';
     } else {
       connectionFeedbackEl.textContent = `Offline Heuristic Engine ready (zero latency).`;
       connectionFeedbackEl.className = 'feedback-text online';
@@ -1619,6 +1622,10 @@ async function scanModels() {
     } else if (activeProvider === 'lmstudio' && data.lmstudio?.online) {
       populateModelDropdown(data.lmstudio.models);
       connectionFeedbackEl.textContent = `Scanned: ${data.lmstudio.models.length} LM Studio models.`;
+      connectionFeedbackEl.className = 'feedback-text online';
+    } else if (data.llmService?.online) {
+      populateModelDropdown([{ name: data.llmService.model || 'qwen2.5-coder:3b', size: 'RAG+Neo4j' }]);
+      connectionFeedbackEl.textContent = `Scanned: LLM+RAG Service online (${data.llmService.ragQuestionsCached} Qs).`;
       connectionFeedbackEl.className = 'feedback-text online';
     } else {
       connectionFeedbackEl.textContent = `Provider offline. Using Heuristic AI engine.`;

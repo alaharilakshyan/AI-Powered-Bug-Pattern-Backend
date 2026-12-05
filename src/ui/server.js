@@ -66,11 +66,12 @@ const MIME_TYPES = {
 
 // Workstation Configuration
 let workstationConfig = {
-  provider: 'ollama', // 'ollama' | 'lmstudio' | 'backend' | 'offline_heuristic'
-  ollamaUrl: 'http://127.0.0.1:11434',
-  lmStudioUrl: 'http://127.0.0.1:1234/v1',
-  backendUrl: 'http://127.0.0.1:3000',
-  model: 'qwen2.5-coder:7b',
+  provider: 'ollama', // 'ollama' | 'lmstudio' | 'llm_service' | 'backend' | 'offline_heuristic'
+  ollamaUrl: process.env.OLLAMA_URL || 'http://127.0.0.1:11434',
+  lmStudioUrl: process.env.LMSTUDIO_URL || 'http://127.0.0.1:1234/v1',
+  llmServiceUrl: process.env.LLM_ENGINE_URL || 'http://127.0.0.1:8000',
+  backendUrl: process.env.BACKEND_URL || 'http://127.0.0.1:3000',
+  model: 'qwen2.5-coder:3b',
   temperature: 0.2,
   maxTokens: 2048,
   sanitizeEnabled: true
@@ -155,12 +156,13 @@ async function serveStaticFile(reqPath, res) {
 }
 
 /**
- * Discovers available models from local Ollama and LM Studio.
+ * Discovers available models from local Ollama, LM Studio, and BugGraph LLM/RAG FastAPI service.
  */
 async function discoverLocalModels() {
   const result = {
     ollama: { online: false, models: [] },
-    lmstudio: { online: false, models: [] }
+    lmstudio: { online: false, models: [] },
+    llmService: { online: false, model: null, ragQuestionsCached: 0, ragAnswersCached: 0, neo4jConnected: false }
   };
 
   // Test Ollama
@@ -192,7 +194,55 @@ async function discoverLocalModels() {
     result.lmstudio.online = false;
   }
 
+  // Test BugGraph LLM & RAG FastAPI Service (LLM/api.py)
+  try {
+    const res = await axios.get(`${workstationConfig.llmServiceUrl}/health`, { timeout: 1500 });
+    if (res.data && res.data.status === 'ok') {
+      result.llmService = {
+        online: true,
+        model: res.data.model || 'qwen2.5-coder:3b',
+        ragQuestionsCached: res.data.rag_questions_cached || 0,
+        ragAnswersCached: res.data.rag_answers_cached || 0,
+        neo4jConfigured: Boolean(res.data.neo4j_configured),
+        neo4jConnected: Boolean(res.data.neo4j_connected)
+      };
+    }
+  } catch {
+    result.llmService.online = false;
+  }
+
   return result;
+}
+
+/**
+ * Formats LLM/api.py hierarchical tree_nodes into an ASCII dependency tree.
+ */
+function formatLlmTreeToAscii(nodes = []) {
+  if (!Array.isArray(nodes) || nodes.length === 0) return null;
+  const childrenMap = new Map();
+  const roots = [];
+
+  for (const node of nodes) {
+    const parent = node?.parent ?? null;
+    if (!parent) {
+      roots.push(node);
+    } else {
+      if (!childrenMap.has(parent)) childrenMap.set(parent, []);
+      childrenMap.get(parent).push(node);
+    }
+  }
+
+  const lines = [];
+  function walk(node, prefix = '', isLast = true) {
+    const connector = isLast ? '└── ' : '├── ';
+    lines.push(`${prefix}${connector}${node.label || 'Unknown Node'}`);
+    const children = childrenMap.get(node.id) || [];
+    const childPrefix = prefix + (isLast ? '    ' : '│   ');
+    children.forEach((child, idx) => walk(child, childPrefix, idx === children.length - 1));
+  }
+
+  roots.forEach((r, idx) => walk(r, '', idx === roots.length - 1));
+  return lines.join('\n');
 }
 
 /**
@@ -717,21 +767,25 @@ async function runHeuristicDiagnosis(errorTrace, commandType = 'solve') {
   };
 }
 
-async function runInference({ prompt, systemPrompt, command = 'solve', trace = '' }) {
+async function runInference({ prompt, systemPrompt, command = 'solve', trace = '', providerOverride = null, modelOverride = null }) {
   const startTime = Date.now();
+  const activeProvider = providerOverride || workstationConfig.provider;
+  const activeModel = modelOverride || workstationConfig.model;
   let sanitizedPrompt = prompt;
+  let sanitizedTrace = trace || prompt;
 
   if (workstationConfig.sanitizeEnabled) {
     sanitizedPrompt = sanitizeText(prompt);
+    sanitizedTrace = sanitizeText(sanitizedTrace);
   }
 
   const callTree = buildErrorCallTree(trace || prompt, command);
 
   // 1. Ollama
-  if (workstationConfig.provider === 'ollama') {
+  if (activeProvider === 'ollama') {
     try {
       const payload = {
-        model: workstationConfig.model || 'qwen2.5-coder:7b',
+        model: activeModel || 'qwen2.5-coder:3b',
         prompt: `${systemPrompt ? systemPrompt + '\n\n' : ''}${sanitizedPrompt}`,
         stream: false,
         options: {
@@ -749,7 +803,7 @@ async function runInference({ prompt, systemPrompt, command = 'solve', trace = '
       return {
         success: true,
         provider: 'ollama',
-        model: workstationConfig.model,
+        model: activeModel,
         latencyMs: durationMs,
         tokenCount,
         tokPerSec,
@@ -763,10 +817,10 @@ async function runInference({ prompt, systemPrompt, command = 'solve', trace = '
   }
 
   // 2. LM Studio
-  if (workstationConfig.provider === 'lmstudio') {
+  if (activeProvider === 'lmstudio') {
     try {
       const payload = {
-        model: workstationConfig.model || 'local-model',
+        model: activeModel || 'local-model',
         messages: [
           ...(systemPrompt ? [{ role: 'system', content: systemPrompt }] : []),
           { role: 'user', content: sanitizedPrompt }
@@ -784,7 +838,7 @@ async function runInference({ prompt, systemPrompt, command = 'solve', trace = '
       return {
         success: true,
         provider: 'lmstudio',
-        model: workstationConfig.model,
+        model: activeModel,
         latencyMs: durationMs,
         tokenCount,
         tokPerSec,
@@ -797,8 +851,85 @@ async function runInference({ prompt, systemPrompt, command = 'solve', trace = '
     }
   }
 
-  // 3. Central Backend
-  if (workstationConfig.provider === 'backend') {
+  // 3. BugGraph Python LLM + RAG + Neo4j Microservice (LLM/api.py)
+  let llmRagEvidence = null;
+  let llmOfflineReason = null;
+  if (activeProvider === 'llm_service') {
+    try {
+      const res = await axios.post(`${workstationConfig.llmServiceUrl}/analyze`, {
+        error_log: sanitizedTrace,
+        code_snippet: sanitizedTrace,
+        environment: 'BugGraph Workstation HUD',
+        use_rag: true,
+        save_to_neo4j: true
+      }, { timeout: 95000 });
+
+      const llmData = res.data || {};
+      const durationMs = Date.now() - startTime;
+      const isOllamaUnavailable = llmData.bug_type === 'Ollama Service Offline' ||
+        String(llmData.bug_type || '').startsWith('Model Missing in Ollama');
+
+      if (llmData.rag?.found) {
+        llmRagEvidence = {
+          matchedTitle: llmData.rag.summary || 'Stack Overflow RAG Match',
+          url: '',
+          score: 0,
+          author: { display_name: 'Stack Overflow Community' },
+          topSnippet: null,
+          summary: llmData.rag.past_solution || '',
+          attributionNotice: 'Source: Stack Overflow RAG Index (CC BY-SA)'
+        };
+      }
+
+      if (!isOllamaUnavailable) {
+        const llmTreeAscii = formatLlmTreeToAscii(llmData.tree_nodes);
+        const explanationText = llmData.plain_explanation || 'Analyzed by BugGraph local LLM.';
+        const codePatch = llmData.code_patch || '';
+        return {
+          success: true,
+          provider: 'llm_service',
+          model: llmData.model || 'qwen2.5-coder:3b',
+          latencyMs: durationMs,
+          tokenCount: Math.round((explanationText.length + codePatch.length) / 4) || 240,
+          tokPerSec: durationMs > 0 ? (((Math.round((explanationText.length + codePatch.length) / 4) || 240) / durationMs) * 1000).toFixed(1) : 'N/A',
+          rawResponse: null,
+          structured: {
+            success: true,
+            engine: 'BugGraph LLM + RAG Engine (FastAPI)',
+            model: llmData.model || 'qwen2.5-coder:3b',
+            command,
+            errorType: `${llmData.error_category || 'Runtime'}: ${llmData.bug_type || 'Diagnosis'}`,
+            language: 'auto',
+            isRelated: true,
+            confidenceBadge: llmData.rag?.found ? '✔ LLM + RAG VERIFIED' : '✔ LOCAL LLM DIAGNOSIS',
+            rootCause: llmData.root_cause || 'Root cause identified by local LLM.',
+            explanation: explanationText,
+            suggestedFix: codePatch ? 'Apply the generated code fix below:' : explanationText,
+            codeSnippet: codePatch || null,
+            diffPatch: null,
+            dependencyTree: llmTreeAscii,
+            callTree: callTree,
+            communityEvidence: llmRagEvidence,
+            neo4j: llmData.neo4j || null,
+            reportId: llmData.report_id,
+            relevanceExplanation: llmData.neo4j?.saved
+              ? `✔ Local LLM + RAG diagnosis persisted to Neo4j (${llmData.neo4j.detail}).`
+              : '✔ Generated by local Qwen2.5-Coder via LLM/api.py.'
+          },
+          callTree,
+          sanitized: workstationConfig.sanitizeEnabled
+        };
+      }
+
+      llmOfflineReason = `${llmData.bug_type}: ${llmData.root_cause}`;
+      console.warn(`[LLM Service Ollama Fallback] ${llmOfflineReason}. Fusing RAG + heuristic engine.`);
+    } catch (err) {
+      console.warn(`[LLM Service Fallback] Failed: ${err.message}. Reverting to local heuristic.`);
+    }
+  }
+
+  // 4. Central Backend (Spring Boot)
+  if (activeProvider === 'backend') {
     try {
       const endpoint = `${workstationConfig.backendUrl}/api/debug/${command}`;
       const res = await axios.post(endpoint, {
@@ -824,14 +955,22 @@ async function runInference({ prompt, systemPrompt, command = 'solve', trace = '
     }
   }
 
-  // 4. Offline Heuristic Engine
+  // 5. Offline Heuristic Engine (enriched with LLM/api.py RAG evidence if retrieved)
   const durationMs = Date.now() - startTime + 85;
   const heuristicResult = await runHeuristicDiagnosis(trace || prompt, command);
+  if (llmRagEvidence && !heuristicResult.communityEvidence) {
+    heuristicResult.communityEvidence = llmRagEvidence;
+    heuristicResult.isRelated = true;
+    heuristicResult.confidenceBadge = '✔ LLM-RAG + HEURISTIC';
+  }
+  if (llmOfflineReason) {
+    heuristicResult.relevanceExplanation = `${heuristicResult.relevanceExplanation} (LLM Service RAG active; ${llmOfflineReason})`;
+  }
 
   return {
     success: true,
-    provider: 'offline_heuristic',
-    model: 'heuristic-knowledge-engine',
+    provider: llmRagEvidence ? 'llm_rag_fallback' : 'offline_heuristic',
+    model: llmRagEvidence ? 'llm-rag+heuristic' : 'heuristic-knowledge-engine',
     latencyMs: durationMs,
     tokenCount: 312,
     tokPerSec: '55.4',
@@ -997,12 +1136,81 @@ async function requestHandler(req, res) {
           const check = await axios.get(`${workstationConfig.lmStudioUrl}/models`, { timeout: 2000 }).catch(() => null);
           testResult.success = Boolean(check?.data?.data);
           testResult.details = testResult.success ? `Connected. ${check.data.data.length} models found.` : 'LM Studio not detected at ' + workstationConfig.lmStudioUrl;
+        } else if (testTarget === 'llm_service') {
+          const check = await axios.get(`${workstationConfig.llmServiceUrl}/health`, { timeout: 2000 }).catch(() => null);
+          testResult.success = Boolean(check?.data?.status === 'ok');
+          testResult.details = testResult.success
+            ? `Connected to LLM/api.py (${check.data.model}, ${check.data.rag_questions_cached} RAG Qs, Neo4j: ${check.data.neo4j_connected ? 'online' : 'unconfigured'}).`
+            : 'LLM/api.py service not detected at ' + workstationConfig.llmServiceUrl;
+        } else if (testTarget === 'backend') {
+          const check = await axios.get(`${workstationConfig.backendUrl}/api/bugs/stats`, { timeout: 2000 }).catch(() => null);
+          testResult.success = Boolean(check?.status === 200);
+          testResult.details = testResult.success
+            ? `Connected to Spring Boot Backend at ${workstationConfig.backendUrl}.`
+            : 'Spring Boot Backend not detected at ' + workstationConfig.backendUrl;
         } else {
           testResult.success = true;
           testResult.details = 'Local Heuristic Engine is 100% active and available offline.';
         }
 
         return sendJson(res, 200, testResult);
+      }
+
+      // Bridge Endpoints for LLM/api.py (FastAPI + RAG + Neo4j Microservice)
+      if (req.method === 'GET' && pathname === '/api/llm/health') {
+        try {
+          const check = await axios.get(`${workstationConfig.llmServiceUrl}/health`, { timeout: 2000 });
+          return sendJson(res, 200, { connected: true, url: workstationConfig.llmServiceUrl, ...check.data });
+        } catch (err) {
+          return sendJson(res, 503, { connected: false, url: workstationConfig.llmServiceUrl, error: err.message });
+        }
+      }
+
+      if (req.method === 'POST' && pathname === '/api/llm/analyze') {
+        const body = await parseJsonBody(req);
+        const rawErr = body.error_log || body.error || body.message || '';
+        const sanitizedErr = workstationConfig.sanitizeEnabled ? sanitizeText(rawErr) : rawErr;
+        try {
+          const resLlm = await axios.post(`${workstationConfig.llmServiceUrl}/analyze`, {
+            error_log: sanitizedErr,
+            code_snippet: body.code_snippet || '',
+            environment: body.environment || 'BugGraph Workstation',
+            use_rag: body.use_rag ?? true,
+            save_to_neo4j: body.save_to_neo4j ?? true
+          }, { timeout: 95000 });
+          return sendJson(res, 200, resLlm.data);
+        } catch (err) {
+          return sendJson(res, 503, { error: `LLM Service unreachable at ${workstationConfig.llmServiceUrl}: ${err.message}` });
+        }
+      }
+
+      if (req.method === 'POST' && pathname === '/api/llm/chat') {
+        const body = await parseJsonBody(req);
+        const msg = body.message || '';
+        const sanitizedMsg = workstationConfig.sanitizeEnabled ? sanitizeText(msg) : msg;
+        try {
+          const resLlm = await axios.post(`${workstationConfig.llmServiceUrl}/chat`, {
+            message: sanitizedMsg,
+            history: body.history || [],
+            messages: body.messages || null,
+            stream: false,
+            use_rag: body.use_rag ?? true
+          }, { timeout: 95000 });
+          return sendJson(res, 200, resLlm.data);
+        } catch (err) {
+          return sendJson(res, 503, { error: `LLM Chat Service unreachable at ${workstationConfig.llmServiceUrl}: ${err.message}` });
+        }
+      }
+
+      if (req.method === 'GET' && pathname === '/api/llm/reports') {
+        try {
+          const limit = parsedUrl.searchParams.get('limit') || '20';
+          const resLlm = await axios.get(`${workstationConfig.llmServiceUrl}/reports?limit=${encodeURIComponent(limit)}`, { timeout: 5000 });
+          return sendJson(res, 200, resLlm.data);
+        } catch (err) {
+          const status = err.response?.status || 503;
+          return sendJson(res, status, { error: err.response?.data?.detail || err.message });
+        }
       }
 
       // Config GET & POST
@@ -1022,6 +1230,8 @@ async function requestHandler(req, res) {
         if (body.sanitizeEnabled !== undefined) workstationConfig.sanitizeEnabled = Boolean(body.sanitizeEnabled);
         if (body.ollamaUrl) workstationConfig.ollamaUrl = body.ollamaUrl;
         if (body.lmStudioUrl) workstationConfig.lmStudioUrl = body.lmStudioUrl;
+        if (body.llmServiceUrl) workstationConfig.llmServiceUrl = body.llmServiceUrl;
+        if (body.backendUrl) workstationConfig.backendUrl = body.backendUrl;
         return sendJson(res, 200, { success: true, config: { ...getConfig(), workstation: workstationConfig } });
       }
 
@@ -1077,7 +1287,9 @@ async function requestHandler(req, res) {
           prompt,
           systemPrompt,
           command: cmd,
-          trace
+          trace,
+          providerOverride: body.provider || null,
+          modelOverride: body.model || null
         });
 
         return sendJson(res, 200, result);

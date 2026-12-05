@@ -191,6 +191,14 @@
                 </div>
               </label>
 
+              <label class="provider-radio" data-provider="llm_service">
+                <input type="radio" name="provider" value="llm_service">
+                <div class="radio-label">
+                  <span class="name">LLM + RAG Engine</span>
+                  <span class="url">127.0.0.1:8000 (FastAPI)</span>
+                </div>
+              </label>
+
               <label class="provider-radio" data-provider="backend">
                 <input type="radio" name="provider" value="backend">
                 <div class="radio-label">
@@ -214,6 +222,7 @@
                 <label for="modelSelect">Active Target Model</label>
                 <div class="select-with-btn">
                   <select id="modelSelect" class="dock-select">
+                    <option value="qwen2.5-coder:3b">qwen2.5-coder:3b (LLM Service Default)</option>
                     <option value="qwen2.5-coder:7b">qwen2.5-coder:7b (Recommended)</option>
                     <option value="deepseek-coder:6.7b">deepseek-coder:6.7b</option>
                     <option value="llama3.2:latest">llama3.2:latest</option>

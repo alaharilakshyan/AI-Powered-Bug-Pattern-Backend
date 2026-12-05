@@ -55,7 +55,8 @@ export function formatSolveResponse(data) {
     `${chalk.bold.red('BUGGRAPH AI ERROR DIAGNOSIS')}\n` +
     `${chalk.gray('Type:')} ${chalk.bold.yellow(data.errorType || 'Unknown Error')}  ` +
     `${chalk.gray('Severity:')} ${formatSeverity(data.severity)}  ` +
-    `${chalk.gray('Confidence:')} ${chalk.green(Math.round((data.confidence || 0.9) * 100) + '%')}`;
+    `${chalk.gray('Confidence:')} ${chalk.green(Math.round((data.confidence || 0.9) * 100) + '%')}` +
+    (data.engineSource ? `\n${chalk.gray('Engine:')} ${chalk.cyan(data.engineSource)}` : '');
 
   sections.push(boxen(headerText, {
     padding: { top: 0, bottom: 0, left: 1, right: 1 },
@@ -79,6 +80,17 @@ export function formatSolveResponse(data) {
     sections.push(
       `${chalk.bold.green('🏷️ KNOWLEDGE GRAPH PATTERNS')}\n` +
       data.relatedPatterns.map(p => `  • ${chalk.underline(p)}`).join('\n') + '\n'
+    );
+  }
+
+  // Stack Overflow / RAG Community Reference
+  const ragSummary = data.rag?.found ? data.rag.summary : data.communityEvidence?.matchedTitle;
+  const ragSolution = data.rag?.found ? data.rag.past_solution : data.communityEvidence?.summary;
+  if (ragSummary && ragSolution) {
+    sections.push(
+      `${chalk.bold.cyan('📚 STACK OVERFLOW / RAG REFERENCE')}\n` +
+      `  ${chalk.bold(ragSummary)}\n` +
+      `  ${chalk.gray(ragSolution)}\n`
     );
   }
 
@@ -151,6 +163,16 @@ export function formatExplainResponse(data) {
     sections.push(
       `${chalk.bold.green('🚀 Recommended Next Steps:')}\n` +
       data.nextSteps.map((s, idx) => `  ${idx + 1}. ${s}`).join('\n') + '\n'
+    );
+  }
+
+  const explainRagTitle = data.rag?.found ? data.rag.summary : data.communityEvidence?.matchedTitle;
+  const explainRagBody = data.rag?.found ? data.rag.past_solution : data.communityEvidence?.summary;
+  if (explainRagTitle && explainRagBody) {
+    sections.push(
+      `${chalk.bold.cyan('📚 Stack Overflow / RAG Reference Solution:')}\n` +
+      `  ${chalk.bold(explainRagTitle)}\n` +
+      `  ${chalk.gray(explainRagBody)}\n`
     );
   }
 
