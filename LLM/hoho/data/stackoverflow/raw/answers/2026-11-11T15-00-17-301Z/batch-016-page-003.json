@@ -1,0 +1,1441 @@
+{
+  "fetched_at": "2026-11-11T15:00:52.486Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/2334712;92082;1108;60174;2594829;194852;113045;5706437;406294;452859/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 132457,
+          "reputation": 2318,
+          "user_id": 333153,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/7eIrA.jpg?s=256",
+          "display_name": "endo64",
+          "link": "https://stackoverflow.com/users/333153/endo64"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1382688863,
+        "creation_date": 1382688863,
+        "answer_id": 19584555,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This can be useful too</p>\n\n<pre><code>create table #test (id int,name varchar(10))\n--use separate inserts on older versions of SQL Server\ninsert into #test values (1,'Peter'), (1,'Paul'), (1,'Mary'), (2,'Alex'), (3,'Jack')\n\nDECLARE @t VARCHAR(255)\nSELECT @t = ISNULL(@t + ',' + name, name) FROM #test WHERE id = 1\nselect @t\ndrop table #test\n</code></pre>\n\n<p>returns</p>\n\n<pre><code>Peter,Paul,Mary\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1175161,
+          "reputation": 51,
+          "user_id": 1151326,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AC38A.png?s=256",
+          "display_name": "user1151326",
+          "link": "https://stackoverflow.com/users/1151326/user1151326"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1396109571,
+        "last_edit_date": 1396109571,
+        "creation_date": 1396106577,
+        "answer_id": 22732953,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can use following for date part and formatting the date:</p>\n\n<p>DATENAME => Returns a character string that represents the specified datepart of the specified date</p>\n\n<p>DATEADD => The <code>DATEPART()</code> function is used to return a single part of a date/time, such as year, month, day, hour, minute, etc.</p>\n\n<p>DATEPART =>Returns an integer that represents the specified datepart of the specified date.</p>\n\n<p><code>CONVERT()</code> = > The <code>CONVERT()</code> function is a general function that converts an expression of one data type to another.\nThe \n<code>CONVERT()</code> function can be used to display date/time data in different formats.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6592950,
+          "reputation": 5901,
+          "user_id": 5093602,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hpV0c.gif?s=256",
+          "display_name": "Chanukya",
+          "link": "https://stackoverflow.com/users/5093602/chanukya"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1449485075,
+        "creation_date": 1449485075,
+        "answer_id": 34131674,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>SQL Server + Alter Table + Add Column + Default Value uniqueidentifier...</p>\n\n<pre><code>ALTER TABLE [TABLENAME] ADD MyNewColumn INT not null default 0 GO\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1977193,
+          "reputation": 468,
+          "user_id": 1774725,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://i.sstatic.net/qqM5K.jpg?s=256",
+          "display_name": "r-magalhaes",
+          "link": "https://stackoverflow.com/users/1774725/r-magalhaes"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1498026467,
+        "last_edit_date": 1498026467,
+        "creation_date": 1464082578,
+        "answer_id": 37409697,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>On SQL Server 2000</p>\n\n<pre><code>CAST(\n(\n    STR( YEAR( GETDATE() ) ) + '/' +\n    STR( MONTH( GETDATE() ) ) + '/' +\n    STR( DAY( GETDATE() ) )\n)\nAS DATETIME)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5278911,
+          "reputation": 444,
+          "user_id": 4214920,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/871a2e57e16fb614c9757a5d1cbd1b66?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Erfan Mohammadi",
+          "link": "https://stackoverflow.com/users/4214920/erfan-mohammadi"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1643826782,
+        "last_edit_date": 1643826782,
+        "creation_date": 1535734115,
+        "answer_id": 52119749,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use from this for update in SQL Server:</p>\n<pre><code>UPDATE\n    T1\nSET\n   T1.col1 = T2.col1,\n   T1.col2 = T2.col2\nFROM\n   Table1 AS T1\nINNER JOIN Table2 AS T2\n    ON T1.id = T2.id\nWHERE\n    T1.col3 = 'cool'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10960570,
+          "reputation": 291,
+          "user_id": 8054013,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-GwNgSJekkI8/AAAAAAAAAAI/AAAAAAAACJE/vvso-nsyPeE/s256-rj/photo.jpg",
+          "display_name": "Mohammad Neamul Islam",
+          "link": "https://stackoverflow.com/users/8054013/mohammad-neamul-islam"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1581969023,
+        "last_edit_date": 1581969023,
+        "creation_date": 1568308151,
+        "answer_id": 57911560,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre class=\"lang-sql prettyprint-override\"><code>SELECT name, email,COUNT(email) \nFROM users \nWHERE email IN (\n    SELECT email \n    FROM users \n    GROUP BY email \n    HAVING COUNT(email) &gt; 1)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8802389,
+          "reputation": 30380,
+          "user_id": 6578080,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5aca5af76f1c029e427a43ad71d3bec5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Zhorov",
+          "link": "https://stackoverflow.com/users/6578080/zhorov"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1662022695,
+        "last_edit_date": 1662022695,
+        "creation_date": 1662015647,
+        "answer_id": 73565346,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Starting from SQL Server 2022 (16.x), another option is <code>DATETRUNC()</code> function using <code>day</code> as value of <code>datepart</code> parameter:</p>\n<pre><code>SELECT DATETRUNC(day, GETDATE());\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17966586,
+          "reputation": 518,
+          "user_id": 13056343,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GgpvC_iAk52H6Qa5kLs-ZEnHvYpWr9J4p2Mh-EujQ=k-s256",
+          "display_name": "Ammad Amir",
+          "link": "https://stackoverflow.com/users/13056343/ammad-amir"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1694517013,
+        "creation_date": 1694517013,
+        "answer_id": 77088564,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In SQL Server 2017 or later versions, you can concatenate text from multiple rows into a single text string in SQL Server using the STRING_AGG function. Here's an example of how you can achieve this:</p>\n<p>Assuming you have a table called &quot;Names&quot; with a column &quot;Name&quot; containing the values Peter, Paul, and Mary in separate rows, you can use the following SQL query:</p>\n<pre><code>SELECT STRING_AGG(Name, ', ') AS ConcatenatedNames\nFROM Names;\n</code></pre>\n<p>This query will return a single string with the names concatenated and separated by commas:</p>\n<pre><code>ConcatenatedNames\n-----------------\nPeter, Paul, Mary\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23666,
+          "reputation": 19989,
+          "user_id": 59470,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/XR1wa.png?s=256",
+          "display_name": "topchef",
+          "link": "https://stackoverflow.com/users/59470/topchef"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1629476898,
+        "last_edit_date": 1629476898,
+        "creation_date": 1384547163,
+        "answer_id": 20009988,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This method applies to the <a href=\"https://en.wikipedia.org/wiki/Teradata#Technology_and_products\" rel=\"nofollow noreferrer\">Teradata</a> Aster database only as it uses its NPATH function.</p>\n<p>Again, we have table Students</p>\n<pre><code>SubjectID       StudentName\n----------      -------------\n1               Mary\n1               John\n1               Sam\n2               Alaina\n2               Edward\n</code></pre>\n<p>Then with NPATH it is just single SELECT:</p>\n<pre><code>SELECT * FROM npath(\n  ON Students\n  PARTITION BY SubjectID\n  ORDER BY StudentName\n  MODE(nonoverlapping)\n  PATTERN('A*')\n  SYMBOLS(\n    'true' as A\n  )\n  RESULT(\n    FIRST(SubjectID of A) as SubjectID,\n    ACCUMULATE(StudentName of A) as StudentName\n  )\n);\n</code></pre>\n<p>Result:</p>\n<pre><code>SubjectID       StudentName\n----------      -------------\n1               [John, Mary, Sam]\n2               [Alaina, Edward]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6209583,
+          "reputation": 87,
+          "user_id": 4836250,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4e75656db0912c4d552b4fcd2315810c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Surekha",
+          "link": "https://stackoverflow.com/users/4836250/surekha"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1436336924,
+        "creation_date": 1436336924,
+        "answer_id": 31285050,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Date(date&amp;time field)</strong> and <strong>DATE_FORMAT(date&amp;time,'%Y-%m-%d')</strong> both returns <strong>only date</strong>  from date&amp;time </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6881288,
+          "reputation": 134,
+          "user_id": 5287922,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e7bc2563b900900e5b097662a1f56d5d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Binitta Mary",
+          "link": "https://stackoverflow.com/users/5287922/binitta-mary"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1459292032,
+        "last_edit_date": 1459292032,
+        "creation_date": 1441112565,
+        "answer_id": 32332424,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT * FROM tablename WHERE CAST ([my_date_time_var] AS DATE)= '8/5/2015'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 442094,
+          "reputation": 1234,
+          "user_id": 832552,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4hI8P.png?s=256",
+          "display_name": "Graeme",
+          "link": "https://stackoverflow.com/users/832552/graeme"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1629477704,
+        "last_edit_date": 1629477704,
+        "creation_date": 1464813760,
+        "answer_id": 37578420,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>SQL Server 2005 or later</h3>\n<pre><code>CREATE TABLE dbo.Students\n(\n    StudentId INT\n    , Name VARCHAR(50)\n    , CONSTRAINT PK_Students PRIMARY KEY (StudentId)\n);\n\nCREATE TABLE dbo.Subjects\n(\n    SubjectId INT\n    , Name VARCHAR(50)\n    , CONSTRAINT PK_Subjects PRIMARY KEY (SubjectId)\n);\n\nCREATE TABLE dbo.Schedules\n(\n    StudentId INT\n    , SubjectId INT\n    , CONSTRAINT PK__Schedule PRIMARY KEY (StudentId, SubjectId)\n    , CONSTRAINT FK_Schedule_Students FOREIGN KEY (StudentId) REFERENCES dbo.Students (StudentId)\n    , CONSTRAINT FK_Schedule_Subjects FOREIGN KEY (SubjectId) REFERENCES dbo.Subjects (SubjectId)\n);\n\nINSERT dbo.Students (StudentId, Name) VALUES\n    (1, 'Mary')\n    , (2, 'John')\n    , (3, 'Sam')\n    , (4, 'Alaina')\n    , (5, 'Edward')\n;\n\nINSERT dbo.Subjects (SubjectId, Name) VALUES\n    (1, 'Physics')\n    , (2, 'Geography')\n    , (3, 'French')\n    , (4, 'Gymnastics')\n;\n\nINSERT dbo.Schedules (StudentId, SubjectId) VALUES\n    (1, 1)        --Mary, Physics\n    , (2, 1)    --John, Physics\n    , (3, 1)    --Sam, Physics\n    , (4, 2)    --Alaina, Geography\n    , (5, 2)    --Edward, Geography\n;\n\nSELECT\n    sub.SubjectId\n    , sub.Name AS [SubjectName]\n    , ISNULL( x.Students, '') AS Students\nFROM\n    dbo.Subjects sub\n    OUTER APPLY\n    (\n        SELECT\n            CASE ROW_NUMBER() OVER (ORDER BY stu.Name) WHEN 1 THEN '' ELSE ', ' END\n            + stu.Name\n        FROM\n            dbo.Students stu\n            INNER JOIN dbo.Schedules sch\n                ON stu.StudentId = sch.StudentId\n        WHERE\n            sch.SubjectId = sub.SubjectId\n        ORDER BY\n            stu.Name\n        FOR XML PATH('')\n    ) x (Students)\n;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2048834,
+          "reputation": 810,
+          "user_id": 1828277,
+          "user_type": "registered",
+          "accept_rate": 36,
+          "profile_image": "https://www.gravatar.com/avatar/f604c63316904e30c7db0beeb20f873b?s=256&d=identicon&r=PG",
+          "display_name": "Glen",
+          "link": "https://stackoverflow.com/users/1828277/glen"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1629477801,
+        "last_edit_date": 1629477801,
+        "creation_date": 1465524205,
+        "answer_id": 37738837,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Not that I have done any analysis on performance as my list had less than 10 items but I was amazed after looking through the 30 odd answers I still had a twist on a similar answer already given similar to using COALESCE for a single group list and didn't even have to set my variable (defaults to NULL anyhow) and it assumes all entries in my source data table are non blank:</p>\n<pre><code>DECLARE @MyList VARCHAR(1000), @Delimiter CHAR(2) = ', '\nSELECT @MyList = CASE WHEN @MyList &gt; '' THEN @MyList + @Delimiter ELSE '' END + FieldToConcatenate FROM MyData\n</code></pre>\n<p>I am sure COALESCE internally uses the same idea.\nLet’s hope Microsoft don't change this on me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12869100,
+          "reputation": 226,
+          "user_id": 9308236,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2028805900467913/picture?type=large",
+          "display_name": "Krishan Dutt Sharma",
+          "link": "https://stackoverflow.com/users/9308236/krishan-dutt-sharma"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1518505551,
+        "creation_date": 1518505551,
+        "answer_id": 48761215,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>ALTER TABLE Table1 ADD Col3 INT NOT NULL DEFAULT(0)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7366830,
+          "reputation": 219,
+          "user_id": 5608331,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/64b26a25e332d39e78baa096e023a2a8?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ravi Pipaliya",
+          "link": "https://stackoverflow.com/users/5608331/ravi-pipaliya"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1522674276,
+        "creation_date": 1522674276,
+        "answer_id": 49611871,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is the complete solution to achieve this:</p>\n\n<pre><code>-- Table Creation\nCREATE TABLE Tbl\n( CustomerCode    VARCHAR(50)\n, CustomerName    VARCHAR(50)\n, Type VARCHAR(50)\n,Items    VARCHAR(50)\n)\n\ninsert into Tbl\nSELECT 'C0001','Thomas','BREAKFAST','Milk'\nunion SELECT 'C0001','Thomas','BREAKFAST','Bread'\nunion SELECT 'C0001','Thomas','BREAKFAST','Egg'\nunion SELECT 'C0001','Thomas','LUNCH','Rice'\nunion SELECT 'C0001','Thomas','LUNCH','Fish Curry'\nunion SELECT 'C0001','Thomas','LUNCH','Lessy'\nunion SELECT 'C0002','JOSEPH','BREAKFAST','Bread'\nunion SELECT 'C0002','JOSEPH','BREAKFAST','Jam'\nunion SELECT 'C0002','JOSEPH','BREAKFAST','Tea'\nunion SELECT 'C0002','JOSEPH','Supper','Tea'\nunion SELECT 'C0002','JOSEPH','Brunch','Roti'\n\n-- function creation\nGO\nCREATE  FUNCTION [dbo].[fn_GetItemsByType]\n(   \n    @CustomerCode VARCHAR(50)\n    ,@Type VARCHAR(50)\n)\nRETURNS @ItemType TABLE  ( Items VARCHAR(5000) )\nAS\nBEGIN\n\n        INSERT INTO @ItemType(Items)\n    SELECT  STUFF((SELECT distinct ',' + [Items]\n         FROM Tbl \n         WHERE CustomerCode = @CustomerCode\n            AND Type=@Type\n            FOR XML PATH(''))\n        ,1,1,'') as  Items\n\n\n\n    RETURN \nEND\n\nGO\n\n-- fianl Query\nDECLARE @cols AS NVARCHAR(MAX),\n    @query  AS NVARCHAR(MAX)\n\nselect @cols = STUFF((SELECT distinct ',' + QUOTENAME(Type) \n                    from Tbl\n            FOR XML PATH(''), TYPE\n            ).value('.', 'NVARCHAR(MAX)') \n        ,1,1,'')\n\nset @query = 'SELECT CustomerCode,CustomerName,' + @cols + '\n             from \n             (\n                select  \n                    distinct CustomerCode\n                    ,CustomerName\n                    ,Type\n                    ,F.Items\n                    FROM Tbl T\n                    CROSS APPLY [fn_GetItemsByType] (T.CustomerCode,T.Type) F\n            ) x\n            pivot \n            (\n                max(Items)\n                for Type in (' + @cols + ')\n            ) p '\n\nexecute(@query) \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5945613,
+          "reputation": 503,
+          "user_id": 4675202,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/61a6139d22733a47e1da86e6629d846e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Samay",
+          "link": "https://stackoverflow.com/users/4675202/samay"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1574167724,
+        "creation_date": 1574167724,
+        "answer_id": 58934529,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In SQL Server, you can use below template:</p>\n\n<pre><code>ALTER TABLE {tablename}\nADD \n    {columnname} {datatype} DEFAULT {default_value}\n</code></pre>\n\n<p>For example, to add a new column [Column1] of data type <code>int</code> with default value = 1 into an existing table [Table1] , you can use below query:</p>\n\n<pre><code>ALTER TABLE [Table1]\nADD \n    [Column1] INT DEFAULT 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15484227,
+          "reputation": 299,
+          "user_id": 11170679,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-IkUMyDjTTZQ/AAAAAAAAAAI/AAAAAAAAAFQ/b71D_r6_yFM/s256-rj/photo.jpg",
+          "display_name": "jithu thomas",
+          "link": "https://stackoverflow.com/users/11170679/jithu-thomas"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1588992850,
+        "last_edit_date": 1588992850,
+        "creation_date": 1588955495,
+        "answer_id": 61683667,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>OFFLINE</code> and <code>ONLINE</code> pertain to how to ALTER table performed on NDB Cluster Tables.\nNDB Cluster supports online ALTER TABLE operations using the ALGORITHM=INPLACE syntax in MySQL NDB Cluster 7.3 and later. NDB Cluster also supports an older syntax specific to NDB that uses the ONLINE and OFFLINE keywords. These keywords are deprecated beginning with MySQL NDB Cluster 7.3; they continue to be supported in MySQL NDB Cluster 7.4 but are subject to removal in a future version of NDB Cluster.</p>\n\n<p><code>IGNORE</code> pertains to how the ALTER statement will deal with duplicate value in the column that has newly added constraint UNIQUE. If IGNORE is not specified, ALTER will fail and not be applied. If IGNORE is specified, the first row of all duplicate rows is kept, the reset deleted and the ALTER applied.</p>\n\n<p>The <code>ALTER_SPECIFICATION</code> would be what you are changing. what column or index you are adding, dropping or modifying, or what constraints you are applying on the column. </p>\n\n<pre><code>ALTER [ONLINE | OFFLINE] [IGNORE] TABLE tbl_name\n       alter_specification [, alter_specification] ...\n\n    alter_specification:\n        ...\n        ADD [COLUMN] (col_name column_definition,...)\n        ...\n\nEg: ALTER TABLE table1 ADD COLUMN foo INT DEFAULT 0;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 167054,
+          "reputation": 29463,
+          "user_id": 391605,
+          "user_type": "registered",
+          "accept_rate": 22,
+          "profile_image": "https://i.sstatic.net/oQ40I.jpg?s=256",
+          "display_name": "Mike Gledhill",
+          "link": "https://stackoverflow.com/users/391605/mike-gledhill"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1730813502,
+        "creation_date": 1730813502,
+        "answer_id": 79159309,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's now 2024, and a lot of the Answers shown here from previous years are a bit out-of-date.  With SQL Server, you can now easily combine fields using <code>STRING_AGG</code>.</p>\n<p>Let's look at a simple example.</p>\n<p>In my database, I have a table of Users, a table of possible Roles, and a third table showing which Users have which Roles.</p>\n<p><a href=\"https://i.sstatic.net/oJqzouiA.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/oJqzouiA.png\" alt=\"enter image description here\" /></a></p>\n<p>Here's how I would get a list of user names, followed by a comma-seperated list of their roles:</p>\n<pre><code>SELECT usr.Id, usr.UserName, STRING_AGG(rol.Name, ', ') AS 'Roles'\nFROM dbo.[User] usr\nLEFT JOIN [dbo].[RoleUser] ru\nON ru.UserId = usr.Id\nLEFT JOIN [dbo].[Role] rol\nON rol.Id = ru.RoleId\nGROUP BY usr.Id, usr.UserName\nORDER BY usr.Id\n</code></pre>\n<p>And here's what it would look like:</p>\n<p><a href=\"https://i.sstatic.net/mdTU3BjD.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/mdTU3BjD.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1591,
+          "reputation": 29263,
+          "user_id": 2133,
+          "user_type": "registered",
+          "accept_rate": 74,
+          "profile_image": "https://www.gravatar.com/avatar/0376be4f8d77c98f68160e84b4015519?s=256&d=identicon&r=PG",
+          "display_name": "Manu",
+          "link": "https://stackoverflow.com/users/2133/manu"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1330281445,
+        "last_edit_date": 1330281445,
+        "creation_date": 1223769445,
+        "answer_id": 194858,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>One way you could do it in SQL&nbsp;Server would be to return the table content as XML (for XML raw), convert the result to a string and then replace the tags with \", \".</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4592293,
+          "reputation": 524,
+          "user_id": 3725288,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/u8sfy.jpg?s=256",
+          "display_name": "Spider",
+          "link": "https://stackoverflow.com/users/3725288/spider"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1508558543,
+        "creation_date": 1508558543,
+        "answer_id": 46859925,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>My common approach to get date without the time part..   </p>\n\n<pre><code> SELECT CONVERT(VARCHAR(MAX),GETDATE(),103)\n\n SELECT CAST(GETDATE() AS DATE)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7809823,
+          "reputation": 79,
+          "user_id": 5906392,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AVLpx.jpg?s=256",
+          "display_name": "Pooja Bhat",
+          "link": "https://stackoverflow.com/users/5906392/pooja-bhat"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1521467762,
+        "last_edit_date": 1521467762,
+        "creation_date": 1518687304,
+        "answer_id": 48803931,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<h2>Below is a simple PL/SQL procedure to implement the given scenario using \"basic loop\" and \"rownum\"</h2>\n\n<p>Table definition</p>\n\n<pre><code>CREATE TABLE \"NAMES\" (\"NAME\" VARCHAR2(10 BYTE))) ;\n</code></pre>\n\n<p>Let's insert values into this table</p>\n\n<pre><code>INSERT INTO NAMES VALUES('PETER');\nINSERT INTO NAMES VALUES('PAUL');\nINSERT INTO NAMES VALUES('MARY');\n</code></pre>\n\n<p>Procedure starts from here</p>\n\n<pre><code>DECLARE \n\nMAXNUM INTEGER;\nCNTR INTEGER := 1;\nC_NAME NAMES.NAME%TYPE;\nNSTR VARCHAR2(50);\n\nBEGIN\n\nSELECT MAX(ROWNUM) INTO MAXNUM FROM NAMES;\n\nLOOP\n\nSELECT NAME INTO  C_NAME FROM \n(SELECT ROWNUM RW, NAME FROM NAMES ) P WHERE P.RW = CNTR;\n\nNSTR := NSTR ||','||C_NAME;\nCNTR := CNTR + 1;\nEXIT WHEN CNTR &gt; MAXNUM;\n\nEND LOOP;\n\ndbms_output.put_line(SUBSTR(NSTR,2));\n\nEND;\n</code></pre>\n\n<p>Result</p>\n\n<pre><code>PETER,PAUL,MARY\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10012504,
+          "reputation": 886,
+          "user_id": 7404931,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/1eZhO.jpg?s=256",
+          "display_name": "Sheriff",
+          "link": "https://stackoverflow.com/users/7404931/sheriff"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1702448226,
+        "last_edit_date": 1702448226,
+        "creation_date": 1547124402,
+        "answer_id": 54129065,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To delete records whose names are duplicate</p>\n<pre><code>;WITH CTE AS    \n(\n    SELECT ROW_NUMBER() OVER (PARTITION BY name ORDER BY name) AS T FROM     @YourTable    \n)\nDELETE FROM CTE WHERE T &gt; 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7183715,
+          "reputation": 442,
+          "user_id": 5486572,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/wNLEb.jpg?s=256",
+          "display_name": "karthik kasubha",
+          "link": "https://stackoverflow.com/users/5486572/karthik-kasubha"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1553448980,
+        "creation_date": 1553448980,
+        "answer_id": 55326586,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>select cast(createddate as date) as derivedate from table \n</code></pre>\n\n<p>createdate is your datetime column , this works for sqlserver</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16285252,
+          "reputation": 514,
+          "user_id": 11760174,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d660d61c93065cc30613974b8e0b947e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "ChrisM",
+          "link": "https://stackoverflow.com/users/11760174/chrism"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1564482777,
+        "creation_date": 1564482777,
+        "answer_id": 57269676,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want the date to show <code>2008-09-22 00:00:00.000</code></p>\n\n<p>then you can round it using</p>\n\n<pre><code>SELECT CONVERT(datetime, (ROUND(convert(float, getdate()-.5),0)))\n</code></pre>\n\n<p>This will show the date in the format in the question</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4356026,
+          "reputation": 2149,
+          "user_id": 3554624,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e88b33b9be8342951b5da383f3c8e5d7?s=256&d=identicon&r=PG",
+          "display_name": "panser",
+          "link": "https://stackoverflow.com/users/3554624/panser"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1629479429,
+        "last_edit_date": 1629479429,
+        "creation_date": 1610615339,
+        "answer_id": 65716131,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In PostgreSQL - <strong>array_agg</strong></p>\n<pre><code>SELECT array_to_string(array_agg(DISTINCT rolname), ',') FROM pg_catalog.pg_roles;\n</code></pre>\n<p>Or <strong>STRING_AGG</strong></p>\n<pre><code>SELECT STRING_AGG(rolname::text,',') FROM pg_catalog.pg_roles;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17462526,
+          "reputation": 5341,
+          "user_id": 12659872,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3cf1304ef4152451243d63907fc1178a?s=256&d=identicon&r=PG",
+          "display_name": "SQLpro",
+          "link": "https://stackoverflow.com/users/12659872/sqlpro"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1715303291,
+        "last_edit_date": 1715303291,
+        "creation_date": 1702979031,
+        "answer_id": 77684216,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>**</p>\n<p><strong>BEWARE OF UPDATE WITH JOINS....with many to one relationships</strong></p>\n<p><strong>When joining onto a source which has a &quot;many&quot; relationship to the target - This can lead to divergent and uncontrollable results! i.e. where there is more than one possible source value, it is unpredictable which will be applied to the target</strong></p>\n<p>**</p>\n<p>All solution of the form of :</p>\n<pre><code>UPDATE ... SET ... FROM ... JOIN ...\n</code></pre>\n<p>Cna have different results according to the physical model of the database... Let's see a demo (for MS SQL Server):</p>\n<p><strong>1 - the tables</strong></p>\n<pre><code>CREATE TABLE T_US_PRESIDENT_USP \n(USP_ID           INT PRIMARY KEY,\n USP_FIRST_NAME   VARCHAR(32) NOT NULL,\n USP_SECOND_NAME  VARCHAR(25));\n\nCREATE TABLE T_US_PRESIDENT_LAST_NAMES_PLN \n(PLN_ID           INT PRIMARY KEY,\n USP_ID           INT NOT NULL REFERENCES T_US_PRESIDENT_USP (USP_ID),\n USP_LAST_NAME   VARCHAR(25));\n\nINSERT INTO T_US_PRESIDENT_USP (USP_ID, USP_FIRST_NAME) VALUES \n(1, 'ROOSEVELT'), (2, 'EISENHOWER'), (3, 'KENNEDY');\n\nINSERT INTO T_US_PRESIDENT_LAST_NAMES_PLN (PLN_ID, USP_ID, USP_LAST_NAME) VALUES \n(101, 1, 'Franklin'), (102, 1, 'Delano'), \n(201, 2, 'Dwight'),   (202, 2, 'David'),\n(301, 3, 'John'),     (302, 3, 'Fitzgerald');\n</code></pre>\n<p><strong>2 - A first UPDATE JOIN query :</strong></p>\n<pre><code>UPDATE T\nSET    USP_SECOND_NAME =  USP_LAST_NAME \nFROM   T_US_PRESIDENT_USP AS T\n       JOIN T_US_PRESIDENT_LAST_NAMES_PLN AS N\n          ON T.USP_ID = N.USP_ID;\n</code></pre>\n<p>What does the T_US_PRESIDENT_USP table contain?</p>\n<pre><code>SELECT * FROM T_US_PRESIDENT_USP;\n\nUSP_ID      USP_FIRST_NAME      USP_SECOND_NAME\n----------- ------------------- -------------------\n1           ROOSEVELT           Franklin\n2           EISENHOWER          Dwight\n3           KENNEDY             John\n</code></pre>\n<p>Now, adding an index to speed up the UPDATE :</p>\n<pre><code>CREATE INDEX X ON T_US_PRESIDENT_LAST_NAMES_PLN (USP_LAST_NAME, USP_ID);\n</code></pre>\n<p><strong>3 - A second UPDATE JOIN query (with is just absolutly the same as 2...):</strong></p>\n<pre><code>UPDATE T\nSET    USP_SECOND_NAME =  USP_LAST_NAME \nFROM   T_US_PRESIDENT_USP AS T\n       JOIN T_US_PRESIDENT_LAST_NAMES_PLN AS N\n          ON T.USP_ID = N.USP_ID;\n</code></pre>\n<p>What does the T_US_PRESIDENT_USP table contain?</p>\n<pre><code>SELECT * FROM T_US_PRESIDENT_USP;\n\nUSP_ID      USP_FIRST_NAME      USP_SECOND_NAME\n----------- ------------------- -------------------------\n1           ROOSEVELT           *Delano*\n2           EISENHOWER          Dwight\n3           KENNEDY             *Fitzgerald*\n</code></pre>\n<p>As you see the results between UPDATE 1 and UPDATE 2 has change because of the index !</p>\n<h2>With many to one - avoid using JOINs in UPDATES !</h2>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3023534,
+          "reputation": 5685,
+          "user_id": 10532500,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/lG8hrzX9.png?s=256",
+          "display_name": "Suraj Kumar",
+          "link": "https://stackoverflow.com/users/10532500/suraj-kumar"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1540574305,
+        "last_edit_date": 1540574305,
+        "creation_date": 1540572241,
+        "answer_id": 53013119,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can use having here which work on aggregate functions as shown below</p>\n\n<pre><code>create table #TableB (id_account int, data int, [date] date)\ninsert into #TableB values (1 ,-50, '10/20/2018'),\n(1, 20, '10/09/2018'),\n(2 ,-900, '10/01/2018'),\n(1 ,20, '09/25/2018'),\n(1 ,-100, '08/01/2018')  \n\nSELECT id_account , data, COUNT(*)\nFROM #TableB\nGROUP BY id_account , data\nHAVING COUNT(id_account) &gt; 1\n\ndrop table #TableB\n</code></pre>\n\n<p>Here as two fields id_account and data are used with Count(*). So, it will give all the records which has more than one times same values in both columns.</p>\n\n<p>We some reason mistakely we had missed to add any constraints in SQL server table and the records has been inserted duplicate in all columns with front-end application. Then we can use below query to delete duplicate query from table.</p>\n\n<pre><code>SELECT DISTINCT * INTO #TemNewTable FROM #OriginalTable\nTRUNCATE TABLE #OriginalTable\nINSERT INTO #OriginalTable SELECT * FROM #TemNewTable\nDROP TABLE #TemNewTable\n</code></pre>\n\n<p>Here we have taken all the distinct records of the orignal table and deleted the records of original table. Again we inserted all the distinct values from new table to the original table and then deleted new table.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14716039,
+          "reputation": 59,
+          "user_id": 10627992,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10156625984319029/picture?type=large",
+          "display_name": "CAGDAS AYDIN",
+          "link": "https://stackoverflow.com/users/10627992/cagdas-aydin"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1542800390,
+        "creation_date": 1542800390,
+        "answer_id": 53411273,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My Style</p>\n\n<pre><code>      select Convert(smalldatetime,Convert(int,Convert(float,getdate())))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14752334,
+          "reputation": 419,
+          "user_id": 10654073,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a60335c7f5a251388f93fc64b706cfdb?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Arun Solomon",
+          "link": "https://stackoverflow.com/users/10654073/arun-solomon"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1552930336,
+        "creation_date": 1552930336,
+        "answer_id": 55226998,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To Check From duplicate Record in a table.</p>\n\n<pre><code>select * from users s \nwhere rowid &lt; any \n(select rowid from users k where s.name = k.name and s.email = k.email);\n</code></pre>\n\n<p>or</p>\n\n<pre><code>select * from users s \nwhere rowid not in \n(select max(rowid) from users k where s.name = k.name and s.email = k.email);\n</code></pre>\n\n<p>To Delete the duplicate record in a table.</p>\n\n<pre><code>delete from users s \nwhere rowid &lt; any \n(select rowid from users k where s.name = k.name and s.email = k.email);\n</code></pre>\n\n<p>or</p>\n\n<pre><code>delete from users s \nwhere rowid not in \n(select max(rowid) from users k where s.name = k.name and s.email = k.email);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8382430,
+          "reputation": 67,
+          "user_id": 6293871,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/aa6ada2474d808fd9aad65de381563f6?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "wish",
+          "link": "https://stackoverflow.com/users/6293871/wish"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1575440365,
+        "creation_date": 1575440365,
+        "answer_id": 59169992,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>ALTER table dataset.tablename\nADD column_current_ind integer DEFAULT 0</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11878656,
+          "reputation": 698,
+          "user_id": 8692957,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/sNKoV.jpg?s=256",
+          "display_name": "The AG",
+          "link": "https://stackoverflow.com/users/8692957/the-ag"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1702448053,
+        "last_edit_date": 1702448053,
+        "creation_date": 1590087301,
+        "answer_id": 61941831,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>SELECT * from \n    (SELECT name, email,\n        COUNT(name) OVER (PARTITION BY name, email) cnt \n    FROM users)\nWHERE cnt &gt; 1;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13226471,
+          "reputation": 3667,
+          "user_id": 9551405,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1634905169911025/picture?type=large",
+          "display_name": "Vova",
+          "link": "https://stackoverflow.com/users/9551405/vova"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1675357140,
+        "creation_date": 1675357140,
+        "answer_id": 75326520,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Works for me well with SQLite3, update rows with SELECT after INNER SELECT.</p>\n<pre><code>UPDATE clients\nSET col1 = '2023-02-02 18:51:30.826621'\nFROM (\n      SELECT * FROM clients dc WHERE dc.phone NOT IN (\n               SELECT do.phone FROM dclient_order do WHERE do.order_date &gt; '2023-01-01' GROUP BY do.phone\n               )\n      ) NewTable\nWHERE clients.phone = NewTable.phone;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 31629,
+          "reputation": 274029,
+          "user_id": 87015,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://i.sstatic.net/jWRWf1Fd.jpg?s=256",
+          "display_name": "Salman Arshad",
+          "link": "https://stackoverflow.com/users/87015/salman-arshad"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1704194750,
+        "last_edit_date": 1704194750,
+        "creation_date": 1703713366,
+        "answer_id": 77724117,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use <code>count(*) over (partition by ...)</code> to select all rows that are duplicate of each other. This approach gives you access to all rows and all columns (unlike <code>group by</code> which consolidates duplicates rows and makes ungrouped columns inaccessible).</p>\n<p>To <em>select the original rows</em> or <em>delete their duplicates</em> use <code>row_number() over (partition by ... order by ...)</code>.</p>\n<h2>Sample data</h2>\n<pre><code>create table t (\n  id int not null primary key,\n  name varchar(100),\n  email varchar(100),\n  created date\n);\n\ninsert into t (id, name, email, created) values\n(1, 'Alice', 'alice@example.com', '2021-01-01'),\n(2, 'Alice', 'alice@example.com', '2022-01-01'),\n(3, 'Alice', 'alice@example.com', '2023-01-01'),\n(4, 'Bob',   'bob@example.com',   '2021-01-01'),\n(5, 'Bob',   'bob@example.com',   '2022-01-01'),\n(6, 'John',  'john@example.com',  '2021-01-01'),\n(7, 'Zack',  'zack@example.com',  '2021-01-01');\n</code></pre>\n<h2>Select all rows that are duplicate of each other</h2>\n<pre><code>with cte as (\n  select t.*, count(*) over (partition by name, email) as dup_count\n  from t\n)\nselect *\nfrom cte\nwhere dup_count &gt; 1;\n</code></pre>\n<h4>Result</h4>\n<p>{ Alice, alice@example.com } is present three times, all three instances are selected<br />\n{ John, john@example.com } is present only once, it is excluded</p>\n<pre class=\"lang-none prettyprint-override\"><code>| id | name  | email             | created    | dup_count |\n|----|-------|-------------------|------------|-----------|\n| 1  | Alice | alice@example.com | 2021-01-01 | 3         |\n| 2  | Alice | alice@example.com | 2022-01-01 | 3         |\n| 3  | Alice | alice@example.com | 2023-01-01 | 3         |\n| 4  | Bob   | bob@example.com   | 2021-01-01 | 2         |\n| 5  | Bob   | bob@example.com   | 2022-01-01 | 2         |\n</code></pre>\n<h2>Select (or delete) the duplicates</h2>\n<p>The CTE selects all but the oldest row in each set of duplicates<br />\nSome RDBMS support delete from CTEs<br />\nOr you may use <code>delete from t where id in (...)</code> approach</p>\n<pre><code>with cte as (\n  select t.*, row_number() over (partition by name, email order by created) as rn\n  from t\n)\ndelete\nfrom cte\nwhere rn &gt; 1;\n</code></pre>\n<h4>Result after deletion</h4>\n<pre class=\"lang-none prettyprint-override\"><code>| id | name  | email             | created    |\n|----|-------|-------------------|------------|\n| 1  | Alice | alice@example.com | 2021-01-01 |\n| 4  | Bob   | bob@example.com   | 2021-01-01 |\n| 6  | John  | john@example.com  | 2021-01-01 |\n| 7  | Zack  | zack@example.com  | 2021-01-01 |\n</code></pre>\n<p><a href=\"https://dbfiddle.uk/zNZIU52O\" rel=\"nofollow noreferrer\">DB&lt;&gt;Fiddle - SQL Server</a><br />\n<a href=\"https://dbfiddle.uk/3CybTnxW\" rel=\"nofollow noreferrer\">DB&lt;&gt;Fiddle - MySQL</a><br />\n<a href=\"https://dbfiddle.uk/pLTM9oAC\" rel=\"nofollow noreferrer\">DB&lt;&gt;Fiddle - Oracle</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 744736,
+          "reputation": 27,
+          "user_id": 731334,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/e8f3c7a5a4b42349d13d43b45b420298?s=256&d=identicon&r=PG",
+          "display_name": "Hans Bluh",
+          "link": "https://stackoverflow.com/users/731334/hans-bluh"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1629476311,
+        "last_edit_date": 1629476311,
+        "creation_date": 1304090909,
+        "answer_id": 5834020,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use this:</p>\n<pre><code>ISNULL(SUBSTRING(REPLACE((select ',' FName as 'data()' from NameList for xml path('')), ' ,',', '), 2, 300), '') 'MyList'\n</code></pre>\n<p>Where the &quot;300&quot; could be any width taking into account the maximum number of items you think will show up.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1818600,
+          "reputation": 807,
+          "user_id": 1653179,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/309a027d8811344bf0bba0e2cfd9c52e?s=256&d=identicon&r=PG",
+          "display_name": "Priti Getkewar Joshi",
+          "link": "https://stackoverflow.com/users/1653179/priti-getkewar-joshi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1629476740,
+        "last_edit_date": 1629476740,
+        "creation_date": 1348865087,
+        "answer_id": 12647157,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a couple of ways in Oracle:</p>\n<pre><code>    create table name\n    (first_name varchar2(30));\n\n    insert into name values ('Peter');\n    insert into name values ('Paul');\n    insert into name values ('Mary');\n</code></pre>\n<p>Solution is 1:</p>\n<pre><code>    select substr(max(sys_connect_by_path (first_name, ',')),2) from (select rownum r, first_name from name ) n start with r=1 connect by prior r+1=r\n    o/p=&gt; Peter,Paul,Mary\n</code></pre>\n<p>Solution is 2:</p>\n<pre><code>    select  rtrim(xmlagg (xmlelement (e, first_name || ',')).extract ('//text()'), ',') first_name from name\n    o/p=&gt; Peter,Paul,Mary\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1485396,
+          "reputation": 504,
+          "user_id": 1393791,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/bgeGp.jpg?s=256",
+          "display_name": "Max Tkachenko",
+          "link": "https://stackoverflow.com/users/1393791/max-tkachenko"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1629477122,
+        "last_edit_date": 1629477122,
+        "creation_date": 1385976352,
+        "answer_id": 20324790,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With the 'TABLE' type it is extremely easy. Let's imagine that your table is called <code>Students</code> and it has column <code>name</code>.</p>\n<pre><code>declare @rowsCount INT\ndeclare @i INT = 1\ndeclare @names varchar(max) = ''\n\nDECLARE @MyTable TABLE\n(\n  Id int identity,\n  Name varchar(500)\n)\ninsert into @MyTable select name from Students\nset @rowsCount = (select COUNT(Id) from @MyTable)\n\nwhile @i &lt; @rowsCount\nbegin\n set @names = @names + ', ' + (select name from @MyTable where Id = @i)\n set @i = @i + 1\nend\nselect @names\n</code></pre>\n<p>This example was tested with <a href=\"https://en.wikipedia.org/wiki/History_of_Microsoft_SQL_Server#SQL_Server_2008\" rel=\"nofollow noreferrer\">SQL Server 2008</a> R2.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1514607,
+          "reputation": 1172,
+          "user_id": 1415927,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JWpEH.jpg?s=256",
+          "display_name": "Muhammad Bilal",
+          "link": "https://stackoverflow.com/users/1415927/muhammad-bilal"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1464282766,
+        "last_edit_date": 1464282766,
+        "creation_date": 1464261260,
+        "answer_id": 37459266,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT PageContent = Stuff(\n    (   SELECT PageContent\n        FROM dbo.InfoGuide\n        WHERE CategoryId = @CategoryId\n          AND SubCategoryId = @SubCategoryId\n        for xml path(''), type\n    ).value('.[1]','nvarchar(max)'),\n    1, 1, '')\nFROM dbo.InfoGuide info\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3968406,
+          "reputation": 73,
+          "user_id": 3273603,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/100000533419633/picture?type=large",
+          "display_name": "Shahbaz",
+          "link": "https://stackoverflow.com/users/3273603/shahbaz"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1512669537,
+        "last_edit_date": 1512669537,
+        "creation_date": 1512667221,
+        "answer_id": 47700428,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Although it's too late, and already has many solutions. Here is simple solution for MySQL:</p>\n\n<pre><code>SELECT t1.id,\n        GROUP_CONCAT(t1.id) ids\n FROM table t1 JOIN table t2 ON (t1.id = t2.id)\n GROUP BY t1.id\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4606297,
+          "reputation": 17652,
+          "user_id": 3735690,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/fOisS.png?s=256",
+          "display_name": "Esperento57",
+          "link": "https://stackoverflow.com/users/3735690/esperento57"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1533017620,
+        "creation_date": 1533017620,
+        "answer_id": 51606514,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With a recursive query you can do it:</p>\n\n<pre><code>-- Create example table\nCREATE TABLE tmptable (NAME VARCHAR(30)) ;\n\n-- Insert example data\nINSERT INTO tmptable VALUES('PETER');\nINSERT INTO tmptable VALUES('PAUL');\nINSERT INTO tmptable VALUES('MARY');\n\n-- Recurse query\nwith tblwithrank as (\nselect * , row_number() over(order by name) rang , count(*) over() NbRow\nfrom tmptable\n),\ntmpRecursive as (\nselect *, cast(name as varchar(2000)) as AllName from tblwithrank  where rang=1\nunion all\nselect f0.*,  cast(f0.name + ',' + f1.AllName as varchar(2000)) as AllName \nfrom tblwithrank f0 inner join tmpRecursive f1 on f0.rang=f1.rang +1 \n)\nselect AllName from tmpRecursive\nwhere rang=NbRow\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10889856,
+          "reputation": 135,
+          "user_id": 8006049,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1258248790924979/picture?type=large",
+          "display_name": "Saikh Rakif",
+          "link": "https://stackoverflow.com/users/8006049/saikh-rakif"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1539001338,
+        "creation_date": 1539001338,
+        "answer_id": 52702201,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>declare @tblStudent table (id int,name varchar(300))\ndeclare @tblMarks table (std_id int,std_name varchar(300),subject varchar(50),marks int)\n\ninsert into @tblStudent Values (1,'Abdul')\ninsert into @tblStudent Values(2,'Rahim')\n\ninsert into @tblMarks Values(1,'','Math',50)\ninsert into @tblMarks Values(1,'','History',40)\ninsert into @tblMarks Values(2,'','Math',30)\ninsert into @tblMarks Values(2,'','history',80)\n\n\nselect * from @tblMarks\n\nupdate m\nset m.std_name=s.name\n from @tblMarks as m\nleft join @tblStudent as s on s.id=m.std_id\n\nselect * from @tblMarks\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11439912,
+          "reputation": 35,
+          "user_id": 8385887,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-mx0uiJnb9uA/AAAAAAAAAAI/AAAAAAAAAe0/gk3ZWwP8wLI/s256-rj/photo.jpg",
+          "display_name": "ankit soni",
+          "link": "https://stackoverflow.com/users/8385887/ankit-soni"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1553946659,
+        "last_edit_date": 1553946659,
+        "creation_date": 1553943680,
+        "answer_id": 55430749,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>you can use like below for different different type of output for date only</p>\n\n<ol>\n<li><p><code>SELECT CONVERT(datetime, CONVERT(varchar, GETDATE(), 103))</code> -----dd/mm/yyyy</p></li>\n<li><p><code>SELECT CONVERT(datetime, CONVERT(varchar, GETDATE(), 101))</code>------mm/dd/yyyy</p></li>\n<li><p><code>SELECT CONVERT(datetime, CONVERT(varchar, GETDATE(), 102))</code></p></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7771410,
+          "reputation": 1046,
+          "user_id": 7703803,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/20c0abcdb87c20d03566bf196c796940?s=256&d=identicon&r=PG",
+          "display_name": "Aubrey Love",
+          "link": "https://stackoverflow.com/users/7703803/aubrey-love"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1556042212,
+        "creation_date": 1556042212,
+        "answer_id": 55816901,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Wow, let me count the ways you can do this. (no pun intended)</p>\n\n<p>In order to get the results you want in this format specifically:</p>\n\n<p>2008-09-22</p>\n\n<p>Here are a few options. </p>\n\n<pre><code>SELECT CAST(GETDATE() AS DATE) AS 'Date1'\nSELECT Date2  = CONVERT(DATE, GETDATE())\nSELECT CONVERT(DATE, GETDATE()) AS 'Date3'\nSELECT CONVERT(CHAR(10), GETDATE(), 121) AS 'Date4'\nSELECT CONVERT(CHAR(10), GETDATE(), 126) AS 'Date5'\nSELECT CONVERT(CHAR(10), GETDATE(), 127) AS 'Date6'\n</code></pre>\n\n<p>So, I would suggest picking one you are comfortable with and using that method across the board in all your tables. </p>\n\n<p>All these options return the date in the exact same format. Why does SQL Server have such redundancy?</p>\n\n<p>I have no idea, but they do. Maybe somebody smarter than me can answer that question. </p>\n\n<p>Hope this helps someone. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1118459,
+          "reputation": 848,
+          "user_id": 1107264,
+          "user_type": "registered",
+          "accept_rate": 55,
+          "profile_image": "https://www.gravatar.com/avatar/715491ea31d314f8037e801d6a15ce1d?s=256&d=identicon&r=PG",
+          "display_name": "adesh",
+          "link": "https://stackoverflow.com/users/1107264/adesh"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1702448113,
+        "last_edit_date": 1702448113,
+        "creation_date": 1561480223,
+        "answer_id": 56758420,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>SELECT NAME, EMAIL, COUNT(*)\nFROM USERS\nGROUP BY 1,2\nHAVING COUNT(*) &gt; 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5255050,
+          "reputation": 4106,
+          "user_id": 4198180,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/J0z2a.jpg?s=256",
+          "display_name": "Ankit Jindal",
+          "link": "https://stackoverflow.com/users/4198180/ankit-jindal"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1603027055,
+        "last_edit_date": 1603027055,
+        "creation_date": 1597122842,
+        "answer_id": 63351888,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Table structure:</strong></p>\n<pre><code>ID   NAME   EMAIL\n1    John   asd@asd.com\n2    Sam    asd@asd.com\n3    Tom    asd@asd.com\n4    Bob    bob@asd.com\n5    Tom    asd@asd.com\n</code></pre>\n<p><strong>Solution 1:</strong></p>\n<pre><code>SELECT *,\n       COUNT(*)\nFROM users t1\nINNER JOIN users t2\nWHERE t1.id &gt; t2.id\n  AND t1.name = t2.name\n  AND t1.email=t2.email\n</code></pre>\n<p><strong>Solution 2:</strong></p>\n<pre><code>SELECT name,\n         email,\n       COUNT(*)\nFROM users\nGROUP BY name,\n         email\nHAVING COUNT(*) &gt; 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14327636,
+          "reputation": 1163,
+          "user_id": 10349278,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/BNMYy.jpg?s=256",
+          "display_name": "Priyanka Vadhwani",
+          "link": "https://stackoverflow.com/users/10349278/priyanka-vadhwani"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1635222960,
+        "creation_date": 1635222960,
+        "answer_id": 69717519,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>SYNTAX:</strong></p>\n<pre><code>ALTER TABLE {TABLENAME} \nADD {COLUMNNAME} {TYPE} {NULL|NOT NULL} \nCONSTRAINT {CONSTRAINT_NAME} DEFAULT {DEFAULT_VALUE}\nWITH VALUES\n</code></pre>\n<p><strong>EXAMPLE:</strong></p>\n<pre><code>ALTER TABLE Admin_Master \nADD Can_View_Password  BIT NULL \nCONSTRAINT DF_Admin_Master_Can_View_Password DEFAULT (1)\nWITH VALUES \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12164276,
+          "reputation": 25,
+          "user_id": 8881009,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/F0wvo.jpg?s=256",
+          "display_name": "Hongjin Zhu",
+          "link": "https://stackoverflow.com/users/8881009/hongjin-zhu"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1676444460,
+        "last_edit_date": 1676444460,
+        "creation_date": 1676444086,
+        "answer_id": 75456389,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>SELECT CONVERT(varchar(100), GETDATE(), 102); --2023.02.15\nSELECT CONVERT(varchar(100), GETDATE(), 23);  --2023-02-15\n</code></pre>\n<p>you can fllow this url to find some other format</p>\n<p>example:\n<a href=\"https://i.sstatic.net/wAzd2.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/wAzd2.png\" alt=\"enter image description here\" /></a></p>\n<p><a href=\"https://www.cnblogs.com/wintuzi/p/16164124.html\" rel=\"nofollow noreferrer\">https://www.cnblogs.com/wintuzi/p/16164124.html</a></p>\n<p>hope i can help you</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16318296,
+          "reputation": 832,
+          "user_id": 11784748,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/O0pmv.jpg?s=256",
+          "display_name": "Somendra Kanaujia",
+          "link": "https://stackoverflow.com/users/11784748/somendra-kanaujia"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1695927864,
+        "creation_date": 1695927864,
+        "answer_id": 77197623,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code> UPDATE \n     A\n SET\n     A.col1 = B.col1,\n     A.col2 = B.col2\n FROM\n     Some_Table AS A\n     INNER JOIN Other_Table AS B\n         ON A.id = B.id\n WHERE\n     A.col3 = 'cool'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25203775,
+          "reputation": 135,
+          "user_id": 19042385,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/qMXW3.png?s=256",
+          "display_name": "RAHUL RAJ",
+          "link": "https://stackoverflow.com/users/19042385/rahul-raj"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1699256137,
+        "creation_date": 1699256137,
+        "answer_id": 77429435,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>alter table <strong>TBL</strong> add  <strong>col</strong> datatype default <strong>null</strong> after  <strong>col2</strong>;</p>\n<p><em>e.g:-</em>\nalter table <strong>vendors</strong> add  <strong>updatedBy</strong> varchar(255) default not null after  <strong>isActive</strong>;</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 286780,
+          "reputation": 22947,
+          "user_id": 586227,
+          "user_type": "registered",
+          "accept_rate": 39,
+          "profile_image": "https://www.gravatar.com/avatar/bb85f92a56d4431cb1c74357a755d68f?s=256&d=identicon&r=PG",
+          "display_name": "Ali Adravi",
+          "link": "https://stackoverflow.com/users/586227/ali-adravi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1722824710,
+        "creation_date": 1722824710,
+        "answer_id": 78832529,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I always use CTE &amp; ROW_NUMBER to delete the duplicate records like this:</p>\n<pre><code>With Temp AS (\n  SELECT ID, NAM, EMAIL,\n    ROW_NUMBER() OVER(PARTITION BY NAM, EMAIL Order By ID) AS RowNo\n  FROM Users\n) \n\n// To check the duplicate values, just use the delete after verifying\nSELECT * FROM Temp WHERE RowNo &gt; 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4306599,
+          "reputation": 3726,
+          "user_id": 3518815,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://i.sstatic.net/y9ZrF.png?s=256",
+          "display_name": "Kuntal Ghosh",
+          "link": "https://stackoverflow.com/users/3518815/kuntal-ghosh"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1737145819,
+        "creation_date": 1737145819,
+        "answer_id": 79366032,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here I am showing about if it is more than 2 columns table data, then how to solve the problem.</p>\n<p>If you have SQL Server Management Studio 2017 or later, you can very easily solve it using</p>\n<blockquote>\n<p><strong>STRING_AGG</strong></p>\n<p>Concatenates the values of string expressions and places separator\nvalues between them. The separator isn't added at the end of string.</p>\n</blockquote>\n<p>Below is the SQL query</p>\n<pre><code>DECLARE @tbl TABLE (id INT, _name CHAR(1), days VARCHAR(10), daysfrequency VARCHAR(10), scheduletime VARCHAR(10));\nINSERT INTO @tbl (id,_name,days,daysfrequency,scheduletime) VALUES\n(1, 'a', 'Day4','Monthly','22:10'),\n(1, 'a', 'Thu', 'Weekly', '07:30'),\n(1, 'a', 'Fri', 'Daily',  '23:10'),\n(2, 'b', 'Mon', 'Weekly', '20:00'),\n(2, 'b', 'Tue', 'Weekly', '23:10'),\n(2, 'b', 'Wed', 'Weekly', '18:10'),\n(2, 'b', 'Thu', 'Weekly', '10:23'),\n(2, 'b', 'Fri', 'Weekly', '1:23');\n\n\nSELECT  t.id,\n        t._name,\n        STRING_AGG(t.days, ', ') WITHIN GROUP (ORDER BY t._name ASC) AS days,\n        t1.daysfrequency,\n        STRING_AGG(t.scheduletime, ', ') WITHIN GROUP (ORDER BY t._name ASC) AS scheduletime\nFROM @tbl t INNER JOIN\n(\n    SELECT id, _name, STRING_AGG(daysfrequency, ', ') WITHIN GROUP (ORDER BY _name ASC) AS daysfrequency FROM\n    (\n        SELECT DISTINCT id, _name, daysfrequency FROM @tbl\n    ) a\n    GROUP BY id, _name\n) t1\nON t.id = t1.id AND t._name = t1._name\nGROUP BY t.id, t._name, t1.daysfrequency;\n</code></pre>\n<p><a href=\"https://i.sstatic.net/mhBY2CDs.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/mhBY2CDs.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7086416,
+          "reputation": 105696,
+          "user_id": 5423108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WtfBG.png?s=256",
+          "display_name": "Alireza",
+          "link": "https://stackoverflow.com/users/5423108/alireza"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1755271881,
+        "last_edit_date": 1755271881,
+        "creation_date": 1754139553,
+        "answer_id": 79723370,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>That could be possible though use if IN or even a <code>JOIN</code>.</p>\n<p>OK, how about using <code>IN</code> in a subquery like this:</p>\n<pre><code>SELECT *\nFROM users\nWHERE (name, email) IN (SELECT name, email\n                        FROM users\n                        GROUP BY name, email\n                        HAVING COUNT(*) &gt; 1);\n</code></pre>\n<p>or also using <code>JOIN</code> like this:</p>\n<pre><code>SELECT u.*\nFROM users u\nJOIN (SELECT name, email\n      FROM users\n      GROUP BY name, email\n      HAVING COUNT(*) &gt; 1) dup ON u.name = dup.name \n                               AND u.email = dup.email;\n</code></pre>\n<p>You may learn more about <code>IN</code> here:</p>\n<p><a href=\"https://www.w3schools.com/sql/sql_in.asp\" rel=\"nofollow noreferrer\">https://www.w3schools.com/sql/sql_in.asp</a></p>\n<p>and about <code>JOIN</code> here:</p>\n<p><a href=\"https://www.w3schools.com/sql/sql_join.asp\" rel=\"nofollow noreferrer\">https://www.w3schools.com/sql/sql_join.asp</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9103004,
+          "reputation": 1102,
+          "user_id": 6774506,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-TZi7l96G9ek/AAAAAAAAAAI/AAAAAAAACHA/BcB6WC7RtAM/s256-rj/photo.jpg",
+          "display_name": "Kemal AL GAZZAH",
+          "link": "https://stackoverflow.com/users/6774506/kemal-al-gazzah"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1556041337,
+        "creation_date": 1556041337,
+        "answer_id": 55816724,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can use RECUSRSIVITY, WITH CTE, union ALL as follows</p>\n\n<pre><code>declare @mytable as table(id int identity(1,1), str nvarchar(100))\ninsert into @mytable values('Peter'),('Paul'),('Mary')\n\ndeclare @myresult as table(id int,str nvarchar(max),ind int, R# int)\n\n;with cte as(select id,cast(str as nvarchar(100)) as str, cast(0 as int) ind from @mytable\nunion all\nselect t2.id,cast(t1.str+',' +t2.str as nvarchar(100)) ,t1.ind+1 from cte t1 inner join @mytable t2 on t2.id=t1.id+1)\ninsert into @myresult select *,row_number() over(order by ind) R# from cte\n\nselect top 1 str from @myresult order by R# desc\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5833365,
+          "reputation": 871,
+          "user_id": 4597203,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5748d68650b98924002e09314ae8566f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "RET",
+          "link": "https://stackoverflow.com/users/4597203/ret"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1581904590,
+        "last_edit_date": 1581904590,
+        "creation_date": 1581003405,
+        "answer_id": 60098613,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The exact code would differ depending on whether you want to find duplicate rows as well or only different ids with the same email and name. If id is a primary key or otherwise has a unique constraint this distinction does not exist, but the question does not specify this. In the former case you can use code given in several other answers:</p>\n\n<pre><code>SELECT name, email, COUNT(*)\nFROM users\nGROUP BY name, email\nHAVING COUNT(*) &gt; 1\n</code></pre>\n\n<p>In the latter case you would use: </p>\n\n<pre><code>SELECT name, email, COUNT(DISTINCT id)\nFROM users\nGROUP BY name, email\nHAVING COUNT(DISTINCT id) &gt; 1\nORDER BY COUNT(DISTINCT id) DESC\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7121356,
+          "reputation": 1485,
+          "user_id": 5445874,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CqKGh.png?s=256",
+          "display_name": "Ricardo Rivera Nieves",
+          "link": "https://stackoverflow.com/users/5445874/ricardo-rivera-nieves"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1643507632,
+        "last_edit_date": 1643507632,
+        "creation_date": 1586403039,
+        "answer_id": 61113490,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was using INSERT SELECT before. For those who want to use new stuff here is a solution that works similarly, but it is much shorter:</p>\n<pre class=\"lang-none prettyprint-override\"><code>UPDATE table1                                          // Table that's going to be updated.\nLEFT JOIN                                              // Type of join.\n    table2 AS tb2                                      // Second table and rename for easy.\nON\n    tb2.filedToMatchTables = table1.fieldToMatchTables // Fields to connect both tables.\nSET\n    fieldFromTable1 = tb2.fieldFromTable2;             // Field to be updated on table1.\n\n    field1FromTable1 = tb2.field1FromTable2,           // This is in the case you need to\n    field1FromTable1 = tb2.field1FromTable2,           // update more than one field.\n    field1FromTable1 = tb2.field1FromTable2;           // Remember to put ; at the end.\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11616393,
+          "reputation": 41,
+          "user_id": 8508960,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/jl4sn.png?s=256",
+          "display_name": "Amirreza mohammadi",
+          "link": "https://stackoverflow.com/users/8508960/amirreza-mohammadi"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1605270032,
+        "last_edit_date": 1605270032,
+        "creation_date": 1605267218,
+        "answer_id": 64820174,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>First of all you should declare a table variable and fill it with your table data and after that, with a WHILE loop, select row one by one and add its value to a nvarchar(max) variable.</p>\n<pre><code>    Go\n    declare @temp table(\n        title nvarchar(50)\n    )\n    insert into @temp(title)\n    select p.Title from dbo.person p\n    --\n    declare @mainString nvarchar(max)\n    set @mainString = '';\n    --\n    while ((select count(*) from @temp) != 0)\n    begin\n        declare @itemTitle nvarchar(50)\n        set @itemTitle = (select top(1) t.Title from @temp t)\n    \n        if @mainString = ''\n        begin\n            set @mainString = @itemTitle\n        end\n        else\n        begin\n            set @mainString = concat(@mainString,',',@itemTitle)\n        end\n    \n        delete top(1) from @temp\n    \n    end\n    print @mainString\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5485623,
+          "reputation": 951,
+          "user_id": 10186832,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Mfshz.jpg?s=256",
+          "display_name": "MT1",
+          "link": "https://stackoverflow.com/users/10186832/mt1"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1608133806,
+        "creation_date": 1608133806,
+        "answer_id": 65326638,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In case you work with Microsoft Access, this way works:</p>\n<pre class=\"lang-sql prettyprint-override\"><code>CREATE TABLE users (id int, name varchar(10), email varchar(50));\n\nINSERT INTO users VALUES (1, 'John', 'asd@asd.com');\nINSERT INTO users VALUES (2, 'Sam', 'asd@asd.com');\nINSERT INTO users VALUES (3, 'Tom', 'asd@asd.com');\nINSERT INTO users VALUES (4, 'Bob', 'bob@asd.com');\nINSERT INTO users VALUES (5, 'Tom', 'asd@asd.com');\n\nSELECT name, email, COUNT(*) AS CountOf\nFROM users\nGROUP BY name, email\nHAVING COUNT(*)&gt;1;\n\nDELETE *\nFROM users\nWHERE id IN (\n    SELECT u1.id \n    FROM users u1, users u2 \n    WHERE u1.name = u2.name AND u1.email = u2.email AND u1.id &gt; u2.id\n);\n</code></pre>\n<p>Thanks to Tancrede Chazallet for the delete code.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6559132,
+          "reputation": 183761,
+          "user_id": 5070879,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/efcd175252f8c20877eff4aaa9068cf0?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Lukasz Szozda",
+          "link": "https://stackoverflow.com/users/5070879/lukasz-szozda"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1754336848,
+        "creation_date": 1754336848,
+        "answer_id": 79725327,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using <a href=\"https://docs.snowflake.com/en/sql-reference/constructs/qualify\" rel=\"nofollow noreferrer\">QUALIFY</a> clause (if supported) and window <code>COUNT</code> function to locate &quot;duplicate&quot; rows:</p>\n<pre><code>SELECT *\nFROM tab\nQUALIFY COUNT(*) OVER(PARTITION BY name, email) &gt; 1;\n</code></pre>\n<p>This approach allows to return all rows and columns from the table comparing to <code>HAVING</code> which can return columns defined in <code>GROUP BY</code>:</p>\n<pre><code>SELECT name, email\nFROM tab\nGROUP BY name, email\nHAVING COUNT(*) &gt; 1;\n</code></pre>\n<hr />\n<p>Deleting &quot;duplicate rows&quot; preserving one row per group with the lowest <code>id</code>:</p>\n<pre><code>DELETE FROM tab\nUSING (SELECT id\n       FROM tab\n       QUALIFY ROW_NUMBER() OVER(PARTITION BY name, email ORDER BY id) &gt; 1) AS s\nWHERE t.id = s.id;\n</code></pre>\n<p>Example:</p>\n<pre class=\"lang-sql prettyprint-override\"><code>CREATE TABLE tab(id int primary key, name varchar(100), email varchar(100));\n\nINSERT INTO tab(id,name,email) VALUES(1,'John','asd@asd.com'),(2,'Sam','asd@asd.com'),\n(3,'Tom','asd@asd.com'),(4,'Bob','bob@asd.com'),(5,'Tom','asd@asd.com');\n\nSELECT *\nFROM tab\nQUALIFY COUNT(*) OVER(PARTITION BY name, email) &gt; 1;\n/*\n+----+------+-------------+\n| ID | NAME |    EMAIL    |\n|  3 | Tom  | asd@asd.com |\n|  5 | Tom  | asd@asd.com |\n+----+------+-------------+\n*/\n\nDELETE FROM tab\nUSING (SELECT id FROM tab\n       QUALIFY ROW_NUMBER() OVER(PARTITION BY name, email ORDER BY id) &gt; 1) AS s\nWHERE tab.id = s.id;\n-- number of rows deleted\n-- 1\n\nSELECT * FROM tab ORDER BY id;\n/*\n+----+------+-------------+\n| ID | NAME |    EMAIL    |\n|  1 | John | asd@asd.com |\n|  2 | Sam  | asd@asd.com |\n|  3 | Tom  | asd@asd.com |\n|  4 | Bob  | bob@asd.com |\n+----+------+-------------+\n*/\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7993989,
+          "reputation": 1268,
+          "user_id": 6030977,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/6UMfc.jpg?s=256",
+          "display_name": "Shyam Bhimani",
+          "link": "https://stackoverflow.com/users/6030977/shyam-bhimani"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1459892412,
+        "last_edit_date": 1459892412,
+        "creation_date": 1459292211,
+        "answer_id": 36296594,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can simply use the code below to get only the date part and avoid the time part in SQL:</p>\n\n<pre><code>SELECT SYSDATE TODAY FROM DUAL; \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3263793,
+          "reputation": 624,
+          "user_id": 2748728,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/66bc1027c8bda2fa55840c85328fa394?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "mokh223",
+          "link": "https://stackoverflow.com/users/2748728/mokh223"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1568375024,
+        "last_edit_date": 1568375024,
+        "creation_date": 1538727517,
+        "answer_id": 52661269,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>select convert(getdate() as date)\n\nselect CONVERT(datetime,CONVERT(date, getdate()))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14221082,
+          "reputation": 646,
+          "user_id": 10443568,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d8c1364c6ab0f7ad2840ed8abf37d09b?s=256&d=identicon&r=PG",
+          "display_name": "Parkofadown",
+          "link": "https://stackoverflow.com/users/10443568/parkofadown"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1554387678,
+        "creation_date": 1554387678,
+        "answer_id": 55518336,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use the SELECT DISTINCT keyword to get rid of duplicates. You can also filter by name and get everyone with that name on a table.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5951510,
+          "reputation": 767,
+          "user_id": 4679332,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://lh3.googleusercontent.com/-6A3_vIZehYw/AAAAAAAAAAI/AAAAAAAACI0/ExTSSO1w_l4/s256-rj/photo.jpg",
+          "display_name": "Christopher Warrington",
+          "link": "https://stackoverflow.com/users/4679332/christopher-warrington"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1581094368,
+        "creation_date": 1581094368,
+        "answer_id": 60117817,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As there has been many changes since this question had answers, I wanted to provide a new way to get the requested result. There are two ways to parse DATETIME data. First, to get the date as this question asks: </p>\n\n<pre><code>DATEVALUE([TableColumnName])\n</code></pre>\n\n<p>Second, to get the time from the value: </p>\n\n<pre><code>TIMEVALUE([TableColumnName])\n</code></pre>\n\n<p><strong>Example:</strong></p>\n\n<p>Table: Customers</p>\n\n<p>Column: CreationDate as DateTime</p>\n\n<p>[Customers].[CreationDate]: 2/7/2020 09:50:00</p>\n\n<pre><code>DATEVALUE([Customers].[CreationDate]) '--&gt; Output: 2/7/2020\nTIMEVALUE([Customers].[CreationDate]) '--&gt; Output: 09:50:00\n</code></pre>\n\n<p>I hope that this helps as I was searching for a while and found many answers as seen in this question and none of those worked. IE <code>CAST</code> and <code>CONVERT</code>. </p>\n\n<p>Happy Coding!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4551071,
+          "reputation": 22,
+          "user_id": 3696244,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/GXnzN.png?s=256",
+          "display_name": "imomins",
+          "link": "https://stackoverflow.com/users/3696244/imomins"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1702447089,
+        "last_edit_date": 1702447089,
+        "creation_date": 1622721839,
+        "answer_id": 67821150,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>select *\nFROM TABLENAME\n    WHERE PrimaryCoumnID NOT IN\n    (\n        SELECT MAX(PrimaryCoumnID)\n        FROM  TABLENAME\n        GROUP BY AnyCoumnID\n    );\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19604426,
+          "reputation": 128,
+          "user_id": 14348456,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/s6MsX.jpg?s=256",
+          "display_name": "ashkanyo",
+          "link": "https://stackoverflow.com/users/14348456/ashkanyo"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1702447043,
+        "last_edit_date": 1702447043,
+        "creation_date": 1668925335,
+        "answer_id": 74506083,
+        "question_id": 2594829,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>DECLARE @myTable TABLE\n(\n    id INT,\n    name VARCHAR(10),\n    email VARCHAR(50)\n);\n\nINSERT @myTable\nVALUES\n(1, 'John', 'John-email');\nINSERT @myTable\nVALUES\n(2, 'John', 'John-email');\nINSERT @myTable\nVALUES\n(3, 'fred', 'John-email');\nINSERT @myTable\nVALUES\n(4, 'fred', 'fred-email');\nINSERT @myTable\nVALUES\n(5, 'sam', 'sam-email');\nINSERT @myTable\nVALUES\n(6, 'sam', 'sam-email');\n\nWITH cte\nAS (SELECT ROW_NUMBER() OVER (ORDER BY (SELECT 1)) AS rowNum,\n           *\n    FROM @myTable)\nSELECT c1.id,\n       c1.name,\n       c1.email\nFROM cte AS c1\nWHERE 1 &lt;\n(\n    SELECT COUNT(c2.rowNum)\n    FROM cte AS c2\n    WHERE c1.name = c2.name\n          AND c1.email = c2.email\n);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user20178351"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1677783854,
+        "creation_date": 1677783854,
+        "answer_id": 75619813,
+        "question_id": 92082,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Oracle Toad users:</p>\n<pre><code> ALTER TABLE YOUR_SCHEMA.YOUR_TABLENAME ADD YOUR_COLUMNNAME VARCHAR2(100 CHAR);\nCOOMMIT;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15100095,
+          "reputation": 29,
+          "user_id": 10897368,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/34c52c24ff8652bc1f97a63fb3a89b9d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "John Bartlett",
+          "link": "https://stackoverflow.com/users/10897368/john-bartlett"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1722553751,
+        "last_edit_date": 1722553751,
+        "creation_date": 1722553059,
+        "answer_id": 78823284,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I don't have the reputation to comment on the answers warning about using varchar(max), so posting as an answer with full supporting documentation.</p>\n<p>If your variable is defined such as varchar(max), you will run into performance issues if the resulting variable length is greater than 256k. It'll append each value in &lt;2 ms up to that point when utilized with a table select, then the updates will take 200x times as long each time you append once you cross that 256k threshold, increasing in time as the size increases.</p>\n<p>To work around that limit, create a temp table that you insert rows into instead, then use the XML method covered in many other posts to create the resulting value.</p>\n<p>Demonstrating the performance problem:</p>\n<pre><code>-- Takes &lt; 45 sec to run to build a variable 512k in size using the variable appending method\nSET NOCOUNT ON\nDECLARE @txt nvarchar(max)='',\n        @StartTime datetime2,\n        @MS int,\n        @k int\nDECLARE @Stats TABLE (\n    id int NOT NULL IDENTITY PRIMARY KEY,\n    k int,\n    ms int\n)\n\nWHILE Len(@txt) / 1024 &lt; 512\nBEGIN\n    SET @StartTime=SYSDATETIME()\n    SELECT TOP 28 @txt=@txt + cast(rowguid as char(36))\n    FROM AdventureWorks2022.Person.Person\n    SET @MS=DATEDIFF(ms,@StartTime,SYSDATETIME())\n    SET @k=Len(@txt) / 1024\n    IF NOT EXISTS (SELECT 1 FROM @Stats WHERE k=@k)\n        INSERT INTO @Stats VALUES (@k,@MS)\nEND\n\nSELECT ms FROM @Stats ORDER BY id\n</code></pre>\n<p><a href=\"https://i.sstatic.net/gwPtVJrI.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/gwPtVJrI.png\" alt=\"Graph showing how long it took to append data to a variable in increments of 1k in size\" /></a></p>\n<p>The below SQL creates a variable with over a MB of data ranging from 80ms to 150ms total on the same laptop as the above query. You will have to unencode any &lt; and &gt; and check for any other character encoding in your result. If this process is inside a loop, be sure to delete all rows from the temp table after extracting it's data. Also note your delimiter will have a trailing space added to it.</p>\n<pre><code>-- Takes &lt; 1 sec to run\nSET NOCOUNT ON\nDECLARE @txt nvarchar(max)='',\n    @StartTime datetime2,\n    @MS int\nDROP TABLE IF EXISTS #Hold\nCREATE TABLE #Hold (\n    id int NOT NULL IDENTITY PRIMARY KEY,\n    txt nvarchar(102)\n)\n\nSET @StartTime=SYSDATETIME()\n\nINSERT INTO #Hold\nSELECT cast(rowguid as char(36)) + N','\nFROM AdventureWorks2022.Sales.SalesOrderHeader\n\nSET @txt=(SELECT txt AS 'data()' FROM #Hold ORDER BY id FOR XML PATH(''))\n\nSET @MS=DATEDIFF(ms,@StartTime,SYSDATETIME())\n\nSELECT @MS as MS, Len(@txt) as TxtLen\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9290264,
+          "reputation": 146,
+          "user_id": 6898904,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-jV7QgoXmFe0/AAAAAAAAAAI/AAAAAAAAAbc/ly7QdZe8OjM/s256-rj/photo.jpg",
+          "display_name": "Jithin Joy",
+          "link": "https://stackoverflow.com/users/6898904/jithin-joy"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1559032487,
+        "creation_date": 1559032487,
+        "answer_id": 56338106,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The easiest way would be to use:\n<code>SELECT DATE(GETDATE())</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 194821,
+          "reputation": 4502,
+          "user_id": 437379,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/17e7f6e6e7b8ae0b02001a3bb2ed6328?s=256&d=identicon&r=PG",
+          "display_name": "RckLN",
+          "link": "https://stackoverflow.com/users/437379/rckln"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1672967114,
+        "last_edit_date": 1672967114,
+        "creation_date": 1632713509,
+        "answer_id": 69340889,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Best practices: Update rows and save in SQL Server used in the company</strong></p>\n<pre><code> WITH t AS\n         (\n           SELECT UserID, EmailAddress, Password, Gender, DOB, Location,\n           Active  FROM Facebook.Users\n         )\n UPDATE t SET Active = 0\n</code></pre>\n<p>It is the safest way to update the records, and this is how you can see what we are going to update.\nSource: <a href=\"https://www.iodocs.com/best-practice-update-rows-on-sql-server/\" rel=\"nofollow noreferrer\">URL</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4231006,
+          "reputation": 1638,
+          "user_id": 3463297,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c89d0ae0c1d65247215783374be2ecce?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "rishi jain",
+          "link": "https://stackoverflow.com/users/3463297/rishi-jain"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1643826504,
+        "last_edit_date": 1643826504,
+        "creation_date": 1542866946,
+        "answer_id": 53424821,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The same solution can be written in a slightly different way as I would like to set the columns only once. I have written about both the tables. It is working in <a href=\"https://en.wikipedia.org/wiki/MySQL\" rel=\"nofollow noreferrer\">MySQL</a>.</p>\n<pre><code>UPDATE Table t,\n(SELECT col1, col2 FROM other_table WHERE sql = 'cool' ) o\nSET t.col1 = o.col1, t.col2=o.col2\nWHERE t.id = o.id\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18152179,
+          "reputation": 99,
+          "user_id": 13204733,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-rmbJq7o5YgA/AAAAAAAAAAI/AAAAAAAAAAA/AAKWJJMEZFE3DtE7KF57rcn_j7LJbyIKCg/s256-rj/photo.jpg",
+          "display_name": "Irina Danovich",
+          "link": "https://stackoverflow.com/users/13204733/irina-danovich"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1711579039,
+        "last_edit_date": 1711579039,
+        "creation_date": 1711572118,
+        "answer_id": 78234483,
+        "question_id": 113045,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>where datediff(day, [TableColumnName], '2024-03-26') = 0\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4023302,
+          "reputation": 113,
+          "user_id": 7095871,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-_FuJTYJsv1c/AAAAAAAAAAI/AAAAAAAAAYA/m7kN5IrJivI/s256-rj/photo.jpg",
+          "display_name": "Pasindu Perera",
+          "link": "https://stackoverflow.com/users/7095871/pasindu-perera"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1645517651,
+        "creation_date": 1645517651,
+        "answer_id": 71217915,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Oracle SQL (use an alias):</p>\n<pre><code>UPDATE Table T \nSET T.col1 = (SELECT OT.col1 WHERE OT.id = T.id),\nT.col2 = (SELECT OT.col2 WHERE OT.id = T.id);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1659337,
+          "reputation": 665,
+          "user_id": 1527921,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/UJS9Y.jpg?s=256",
+          "display_name": "Hamid Bahmanabady",
+          "link": "https://stackoverflow.com/users/1527921/hamid-bahmanabady"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1429602426,
+        "last_edit_date": 1429602426,
+        "creation_date": 1429510062,
+        "answer_id": 29740361,
+        "question_id": 194852,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>   declare @phone varchar(max)='' \n   select @phone=@phone + mobileno +',' from  members\n   select @phone\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14716039,
+          "reputation": 59,
+          "user_id": 10627992,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10156625984319029/picture?type=large",
+          "display_name": "CAGDAS AYDIN",
+          "link": "https://stackoverflow.com/users/10627992/cagdas-aydin"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1643826335,
+        "last_edit_date": 1643826335,
+        "creation_date": 1542869674,
+        "answer_id": 53425369,
+        "question_id": 2334712,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Like this; but you must be sure to update the table and table after from have be the same.</p>\n<pre><code>UPDATE Table SET col1, col2\nFROM table\ninner join other_table Table.id = other_table.id\nWHERE sql = 'cool'\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 206
+  }
+}

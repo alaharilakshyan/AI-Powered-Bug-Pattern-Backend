@@ -1,0 +1,1981 @@
+{
+  "fetched_at": "2026-11-11T15:00:50.755Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/17353327;33744875;8297215;18336277;16332092;51221777;32997352;3652090;35531661;38549/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 2169042,
+          "reputation": 4663,
+          "user_id": 1921523,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4S1EV.jpg?s=256",
+          "display_name": "Jukka",
+          "link": "https://stackoverflow.com/users/1921523/jukka"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1369852696,
+        "creation_date": 1369852696,
+        "answer_id": 16821465,
+        "question_id": 16332092,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you are using Spring 3.2.x and <code>&lt;mvc:annotation-driven /&gt;</code>, create this little <code>BeanPostProcessor</code>:</p>\n\n<pre><code>package spring;\n\npublic final class DoNotTruncateMyUrls implements BeanPostProcessor {\n    @Override\n    public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {\n        if (bean instanceof RequestMappingHandlerMapping) {\n            ((RequestMappingHandlerMapping)bean).setUseSuffixPatternMatch(false);\n        }\n        return bean;\n    }\n    @Override\n    public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {\n        return bean;\n    }\n}\n</code></pre>\n\n<p>Then put this in your MVC config xml:</p>\n\n<pre><code>&lt;bean class=\"spring.DoNotTruncateMyUrls\" /&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1829075,
+          "reputation": 1454,
+          "user_id": 2502267,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/ae9c565115694f2babbd6619f4426936?s=256&d=identicon&r=PG",
+          "display_name": "fjkjava",
+          "link": "https://stackoverflow.com/users/2502267/fjkjava"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1558715616,
+        "last_edit_date": 1558715616,
+        "creation_date": 1442266243,
+        "answer_id": 32574270,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Adding PropertyPlaceholderConfigurer in configuration is working for me.</p>\n\n<pre><code>@Configuration\n@ComponentScan\n@EnableJpaRepositories\n@EnableTransactionManagement\npublic class TestConfiguration {\n    @Bean\n    public DataSource dataSource() {\n        EmbeddedDatabaseBuilder builder = new EmbeddedDatabaseBuilder();\n        builder.setType(EmbeddedDatabaseType.DERBY);\n        return builder.build();\n    }\n\n    @Bean\n    public LocalContainerEntityManagerFactoryBean entityManagerFactory() {\n        LocalContainerEntityManagerFactoryBean entityManagerFactoryBean = new LocalContainerEntityManagerFactoryBean();\n        entityManagerFactoryBean.setDataSource(dataSource());\n        entityManagerFactoryBean.setPackagesToScan(new String[] { \"com.test.model\" });\n        // Use hibernate\n        JpaVendorAdapter vendorAdapter = new HibernateJpaVendorAdapter();\n        entityManagerFactoryBean.setJpaVendorAdapter(vendorAdapter);\n        entityManagerFactoryBean.setJpaProperties(getHibernateProperties());\n        return entityManagerFactoryBean;\n    }\n\n    private Properties getHibernateProperties() {\n        Properties properties = new Properties();\n        properties.put(\"hibernate.show_sql\", \"false\");\n        properties.put(\"hibernate.dialect\", \"org.hibernate.dialect.DerbyDialect\");\n        properties.put(\"hibernate.hbm2ddl.auto\", \"update\");\n        return properties;\n    }\n\n    @Bean\n    public JpaTransactionManager transactionManager() {\n        JpaTransactionManager transactionManager = new JpaTransactionManager();\n         transactionManager.setEntityManagerFactory(\n              entityManagerFactory().getObject()\n         );\n\n         return transactionManager;\n    }\n\n    @Bean\n    PropertyPlaceholderConfigurer propConfig() {\n        PropertyPlaceholderConfigurer placeholderConfigurer = new PropertyPlaceholderConfigurer();\n        placeholderConfigurer.setLocation(new ClassPathResource(\"application_test.properties\"));\n        return placeholderConfigurer;\n    }\n}\n</code></pre>\n\n<p>And in test class</p>\n\n<pre><code>@RunWith(SpringJUnit4ClassRunner.class)\n@SpringApplicationConfiguration(classes = TestConfiguration.class)\npublic class DataServiceTest {\n\n    @Autowired\n    private DataService dataService;\n\n    @Autowired\n    private DataRepository dataRepository;\n\n    @Value(\"${Api.url}\")\n    private String baseUrl;\n\n    @Test\n    public void testUpdateData() {\n        List&lt;Data&gt; datas = (List&lt;Data&gt;) dataRepository.findAll();\n        assertTrue(datas.isEmpty());\n        dataService.updateDatas();\n        datas = (List&lt;Data&gt;) dataRepository.findAll();\n        assertFalse(datas.isEmpty());\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8432993,
+          "reputation": 619,
+          "user_id": 6328033,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/eda9906ce08a5e2dafbcb2637039fdbf?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Java_Fire_Within",
+          "link": "https://stackoverflow.com/users/6328033/java-fire-within"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1474769038,
+        "creation_date": 1474769038,
+        "answer_id": 39682715,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I take different approach, you may agree or not but I want to control from .properties file instead of compiled Java code</p>\n\n<h1>Inside application.properties file</h1>\n\n<p>endpoint.url = <a href=\"https://yourHost/resource?requestParam1=\" rel=\"noreferrer\">https://yourHost/resource?requestParam1=</a>{0}&amp;requestParam2={1}</p>\n\n<p>Java code goes here, you can write if or switch condition to find out if endpoint URL in .properties file has @PathVariable (contains {}) or @RequestParam (yourURL?key=value) etc... then invoke method accordingly... that way its dynamic and not need to code change in future one stop shop...   </p>\n\n<p>I'm trying to give more of idea than actual code here ...try to write generic method each for @RequestParam, and @PathVariable etc... then call accordingly when needed </p>\n\n<pre><code>  @Value(\"${endpoint.url}\")\n  private String endpointURL;\n  // you can use variable args feature in Java\n  public String requestParamMethodNameHere(String value1, String value2) {\n    RestTemplate restTemplate = new RestTemplate();\n    restTemplate\n           .getMessageConverters()\n           .add(new MappingJackson2HttpMessageConverter());\n\n    HttpHeaders headers = new HttpHeaders();\n    headers.set(\"Accept\", MediaType.APPLICATION_JSON_VALUE);\n    HttpEntity&lt;String&gt; entity = new HttpEntity&lt;&gt;(headers);\n\n    try {\n      String formatted_URL = MessageFormat.format(endpointURL, value1, value2);\n      ResponseEntity&lt;String&gt; response = restTemplate.exchange(\n                    formatted_URL ,\n                    HttpMethod.GET,\n                    entity,\n                    String.class);\n     return response.getBody();\n    } catch (Exception e) { e.printStackTrace(); }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4152913,
+          "reputation": 1379,
+          "user_id": 4411645,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://www.gravatar.com/avatar/7ab53b91cb63443df4178c94be54405c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "AA_PV",
+          "link": "https://stackoverflow.com/users/4411645/aa-pv"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1481212017,
+        "last_edit_date": 1495535497,
+        "creation_date": 1481212017,
+        "answer_id": 41043393,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><a href=\"https://stackoverflow.com/a/39207422/4411645\">@hahn's answer</a> required a bit of modification for it to work for me, but it is by far the most customizable thing I could get.</p>\n\n<p>It didn't work for me, probably because I also have a HandlerInterceptorAdapter[??] but I kept getting a bad response from the server in that version. Here's my modification of it.</p>\n\n<pre><code>public class LoggableDispatcherServlet extends DispatcherServlet {\n\n    private final Log logger = LogFactory.getLog(getClass());\n\n    @Override\n    protected void doDispatch(HttpServletRequest request, HttpServletResponse response) throws Exception {\n\n        long startTime = System.currentTimeMillis();\n        try {\n            super.doDispatch(request, response);\n        } finally {\n            log(new ContentCachingRequestWrapper(request), new ContentCachingResponseWrapper(response),\n                    System.currentTimeMillis() - startTime);\n        }\n    }\n\n    private void log(HttpServletRequest requestToCache, HttpServletResponse responseToCache, long timeTaken) {\n        int status = responseToCache.getStatus();\n        JsonObject jsonObject = new JsonObject();\n        jsonObject.addProperty(\"httpStatus\", status);\n        jsonObject.addProperty(\"path\", requestToCache.getRequestURI());\n        jsonObject.addProperty(\"httpMethod\", requestToCache.getMethod());\n        jsonObject.addProperty(\"timeTakenMs\", timeTaken);\n        jsonObject.addProperty(\"clientIP\", requestToCache.getRemoteAddr());\n        if (status &gt; 299) {\n            String requestBody = null;\n            try {\n                requestBody = requestToCache.getReader().lines().collect(Collectors.joining(System.lineSeparator()));\n            } catch (IOException e) {\n                e.printStackTrace();\n            }\n            jsonObject.addProperty(\"requestBody\", requestBody);\n            jsonObject.addProperty(\"requestParams\", requestToCache.getQueryString());\n            jsonObject.addProperty(\"tokenExpiringHeader\",\n                    responseToCache.getHeader(ResponseHeaderModifierInterceptor.HEADER_TOKEN_EXPIRING));\n        }\n        logger.info(jsonObject);\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3861784,
+          "reputation": 8908,
+          "user_id": 3199351,
+          "user_type": "registered",
+          "accept_rate": 35,
+          "profile_image": "https://graph.facebook.com/100000716536412/picture?type=large",
+          "display_name": "Abdeali Chandanwala",
+          "link": "https://stackoverflow.com/users/3199351/abdeali-chandanwala"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1512062857,
+        "last_edit_date": 1512062857,
+        "creation_date": 1511591778,
+        "answer_id": 47483298,
+        "question_id": 35531661,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Using Spring context 5.0 I have successfully achieved loading correct property file based on system environment via the following annotation </p>\n\n<pre><code>@PropertySources({\n    @PropertySource(\"classpath:application.properties\"),\n    @PropertySource(\"classpath:application-${MYENV:test}.properties\")})\n</code></pre>\n\n<p>Here MYENV value is read from system environment and if system environment is not present then default test environment property file will be loaded, if I give a wrong MYENV value - it will fail to start the application.</p>\n\n<p>Note: for each profile, you want to maintain - you will need to make an application-[profile].property file and although I used Spring context 5.0 <strong>&amp; not Spring boot</strong> - I believe this will also work on Spring 4.1</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4803880,
+          "reputation": 2335,
+          "user_id": 4589003,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://i.sstatic.net/Z3ZW6.jpg?s=256",
+          "display_name": "Sudip Bhandari",
+          "link": "https://stackoverflow.com/users/4589003/sudip-bhandari"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1529298902,
+        "last_edit_date": 1529298902,
+        "creation_date": 1527225897,
+        "answer_id": 50522037,
+        "question_id": 32997352,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Bootstrap.yml is used to fetch config from the server. It can be for a Spring cloud application or for others. Typically it looks like:</p>\n\n<pre><code>spring:\n  application:\n    name: \"app-name\"\n  cloud:\n    config:\n      uri: ${config.server:http://some-server-where-config-resides}\n</code></pre>\n\n<p>When we start the application it tries to connect to the given server and read the configuration based on spring profile mentioned in run/debug configuration.\n<a href=\"https://i.sstatic.net/0D275.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/0D275.png\" alt=\"bootstrap.yml loads the first\"></a></p>\n\n<p>If the server is unreachable application might even be unable to proceed further. However, if configurations matching the profile are present locally the server configs get overridden.</p>\n\n<p><strong>Good approach:</strong></p>\n\n<p>Maintain a separate profile for local and run the app using different profiles.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2166955,
+          "reputation": 24737,
+          "user_id": 1919879,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/0c7f02af4f361fc398a95f60771ca8e8?s=256&d=identicon&r=PG",
+          "display_name": "luboskrnac",
+          "link": "https://stackoverflow.com/users/1919879/luboskrnac"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1540555343,
+        "last_edit_date": 1592644375,
+        "creation_date": 1540555343,
+        "answer_id": 53008323,
+        "question_id": 16332092,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Finally I found solution in <a href=\"https://docs.spring.io/spring/docs/current/spring-framework-reference/web.html#mvc-ann-requestmapping-suffix-pattern-match\" rel=\"nofollow noreferrer\">Spring Docs</a>:</p>\n<blockquote>\n<p>To completely disable the use of file extensions, you must set both of the following:</p>\n<pre><code> useSuffixPatternMatching(false), see PathMatchConfigurer\n\n favorPathExtension(false), see ContentNegotiationConfigurer\n</code></pre>\n</blockquote>\n<p>Adding this to my <code>WebMvcConfigurerAdapter</code> implementation solved the problem:</p>\n<pre><code>@Override\npublic void configureContentNegotiation(ContentNegotiationConfigurer configurer) {\n    configurer.favorPathExtension(false);\n}\n\n@Override\npublic void configurePathMatch(PathMatchConfigurer matcher) {\n    matcher.setUseSuffixPatternMatch(false);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16319913,
+          "reputation": 945,
+          "user_id": 11786005,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ZIRj8.png?s=256",
+          "display_name": "HUGO-DEV",
+          "link": "https://stackoverflow.com/users/11786005/hugo-dev"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1596238408,
+        "last_edit_date": 1596238408,
+        "creation_date": 1596192303,
+        "answer_id": 63190387,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Joins are more easily explained with an example:</strong></p>\n<p><a href=\"https://i.sstatic.net/DxeqP.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/DxeqP.png\" alt=\"enter image description here\" /></a></p>\n<p>To simulate persons and emails stored in separate tables,</p>\n<p>Table A and Table B are joined by Table_A.<strong>id</strong> = Table_B.<strong>name_id</strong></p>\n<p><strong>Inner Join</strong></p>\n<p><a href=\"https://i.sstatic.net/l4sbv.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/l4sbv.png\" alt=\"enter image description here\" /></a></p>\n<p>Only matched ids' rows are shown.</p>\n<p><strong>Outer Joins</strong></p>\n<p><a href=\"https://i.sstatic.net/gL8gT.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/gL8gT.png\" alt=\"enter image description here\" /></a></p>\n<p>Matched ids and not matched rows for <strong>Table A</strong> are shown.</p>\n<p><a href=\"https://i.sstatic.net/kXk4J.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/kXk4J.png\" alt=\"enter image description here\" /></a></p>\n<p>Matched ids and not matched rows for <strong>Table B</strong> are shown.</p>\n<p><a href=\"https://i.sstatic.net/736nT.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/736nT.png\" alt=\"enter image description here\" /></a>\nMatched ids and not matched rows from both Tables are shown.</p>\n<p><em>Note: Full outer join is not available on MySQL</em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4841136,
+          "reputation": 151,
+          "user_id": 3906141,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c3ca2f841fbb5ec24b4970dd9c32615b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sujata",
+          "link": "https://stackoverflow.com/users/3906141/sujata"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1407340290,
+        "creation_date": 1407340290,
+        "answer_id": 25164845,
+        "question_id": 3652090,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Application contexts provide a means for resolving text messages, including support for i18n of those messages.\nApplication contexts provide a generic way to load file resources, such as images.\nApplication contexts can publish events to beans that are registered as listeners.\nCertain operations on the container or beans in the container, which have to be handled in a programmatic fashion with a bean factory, can be handled declaratively in an application context.\nResourceLoader support: Spring’s Resource interface us a flexible generic abstraction for handling low-level resources. An application context itself is a ResourceLoader, Hence provides an application with access to deployment-specific Resource instances.\nMessageSource support: The application context implements MessageSource, an interface used to obtain localized messages, with the actual implementation being pluggable</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6544654,
+          "reputation": 145,
+          "user_id": 5061038,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/38b6b33a46e9da5ba73956fa889090de?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Maksym Halych",
+          "link": "https://stackoverflow.com/users/5061038/maksym-halych"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1509348780,
+        "last_edit_date": 1509348780,
+        "creation_date": 1499161936,
+        "answer_id": 44902650,
+        "question_id": 35531661,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Maybe I write this too late, but I have gotten the similar problem when I have tried to override methods for reading properties.</p>\n\n<p>My problem have been:\n1) Read property from env if this property has been set in env\n2) Read property from system property if this property have been setted in system property\n3) And last, read from application properties.</p>\n\n<p>So, for resolving this problem I go to my bean configuration class</p>\n\n<pre><code>@Validated\n@Configuration\n@ConfigurationProperties(prefix = ApplicationConfiguration.PREFIX)\n@PropertySource(value = \"${application.properties.path}\", factory = PropertySourceFactoryCustom.class)\n@Data // lombok\npublic class ApplicationConfiguration {\n\n    static final String PREFIX = \"application\";\n\n    @NotBlank\n    private String keysPath;\n\n    @NotBlank\n    private String publicKeyName;\n\n    @NotNull\n    private Long tokenTimeout;\n\n    private Boolean devMode;\n\n    public void setKeysPath(String keysPath) {\n        this.keysPath = StringUtils.cleanPath(keysPath);\n    }\n}\n</code></pre>\n\n<p>And overwrite factory in @PropertySource. And then I have created my own implementation for reading properties.</p>\n\n<pre><code>    public class PropertySourceFactoryCustom implements PropertySourceFactory {\n\n        @Override\n        public PropertySource&lt;?&gt; createPropertySource(String name, EncodedResource resource) throws IOException {\n            return name != null ? new PropertySourceCustom(name, resource) : new PropertySourceCustom(resource);\n        }\n\n\n    }\n</code></pre>\n\n<p>And created PropertySourceCustom</p>\n\n<pre><code>public class PropertySourceCustom extends ResourcePropertySource {\n\n\n    public LifeSourcePropertySource(String name, EncodedResource resource) throws IOException {\n        super(name, resource);\n    }\n\n    public LifeSourcePropertySource(EncodedResource resource) throws IOException {\n        super(resource);\n    }\n\n    public LifeSourcePropertySource(String name, Resource resource) throws IOException {\n        super(name, resource);\n    }\n\n    public LifeSourcePropertySource(Resource resource) throws IOException {\n        super(resource);\n    }\n\n    public LifeSourcePropertySource(String name, String location, ClassLoader classLoader) throws IOException {\n        super(name, location, classLoader);\n    }\n\n    public LifeSourcePropertySource(String location, ClassLoader classLoader) throws IOException {\n        super(location, classLoader);\n    }\n\n    public LifeSourcePropertySource(String name, String location) throws IOException {\n        super(name, location);\n    }\n\n    public LifeSourcePropertySource(String location) throws IOException {\n        super(location);\n    }\n\n    @Override\n    public Object getProperty(String name) {\n\n        if (StringUtils.isNotBlank(System.getenv(name)))\n            return System.getenv(name);\n\n        if (StringUtils.isNotBlank(System.getProperty(name)))\n            return System.getProperty(name);\n\n        return super.getProperty(name);\n    }\n}\n</code></pre>\n\n<p>So, this has helped me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3613893,
+          "reputation": 410,
+          "user_id": 3014279,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/050d947c742268be2e40163a406bd606?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Dalton",
+          "link": "https://stackoverflow.com/users/3014279/dalton"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1536610510,
+        "last_edit_date": 1536610510,
+        "creation_date": 1530714473,
+        "answer_id": 51175995,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you pass non-parametrized params for RestTemplate, you'll have one Metrics for everyone single different URL that you pass, considering the parameters. You would like to use parametrized urls:</p>\n\n<pre><code>http://my-url/action?param1={param1}&amp;param2={param2}\n</code></pre>\n\n<p>instead of</p>\n\n<pre><code>http://my-url/action?param1=XXXX&amp;param2=YYYY\n</code></pre>\n\n<p>The second case is what you get by using UriComponentsBuilder class.</p>\n\n<p>One way to implement the first behavior is the following:</p>\n\n<pre><code>Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();\nparams.put(\"param1\", \"XXXX\");\nparams.put(\"param2\", \"YYYY\");\n\nString url = \"http://my-url/action?%s\";\n\nString parametrizedArgs = params.keySet().stream().map(k -&gt;\n    String.format(\"%s={%s}\", k, k)\n).collect(Collectors.joining(\"&amp;\"));\n\nHttpHeaders headers = new HttpHeaders();\nheaders.set(\"Accept\", MediaType.APPLICATION_JSON_VALUE);\nHttpEntity&lt;String&gt; entity = new HttpEntity&lt;&gt;(headers);\n\nrestTemplate.exchange(String.format(url, parametrizedArgs), HttpMethod.GET, entity, String.class, params);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7681744,
+          "reputation": 34206,
+          "user_id": 5820814,
+          "user_type": "registered",
+          "accept_rate": 43,
+          "profile_image": "https://graph.facebook.com/1240609682619989/picture?type=large",
+          "display_name": "Mayank Porwal",
+          "link": "https://stackoverflow.com/users/5820814/mayank-porwal"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1543158280,
+        "last_edit_date": 1543158280,
+        "creation_date": 1543157441,
+        "answer_id": 53468691,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Consider below 2 tables:</p>\n\n<p><strong>EMP</strong></p>\n\n<pre><code>empid   name    dept_id salary\n1       Rob     1       100\n2       Mark    1       300\n3       John    2       100\n4       Mary    2       300\n5       Bill    3       700\n6       Jose    6       400\n</code></pre>\n\n<p><strong>Department</strong></p>\n\n<pre><code>deptid  name\n1       IT\n2       Accounts\n3       Security\n4       HR\n5       R&amp;D\n</code></pre>\n\n<h3>Inner Join:</h3>\n\n<p>Mostly written as just <strong>JOIN</strong> in sql queries. It returns only the matching records between the tables.</p>\n\n<h3>Find out all employees and their department names:</h3>\n\n<pre><code>Select a.empid, a.name, b.name as dept_name\nFROM emp a\nJOIN department b\nON a.dept_id = b.deptid\n;\n\nempid   name    dept_name\n1       Rob     IT\n2       Mark    IT\n3       John    Accounts\n4       Mary    Accounts\n5       Bill    Security\n</code></pre>\n\n<p>As you see above, <code>Jose</code> is not printed from <strong>EMP</strong> in the output as it's dept_id <code>6</code> does not find a match in the Department table.  Similarly, <code>HR</code> and <code>R&amp;D</code> rows are not printed from <strong>Department</strong> table as they didn't find a match in the Emp table. </p>\n\n<p><strong>So, INNER JOIN or just JOIN, returns only matching rows.</strong></p>\n\n<h3>LEFT JOIN :</h3>\n\n<p>This returns all records from the LEFT table and only matching records from the RIGHT table.</p>\n\n<pre><code>Select a.empid, a.name, b.name as dept_name\nFROM emp a\nLEFT JOIN department b\nON a.dept_id = b.deptid\n;\n\nempid   name    dept_name\n1       Rob     IT\n2       Mark    IT\n3       John    Accounts\n4       Mary    Accounts\n5       Bill    Security\n6       Jose    \n</code></pre>\n\n<p>So, if you observe the above output, all records from the LEFT table(Emp) are printed with just matching records from RIGHT table.</p>\n\n<p><code>HR</code> and <code>R&amp;D</code> rows are not printed from <strong>Department</strong> table as they didn't find a match in the Emp table on dept_id.</p>\n\n<p><strong>So, LEFT JOIN returns ALL rows from Left table and only matching rows from RIGHT table.</strong> </p>\n\n<p>Can also check DEMO <a href=\"https://dbfiddle.uk/?rdbms=postgres_11&amp;fiddle=9dbdd6cf405ae24c5e2a0798a732d389\" rel=\"nofollow noreferrer\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3915889,
+          "reputation": 81,
+          "user_id": 3239714,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5edeb76497ead72b363da89b168670e4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Vinod",
+          "link": "https://stackoverflow.com/users/3239714/vinod"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1555849547,
+        "last_edit_date": 1555849547,
+        "creation_date": 1555845704,
+        "answer_id": 55782250,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For spring boot version <code>2.X.X</code> below configuration worked for me.</p>\n\n<pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/rest\nspring.datasource.username=\nspring.datasource.password=\nspring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver\nspring.jpa.database-platform = org.hibernate.dialect.MySQL5Dialect\nspring.jpa.generate-ddl=true\nspring.jpa.hibernate.ddl-auto = update \n</code></pre>\n\n<p>Old jdbc driver is deprecated. The new one is mentioned on above configuration.\nPlease use the same and restart the project. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2247658,
+          "reputation": 3638,
+          "user_id": 1980659,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://www.gravatar.com/avatar/f7400292d17434407f5b8068fa149776?s=256&d=identicon&r=PG",
+          "display_name": "ForguesR",
+          "link": "https://stackoverflow.com/users/1980659/forguesr"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1596245138,
+        "last_edit_date": 1596245138,
+        "creation_date": 1572024163,
+        "answer_id": 58563070,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a lot of good answers here with very accurate <a href=\"https://en.wikipedia.org/wiki/Relational_algebra\" rel=\"nofollow noreferrer\">relational algebra</a> examples.  Here is a very simplified answer that might be helpful for amateur or novice coders with SQL coding dilemmas.</p>\n<p>Basically, more often than not, <code>JOIN</code> queries boil down to two cases:</p>\n<p>For a <code>SELECT</code> of a subset of <code>A</code> data:</p>\n<ul>\n<li>use <code>INNER JOIN</code> when the related <code>B</code> data you are looking for <strong>MUST</strong> exist per database design;</li>\n<li>use <code>LEFT JOIN</code> when the related <code>B</code> data you are looking for <strong>MIGHT</strong> or <strong>MIGHT NOT</strong> exist per database design.</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2033102,
+          "reputation": 71,
+          "user_id": 9741897,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-KU9peAutIwM/AAAAAAAAAAI/AAAAAAAAQGE/onz_nQFsviU/s256-rj/photo.jpg",
+          "display_name": "Silvio Araujo",
+          "link": "https://stackoverflow.com/users/9741897/silvio-araujo"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1603970329,
+        "last_edit_date": 1603970329,
+        "creation_date": 1603824775,
+        "answer_id": 64561119,
+        "question_id": 16332092,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you write both back and frontend, another simple solution is to attach a &quot;/&quot; at the end of the URL at front. If so, you don't need to change your backend...</p>\n<pre><code>somepath/myemail@gmail.com/\n</code></pre>\n<p>Be happy!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2732640,
+          "reputation": 469,
+          "user_id": 2356062,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/dneJg.png?s=256",
+          "display_name": "atkuzmanov",
+          "link": "https://stackoverflow.com/users/2356062/atkuzmanov"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1604059070,
+        "creation_date": 1604059070,
+        "answer_id": 64607940,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Has there been any development with Actuator HTTP Trace since the initial question was posted i.e. is there a way to enrich it with the response body?</strong></p>\n<p><strong>What about enriching it with custom metadata from MDC or from Spring-Sleuth or Zipkin, such as traceId and spanId?</strong></p>\n<p><em>Also for me Actuator HTTP Trace didn't work Spring Boot 2.2.3, and I found the fix here: <a href=\"https://juplo.de/actuator-httptrace-does-not-work-with-spring-boot-2-2/\" rel=\"nofollow noreferrer\">https://juplo.de/actuator-httptrace-does-not-work-with-spring-boot-2-2/</a></em></p>\n<p>pom.xml</p>\n<pre><code>&lt;dependency&gt;\n  &lt;groupId&gt;org.springframework.boot\n  &lt;artifactId&gt;spring-boot-starter-actuator\n&lt;/dependency&gt;\n</code></pre>\n<p>application.properties</p>\n<pre><code>management.endpoints.web.exposure.include=httptrace\n</code></pre>\n<p><strong>The fix:</strong></p>\n<blockquote>\n<p>The simple fix for this problem is, to add a @Bean of type\nInMemoryHttpTraceRepository to your @Configuration-class:</p>\n</blockquote>\n<pre><code>@Bean\npublic HttpTraceRepository htttpTraceRepository()\n{\n  return new InMemoryHttpTraceRepository();\n}\n</code></pre>\n<p><strong>The Explanation:</strong></p>\n<blockquote>\n<p>The cause of this problem is not a bug, but a legitimate change in the\ndefault configuration. Unfortunately, this change is not noted in the\naccording section of the documentation. Instead it is burried in the\nUpgrade Notes for Spring Boot 2.2</p>\n<p>The default-implementation stores the captured data in memory. Hence,\nit consumes much memory, without the user knowing, or even worse:\nneeding it. This is especially undesirable in cluster environments,\nwhere memory is a precious good. And remember: Spring Boot was\ninvented to simplify cluster deployments!</p>\n<p>That is, why this feature is now turned of by default and has to be\nturned on by the user explicitly, if needed.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13936451,
+          "reputation": 101,
+          "user_id": 10063334,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b632825a559dce2d284f7a216910679f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "NXT Dev",
+          "link": "https://stackoverflow.com/users/10063334/nxt-dev"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1653481099,
+        "creation_date": 1653481099,
+        "answer_id": 72377515,
+        "question_id": 18336277,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another example is:</p>\n<p><code>.andExpect(jsonPath(&quot;$&quot;).value(containsString(&quot;You have successfully deleted&quot;)));</code></p>\n<p>The body response:</p>\n<p><code>Body = You have successfully deleted a [Object] with ID: 1</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 416592,
+          "reputation": 4494,
+          "user_id": 792066,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://www.gravatar.com/avatar/fe47011419fe78b6f8411e909cee9215?s=256&d=identicon&r=PG",
+          "display_name": "Braiam",
+          "link": "https://stackoverflow.com/users/792066/braiam"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1661600901,
+        "creation_date": 1661600901,
+        "answer_id": 73510726,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The &quot;outer&quot; and &quot;inner&quot; are just optional elements, you are just dealing with two (three) kinds of joins. Inner joins (or what is the default when using only &quot;join&quot;) is a join where only the elements that match the criteria are present on both tables.</p>\n<p>The &quot;outer&quot; joins are the same as the inner join plus the elements of the left or right table that didn't match, adding nulls on all columns for the other table.</p>\n<p>The full join is the inner plus the right and left joins.</p>\n<p>In summary, if we have table A like this</p>\n<div class=\"s-table-container\">\n<table class=\"s-table\">\n<thead>\n<tr>\n<th>idA</th>\n<th>ColumnTableA</th>\n<th>idB</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Jonh</td>\n<td>1</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sarah</td>\n<td>1</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Clark</td>\n<td>2</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Barbie</td>\n<td>NULL</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>And table B like this:</p>\n<div class=\"s-table-container\">\n<table class=\"s-table\">\n<thead>\n<tr>\n<th>idB</th>\n<th>ColumnTableB</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Kent</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Spock</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>The inner join:</p>\n<pre><code>from tableA join tableB on tableA.idB = tableB.idB\n</code></pre>\n<div class=\"s-table-container\">\n<table class=\"s-table\">\n<thead>\n<tr>\n<th>idA</th>\n<th>ColumnTableA</th>\n<th>idB</th>\n<th>ColumnTableB</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Jonh</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sarah</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Clark</td>\n<td>2</td>\n<td>Kent</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Left outer join:</p>\n<pre><code>from tableA left join tableB on tableA.idB = tableB.idB\n</code></pre>\n<div class=\"s-table-container\">\n<table class=\"s-table\">\n<thead>\n<tr>\n<th>idA</th>\n<th>ColumnTableA</th>\n<th>idB</th>\n<th>ColumnTableB</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Jonh</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sarah</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Clark</td>\n<td>2</td>\n<td>Kent</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Barbie</td>\n<td>NULL</td>\n<td>NULL</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Right outer join:</p>\n<pre><code>from tableA right join tableB on tableA.idB = tableB.idB\n</code></pre>\n<div class=\"s-table-container\">\n<table class=\"s-table\">\n<thead>\n<tr>\n<th>idA</th>\n<th>ColumnTableA</th>\n<th>idB</th>\n<th>ColumnTableB</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Jonh</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sarah</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Clark</td>\n<td>2</td>\n<td>Kent</td>\n</tr>\n<tr>\n<td>NULL</td>\n<td>NULL</td>\n<td>3</td>\n<td>Spock</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Full outer join:</p>\n<pre><code>from tableA full join tableB on tableA.idB = tableB.idB\n</code></pre>\n<div class=\"s-table-container\">\n<table class=\"s-table\">\n<thead>\n<tr>\n<th>idA</th>\n<th>ColumnTableA</th>\n<th>idB</th>\n<th>ColumnTableB</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Jonh</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sarah</td>\n<td>1</td>\n<td>Connor</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Clark</td>\n<td>2</td>\n<td>Kent</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Barbie</td>\n<td>NULL</td>\n<td>NULL</td>\n</tr>\n<tr>\n<td>NULL</td>\n<td>NULL</td>\n<td>3</td>\n<td>Spock</td>\n</tr>\n</tbody>\n</table>\n</div>"
+      },
+      {
+        "owner": {
+          "account_id": 24139973,
+          "reputation": 45,
+          "user_id": 18106306,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/87d997df5a2bed12ceafe2acbf327c6d?s=256&d=identicon&r=PG",
+          "display_name": "Abhisek Mohanty",
+          "link": "https://stackoverflow.com/users/18106306/abhisek-mohanty"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1685290914,
+        "creation_date": 1685290914,
+        "answer_id": 76352453,
+        "question_id": 35531661,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simply add a dependency <a href=\"https://github.com/paulschwarz/spring-dotenv.git\" rel=\"nofollow noreferrer\"><code>spring-dotenv</code></a> to your build.gradle or pom.xml.</p>\n<pre><code>dependencies {\n    implementation 'me.paulschwarz:spring-dotenv:4.0.0'\n}\n</code></pre>\n<pre class=\"lang-xml prettyprint-override\"><code>&lt;dependency&gt;\n    &lt;groupId&gt;me.paulschwarz&lt;/groupId&gt;\n    &lt;artifactId&gt;spring-dotenv&lt;/artifactId&gt;\n    &lt;version&gt;4.0.0&lt;/version&gt;\n&lt;/dependency&gt;\n</code></pre>\n<ul>\n<li>Then simply write the secrets in .env as a key value pair.And use it as below</li>\n</ul>\n<pre class=\"lang-yaml prettyprint-override\"><code>spring:\n  data:\n    mongodb:\n      uri: ${URL}\n      username: ${USERNAME}\n      password: ${PASSWORD}\n      database: ${DATABASE}\n</code></pre>\n<blockquote>\n<p>If the version is older then write as</p>\n</blockquote>\n<pre class=\"lang-yaml prettyprint-override\"><code>    spring:\n      data:\n          mongodb:\n              uri: ${env.URL}\n              username: ${env.USERNAME}\n              password: ${env.PASSWORD}\n              database: ${env.DATABASE}\n</code></pre>\n<p>Check out complete usage or project on <a href=\"https://github.com/abhisekmohantychinua/snippetsaver.git\" rel=\"nofollow noreferrer\">GitHub</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1004959,
+          "reputation": 1226,
+          "user_id": 1018966,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/C9LjB.jpg?s=256",
+          "display_name": "Sandesh",
+          "link": "https://stackoverflow.com/users/1018966/sandesh"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1466690157,
+        "last_edit_date": 1466690157,
+        "creation_date": 1454413408,
+        "answer_id": 35152521,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<ul>\n<li><p><strong>Inner join</strong> - An <strong>inner join</strong> using either of the equivalent queries gives the intersection of the two <em>tables</em>, i.e. the two rows they have in common.</p></li>\n<li><p><strong>Left outer join</strong> - A <strong>left outer join</strong> will give all rows in A, plus any common rows in B.</p></li>\n<li><p><strong>Full outer join</strong> - A <strong>full outer join</strong> will give you the union of A and B, i.e. All the rows in A and all the rows in B. If something in A doesn't have a corresponding datum in B, then the B portion is null, and vice versay</p></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9008999,
+          "reputation": 3781,
+          "user_id": 6714430,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/adedu.jpg?s=256",
+          "display_name": "rashedcs",
+          "link": "https://stackoverflow.com/users/6714430/rashedcs"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1578578727,
+        "last_edit_date": 1578578727,
+        "creation_date": 1508243156,
+        "answer_id": 46790107,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The difference between <code>inner join</code> and <code>outer join</code> is as follow:</p>\n\n<ol>\n<li><code>Inner join</code> is a join that combined tables based on matching tuples, whereas <code>outer join</code> is a join that combined table based on both matched and unmatched tuple.</li>\n<li><code>Inner join</code> merges matched row from two table in where unmatched row are omitted, whereas <code>outer join</code> merges rows from two tables and unmatched rows fill with null value.</li>\n<li><code>Inner join</code> is like an intersection operation, whereas <code>outer join</code> is like an union operation.</li>\n<li><code>Inner join</code> is two types, whereas <code>outer join</code> are three types.</li>\n<li><code>outer join</code> is faster than <code>inner join</code>.</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5096768,
+          "reputation": 1689,
+          "user_id": 4087817,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/iJSUQWj8.png?s=256",
+          "display_name": "Neeraj Gahlawat",
+          "link": "https://stackoverflow.com/users/4087817/neeraj-gahlawat"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1526534772,
+        "creation_date": 1526534772,
+        "answer_id": 50383882,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>public static void main(String[] args) {\n         HttpHeaders httpHeaders = new HttpHeaders();\n         httpHeaders.set(\"Accept\", MediaType.APPLICATION_JSON_VALUE);\n         final String url = \"https://host:port/contract/{code}\";\n         Map&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();\n         params.put(\"code\", \"123456\");\n         HttpEntity&lt;?&gt; httpEntity  = new HttpEntity&lt;&gt;(httpHeaders); \n         RestTemplate restTemplate  = new RestTemplate();\n         restTemplate.exchange(url, HttpMethod.GET, httpEntity,String.class, params);\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7484685,
+          "reputation": 97,
+          "user_id": 5688352,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/148f2e80c3dc7bb97064d92fe1d54d1b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Chris Paika",
+          "link": "https://stackoverflow.com/users/5688352/chris-paika"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1529518038,
+        "creation_date": 1529518038,
+        "answer_id": 50954543,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are seeing only part of your request payload, you need to call the <code>setMaxPayloadLength</code> function as it defaults to showing only 50 characters in your request body.  Also, setting <code>setIncludeHeaders</code> to false is a good idea if you don't want to log your auth headers! </p>\n\n<pre><code>@Bean\npublic CommonsRequestLoggingFilter requestLoggingFilter() {\n    CommonsRequestLoggingFilter loggingFilter = new CommonsRequestLoggingFilter();\n    loggingFilter.setIncludeClientInfo(false);\n    loggingFilter.setIncludeQueryString(false);\n    loggingFilter.setIncludePayload(true);\n    loggingFilter.setIncludeHeaders(false);\n    loggingFilter.setMaxPayloadLength(500);\n    return loggingFilter;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4008309,
+          "reputation": 3618,
+          "user_id": 3302424,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://www.gravatar.com/avatar/3b459be7409aee33130f917defd13f06?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Hari Krishna",
+          "link": "https://stackoverflow.com/users/3302424/hari-krishna"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1729501070,
+        "last_edit_date": 1729501070,
+        "creation_date": 1578472351,
+        "answer_id": 59642068,
+        "question_id": 18336277,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use <code>getContentAsString</code> method to get the response data as string.</p>\n<pre><code>    String payload = &quot;....&quot;;\n    String apiToTest = &quot;....&quot;;\n    \n    MvcResult mvcResult = mockMvc.\n                perform(post(apiToTest).\n                content(payload).\n                contentType(MediaType.APPLICATION_JSON)).\n                andReturn();\n    \n    String responseData = mvcResult.getResponse().getContentAsString();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9304268,
+          "reputation": 119,
+          "user_id": 6908598,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pagD4.png?s=256",
+          "display_name": "virus_dmk",
+          "link": "https://stackoverflow.com/users/6908598/virus-dmk"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1584962583,
+        "creation_date": 1584962583,
+        "answer_id": 60812601,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It can be because you have jpa dependendencies and plugins... </p>\n\n<p>just comment it if not use(build.gradle or pom file)</p>\n\n<p>e. g.</p>\n\n<pre><code>// kotlin(\"plugin.jpa\") version \"1.3.61\"\n\n// implementation(\"org.springframework.boot:spring-boot-starter-data-jpa\")\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3555761,
+          "reputation": 4486,
+          "user_id": 2969580,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://i.sstatic.net/wYsyT.jpg?s=256",
+          "display_name": "GuyT",
+          "link": "https://stackoverflow.com/users/2969580/guyt"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1585928906,
+        "creation_date": 1585928906,
+        "answer_id": 61015619,
+        "question_id": 16332092,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As of Spring 5.2.4 (Spring Boot v2.2.6.RELEASE)\n <code>PathMatchConfigurer.setUseSuffixPatternMatch</code> and <code>ContentNegotiationConfigurer.favorPathExtension</code> have been deprecated ( <a href=\"https://spring.io/blog/2020/03/24/spring-framework-5-2-5-available-now\" rel=\"nofollow noreferrer\">https://spring.io/blog/2020/03/24/spring-framework-5-2-5-available-now</a> and <a href=\"https://github.com/spring-projects/spring-framework/issues/24179\" rel=\"nofollow noreferrer\">https://github.com/spring-projects/spring-framework/issues/24179</a>).</p>\n\n<p>The real problem is that the client requests a specific media type (like .com) and Spring added all those media types by default. In most cases your REST controller will only produce JSON so it will not support the requested output format (.com). \nTo overcome this issue you should be all good by updating your rest controller (or specific method) to support the 'ouput' format (<code>@RequestMapping(produces = MediaType.ALL_VALUE</code>)) and of course allow characters like a dot (<code>{username:.+}</code>).</p>\n\n<p>Example:</p>\n\n<pre><code>@RequestMapping(value = USERNAME, consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)\npublic class UsernameAPI {\n\n    private final UsernameService service;\n\n    @GetMapping(value = \"/{username:.+}\", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.ALL_VALUE)\n    public ResponseEntity isUsernameAlreadyInUse(@PathVariable(value = \"username\") @Valid @Size(max = 255) String username) {\n        log.debug(\"Check if username already exists\");\n        if (service.doesUsernameExist(username)) {\n            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();\n        }\n        return ResponseEntity.notFound().build();\n    }\n}\n</code></pre>\n\n<p>Spring 5.3 and above will only match registered suffixes (media types).  </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2567430,
+          "reputation": 43,
+          "user_id": 2227095,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/67d8b6672c8eeaa3dea42063cf7f0bec?s=256&d=identicon&r=PG",
+          "display_name": "Jack Beaken",
+          "link": "https://stackoverflow.com/users/2227095/jack-beaken"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1588170165,
+        "creation_date": 1588170165,
+        "answer_id": 61504126,
+        "question_id": 32997352,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another use for <strong>bootstrap.yml</strong> is to load configuration from kubernetes <strong>configmap</strong> and <strong>secret</strong> resources. The application must import the <strong>spring-cloud-starter-kubernetes</strong> dependency.</p>\n\n<p>As with the Spring Cloud Config, this has to take place during the bootstrap phrase. </p>\n\n<p>From the docs :</p>\n\n<pre><code>spring:\n  application:\n    name: cloud-k8s-app\n  cloud:\n    kubernetes:\n      config:\n        name: default-name\n        namespace: default-namespace\n        sources:\n         # Spring Cloud Kubernetes looks up a ConfigMap named c1 in namespace default-namespace\n         - name: c1\n</code></pre>\n\n<p>So properties stored in the configmap resource with meta.name default-name can be referenced just the same as properties in <strong>application.yml</strong></p>\n\n<p>And the same process applies to secrets :</p>\n\n<pre><code>spring:\n  application:\n    name: cloud-k8s-app\n  cloud:\n    kubernetes:\n      secrets:\n        name: default-name\n        namespace: default-namespace\n        sources:\n         # Spring Cloud Kubernetes looks up a Secret named s1 in namespace default-namespace\n         - name: s1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19025128,
+          "reputation": 31,
+          "user_id": 13888370,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-q9I0IuTB-fs/AAAAAAAAAAI/AAAAAAAAAAA/AMZuuck3EU0K2K4cYw0FBRaaUhISDO9WMA/s256-rj/photo.jpg",
+          "display_name": "Mahesh K",
+          "link": "https://stackoverflow.com/users/13888370/mahesh-k"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1594189211,
+        "last_edit_date": 1594189211,
+        "creation_date": 1594169775,
+        "answer_id": 62785983,
+        "question_id": 35531661,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If the properties files are externalized as environment variables following run configuration can be added into IDE:</p>\n<p><code>--spring.config.additional-location={PATH_OF_EXTERNAL_PROP}</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 200630,
+          "reputation": 28095,
+          "user_id": 446591,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/1f744618bae7f59c10ae01152c85d8f6?s=256&d=identicon&r=PG",
+          "display_name": "Brad Mace",
+          "link": "https://stackoverflow.com/users/446591/brad-mace"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1606853256,
+        "creation_date": 1606853256,
+        "answer_id": 65097756,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As <a href=\"https://stackoverflow.com/a/47963056/446591\">suggested previously</a>, <a href=\"https://github.com/zalando/logbook\" rel=\"nofollow noreferrer\">Logbook</a> is just about perfect for this, but I did have a little trouble setting it up when using Java modules, due to a split package between <code>logbook-api</code> and <code>logbook-core</code>.</p>\n<p>For my Gradle + Spring Boot project, I needed</p>\n<h3>build.gradle</h3>\n<pre><code>dependencies {\n    compileOnly group: 'org.zalando', name: 'logbook-api', version: '2.4.1'\n    runtimeOnly group: 'org.zalando', name: 'logbook-spring-boot-starter', version: '2.4.1'\n    //...\n}\n\n</code></pre>\n<h3>logback-spring.xml</h3>\n<pre><code>&lt;configuration&gt;\n    &lt;!-- HTTP Requests and Responses --&gt;\n    &lt;logger name=&quot;org.zalando.logbook&quot; level=&quot;trace&quot; /&gt;\n&lt;/configuration&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18537481,
+          "reputation": 1981,
+          "user_id": 13506812,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Ghs6LWaHo-iMAV44FvGj2dfDlT9lLU7LGD3ocsv=k-s256",
+          "display_name": "abhinav kumar",
+          "link": "https://stackoverflow.com/users/13506812/abhinav-kumar"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1614356231,
+        "last_edit_date": 1614356231,
+        "creation_date": 1614351868,
+        "answer_id": 66388140,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I am providing a code snippet of RestTemplate GET method with path param example</p>\n<pre><code>public ResponseEntity&lt;String&gt; getName(int id) {\n    final String url = &quot;http://localhost:8080/springrestexample/employee/name?id={id}&quot;;\n    Map&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();\n    params.put(&quot;id&quot;, id);\n    HttpHeaders headers = new HttpHeaders();\n    headers.setContentType(MediaType.APPLICATION_JSON);\n    HttpEntity request = new HttpEntity(headers);\n    ResponseEntity&lt;String&gt; response = restTemplate.exchange(url, HttpMethod.GET, String.class, params);\n    return response;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6688303,
+          "reputation": 3336,
+          "user_id": 5158636,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AtXCl.jpg?s=256",
+          "display_name": "tschumann",
+          "link": "https://stackoverflow.com/users/5158636/tschumann"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1648539924,
+        "creation_date": 1648539924,
+        "answer_id": 71658216,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I created a file called LoggingConfig.java with contents:</p>\n<pre><code>import org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.web.filter.CommonsRequestLoggingFilter;\n\n@Configuration\npublic class LoggingConfig {\n\n    @Bean\n    public CommonsRequestLoggingFilter requestLoggingFilter() {\n        final CommonsRequestLoggingFilter loggingFilter = new CommonsRequestLoggingFilter();\n        loggingFilter.setIncludeClientInfo(true);\n        loggingFilter.setIncludeQueryString(true);\n        loggingFilter.setIncludePayload(true);\n        loggingFilter.setMaxPayloadLength(32768);\n        return loggingFilter;\n    }\n}\n\n</code></pre>\n<p>In application.properties I added:</p>\n<pre><code>logging.level.org.springframework.web.filter.CommonsRequestLoggingFilter=DEBUG\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25499401,
+          "reputation": 31,
+          "user_id": 19292942,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GhINCUPftWA4TSOVSs7TDgE7SxTM2-3Sekufr47hg=k-s256",
+          "display_name": "Ever Rosales",
+          "link": "https://stackoverflow.com/users/19292942/ever-rosales"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1654625046,
+        "creation_date": 1654625046,
+        "answer_id": 72535738,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>An optiona Solution if already tested all last answers</h1>\n<p><strong>If you have an error like title</strong></p>\n<p>And validated .properties connection string is correct.</p>\n<p>Then add this code block about maven plugin in your .pom file</p>\n<pre><code>        ...\n    &lt;/dependency&gt;\n    &lt;/dependencies&gt;\n    &lt;build&gt;\n        &lt;plugins&gt;\n            &lt;plugin&gt;\n               &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;\n               &lt;artifactId&gt;maven-resources-plugin&lt;/artifactId&gt;\n               &lt;version&gt;3.1.0&lt;/version&gt;\n        &lt;/plugin&gt;\n\n...\n</code></pre>\n<p>And Update project. Works for me!!!</p>\n<p><strong>I hope this help you to.</strong></p>\n<h2>This steps you the found in this link page.</h2>\n<p><strong>Failed to execute goal org.apache.maven.plugins:maven-resources-plugin:3.2.0:resources</strong></p>\n<p><a href=\"https://exerror.com/failed-to-execute-goal-org-apache-maven-pluginsmaven-resources-plugin3-2-0resources/\" rel=\"nofollow noreferrer\">https://exerror.com/failed-to-execute-goal-org-apache-maven-pluginsmaven-resources-plugin3-2-0resources/</a></p>\n<p>And here:\n<a href=\"https://stackoverflow.com/questions/65910112/maven-clean-install-failed-to-execute-goal-org-apache-maven-pluginsmaven-resou\">Maven clean install: Failed to execute goal org.apache.maven.plugins:maven-resources-plugin:3.2.0:resources</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 263115,
+          "reputation": 19074,
+          "user_id": 548473,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/5oC31.jpg?s=256",
+          "display_name": "Grigory Kislin",
+          "link": "https://stackoverflow.com/users/548473/grigory-kislin"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1670253410,
+        "creation_date": 1670253410,
+        "answer_id": 74690381,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One more solution as method:</p>\n<pre><code>private String execute(String url, Map&lt;String, String&gt; params) {\n    UriComponentsBuilder uriBuilder = UriComponentsBuilder.fromUriString(url)\n    // predefined params\n            .queryParam(&quot;user&quot;, &quot;userValue&quot;)\n            .queryParam(&quot;password&quot;, &quot;passwordValue&quot;);\n    params.forEach(uriBuilder::queryParam);\n    HttpHeaders headers = new HttpHeaders() {{\n        setContentType(MediaType.APPLICATION_FORM_URLENCODED);\n        setAccept(List.of(MediaType.APPLICATION_JSON));\n    }};\n    ResponseEntity&lt;String&gt; request = restTemplate.exchange(uriBuilder.toUriString(), \n                HttpMethod.GET, new HttpEntity&lt;&gt;(headers), String.class);\n    return request.getBody();\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5043431,
+          "reputation": 507,
+          "user_id": 4050148,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/3f8e56ec3eca953f9ac6eef2e673d28d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "justAnotherGuy",
+          "link": "https://stackoverflow.com/users/4050148/justanotherguy"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1464120480,
+        "last_edit_date": 1464120480,
+        "creation_date": 1452305413,
+        "answer_id": 34688967,
+        "question_id": 18336277,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>String body = mockMvc.perform(bla... bla).andReturn().getResolvedException().getMessage()\n</code></pre>\n\n<p>This should give you the body of the response. \"Username already taken\" in your case.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2303331,
+          "reputation": 4983,
+          "user_id": 2023148,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/4UZm9.jpg?s=256",
+          "display_name": "bpedroso",
+          "link": "https://stackoverflow.com/users/2023148/bpedroso"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1571790661,
+        "creation_date": 1571790661,
+        "answer_id": 58513918,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's happening because the @valerio-vaudi said.</p>\n\n<blockquote>\n  <p>Your problem is the dependency of spring batch\n  spring-boot-starter-batch that has a spring-boot-starter-jdbc\n  transitive maven dependency.</p>\n</blockquote>\n\n<p>But you can resolve it set the primary datasource with your configuration</p>\n\n<pre><code> @Primary\n @Bean(name = \"dataSource\")\n @ConfigurationProperties(prefix = \"spring.datasource\")\n public DataSource getDataSource() {\n      return DataSourceBuilder.create().build();\n }\n\n @Bean\n public JdbcTemplate jdbcTemplate(DataSource dataSource) {\n      return new JdbcTemplate(dataSource);\n }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10492365,
+          "reputation": 21,
+          "user_id": 7733766,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-Ot1QX3nAlB0/AAAAAAAAAAI/AAAAAAAAT9s/wvXurbmDXiM/s256-rj/photo.jpg",
+          "display_name": "Rushikesh Kulkarni",
+          "link": "https://stackoverflow.com/users/7733766/rushikesh-kulkarni"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1578736518,
+        "creation_date": 1578736518,
+        "answer_id": 59693356,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In order to log all the requests with input parameters and body, we can use <strong>filters</strong> and <strong>interceptors</strong>. But while using a filter or interceptor, we cannot print the request body multiple times.\nThe better way is we can use spring-AOP. By using this we can decouple the logging mechanism from the application. AOP can be used for logging <strong>Input and output</strong> of <strong>each method</strong> in the application.</p>\n\n<p>My solution is:</p>\n\n<pre><code> import org.aspectj.lang.ProceedingJoinPoint;\n import org.aspectj.lang.annotation.Around;\n import org.aspectj.lang.annotation.Aspect;\n import org.aspectj.lang.annotation.Pointcut;\n import org.aspectj.lang.reflect.CodeSignature;\n import org.slf4j.Logger;\n import org.slf4j.LoggerFactory;\n import org.springframework.stereotype.Component;\n import com.fasterxml.jackson.databind.ObjectMapper;\n @Aspect\n @Component\npublic class LoggingAdvice {\nprivate static final Logger logger = \nLoggerFactory.getLogger(LoggingAdvice.class);\n\n//here we can provide any methodName, packageName, className \n@Pointcut(value = \"execution(* com.package.name.*.*.*(..) )\")\npublic void myPointcut() {\n\n}\n\n@Around(\"myPointcut()\")\npublic Object applicationLogger(ProceedingJoinPoint pjt) throws Throwable {\n    ObjectMapper mapper = new ObjectMapper();\n    String methodName = pjt.getSignature().getName();\n    String className = pjt.getTarget().getClass().toString();\n    String inputParams = this.getInputArgs(pjt ,mapper);\n    logger.info(\"method invoked from \" + className + \" : \" + methodName + \"--Request Payload::::\"+inputParams);\n    Object object = pjt.proceed();\n    try {\n        logger.info(\"Response Object---\" + mapper.writeValueAsString(object));\n    } catch (Exception e) {\n    }\n    return object;\n}\n\nprivate String getInputArgs(ProceedingJoinPoint pjt,ObjectMapper mapper) {\n    Object[] array = pjt.getArgs();\n    CodeSignature signature = (CodeSignature) pjt.getSignature();\n\n    StringBuilder sb = new StringBuilder();\n    sb.append(\"{\");\n    int i = 0;\n    String[] parameterNames = signature.getParameterNames();\n    int maxArgs = parameterNames.length;\n    for (String name : signature.getParameterNames()) {\n        sb.append(\"[\").append(name).append(\":\");\n        try {\n            sb.append(mapper.writeValueAsString(array[i])).append(\"]\");\n            if(i != maxArgs -1 ) {\n                sb.append(\",\");\n            }\n        } catch (Exception e) {\n            sb.append(\"],\");\n        }\n        i++;\n    }\n    return sb.append(\"}\").toString();\n}\n</code></pre>\n\n<p>}</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14387497,
+          "reputation": 2518,
+          "user_id": 10393067,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d605ab906ab94367aef8db39bef0e36e?s=256&d=identicon&r=PG",
+          "display_name": "logbasex",
+          "link": "https://stackoverflow.com/users/10393067/logbasex"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1592042389,
+        "creation_date": 1592042389,
+        "answer_id": 62358162,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're using Gradle, rebuild Gradle can solve this problem.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17789506,
+          "reputation": 409,
+          "user_id": 12918869,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ad4dbb55a4d6d3a28f474b83b418f110?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "noob",
+          "link": "https://stackoverflow.com/users/12918869/noob"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1593034287,
+        "last_edit_date": 1593034287,
+        "creation_date": 1592223187,
+        "answer_id": 62388003,
+        "question_id": 32997352,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Bootstrap.yml is the first file loaded when you start spring boot application and application.property is loaded when application starts.\nSo, you keep, may be your config server's credentials etc., in bootstrap.yml which is required during loading application and then in application.properties you keep may be database URL etc.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16717501,
+          "reputation": 21,
+          "user_id": 12083177,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1115915905280783/picture?type=large",
+          "display_name": "Akansha Singh",
+          "link": "https://stackoverflow.com/users/12083177/akansha-singh"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1593842833,
+        "creation_date": 1593842833,
+        "answer_id": 62725906,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you have a JPA dependency in your pom.xml then just remove it. This solution worked for me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10488980,
+          "reputation": 1313,
+          "user_id": 7731521,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-bQHFmVX8oHM/AAAAAAAAAAI/AAAAAAAAAE0/0EzvynfBvD4/s256-rj/photo.jpg",
+          "display_name": "James Siva",
+          "link": "https://stackoverflow.com/users/7731521/james-siva"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1597059706,
+        "creation_date": 1597059706,
+        "answer_id": 63339478,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add this  annotation in main java file</p>\n<pre><code>@EnableAutoConfiguration(exclude=DataSourceAutoConfiguration.class)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18876819,
+          "reputation": 121,
+          "user_id": 13770144,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zEkfy.png?s=256",
+          "display_name": "Apu Pradhan",
+          "link": "https://stackoverflow.com/users/13770144/apu-pradhan"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1615065708,
+        "creation_date": 1615065708,
+        "answer_id": 66510739,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You need to configure the database driver and the JDBC connection properties to fix this exception Failed to configure a DataSource: ‘url’ attribute is not specified and no embedded datasource could be configured. Reason: Failed to determine a suitable driver class.</p>\n<p><strong>application.properties</strong></p>\n<pre><code>spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3082,
+          "reputation": 127010,
+          "user_id": 4376,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/b9c927e051202fc198e70659d9827d2f?s=256&d=identicon&r=PG",
+          "display_name": "Nathan Long",
+          "link": "https://stackoverflow.com/users/4376/nathan-long"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1619207067,
+        "last_edit_date": 1619207067,
+        "creation_date": 1619206722,
+        "answer_id": 67235945,
+        "question_id": 38549,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>A Demonstration</h1>\n<h2>Setup</h2>\n<p>Hop into <code>psql</code> and create a tiny database of cats and humans.\nYou can just copy-paste this whole section.</p>\n<pre class=\"lang-sql prettyprint-override\"><code>CREATE DATABASE catdb;\n\\c catdb;\n\\pset null '[NULL]' -- how to display null values\n\nCREATE TABLE humans (\n  name text primary key\n);\nCREATE TABLE cats (\n  human_name text references humans(name),\n  name text\n);\n\nINSERT INTO humans (name)\nVALUES ('Abe'), ('Ann'), ('Ben'), ('Jen');\n\nINSERT INTO cats (human_name, name)\nVALUES\n('Abe', 'Axel'),\n(NULL, 'Bitty'),\n('Jen', 'Jellybean'),\n('Jen', 'Juniper');\n</code></pre>\n<h2>Querying</h2>\n<p>Here's a query we'll run several times, changing <code>[SOMETHING JOIN]</code> to the various types to see the results.</p>\n<pre class=\"lang-sql prettyprint-override\"><code>SELECT\nhumans.name AS human_name,\ncats.name AS cat_name\nFROM humans\n[SOMETHING JOIN] cats ON humans.name = cats.human_name\nORDER BY humans.name;\n</code></pre>\n<p>An <code>INNER JOIN</code> returns all human-cat pairs.\nAny human without a cat or cat without a human is excluded.</p>\n<pre><code> human_name | cat_name\n------------+-----------\n Abe        | Axel\n Jen        | Jellybean\n Jen        | Juniper\n</code></pre>\n<p>A <code>FULL OUTER JOIN</code> returns all humans and all cats, with <code>NULL</code> if there is no match on either side.</p>\n<pre><code> human_name | cat_name\n------------+-----------\n Abe        | Axel\n Ann        | [NULL]\n Ben        | [NULL]\n Jen        | Jellybean\n Jen        | Juniper\n [NULL]     | Bitty\n</code></pre>\n<p>A <code>LEFT OUTER JOIN</code> returns all humans (the left table).\nAny human without a cat gets a <code>NULL</code> in the <code>cat_name</code> column.\nAny cat without a human is excluded.</p>\n<pre><code> human_name | cat_name\n------------+-----------\n Abe        | Axel\n Ann        | [NULL]\n Ben        | [NULL]\n Jen        | Jellybean\n Jen        | Juniper\n</code></pre>\n<p>A <code>RIGHT OUTER JOIN</code> returns all cats (the right table).\nAny cat without a human gets a <code>NULL</code> in the <code>human_name</code> column.\nAny human without a cat is excluded.</p>\n<pre><code> human_name | cat_name\n------------+-----------\n Abe        | Axel\n Jen        | Jellybean\n Jen        | Juniper\n [NULL]     | Bitty\n</code></pre>\n<h2>INNER vs OUTER</h2>\n<p>You can see that while an <code>INNER JOIN</code> gets only matching pairs, each kind of <code>OUTER</code> join includes some items without a match.</p>\n<p>However, the actual words <code>INNER</code> and <code>OUTER</code> do not need to appear in queries:</p>\n<ul>\n<li><code>JOIN</code> by itself implies <code>INNER</code></li>\n<li><code>LEFT JOIN</code>, <code>RIGHT JOIN</code> and <code>OUTER JOIN</code> all imply <code>OUTER</code></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5796459,
+          "reputation": 31,
+          "user_id": 4572126,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-_ZRFJVard_M/AAAAAAAAAAI/AAAAAAAAAe8/wFN-XHjUj6A/s256-rj/photo.jpg",
+          "display_name": "Hammad Allauddin",
+          "link": "https://stackoverflow.com/users/4572126/hammad-allauddin"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1627422294,
+        "creation_date": 1627422294,
+        "answer_id": 68552096,
+        "question_id": 32997352,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>bootstrap.yml is used when you are using Spring Cloud and your application's configuration is stored on a remote configuration server (e.g. Spring Cloud Config Server). bootstrap.yml is loaded before application.yml</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12808955,
+          "reputation": 41,
+          "user_id": 9267782,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-u8KUIRbbvcI/AAAAAAAAAAI/AAAAAAAABBA/301Bm7ovXbA/s256-rj/photo.jpg",
+          "display_name": "Bence",
+          "link": "https://stackoverflow.com/users/9267782/bence"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1628121141,
+        "last_edit_date": 1628121141,
+        "creation_date": 1628083932,
+        "answer_id": 68652184,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Note</p>\n<pre><code> @Bean\npublic CommonsRequestLoggingFilter requestLoggingFilter() {\n...\n}\n</code></pre>\n<p>approach will not work with spring security filter chains.\nYou have to manually add CommonsRequestLoggingFilter like</p>\n<pre><code>protected void configure(HttpSecurity http) throws Exception {\n         HttpSecurity filter = http\n        .cors().and().addFilterBefore(new CommonsRequestLoggingFilter(), CorsFilter.class);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10510343,
+          "reputation": 2914,
+          "user_id": 8748688,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/DISLl.png?s=256",
+          "display_name": "jonathasborges1",
+          "link": "https://stackoverflow.com/users/8748688/jonathasborges1"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1635046766,
+        "creation_date": 1635046766,
+        "answer_id": 69693691,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>So, I am had with similar problem, and this link helpfull</p>\n<ul>\n<li><a href=\"https://www.yawintutor.com/failed-to-configure-a-datasource-failed-to-determine-a-suitable-driver-class/\" rel=\"nofollow noreferrer\">https://www.yawintutor.com/failed-to-configure-a-datasource-failed-to-determine-a-suitable-driver-class/</a></li>\n</ul>\n<p>What I understood is that preset of project need to have a &quot;<strong>RDBMS Database</strong>&quot; and a &quot;<strong>In Memory Database</strong>&quot;</p>\n<h4>RDBMS Database</h4>\n<ul>\n<li>mysql</li>\n<li>Postgres</li>\n<li>oracle</li>\n<li>SQL server</li>\n</ul>\n<h4>In Memory Database</h4>\n<ul>\n<li>H2 Database</li>\n<li>HSQL Database</li>\n<li>Derby Database</li>\n</ul>\n<p>So, when I selected this preset, all worked great<a href=\"https://i.sstatic.net/VOaLj.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/VOaLj.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16202146,
+          "reputation": 1428,
+          "user_id": 11698284,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/knX6JOb8.jpg?s=256",
+          "display_name": "Madhusanka Edirimanna",
+          "link": "https://stackoverflow.com/users/11698284/madhusanka-edirimanna"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1646806964,
+        "creation_date": 1646806964,
+        "answer_id": 71405120,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use follow code for String.</p>\n<pre><code>URL_EXAMPLE=&quot;http://{domain}/Index.php?Username={user}&amp;password={password}&quot;;\n\nString domain = &quot;example.com&quot;;\nString user = &quot;user&quot;;\nString password = &quot;password&quot;;\n\nString data=this.restTemplate.getForObject(URL_EXAMPLE,String.class,domain,user,password);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15076433,
+          "reputation": 319,
+          "user_id": 15635042,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-rQDXLSPOjTw/AAAAAAAAAAI/AAAAAAAAABE/1mR9xsZKWAo/s256-rj/photo.jpg",
+          "display_name": "Siddharth Aadarsh",
+          "link": "https://stackoverflow.com/users/15635042/siddharth-aadarsh"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1649952021,
+        "creation_date": 1649952021,
+        "answer_id": 71874497,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I used the below code and it worked for me:</p>\n<pre><code>@InjectMocks\nprivate ClassNotify classNotify;\n\n@BeforeEach\n  void init() {\n    closeable = MockitoAnnotations.openMocks(this);\n    ReflectionTestUtils.setField(classNotify, &quot;EventType&quot;, &quot;test-event&quot;);\n\n  }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13625546,
+          "reputation": 456,
+          "user_id": 9828935,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-JYWx23xqBzE/AAAAAAAAAAI/AAAAAAAABdE/-BMKAkRk7Bo/s256-rj/photo.jpg",
+          "display_name": "Velmurugan A",
+          "link": "https://stackoverflow.com/users/9828935/velmurugan-a"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1674638275,
+        "creation_date": 1674638275,
+        "answer_id": 75231816,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There may be chance where you missed to mention your application profile in the VM arguments.</p>\n<p>My case, I have missed to add below one in the VM arguments.</p>\n<pre><code>-Dspring.profiles.active=dev\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 127914,
+          "reputation": 162,
+          "user_id": 325413,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/w9hrV.png?s=256",
+          "display_name": "Max S",
+          "link": "https://stackoverflow.com/users/325413/max-s"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1681554642,
+        "last_edit_date": 1681554642,
+        "creation_date": 1679843403,
+        "answer_id": 75848569,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I created a Filter class which extends the Spring class CommonsRequestLoggingFilter. It logs all requests to file and database.</p>\n<pre><code>package &lt;my.package&gt;\n//...\n\npublic class LogRequestFilter extends CommonsRequestLoggingFilter {\n\n    @Autowired\n    private LogRequestRepository logRequestRepository;\n    \n    @Autowired\n    private ObjectMapper jsonMapper;\n    \n    @Getter\n    @Setter\n    private boolean includeParams = false;\n    \n    @Getter\n    @Setter\n    private boolean includeResponsePayload = false;\n    \n    \n    @Override\n    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)\n            throws ServletException, IOException {\n        \n        long startTime = System.currentTimeMillis();\n        ContentCachingRequestWrapper wrappedRequest = null;\n        ContentCachingResponseWrapper wrappedResponse = null;\n        LogRequest logRequest = null;\n        try {\n            \n            // filter calls by methods\n            if (!request.getMethod().equals(&quot;OPTIONS&quot;)) {\n                \n                // read request\n                String requestHeaders = isIncludeHeaders() ? getRequestHeaders(request) : null;\n                String requestParams = isIncludeParams() ? getRequestParams(request) : null;\n                String requestUri = getRequestURI(request);\n                String userId = getUserId(request);\n                \n                // wrap request/response to intercept them\n                wrappedRequest = new ContentCachingRequestWrapper(request);\n                wrappedResponse = new ContentCachingResponseWrapper(response);\n\n                // forward request\n                super.doFilterInternal(wrappedRequest, wrappedResponse, filterChain);\n                \n                String requestPayload = null;\n                if (isIncludePayload()) {\n                    requestPayload = super.getMessagePayload(wrappedRequest);\n                    if (requestPayload != null &amp;&amp; &quot;application/json&quot;.equalsIgnoreCase(request.getContentType())) {\n                        Object o = jsonMapper.readValue(requestPayload, Object.class);\n                        requestPayload = jsonObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(o);\n                    }\n                }\n                \n                String responsePayload = null;\n                if (isIncludeResponsePayload()) {\n                    responsePayload = getResponsePayload(wrappedResponse);\n                    if (responsePayload != null &amp;&amp; &quot;application/json&quot;.equalsIgnoreCase(response.getContentType())) {\n                        Object o = jsonMapper.readValue(responsePayload, Object.class);\n                        responsePayload = jsonObjectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(o);\n                    }\n                }\n\n                // prepare log\n                logRequest = new LogRequest();\n                logRequest.setThreadId(Thread.currentThread().getId());\n                logRequest.setRequestHeaders(requestHeaders);\n                logRequest.setRequestParams(requestParams);\n                logRequest.setRequestUri(requestUri.toString());\n                logRequest.setUserId(userId);\n                logRequest.setRequestPayload(requestPayload);\n                logRequest.setResponsePayload(responsePayload);\n                logRequest.setHttpStatus(response.getStatus());\n                //logRequest.setContentType(response.getContentType() + &quot;; charset=&quot; + response.getCharacterEncoding());\n                logRequest.setResponseContentType(response.getContentType());\n                \n            }\n            else {\n                super.doFilterInternal(request, response, filterChain);\n            }\n            \n        }\n        finally {\n            // save log to db\n            if (logRequest != null) {\n                logRequest.setTime((System.currentTimeMillis() - startTime) / 1000.0);\n                logRequestRepository.save(logRequest);\n            }\n            \n            // important! copy to the original response\n            if (wrappedResponse != null)\n                wrappedResponse.copyBodyToResponse();\n        }\n    }\n\n    private String getRequestURI(HttpServletRequest request) {\n        StringBuilder requestUri = new StringBuilder();\n        requestUri.append(request.getMethod()).append(&quot; &quot;).append(request.getRequestURI());\n        if (isIncludeQueryString()) {\n            String queryString = request.getQueryString();\n            if (queryString != null) requestUri.append(&quot;?&quot;).append(queryString);\n        }\n        return requestUri.toString();\n    }\n    \n    private String getUserId(HttpServletRequest request) {\n        String userId = request.getParameter(&quot;userId&quot;);\n        if (userId == null) userId = request.getParameter(&quot;userid&quot;);\n        return userId;\n    }\n\n    private String getRequestParams(HttpServletRequest request) {\n        Enumeration&lt;String&gt; parameterNames = request.getParameterNames();\n        StringBuilder requestParameters = new StringBuilder();\n        while (parameterNames.hasMoreElements()) {\n            String parameterName = parameterNames.nextElement();\n            requestParameters.append(parameterName).append(&quot;: &quot;).append(request.getParameter(parameterName)).append(&quot;\\n&quot;);\n        }\n        return requestParameters.toString();\n    }\n\n    private String getRequestHeaders(HttpServletRequest request) {\n        Enumeration&lt;String&gt; headerNames = request.getHeaderNames();\n        StringBuilder requestHeaders = new StringBuilder();\n        while (headerNames.hasMoreElements()) {\n            String headerName = (String) headerNames.nextElement();\n            requestHeaders.append(headerName).append(&quot;: &quot;).append(request.getHeader(headerName)).append(&quot;\\n&quot;);\n        }\n        return requestHeaders.toString();\n    }\n\n    @SuppressWarnings(&quot;unused&quot;)\n    private String getResponseHeaders(HttpServletResponse response) {\n        Collection&lt;String&gt; responseHeaderNames = response.getHeaderNames();\n        StringBuilder responseHeaders = new StringBuilder();\n        for (Iterator&lt;String&gt; iterator = responseHeaderNames.iterator(); iterator.hasNext();) {\n            String responseHeaderName = iterator.next();\n            responseHeaders.append(responseHeaderName).append(&quot;: &quot;).append(response.getHeader(responseHeaderName)).append(&quot;\\n&quot;);\n        }\n        return responseHeaders.toString();\n    }\n    \n    protected String getResponsePayload(HttpServletResponse response) {\n        ContentCachingResponseWrapper wrapper = WebUtils.getNativeResponse(response, ContentCachingResponseWrapper.class);\n        if (wrapper != null) {\n            byte[] buf = wrapper.getContentAsByteArray();\n            if (buf.length &gt; 0) {\n                int length = Math.min(buf.length, getMaxPayloadLength());\n                try {\n                    return new String(buf, 0, length, wrapper.getCharacterEncoding());\n                }\n                catch (UnsupportedEncodingException ex) {\n                    return &quot;[unknown]&quot;;\n                }\n            }\n        }\n        return null;\n    }\n    \n}\n</code></pre>\n<p>I configured it in @Configuration class:</p>\n<pre><code>@Value(&quot;${logging.filter.logRequest.maxPayloadLength}&quot;)\npublic int requestLogFilterMaxPayloadLength;\n// etc...\n\n@Bean\npublic CommonsRequestLoggingFilter requestLogFilter() {\n    LogRequestFilter filter = new LogRequestFilter();\n    filter.setAfterMessagePrefix(&quot;REQUEST:[&quot;);\n    filter.setAfterMessageSuffix(&quot;]&quot;);\n    filter.setIncludeClientInfo(requestLogFilterIncludeClientInfo);\n    filter.setIncludeHeaders(requestLogFilterIncludeHeaders);\n    filter.setIncludeParams(requestLogFilterIncludeParams);\n    filter.setIncludePayload(requestLogFilterIncludePayload);\n    filter.setIncludeResponsePayload(requestLogFilterIncludeResponsePayload);   \n    filter.setIncludeQueryString(requestLogFilterIncludeQueryString);\n    filter.setMaxPayloadLength(requestLogFilterMaxPayloadLength);\n    return filter;\n}\n</code></pre>\n<p>and finally in the application.yml:</p>\n<pre><code>logging:\n  file: log/logRequest.log\n  filter:\n    logRequest:\n      includeClientInfo: false\n      includeHeaders: true\n      includeParams: true\n      includePayload: true\n      includeQueryString: true\n      includeResponsePayload: true\n      maxPayloadLength: 100000\n  level:\n    root: WARN\n    &lt;my.package&gt;.LogRequestFilter: DEBUG\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6111148,
+          "reputation": 8842,
+          "user_id": 4767429,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://i.sstatic.net/rQv1X.jpg?s=256",
+          "display_name": "Avijit Nagare",
+          "link": "https://stackoverflow.com/users/4767429/avijit-nagare"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1685789613,
+        "creation_date": 1685789613,
+        "answer_id": 76395715,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is an issue in new STS. STS couldn't read your application.yml/properties file. to fixed it follow below steps.</p>\n<ol>\n<li><p>Select project -&gt; Right click and Select &quot;Run as&quot; -&gt; &quot;Run configuration&quot; -&gt; Select &quot;Classpath&quot; tab.</p>\n</li>\n<li><p>Select &quot;User entries&quot; -&gt; select &quot;Advanced&quot; button. -&gt; Add folder -&gt; and select &quot;resources&quot; under you project hierarchy (project-&gt;src-&gt;main-&gt;resources).</p>\n</li>\n<li><p>It should be as per below screenshot.</p>\n</li>\n</ol>\n<p><a href=\"https://i.sstatic.net/RtZOM.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/RtZOM.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 221010,
+          "reputation": 131,
+          "user_id": 478752,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9916ce6b9a55b4c1fd22a1c5f560737b?s=256&d=identicon&r=PG",
+          "display_name": "HirenP",
+          "link": "https://stackoverflow.com/users/478752/hirenp"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1693321404,
+        "creation_date": 1693321404,
+        "answer_id": 77001381,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This logs request and response body:</p>\n<pre><code>\nimport java.io.IOException;\nimport java.io.UnsupportedEncodingException;\n\nimport javax.servlet.FilterChain;\nimport javax.servlet.ServletException;\nimport javax.servlet.http.HttpServletRequest;\nimport javax.servlet.http.HttpServletResponse;\n\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\nimport org.springframework.stereotype.Component;\nimport org.springframework.web.filter.OncePerRequestFilter;\nimport org.springframework.web.util.ContentCachingRequestWrapper;\nimport org.springframework.web.util.ContentCachingResponseWrapper;\n\n@Component\npublic class LoggingFilter extends OncePerRequestFilter {\n\n    private static final Logger LOGGER = LoggerFactory.getLogger(LoggingFilter.class);\n\n    @Override\n    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)\n            throws ServletException, IOException {\n        ContentCachingRequestWrapper requestWrapper = new ContentCachingRequestWrapper(request);\n        ContentCachingResponseWrapper responseWrapper = new ContentCachingResponseWrapper(response);\n\n        long startTime = System.currentTimeMillis();\n        filterChain.doFilter(requestWrapper, responseWrapper);\n        long timeTaken = System.currentTimeMillis() - startTime;\n\n        String requestBody = getStringValue(requestWrapper.getContentAsByteArray(),\n                request.getCharacterEncoding());\n        String responseBody = getStringValue(responseWrapper.getContentAsByteArray(),\n                response.getCharacterEncoding());\n\n        LOGGER.info(\n                &quot;FINISHED PROCESSING : METHOD={}; REQUESTURI={}; REQUEST PAYLOAD={}; RESPONSE CODE={}; RESPONSE={}; TIM TAKEN={} milliseconds&quot;,\n                request.getMethod(), request.getRequestURI(), requestBody, response.getStatus(), responseBody,\n                timeTaken);\n        responseWrapper.copyBodyToResponse();\n    }\n\n    private String getStringValue(byte[] contentAsByteArray, String characterEncoding) {\n        try {\n            return new String(contentAsByteArray, 0, contentAsByteArray.length, characterEncoding);\n        } catch (UnsupportedEncodingException e) {\n            e.printStackTrace();\n        }\n        return &quot;&quot;;\n    }\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 30223850,
+          "reputation": 75,
+          "user_id": 23162860,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/ACg8ocK3gnrgULvOQKqHj5FqOS5KH6qSPDVlKYU8xjWlrAU_=k-s256",
+          "display_name": "Sairam Pabbisetty",
+          "link": "https://stackoverflow.com/users/23162860/sairam-pabbisetty"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1709879377,
+        "creation_date": 1709879377,
+        "answer_id": 78125875,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Adding the &quot;scope&quot; attribute in the mysql dependency in pom.xml file</p>\n<pre><code>&lt;dependency&gt;\n    &lt;groupId&gt;com.mysql&lt;/groupId&gt;\n    &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;\n    &lt;scope&gt;runtime&lt;/scope&gt;\n&lt;/dependency&gt;\n</code></pre>\n<p>and</p>\n<pre><code>spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration\n</code></pre>\n<p>in application.properties file worked for me in solving this error.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1502661,
+          "reputation": 1824,
+          "user_id": 1406807,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/19c5b7a20d3a6abf3516896cf3cdd2c7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Yura",
+          "link": "https://stackoverflow.com/users/1406807/yura"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1500988789,
+        "creation_date": 1500988789,
+        "answer_id": 45304605,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>if you use Tomcat in your boot app here is <code>org.apache.catalina.filters.RequestDumperFilter</code> in a class path for you. (but it will not provide you \"with exceptions in single place\").</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2654514,
+          "reputation": 6619,
+          "user_id": 2295484,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://i.sstatic.net/BAohf.png?s=256",
+          "display_name": "Krishnadas PC",
+          "link": "https://stackoverflow.com/users/2295484/krishnadas-pc"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1613719421,
+        "last_edit_date": 1613719421,
+        "creation_date": 1569824437,
+        "answer_id": 58162410,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It simply means you have downloaded a spring starter code with database dependency without configuring your database, So it doesn't know how to connect. For Spring boot version <code>2.18</code> do the following steps to fix it.</p>\n<ol>\n<li><p>Create a database for the driver you have downloaded ie <code>mysql/mongo</code> etc.</p>\n</li>\n<li><p>In your <code>applications.properties</code> file add the db connection info. Sample is given for <code>mysql</code> if your db is <code>mongo</code> change it for <code>mongo</code>.</p>\n</li>\n</ol>\n<pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/db_name_that_you_created\nspring.datasource.username=your_db_username_here\nspring.datasource.password=your_db_pass_here\nspring.datasource.driver-class-name=com.mysql.jdbc.Driver\nspring.jpa.database-platform = org.hibernate.dialect.MySQL5Dialect\nspring.jpa.generate-ddl=true\nspring.jpa.hibernate.ddl-auto = update\n</code></pre>\n<ol start=\"3\">\n<li>Reboot the server it will be running.</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4610588,
+          "reputation": 4882,
+          "user_id": 3738831,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://graph.facebook.com/1061414451/picture?type=large",
+          "display_name": "Tadele Ayelegn",
+          "link": "https://stackoverflow.com/users/3738831/tadele-ayelegn"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1573788791,
+        "creation_date": 1573788791,
+        "answer_id": 58869944,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If datasource is defined in <code>application.resources</code>, make sure it is locate right under <code>src/main</code> and add it to the build path. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2890454,
+          "reputation": 452,
+          "user_id": 2479372,
+          "user_type": "registered",
+          "accept_rate": 55,
+          "profile_image": "https://www.gravatar.com/avatar/57afe5db364f4b1cfe509739e7e8b3c9?s=256&d=identicon&r=PG",
+          "display_name": "Amby",
+          "link": "https://stackoverflow.com/users/2479372/amby"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1574324066,
+        "creation_date": 1574324066,
+        "answer_id": 58970170,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If your url is <code>http://localhost:8080/context path?msisdn={msisdn}&amp;email={email}</code></p>\n\n<p>then </p>\n\n<pre><code>Map&lt;String,Object&gt; queryParams=new HashMap&lt;&gt;();\nqueryParams.put(\"msisdn\",your value)\nqueryParams.put(\"email\",your value)\n</code></pre>\n\n<p>works for resttemplate exchange method as described by you</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9687457,
+          "reputation": 667,
+          "user_id": 7186690,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/27314f7304bf858de72a26f562582a3e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Doston",
+          "link": "https://stackoverflow.com/users/7186690/doston"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1577543413,
+        "creation_date": 1577543413,
+        "answer_id": 59511786,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had the same issue and tried all suggestions above, but didnt work out. I am posting my answer for furture readers. Before it was working fine but somehow it apeared again. I resolved this issue by removing some unnecessary plugnins and depencies from pom.xml</p>\n\n<ol>\n<li><p>First of all, I changed default packaging type to <strong>jar</strong> (Spring Boot Initializer gives <strong>pom</strong> in packaging)</p>\n\n<p><code>&lt;packaging&gt;jar&lt;/packaging&gt;</code> </p></li>\n<li><p>I added unintentional some plugins:</p>\n\n<p><code>&lt;plugin&gt;\n    &lt;artifactId&gt;maven-war-plugin&lt;/artifactId&gt;\n    &lt;configuration&gt;\n        &lt;attachClasses&gt;true&lt;/attachClasses&gt;\n        &lt;webXml&gt;target/web.xml&lt;/webXml&gt;\n        &lt;webResources&gt;\n            &lt;resource&gt;\n                &lt;directory&gt;src/main/webapp&lt;/directory&gt;\n                &lt;filtering&gt;true&lt;/filtering&gt;\n            &lt;/resource&gt;\n        &lt;/webResources&gt;\n    &lt;/configuration&gt;\n&lt;/plugin&gt;</code></p></li>\n</ol>\n\n<p>I hope my answer will help someone.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7906665,
+          "reputation": 21,
+          "user_id": 5971942,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/be3ea0e33a9017b432d86c08fe06c07d?s=256&d=identicon&r=PG",
+          "display_name": "Narendra",
+          "link": "https://stackoverflow.com/users/5971942/narendra"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1589962026,
+        "last_edit_date": 1589962026,
+        "creation_date": 1589904396,
+        "answer_id": 61895610,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you have Spring boot Config server configured then just enable Debug logger for class : </p>\n\n<p><code>Http11InputBuffer.Http11InputBuffer.java</code> </p>\n\n<p>Debugs will log all the requests and  responses for every request</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19271214,
+          "reputation": 111,
+          "user_id": 14085084,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GhExDKpsuJoKrn7B8HI0iYtPWYj9jTRP3CQCfe4=k-s256",
+          "display_name": "akshay kenjale",
+          "link": "https://stackoverflow.com/users/14085084/akshay-kenjale"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1597128392,
+        "creation_date": 1597128392,
+        "answer_id": 63352874,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you added &quot;spring-boot-starter-data-jpa&quot; dependency in pom.xml, Please add respective database in dependency like h2 and etc.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3620019,
+          "reputation": 5739,
+          "user_id": 3019006,
+          "user_type": "registered",
+          "accept_rate": 68,
+          "profile_image": "https://i.sstatic.net/qodt7.jpg?s=256",
+          "display_name": "Deb",
+          "link": "https://stackoverflow.com/users/3019006/deb"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1599030771,
+        "creation_date": 1599030771,
+        "answer_id": 63700471,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For me the resource folder was getting excluded on a maven update/build. I went to Build Path&gt;Source and found that src/main/resources have &quot;Excluded **&quot;. I removed that entry (Clicked on Excluded **&gt;Remove&gt;Apply and Close).</p>\n<p>Then it worked fine.</p>\n<p><img src=\"https://i.sstatic.net/jTWmj.jpg\" alt=\"enter image description here\" /></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1930468,
+          "reputation": 2423,
+          "user_id": 1739949,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/847108cf81d2313618b578929f335a7a?s=256&d=identicon&r=PG",
+          "display_name": "Barani r",
+          "link": "https://stackoverflow.com/users/1739949/barani-r"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1609010089,
+        "creation_date": 1609010089,
+        "answer_id": 65459828,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using YAML for configuration, then it might be indentation problem.  Thoroughly check the YAML files.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15179154,
+          "reputation": 53,
+          "user_id": 10952927,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-x5NMvxMHtn4/AAAAAAAAAAI/AAAAAAAAClc/2_VfpQFXEDw/s256-rj/photo.jpg",
+          "display_name": "Camilo Melges",
+          "link": "https://stackoverflow.com/users/10952927/camilo-melges"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1610597112,
+        "creation_date": 1610597112,
+        "answer_id": 65713282,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In springboot 2.4.1 im just added annotation <code>@SpringBootTest</code> in my test, and obviously, setted <code>spring.profiles.active = test</code> in my <code>src/test/resources/application.yml</code></p>\n<p>Im using <code>@ExtendWith({SpringExtension.class})</code> and <code>@ContextConfiguration(classes = {RabbitMQ.class, GenericMapToObject.class, ModelMapper.class, StringUtils.class})</code> for external confs</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3965515,
+          "reputation": 2672,
+          "user_id": 3271600,
+          "user_type": "registered",
+          "accept_rate": 27,
+          "profile_image": "https://i.sstatic.net/Jp5D8.png?s=256",
+          "display_name": "GvSharma",
+          "link": "https://stackoverflow.com/users/3271600/gvsharma"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1612846971,
+        "creation_date": 1612846971,
+        "answer_id": 66113281,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Check your application.properties file.\nOne of the probable reason for it is that</p>\n<ul>\n<li>you might be added &quot;Spring Data&quot; maven plugin and you are not\nproviding the <code>datastore details in application.properties file.</code></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15935421,
+          "reputation": 75,
+          "user_id": 11498722,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4d4ddf9203c00f36925d6c43a11c80af?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Mohibur_Cou",
+          "link": "https://stackoverflow.com/users/11498722/mohibur-cou"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1640973034,
+        "creation_date": 1640973034,
+        "answer_id": 70544571,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>Inside pom.xml file always keep the updated spring framework version.</code>\nI had created a project with spring framework version 2.5.5 and it was working fine that time. After a couple of months, I found that it is not working correctly. Then I put the latest version of the spring framework. Then it works.</p>\n<pre><code>    &lt;parent&gt;\n        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;\n        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;\n        &lt;version&gt;Updated version&lt;/version&gt;\n        &lt;relativePath/&gt; &lt;!-- lookup parent from repository --&gt;\n    &lt;/parent&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6629343,
+          "reputation": 1346,
+          "user_id": 5668215,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TFnxg.jpg?s=256",
+          "display_name": "faruk13",
+          "link": "https://stackoverflow.com/users/5668215/faruk13"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1643028373,
+        "creation_date": 1643028373,
+        "answer_id": 70834086,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For anyone using Spring Boot 2:</p>\n<p>Default DataSource implementation is <a href=\"https://www.baeldung.com/spring-boot-hikari#spring-boot-2\" rel=\"nofollow noreferrer\">Hikari now instead of TomcatJDBC</a>.</p>\n<pre><code>spring.datasource.url = jdbc...\nspring.datasource.driver-class-name = com.mysql...\n</code></pre>\n<p>If you have provided above properties and still getting OP's error:</p>\n<blockquote>\n<p>Description:</p>\n<p>Failed to configure a DataSource: 'url' attribute is not specified and\nno embedded datasource could be configured.</p>\n<p>Reason: Failed to determine a suitable driver class</p>\n</blockquote>\n<p>Add Hikari jdbc url property to use your datasource url property.</p>\n<pre><code>spring.datasource.hikari.jdbc-url = ${spring.datasource.url}\n</code></pre>\n<p>Checkout <a href=\"https://stackoverflow.com/a/56056330/5668215\">this answer</a> also.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13216366,
+          "reputation": 11,
+          "user_id": 9544761,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/432801230492454/picture?type=large",
+          "display_name": "Vikas Prajapat",
+          "link": "https://stackoverflow.com/users/9544761/vikas-prajapat"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1644564429,
+        "last_edit_date": 1644564429,
+        "creation_date": 1644298032,
+        "answer_id": 71028978,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Check spring profile also, by default it goes for 'default' profile, if your application properties have different profiles like the test, prod, etc then you need to set up it. for eclipse set environment variable as\nname=spring.profiles.default, value=test</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 706860,
+          "reputation": 11524,
+          "user_id": 601844,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ya3dBz0w.png?s=256",
+          "display_name": "epox",
+          "link": "https://stackoverflow.com/users/601844/epox"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1649430786,
+        "last_edit_date": 1649430786,
+        "creation_date": 1649430401,
+        "answer_id": 71799297,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Logging Request + payload in a CUSTOM FORMAT:</h1>\n<p>For a custom format, just override the super implementation of the Spring logger Bean - <a href=\"https://github.com/spring-projects/spring-framework/blob/main/spring-web/src/main/java/org/springframework/web/filter/AbstractRequestLoggingFilter.java#L314-L322\" rel=\"nofollow noreferrer\">org/springframework/web/filter/AbstractRequestLoggingFilter.java</a></p>\n<p>Let's say we whish skipping GET requests and only tracing write requests (PUT, PATCH, DELETE, etc) with INFO log level:</p>\n<pre><code>@Bean\npublic CommonsRequestLoggingFilter requestLoggingFilter() {\nCommonsRequestLoggingFilter logFilter = new CommonsRequestLoggingFilter() {\n\n  @Override\n  protected boolean shouldLog(HttpServletRequest request) {\n    return logger.isInfoEnabled() &amp;&amp; !Objects.equals(request.getMethod(), &quot;GET&quot;);\n  }\n\n\n  @Override\n  protected void beforeRequest(HttpServletRequest request, String message) {\n    // Do nothing if you need logging payload.\n    // As, Before the Request, the payload is not read from the input-stream, yet.\n  }\n\n\n  @Override\n  protected void afterRequest(HttpServletRequest request, String message) {\n    logger.info(message); // Or log to a file here, as OP asks.\n  }\n\n\n  @Override\n  protected @NonNull String createMessage(HttpServletRequest request, @NonNull String prefix, @NonNull String suffix) {\n    // Output: [PUT][/api/my-entity], user:[my-loging], payload was:[{ &quot;id&quot;: 33, &quot;value&quot;: 777.00}]\n    StringBuilder msg = new StringBuilder()\n        .append(prefix)\n        .append(&quot;[&quot;).append(request.getMethod()).append(&quot;]&quot;)\n        .append(&quot;[&quot;).append(request.getRequestURI()).append(&quot;]&quot;);\n\n    String user = request.getRemoteUser();\n    msg.append(&quot;, user:[&quot;).append(null == user ? &quot;&quot; : user).append(&quot;]&quot;);\n\n    String payload = getMessagePayload(request);\n    if (payload != null) {\n      // It's not null on After event. As, on Before event, the Input stream was not read, yet.\n      msg.append(&quot;, payload was:[&quot;).append(payload.replace(&quot;\\n&quot;, &quot;&quot;)).append(&quot;]&quot;);  // Remove /n to be compliant with elastic search readers.\n    }\n\n    msg.append(suffix);\n    return msg.toString();\n  }\n};\nlogFilter.setBeforeMessagePrefix(&quot;Incoming REST call: --&gt;&gt;&gt;[&quot;);\nlogFilter.setBeforeMessageSuffix(&quot;]...&quot;);\nlogFilter.setAfterMessagePrefix(&quot;REST call processed: -&lt;&lt;&lt;[&quot;);\nlogFilter.setAfterMessageSuffix(&quot;]&quot;);\nlogFilter.setIncludePayload(true);\nlogFilter.setMaxPayloadLength(64000);\nreturn logFilter;\n}\n</code></pre>\n<h1>Loggging Requeest + Response/status:</h1>\n<p>see <a href=\"https://www.baeldung.com/spring-http-logging#custom-request-logging\" rel=\"nofollow noreferrer\">https://www.baeldung.com/spring-http-logging#custom-request-logging</a></p>\n<p><em>(I can add the exact code example to here if the answer gets the demand/ reaches 50+ upvotes)</em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11025680,
+          "reputation": 314,
+          "user_id": 8098669,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-mUKDxiUYB54/AAAAAAAAAAI/AAAAAAAAC-4/eIVkkkDrWJc/s256-rj/photo.jpg",
+          "display_name": "neshant sharma",
+          "link": "https://stackoverflow.com/users/8098669/neshant-sharma"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1667062712,
+        "creation_date": 1667062712,
+        "answer_id": 74247170,
+        "question_id": 18336277,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is a more production ready way of doing it where you if you may have big json responses then you do not have to clutter your test files with json strings, just load them from static Resources folder and assert them directly.</p>\n<pre><code>  @Test\n  @DisplayName(&quot;invalid fields&quot;)\n  void invalidfields() throws Exception {\n\n    String request = getResourceFileAsString(&quot;test-data/http-request/invalid-fields.json&quot;);\n    String response_file_path = &quot;test-data/http-response/error-messages/invalid-fields.json&quot;;\n    String expected_response = getResourceFileAsString(response_file_path);\n\n    mockMvc.perform(evaluateRulesOnData(TRACKING_ID.toString(), request))\n        .andExpect(status().isBadRequest())\n        .andExpect(content().json(expected_response));\n  }\n</code></pre>\n<p>helper function to load test files from classpath</p>\n<pre><code>  public static String getResourceFileAsString(String fileName) throws IOException {\n    Resource resource = new ClassPathResource(fileName);\n    File file = resource.getFile();\n    return new String(Files.readAllBytes(file.toPath()));\n  }\n</code></pre>\n<p>The expected response has an array with many elements in the list which are matched despite being in random order during each test run.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5176790,
+          "reputation": 166,
+          "user_id": 4143637,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ZGvTT.png?s=256",
+          "display_name": "Karpinski",
+          "link": "https://stackoverflow.com/users/4143637/karpinski"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1697724908,
+        "creation_date": 1697724908,
+        "answer_id": 77324564,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case I wasn't using dataSource and had the SpringData dependency in the <code>pom.xml</code> configured. I just removed that dependency and it works;</p>\n<pre><code>&lt;dependency&gt;\n    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;\n    &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;\n&lt;/dependency&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12268018,
+          "reputation": 726,
+          "user_id": 8954022,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/39bb9f259f54327ff7c0a731e5844195?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ilya",
+          "link": "https://stackoverflow.com/users/8954022/ilya"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1705157118,
+        "creation_date": 1705157118,
+        "answer_id": 77811831,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use the method 'UriComponentsBuilder.queryParams', but first convert the map into 'MultiValueMap'.</p>\n<pre><code>    HttpHeaders headers = new HttpHeaders();\n    headers.set(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE);\n\n    Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();\n    params.put(&quot;msisdn&quot;, msisdn);\n    params.put(&quot;email&quot;, email);\n    params.put(&quot;clientVersion&quot;, clientVersion);\n    params.put(&quot;clientType&quot;, clientType);\n    params.put(&quot;issuerName&quot;, issuerName);\n    params.put(&quot;applicationName&quot;, applicationName);\n\n    LinkedMultiValueMap&lt;String, String&gt; queryParams = params.entrySet().stream()\n            .collect(Collectors.toMap(Map.Entry::getKey, e -&gt; List.of(String.valueOf(e.getValue())),\n                    (a, b) -&gt; a, LinkedMultiValueMap::new));\n\n    URI uri = UriComponentsBuilder.fromHttpUrl(urlTemplate)\n            .queryParams(queryParams).encode().build().toUri();\n\n    HttpEntity&lt;String&gt; response = restTemplate.exchange(\n            new RequestEntity&lt;&gt;(headers, HttpMethod.GET, uri), String.class);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20893297,
+          "reputation": 341,
+          "user_id": 15348175,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/p7AfD.jpg?s=256",
+          "display_name": "Ayush Choudhary",
+          "link": "https://stackoverflow.com/users/15348175/ayush-choudhary"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1716380534,
+        "creation_date": 1716380534,
+        "answer_id": 78517513,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Clear dataSource files/folders from <code>.idea</code> folder if you are using IntelliJ Idea, sometimes it may take Database connection from some inbuilt DB connection maker which might be a problem !</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14583282,
+          "reputation": 726,
+          "user_id": 10532966,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rMemB.jpg?s=256",
+          "display_name": "Mohammed Javad",
+          "link": "https://stackoverflow.com/users/10532966/mohammed-javad"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1752821852,
+        "last_edit_date": 1752821852,
+        "creation_date": 1744362946,
+        "answer_id": 79568472,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're trying to log all incoming HTTP requests in Spring Boot as <strong><code>curl</code></strong> commands, along with their responses, here's a clean solution that worked well for me. It uses a <code>OncePerRequestFilter</code>. Solutions that uses <strong><code>DispatcherServlet</code></strong> may not be ideal for logging raw request/response bodies because by the time it’s reached, the body has often already been consumed. Also the request and response should be wrapped using spring's caching wrappers <code>ContentCachingRequestWrapper</code> and <code>ContentCachingResponseWrapper</code> . Otherwise, you'll encounter an error <code>java.lang.IllegalStateException: getReader() has already been called for this request</code> For more details on this <code>IllegalStateException</code>  Read: <a href=\"https://www.baeldung.com/java-servletrequest-illegalstateexception\" rel=\"nofollow noreferrer\">https://www.baeldung.com/java-servletrequest-illegalstateexception</a></p>\n<p>Note: For multipart requests the solution logs the <code>curl</code> with placeholders for the file parts.</p>\n<p>Step 1: Register the Filter Bean</p>\n<pre><code>@Configuration\npublic class HttpFilterConfig {\n\n    @Bean\n    public FilterRegistrationBean&lt;HttpRequestLoggingFilter&gt; loggingFilter() {\n        FilterRegistrationBean&lt;HttpRequestLoggingFilter&gt; registrationBean = new FilterRegistrationBean&lt;&gt;();\n        registrationBean.setFilter(new HttpRequestLoggingFilter());\n        registrationBean.setOrder(1);  \n        return registrationBean;\n    }\n}\n</code></pre>\n<p>Step 2: Create the Filter Class</p>\n<pre><code>package com.gigshack.api.middleware;\n\nimport jakarta.servlet.FilterChain;\nimport jakarta.servlet.ServletException;\nimport jakarta.servlet.http.HttpServletRequest;\nimport jakarta.servlet.http.HttpServletResponse;\nimport lombok.extern.slf4j.Slf4j;\nimport org.apache.catalina.connector.ClientAbortException;\nimport org.jetbrains.annotations.NotNull;\nimport org.springframework.web.filter.OncePerRequestFilter;\nimport org.springframework.web.util.ContentCachingRequestWrapper;\nimport org.springframework.web.util.ContentCachingResponseWrapper;\n\nimport java.io.IOException;\nimport java.util.ArrayList;\nimport java.util.Enumeration;\nimport java.util.List;\n\n@Slf4j\npublic class HttpRequestLoggingFilter extends OncePerRequestFilter {\n\n    public static boolean logResponseEnabled = false;\n    public static List&lt;String&gt; uris = new ArrayList&lt;&gt;();\n    public static String allowedIpFilter = null; // Static variable to filter by IP address\n\n    private void logRequestAsCurl(HttpServletRequest request, ContentCachingResponseWrapper wrappedResponse) {\n        String curlCommand = buildCurlCommand(request);\n        log.info(curlCommand);\n        if (logResponseEnabled) {\n            logResponse(wrappedResponse);\n        }\n    }\n\n    private String buildCurlCommand(HttpServletRequest request) {\n        StringBuilder curl = new StringBuilder(&quot;\\u001B[1;33m======= CURL COMMAND =======\\n&quot; + &quot;\\u001B[0m&quot;).append(&quot;curl -X &quot;).append(request.getMethod());\n        List&lt;String&gt; ignoreHeaders = List.of(&quot;host&quot;, &quot;authorization&quot;, &quot;postman-token&quot;, &quot;connection&quot;, &quot;accept-encoding&quot;, &quot;origin&quot;, &quot;referer&quot;, &quot;content-length&quot;, &quot;user-agent&quot;, &quot;sec-fetch-dest&quot;, &quot;sec-fetch-mode&quot;, &quot;sec-fetch-site&quot;, &quot;sec-ch-ua&quot;, &quot;sec-ch-ua-mobile&quot;, &quot;sec-ch-ua-platform&quot;, &quot;accept-language&quot;);\n\n        // Add headers to the curl command\n        Enumeration&lt;String&gt; headerNames = request.getHeaderNames();\n        while (headerNames.hasMoreElements()) {\n            String header = headerNames.nextElement();\n            if (!ignoreHeaders.contains(header.toLowerCase())) {\n                curl.append(&quot; -H \\&quot;&quot;).append(header).append(&quot;: &quot;).append(request.getHeader(header)).append(&quot;\\&quot;&quot;);\n            }\n        }\n\n        // Check if it's a multipart request\n        boolean isMultipart = request.getContentType() != null &amp;&amp; request.getContentType().toLowerCase().startsWith(&quot;multipart/&quot;);\n\n        if (isMultipart) {\n            // Handle multipart form data\n            appendMultipartFormData(request, curl);\n        } else {\n            // Handle regular request body\n            String requestBody = getRequestPayload(request);\n            if (!requestBody.isBlank()) {\n                curl.append(&quot; --data '&quot;).append(requestBody.replace(&quot;'&quot;, &quot;\\\\'&quot;)).append(&quot;'&quot;);\n            }\n        }\n\n        // Add URL and query parameters\n        String requestURL = request.getRequestURL().toString();\n        if (request.getQueryString() != null) {\n            requestURL += &quot;?&quot; + request.getQueryString();\n        }\n        curl.append(&quot; \\&quot;&quot;).append(requestURL).append(&quot;\\&quot;&quot;);\n\n        return curl.toString();\n    }\n\n    private void appendMultipartFormData(HttpServletRequest request, StringBuilder curl) {\n        // For multipart requests, add form fields to curl command\n        request.getParameterMap().forEach((key, values) -&gt; {\n            if (values != null) {\n                for (String value : values) {\n                    curl.append(&quot; -F \\&quot;&quot;).append(key).append(&quot;=&quot;).append(value.replace(&quot;\\&quot;&quot;, &quot;\\\\\\&quot;&quot;)).append(&quot;\\&quot;&quot;);\n                }\n            }\n        });\n\n        // Log file field names (without the actual file content)\n        try {\n            for (jakarta.servlet.http.Part part : request.getParts()) {\n                String name = part.getName();\n                String filename = part.getSubmittedFileName();\n\n                // If this part has a filename, it's a file upload\n                if (filename != null &amp;&amp; !filename.isEmpty()) {\n                    // Only add the field name for file uploads, not the actual file\n                    curl.append(&quot; -F \\&quot;&quot;).append(name).append(&quot;=@file_placeholder\\&quot;&quot;);\n                    log.info(&quot;File field detected: {} (filename: {})&quot;, name, filename);\n                }\n            }\n        } catch (Exception e) {\n            log.warn(&quot;Could not process multipart parts: {}&quot;, e.getMessage());\n        }\n    }\n\n    private String getRequestPayload(HttpServletRequest request) {\n        // For multipart requests, we handle them separately in appendMultipartFormData\n        if (request.getContentType() != null &amp;&amp; request.getContentType().toLowerCase().startsWith(&quot;multipart/&quot;)) {\n            // Still log parameters for debugging, but don't include in payload\n            logMultipartParameters(request);\n            return &quot;&quot;;\n        }\n\n        byte[] buf = ((ContentCachingRequestWrapper) request).getContentAsByteArray();\n        if (buf.length &gt; 0) {\n            int length = Math.min(buf.length, 5120); // Limit to first 5KB\n            try {\n                return new String(buf, 0, length, request.getCharacterEncoding());\n            } catch (IOException ex) {\n                return &quot;[unknown encoding]&quot;;\n            }\n        }\n        return &quot;&quot;;\n    }\n\n    private void logMultipartParameters(HttpServletRequest request) {\n        // Log the regular form fields\n        request.getParameterMap().forEach((key, value) -&gt; {\n            if (value != null &amp;&amp; value.length &gt; 0) {\n                log.info(&quot;Form field: {} = {}&quot;, key, String.join(&quot;, &quot;, value));\n            }\n        });\n\n        // Also log file parts for better debugging\n        try {\n            for (jakarta.servlet.http.Part part : request.getParts()) {\n                String name = part.getName();\n                String filename = part.getSubmittedFileName();\n\n                // If this part has a filename, it's a file upload\n                if (filename != null &amp;&amp; !filename.isEmpty()) {\n                    log.info(&quot;File part: {} (filename: {}, size: {} bytes)&quot;, \n                            name, filename, part.getSize());\n                }\n            }\n        } catch (Exception e) {\n            log.warn(&quot;Could not process multipart parts for logging: {}&quot;, e.getMessage());\n        }\n    }\n\n    @Override\n    public void destroy() {\n        // Cleanup logic (if needed)\n    }\n\n    @Override\n    protected void doFilterInternal(@NotNull HttpServletRequest httpServletRequest, @NotNull HttpServletResponse httpServletResponse, FilterChain filterChain) throws ServletException, IOException {\n        // Wrap the original request in ContentCachingRequestWrapper to read the body safely\n        HttpServletRequest wrappedRequest = new ContentCachingRequestWrapper((HttpServletRequest) httpServletRequest);\n        ContentCachingResponseWrapper wrappedResponse = new ContentCachingResponseWrapper(httpServletResponse);\n        // Proceed with the filter chain (allow the request to reach its destination)\n        try {\n            filterChain.doFilter(wrappedRequest, wrappedResponse);\n        } finally {\n            // Check the IP filter condition before logging\n            if (allowedIpFilter == null || allowedIpFilter.isBlank() || allowedIpFilter.equals(httpServletRequest.getRemoteAddr())) {\n\n                String uri = wrappedRequest.getRequestURI();\n                String clientIp = wrappedRequest.getRemoteAddr();\n\n                if (uris == null || uris.isEmpty()) {\n                    log.info(&quot;\\u001B[94mOUTGOING =&gt; [{}] {}\\u001B[0m&quot;, clientIp, uri); // normal\n                    logRequestAsCurl(wrappedRequest, wrappedResponse);\n                } else if (uris.stream().anyMatch(uri::startsWith)) {\n                    log.info(&quot;\\u001B[1;95mOUTGOING =&gt; [{}] {}\\u001B[0m&quot;, clientIp, uri);\n                    logRequestAsCurl(wrappedRequest, wrappedResponse);\n                }\n\n                // Very important: copy the content back to the actual response\n                try {\n                    if (!httpServletResponse.isCommitted()) {\n                        wrappedResponse.copyBodyToResponse();\n                    }\n                } catch (ClientAbortException e) {\n                    log.warn(&quot;Client aborted connection while writing response&quot;);\n                } catch (IOException e) {\n                    log.warn(&quot;IOException during response copy: {}&quot;, e.getMessage());\n                }\n            }\n\n        }\n    }\n\n    private void logResponse(ContentCachingResponseWrapper response) {\n        byte[] buf = response.getContentAsByteArray();\n        if (buf.length &gt; 0) {\n            int length = Math.min(buf.length, 51200); // Limit to 50KB\n            try {\n                String payload = new String(buf, 0, length, response.getCharacterEncoding());\n                log.info(&quot;Response({}): {}&quot;, response.getStatus(), payload);\n            } catch (IOException ex) {\n                log.warn(&quot;Unable to read response body&quot;);\n            }\n        } else {\n            log.info(&quot;Response({}): [empty]&quot;, response.getStatus());\n        }\n    }\n\n}\n</code></pre>\n<p>Sample Output:</p>\n<pre><code>Request: /authenticate\ncurl -X POST -H &quot;accept: */*&quot; -H &quot;content-type: application/json&quot; -H &quot;content-length: 48&quot; --data '{ &quot;username&quot;: &quot;abc&quot;, &quot;password&quot;: &quot;helloworld&quot;}' &quot;http://localhost:9098/authenticate&quot;\n2025-04-11 11:53:11.418  INFO 27784 --- [nio-9098-exec-2] c.g.api.config.HttpRequestLoggingFilter  : \nResponse(500): {&quot;code&quot;:500,&quot;status&quot;:&quot;500 INTERNAL_SERVER_ERROR&quot;,&quot;message&quot;:&quot;Access forbidden&quot;}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14841767,
+          "reputation": 762,
+          "user_id": 10718292,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/O4G6b.png?s=256",
+          "display_name": "Rogol",
+          "link": "https://stackoverflow.com/users/10718292/rogol"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1578400883,
+        "creation_date": 1578400883,
+        "answer_id": 59628637,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This one worked for me, for MySQL:\n(Application properties)</p>\n\n<pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/db?useSSL=false&amp;useUnicode=true&amp;useJDBCCompliantTimezoneShift=true&amp;\nuseLegacyDatetimeCode=false&amp;serverTimezone=UTC\nspring.datasource.username=root\nspring.datasource.password=admin\nspring.jpa.hibernate.ddl-auto=create\nspring.jpa.show-sql=true\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7466600,
+          "reputation": 509,
+          "user_id": 5675919,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/QQgAMEnZ.png?s=256",
+          "display_name": "SauerTrout",
+          "link": "https://stackoverflow.com/users/5675919/sauertrout"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1582121825,
+        "creation_date": 1582121825,
+        "answer_id": 60302374,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I removed an obsolete dependency on mybatis in the pom.xml to get mine running.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1393034,
+          "reputation": 2608,
+          "user_id": 1323374,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/YpDz1.jpg?s=256",
+          "display_name": "Ninja",
+          "link": "https://stackoverflow.com/users/1323374/ninja"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1601224602,
+        "creation_date": 1601224602,
+        "answer_id": 64090844,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I meet same error when start a new project. Use command line works for me.</p>\n<pre><code>./gradlew bootRun\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1628102,
+          "reputation": 5355,
+          "user_id": 1503163,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c849158de87c316eccc01649e521374a?s=256&d=identicon&r=PG",
+          "display_name": "Sanjay Bharwani",
+          "link": "https://stackoverflow.com/users/1503163/sanjay-bharwani"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1605113759,
+        "creation_date": 1605113759,
+        "answer_id": 64790763,
+        "question_id": 16332092,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using Spring 3.2+ then below solution will help. This will handle all urls so definitely better than applying regex pattern in the request URI mapping to allow . like  <code>/somepath/{variable:.+}</code></p>\n<p>Define a bean in the xml file</p>\n<pre><code>&lt;bean class=&quot;org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping&quot;&gt;\n        &lt;property name=&quot;useSuffixPatternMatch&quot; value=&quot;false&quot;/&gt;\n        &lt;property name=&quot;useRegisteredSuffixPatternMatch&quot; value=&quot;true&quot;/&gt;\n    &lt;/bean&gt;\n</code></pre>\n<p>The flags usage can be found on the documentation. I am putting snipped to explain</p>\n<p>exlanation of <strong>useRegisteredSuffixPatternMatch</strong> is said to be resolving the issue. From the java doc in the class</p>\n<p>If enabled, a controller method mapped to &quot;/users&quot; also matches to\n&quot;/users.json&quot; assuming &quot;.json&quot; is a file extension registered with the\nprovided {@link #setContentNegotiationManager(ContentNegotiationManager)\ncontentNegotiationManager}. This can be useful for allowing only specific\nURL extensions to be used as well as in cases where a &quot;.&quot; in the URL path\ncan lead to ambiguous interpretation of path variable content, (e.g. given\n&quot;/users/{user}&quot; and incoming URLs such as &quot;/users/john.j.joe&quot; and\n&quot;/users/john.j.joe.json&quot;).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8120335,
+          "reputation": 2294,
+          "user_id": 6117311,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KS7C6PGy.jpg?s=256",
+          "display_name": "Tiago Medici",
+          "link": "https://stackoverflow.com/users/6117311/tiago-medici"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1615389127,
+        "creation_date": 1615389127,
+        "answer_id": 66567558,
+        "question_id": 16332092,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple Solution Fix: adding a regex {q:.+} in the @RequestMapping</p>\n<pre><code>@RequestMapping(&quot;medici/james/Site&quot;)\npublic class WebSiteController {\n\n    @RequestMapping(value = &quot;/{site:.+}&quot;, method = RequestMethod.GET)\n    public ModelAndView display(@PathVariable(&quot;site&quot;) String site) {\n        return getModelAndView(site, &quot;web site&quot;);\n\n    }\n}\n</code></pre>\n<p>Now, for input /site/jamesmedice.com, “site” will display the correct james'site</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20541447,
+          "reputation": 11,
+          "user_id": 15076281,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiDZw774EttrGA9g0jYm_iOrF39K2_IH7PSwyXs=k-s256",
+          "display_name": "Hassan Tasleem",
+          "link": "https://stackoverflow.com/users/15076281/hassan-tasleem"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1633349891,
+        "creation_date": 1633349891,
+        "answer_id": 69435865,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Its not a big issue just give\nAdd in Application.properties:\n``</p>\n<blockquote>\n<p>spring.datasource.name=/<em>name</em>/</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2497935,
+          "reputation": 3673,
+          "user_id": 2173890,
+          "user_type": "registered",
+          "accept_rate": 30,
+          "profile_image": "https://i.sstatic.net/6UWcv.png?s=256",
+          "display_name": "sifr_dot_in",
+          "link": "https://stackoverflow.com/users/2173890/sifr-dot-in"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1648532098,
+        "creation_date": 1648532098,
+        "answer_id": 71656928,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>every thing is fine when i run the project in IDE / STS (spring tool suit).<br>\nbut this was thrown when i made a jar.<br></p>\n<p>unnecessary spaces &quot; &quot; in the &quot;application.yml&quot; file can cause this.</p>\n<pre><code>server:\n  port: 8085\n\n\nspring:\n datasource:\n  url: jdbc:mysql://localhost:3306/studentdb\n  username: root\n  password: root\n  driver-class-name: com.mysql.cj.jdbc.Driver\n jpa:\n   hibernate:\n    ddl-auto: update\n   show-sql: true\n   database-platform: org.hibernate.dialect.MySQL5InnoDBDialect\n application:\n  name: STUDENT-SERVICE\n</code></pre>\n<p>instead of tweaking my &quot;application.yml&quot; file<br>\ni simply moved all my statements in &quot;application.yml&quot; file to<br>\n&quot;application.properties&quot; file and formatted the statements like required in &quot;.properties&quot;.</p>\n<pre><code>spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver\nspring.datasource.url=jdbc:mysql://localhost:3306/studentdb\nspring.datasource.username=root\nspring.datasource.password=root\nspring.jpa.hibernate.ddl-auto = update\nspring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5Dialect\n\nspring.jpa.show-sql=true\nspring.jpa.properties.hibernate.format.sql=true\n\nspring.application.name=student-service\n\nserver.port=8085\n</code></pre>\n<p><em>(you can add params at the end of url)</em><br>\n<em>(spring.datasource.url=jdbc:mysql://localhost:3306/studentdb?allowPublicKeyRetrieval=true&amp;useSSL=false)</em></p>\n<p><strong>and voilà</strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24808863,
+          "reputation": 149,
+          "user_id": 18690553,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e573bf00f27a0eeb7ff8bd7f3653eab6?s=256&d=identicon&r=PG",
+          "display_name": "Ankit",
+          "link": "https://stackoverflow.com/users/18690553/ankit"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1652196213,
+        "creation_date": 1652196213,
+        "answer_id": 72189035,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Step 1) Put following dependencies in pom.xml file.</p>\n<pre><code>&lt;dependency&gt;\n        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;\n        &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;\n    &lt;/dependency&gt;\n    \n    &lt;dependency&gt;\n        &lt;groupId&gt;mysql&lt;/groupId&gt;\n        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;\n    &lt;/dependency&gt;\n</code></pre>\n<p>Step 2) Put following code in application.properties file.</p>\n<pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/employee_directory? \n useSSL=false&amp;allowPublicKeyRetrieval=true\n spring.datasource.username=springstudent\n  spring.datasource.password=springstudent\n</code></pre>\n<p>Step 3) Check carefully if application.properties file is placed in src/main/resources folder.</p>\n<p>Step 4) Step 3 is very crucial as, you could <strong>spend all day</strong> in finding error in code, but the real problem is the <strong>location</strong> of the <strong>application.properties</strong> file.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11885668,
+          "reputation": 865,
+          "user_id": 8698137,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0e9a50b655ca2d715e87e52aa3bb8a94?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Shadyar",
+          "link": "https://stackoverflow.com/users/8698137/shadyar"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1656417722,
+        "creation_date": 1656417722,
+        "answer_id": 72786064,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use Actuator in Spring Boot.<br />\nIt logs requests and responses and more information about servlet and system operating.<br />\nYou just add it as a dependency of your project and config, if more details needed to log.<br />\nTake a look at this example:<br />\n<a href=\"https://springframework.guru/actuator-in-spring-boot/\" rel=\"nofollow noreferrer\">Actuator in Spring Boot example</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11433301,
+          "reputation": 544,
+          "user_id": 8381420,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/963460b1689f5651b9cf489bc38713fe?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "saba",
+          "link": "https://stackoverflow.com/users/8381420/saba"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1658059287,
+        "creation_date": 1658059287,
+        "answer_id": 73011580,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>hi i build url with query params using this code:</p>\n<pre><code>UriComponentsBuilder.fromHttpUrl(url)\n                .queryParam(&quot;bikerPhoneNumber&quot;, &quot;phoneNumberString&quot;)\n                .toUriString();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3822436,
+          "reputation": 1307,
+          "user_id": 3170186,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://i.sstatic.net/KnpKn.jpg?s=256",
+          "display_name": "Atequer Rahman",
+          "link": "https://stackoverflow.com/users/3170186/atequer-rahman"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1662642550,
+        "creation_date": 1662642550,
+        "answer_id": 73649602,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Inside the <code>test method</code> need to add following code_</p>\n<pre><code>@Test\npublic void testIsValidFile() {\n\n    AnyClass anyClass = new AnyClass();\n    ReflectionTestUtils.setField(anyClass, &quot;fieldName&quot;, &quot;value&quot;);\n    .........\n    .........\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20952855,
+          "reputation": 629,
+          "user_id": 15394108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/x9qf4.png?s=256",
+          "display_name": "cng.buff",
+          "link": "https://stackoverflow.com/users/15394108/cng-buff"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1668236200,
+        "creation_date": 1668236200,
+        "answer_id": 74410967,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>That mean you lack &quot;Define the DataSource Using Properties&quot;</p>\n<p>For define example :(remember change sql datasource, username and pass)</p>\n<pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/basic_springboot \nspring.datasource.username=root\nspring.datasource.password=manhcong\nspring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver\n</code></pre>\n<p>And you can ref this</p>\n<p><a href=\"https://www.baeldung.com/spring-boot-failed-to-configure-data-source\" rel=\"nofollow noreferrer\">https://www.baeldung.com/spring-boot-failed-to-configure-data-source</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2509588,
+          "reputation": 2051,
+          "user_id": 2182398,
+          "user_type": "registered",
+          "accept_rate": 55,
+          "profile_image": "https://i.sstatic.net/rkUUl.jpg?s=256",
+          "display_name": "Armen Arzumanyan",
+          "link": "https://stackoverflow.com/users/2182398/armen-arzumanyan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1690563250,
+        "last_edit_date": 1690563250,
+        "creation_date": 1671740701,
+        "answer_id": 74893518,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Format <code>application.yml</code> <a href=\"https://jsonformatter.org/yaml-formatter\" rel=\"nofollow noreferrer\">https://jsonformatter.org/yaml-formatter</a> or use <code>application.properties</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7718945,
+          "reputation": 925,
+          "user_id": 5845739,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CZsfW.jpg?s=256",
+          "display_name": "Pratik Gaurav",
+          "link": "https://stackoverflow.com/users/5845739/pratik-gaurav"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1677606371,
+        "creation_date": 1677606371,
+        "answer_id": 75595590,
+        "question_id": 8297215,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>See I observe two things, the query parameter (@RequestParam) or the dynamic URLs (@PathVariable) can be passed in two ways i.e.</p>\n<ol>\n<li>Passing the data as Array.</li>\n<li>Using the map.</li>\n</ol>\n<p>In both the pattern, one thing is common.\nthe data needs to passed dynamically and we can mark those places using curly braces.{}\nex.</p>\n<p><a href=\"https://api.themoviedb.org/3/movie/now_playing?api_key=%7Bapi_key%7D\" rel=\"nofollow noreferrer\">https://api.themoviedb.org/3/movie/now_playing?api_key={api_key}</a></p>\n<p><strong>Spring Documentation</strong>\nNow we need to pass the data,</p>\n<p><strong>Style 1</strong></p>\n<pre><code>Map&lt;String,String&gt; data=new LinkedHashMap&lt;String,String&gt;();\ndata.put(&quot;api_key&quot;, api_key);\ntemplate.getForObject(url, TMDB.class,data);\n</code></pre>\n<p><strong>Style 2</strong></p>\n<pre><code>Object[] arr= {api_key};\ntemplate.getForObject(url, TMDB.class,arr);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6100119,
+          "reputation": 227,
+          "user_id": 4759425,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/b4740eb8c56d68672efd7d8aad7d4e26?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "UmaShankar",
+          "link": "https://stackoverflow.com/users/4759425/umashankar"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1681711927,
+        "creation_date": 1681711927,
+        "answer_id": 76032141,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have added spring.datasource.driver-class-name=org.postgresql.Driver in my application.properties then it worked</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10625273,
+          "reputation": 85,
+          "user_id": 7825085,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-1jNHYBSXPFI/AAAAAAAAAAI/AAAAAAAAASI/b6SrMO9THeE/s256-rj/photo.jpg",
+          "display_name": "alexandre marillesse",
+          "link": "https://stackoverflow.com/users/7825085/alexandre-marillesse"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1684350549,
+        "creation_date": 1684350549,
+        "answer_id": 76275462,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>i had this problem because i used MongoDb ,with gradle 7.2.If there are people in the same case. you have to delete the dependency in your build.gradle:</p>\n<pre><code>&quot;implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'&quot;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9983336,
+          "reputation": 5336,
+          "user_id": 7769052,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/t94zs.jpg?s=256",
+          "display_name": "camilajenny",
+          "link": "https://stackoverflow.com/users/7769052/camilajenny"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1690563879,
+        "last_edit_date": 1690563879,
+        "creation_date": 1690563522,
+        "answer_id": 76789743,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For me, it simply didn't see the <code>application.yml</code> so I added <code>--spring.config.location=/absolute/path/to/my/application.yml</code> as CLI arguments to my application (program arguments) in my run configuration and it worked.</p>\n<p>The reason was probably wrong module configuration with unnecessary JPA provider descriptor that I don't have in the project at all but there was a little pop up that I clicked unaware and I selected the source, test and resource directories on my own because the auto process didn't pop out</p>\n<p><a href=\"https://i.sstatic.net/FUybx.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/FUybx.png\" alt=\"IntelliJ module breakdown\" /></a>\n<a href=\"https://i.sstatic.net/aZ6t0.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/aZ6t0.png\" alt=\"IntelliJ project directories breakdown\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5605359,
+          "reputation": 330,
+          "user_id": 8467936,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/100006145094084/picture?type=large",
+          "display_name": "Mohit Sehgal",
+          "link": "https://stackoverflow.com/users/8467936/mohit-sehgal"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1691040688,
+        "creation_date": 1691040688,
+        "answer_id": 76825102,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is strange but in my case I restarted STS and then I deleted the static and template folder from src/main/resources/ and then the application starts running.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1622089,
+          "reputation": 18772,
+          "user_id": 1498427,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/cNxIm.png?s=256",
+          "display_name": "catch32",
+          "link": "https://stackoverflow.com/users/1498427/catch32"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1691678006,
+        "creation_date": 1691678006,
+        "answer_id": 76876751,
+        "question_id": 18336277,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If your response is JSON and it is not so small you could do like following.</p>\n<p>Create utility class:</p>\n<pre><code>@UtilityClass\npublic class FileUtils {\n    public String readFromFile(String fileName) throws IOException {\n        String filePath = String.format(&quot;responses/%s&quot;, fileName);\n        File resource = new ClassPathResource(filePath).getFile();\n        byte[] byteArray = Files.readAllBytes(resource.toPath());\n        return new String(byteArray);\n    }\n}\n</code></pre>\n<p>And use it directly from your tests for example:</p>\n<pre><code>@Test\nvoid getAllDepartments() throws Exception {\n    mockMvc.perform(get(&quot;/v1/departments&quot;)\n                    .header(AUTHORIZATION_HEADER, generateToken())\n                    .contentType(MediaType.APPLICATION_JSON_VALUE))\n            .andDo(print())\n            .andExpect(status().isOk())\n            .andExpect(content().json(FileUtils.readFromFile(&quot;departments-response.json&quot;)));\n}\n</code></pre>\n<p>where <code>departments-response.json</code> is:</p>\n<pre><code>[\n  {\n    &quot;id&quot;: 1,\n    &quot;name&quot;: &quot;Gryffindor&quot;\n  },\n  {\n    &quot;id&quot;: 2,\n    &quot;name&quot;: &quot;Hufflepuff&quot;\n  }\n]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4605590,
+          "reputation": 283,
+          "user_id": 3735177,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/dGNyz.jpg?s=256",
+          "display_name": "Ev.Rei.",
+          "link": "https://stackoverflow.com/users/3735177/ev-rei"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1692973511,
+        "creation_date": 1692973511,
+        "answer_id": 76978121,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had a similar issue.\nAs it turns out the test class created awhile back by some previous developer was using Mockito and not Spring Boot Test. I had removed Extend With and replaced @Mock and @Spy annotations with @MockBean and @SpyBean so test became true Spring Boot Test. This solved the problem.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8943133,
+          "reputation": 708,
+          "user_id": 6671476,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/391e10a14fd4d22ae47e79292f1e7813?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "RCaetano",
+          "link": "https://stackoverflow.com/users/6671476/rcaetano"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1693911821,
+        "creation_date": 1693911821,
+        "answer_id": 77043975,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In our case we're getting the same error because our application couldn't connect to our Spring Cloud Config Server to fetch the configurations. We tested it locally with the default <code>application.yml</code> resources file and only when we deployed we noticed we forgot to add the required dependencies for  in the POM file:</p>\n<pre><code>&lt;dependencies&gt;\n    &lt;dependency&gt;\n        &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;\n        &lt;artifactId&gt;spring-cloud-starter-config&lt;/artifactId&gt;\n        &lt;version&gt;${spring-cloud-starter-config.version}&lt;/version&gt;\n    &lt;/dependency&gt;\n\n...\n\n&lt;dependencyManagement&gt;\n    &lt;dependencies&gt;\n        &lt;dependency&gt;\n            &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;\n            &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;\n            &lt;version&gt;${spring-cloud.version}&lt;/version&gt;\n            &lt;type&gt;pom&lt;/type&gt;\n            &lt;scope&gt;import&lt;/scope&gt;\n        &lt;/dependency&gt;\n    &lt;/dependencies&gt;\n&lt;/dependencyManagement&gt;\n</code></pre>\n<p>After that everything started working as expected!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5336470,
+          "reputation": 204,
+          "user_id": 4255253,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cd4027ef3549ee4ba18c8cecf7757f2a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Tanimak",
+          "link": "https://stackoverflow.com/users/4255253/tanimak"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1708051525,
+        "creation_date": 1708051525,
+        "answer_id": 78004952,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I managed to get this done for Spring boot with the help of logbook\n<a href=\"https://github.com/zalando/logbook\" rel=\"nofollow noreferrer\">https://github.com/zalando/logbook</a></p>\n<p><em><strong>Read the full article I wrote about this here</strong></em> <a href=\"https://medium.com/@pramodyahk/configure-request-response-logging-for-spring-boot-quickly-using-logbook-183503c4676c\" rel=\"nofollow noreferrer\">https://medium.com/@pramodyahk/configure-request-response-logging-for-spring-boot-quickly-using-logbook-183503c4676c</a>\nThis describes additional configs for masking, excluding and supporting SOAP and JMS.</p>\n<p><strong>Summary below</strong></p>\n<p>Added logbook to the project</p>\n<pre><code>implementation group: 'org.zalando', name: 'logbook-spring-boot-starter', version: 'X.XX.X'\n</code></pre>\n<p>Then modified the RestTemplate as below</p>\n<pre><code>@Bean\npublic RestTemplate restTemplate( LogbookClientHttpRequestInterceptor interceptor) {\n  \n    var requestFactory = new HttpComponentsClientHttpRequestFactory(HttpClients.createDefault());\n        requestFactory.setReadTimeout((int) TimeUnit.SECONDS.toMillis(30));\n        requestFactory.setConnectTimeout((int) TimeUnit.SECONDS.toMillis(30));\n        ClientHttpRequestFactory factory = new BufferingClientHttpRequestFactory(requestFactory);\nRestTemplate restTemplate = new RestTemplate(factory);\n    restTemplate.setInterceptors(Collections.singletonList(interceptor));\n    ............\n    return restTemplate;\n}\n</code></pre>\n<p>Then set the log level to trace\n<code>logging.level.org.zalando.logbook=TRACE</code></p>\n<p>And it will start logging something like this to above log for all the requests coming to through the controllers and any outgoing calls using the same RestTemplate</p>\n<pre><code>{\n  &quot;origin&quot;: &quot;local&quot;,\n  &quot;type&quot;: &quot;response&quot;,\n  &quot;correlation&quot;: &quot;b0dc1cd78680e879&quot;,\n  &quot;duration&quot;: 2420808,\n  &quot;protocol&quot;: &quot;HTTP/1.1&quot;,\n  &quot;status&quot;: 200,\n  &quot;headers&quot;: {\n    &quot;Cache-Control&quot;: [\n      &quot;no-cache, no-store, max-age=0, must-revalidate&quot;\n    ],\n    &quot;Connection&quot;: [\n      &quot;keep-alive&quot;\n    ],\n    &quot;Content-Type&quot;: [\n      &quot;application/json;charset=UTF-8&quot;\n    ]\n  },\n  &quot;body&quot;: {\n      // JSON body here\n  }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20963346,
+          "reputation": 120,
+          "user_id": 15402266,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/80d7f4fa1928343a3a13dbb4f77e4946?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Mama africa",
+          "link": "https://stackoverflow.com/users/15402266/mama-africa"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1710591559,
+        "creation_date": 1710591559,
+        "answer_id": 78171715,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>executing mvn clean command worked in my case.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12282907,
+          "reputation": 371,
+          "user_id": 8963778,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/aJAOZ.jpg?s=256",
+          "display_name": "ReemRashwan",
+          "link": "https://stackoverflow.com/users/8963778/reemrashwan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1726658978,
+        "creation_date": 1726658978,
+        "answer_id": 78997964,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As a podman user (docker alternative), this error happened to me when I forget to feed the application with the .env file.</p>\n<p>application.properties:</p>\n<pre><code> spring.datasource.url= ${SPRING_DATASOURCE_URL}\n spring.datasource.username=${SPRING_DATASOURCE_USERNAME}\n spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}\n</code></pre>\n<p>Dockerfile contains (note the extra = as it doesn't work without it)</p>\n<pre><code>ENV SPRING_DATASOURCE_URL=\nENV SPRING_DATASOURCE_USERNAME=\nENV SPRING_DATASOURCE_PASSWORD=\n</code></pre>\n<p>.env file</p>\n<pre><code>SPRING_DATASOURCE_URL=&lt;yourDBUrl&gt;\nSPRING_DATASOURCE_USERNAME=&lt;yourUsername&gt;\nSPRING_DATASOURCE_PASSWORD=&lt;yourPassword&gt;\n</code></pre>\n<p>Pass the .env file while running the container (what solved this error):</p>\n<pre><code>podman run --env-file .env -p 8082:8080 -d --name imageName containerName\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15070950,
+          "reputation": 108,
+          "user_id": 10876451,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TndxY.jpg?s=256",
+          "display_name": "mzhehalo",
+          "link": "https://stackoverflow.com/users/10876451/mzhehalo"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1736847983,
+        "creation_date": 1736847983,
+        "answer_id": 79354563,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case i <strong>changed</strong> file <strong>application-dev.yml</strong>. 1. Removed single quotes 2. Deleted null from datasource and jpa <a href=\"https://i.sstatic.net/ZW94VWmS.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/ZW94VWmS.png\" alt=\"Screenshot Local History\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 141273,
+          "reputation": 923,
+          "user_id": 348175,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/6baecb300ec76ed8926a9e2cdb2afdf0?s=256&d=identicon&r=PG",
+          "display_name": "nonozor",
+          "link": "https://stackoverflow.com/users/348175/nonozor"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1744284705,
+        "creation_date": 1744284705,
+        "answer_id": 79566519,
+        "question_id": 35531661,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This solution works for me, but what for any other .properties file ? I don’t achieve to make it works with other properties file..</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6115775,
+          "reputation": 35539,
+          "user_id": 4770877,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/p5TXj.png?s=256",
+          "display_name": "yoAlex5",
+          "link": "https://stackoverflow.com/users/4770877/yoalex5"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1764796575,
+        "creation_date": 1764796575,
+        "answer_id": 79837332,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>Description:\nFailed to configure a DataSource: 'url' attribute is not specified, and no embedded datasource could be configured.\nReason: Failed to determine a suitable driver class</p>\n</blockquote>\n<p>In my case, it was just a typo. I created a directory for config <code>.yaml</code> files (e.g. application.yaml) as <code>congig</code>. Renamed to <code>config</code> and error is gone</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1042454,
+          "reputation": 3228,
+          "user_id": 1048185,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://www.gravatar.com/avatar/18bec43376eb20e4b27d334b4da4ccc8?s=256&d=identicon&r=PG",
+          "display_name": "Ihor M.",
+          "link": "https://stackoverflow.com/users/1048185/ihor-m"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1523565169,
+        "creation_date": 1523565169,
+        "answer_id": 49805419,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In order to log requests that result in 400 only:</p>\n\n<pre><code>import javax.servlet.FilterChain;\nimport javax.servlet.ServletException;\nimport javax.servlet.http.HttpServletRequest;\nimport javax.servlet.http.HttpServletResponse;\nimport javax.servlet.http.HttpSession;\n\nimport org.apache.commons.io.FileUtils;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.server.ServletServerHttpRequest;\nimport org.springframework.stereotype.Component;\nimport org.springframework.util.StringUtils;\nimport org.springframework.web.filter.AbstractRequestLoggingFilter;\nimport org.springframework.web.filter.OncePerRequestFilter;\nimport org.springframework.web.util.ContentCachingRequestWrapper;\nimport org.springframework.web.util.WebUtils;\n\n/**\n * Implementation is partially copied from {@link AbstractRequestLoggingFilter} and modified to output request information only if request resulted in 400.\n * Unfortunately {@link AbstractRequestLoggingFilter} is not smart enough to expose {@link HttpServletResponse} value in afterRequest() method.\n */\n@Component\npublic class RequestLoggingFilter extends OncePerRequestFilter {\n\n    public static final String DEFAULT_AFTER_MESSAGE_PREFIX = \"After request [\";\n\n    public static final String DEFAULT_AFTER_MESSAGE_SUFFIX = \"]\";\n\n    private final boolean includeQueryString = true;\n    private final boolean includeClientInfo = true;\n    private final boolean includeHeaders = true;\n    private final boolean includePayload = true;\n\n    private final int maxPayloadLength = (int) (2 * FileUtils.ONE_MB);\n\n    private final String afterMessagePrefix = DEFAULT_AFTER_MESSAGE_PREFIX;\n\n    private final String afterMessageSuffix = DEFAULT_AFTER_MESSAGE_SUFFIX;\n\n    /**\n     * The default value is \"false\" so that the filter may log a \"before\" message\n     * at the start of request processing and an \"after\" message at the end from\n     * when the last asynchronously dispatched thread is exiting.\n     */\n    @Override\n    protected boolean shouldNotFilterAsyncDispatch() {\n        return false;\n    }\n\n    @Override\n    protected void doFilterInternal(final HttpServletRequest request, final HttpServletResponse response, final FilterChain filterChain)\n            throws ServletException, IOException {\n\n        final boolean isFirstRequest = !isAsyncDispatch(request);\n        HttpServletRequest requestToUse = request;\n\n        if (includePayload &amp;&amp; isFirstRequest &amp;&amp; !(request instanceof ContentCachingRequestWrapper)) {\n            requestToUse = new ContentCachingRequestWrapper(request, maxPayloadLength);\n        }\n\n        final boolean shouldLog = shouldLog(requestToUse);\n\n        try {\n            filterChain.doFilter(requestToUse, response);\n        } finally {\n            if (shouldLog &amp;&amp; !isAsyncStarted(requestToUse)) {\n                afterRequest(requestToUse, response, getAfterMessage(requestToUse));\n            }\n        }\n    }\n\n    private String getAfterMessage(final HttpServletRequest request) {\n        return createMessage(request, this.afterMessagePrefix, this.afterMessageSuffix);\n    }\n\n    private String createMessage(final HttpServletRequest request, final String prefix, final String suffix) {\n        final StringBuilder msg = new StringBuilder();\n        msg.append(prefix);\n        msg.append(\"uri=\").append(request.getRequestURI());\n\n        if (includeQueryString) {\n            final String queryString = request.getQueryString();\n            if (queryString != null) {\n                msg.append('?').append(queryString);\n            }\n        }\n\n        if (includeClientInfo) {\n            final String client = request.getRemoteAddr();\n            if (StringUtils.hasLength(client)) {\n                msg.append(\";client=\").append(client);\n            }\n            final HttpSession session = request.getSession(false);\n            if (session != null) {\n                msg.append(\";session=\").append(session.getId());\n            }\n            final String user = request.getRemoteUser();\n            if (user != null) {\n                msg.append(\";user=\").append(user);\n            }\n        }\n\n        if (includeHeaders) {\n            msg.append(\";headers=\").append(new ServletServerHttpRequest(request).getHeaders());\n        }\n\n        if (includeHeaders) {\n            final ContentCachingRequestWrapper wrapper = WebUtils.getNativeRequest(request, ContentCachingRequestWrapper.class);\n            if (wrapper != null) {\n                final byte[] buf = wrapper.getContentAsByteArray();\n                if (buf.length &gt; 0) {\n                    final int length = Math.min(buf.length, maxPayloadLength);\n                    String payload;\n                    try {\n                        payload = new String(buf, 0, length, wrapper.getCharacterEncoding());\n                    } catch (final UnsupportedEncodingException ex) {\n                        payload = \"[unknown]\";\n                    }\n                    msg.append(\";payload=\").append(payload);\n                }\n            }\n        }\n        msg.append(suffix);\n        return msg.toString();\n    }\n\n    private boolean shouldLog(final HttpServletRequest request) {\n        return true;\n    }\n\n    private void afterRequest(final HttpServletRequest request, final HttpServletResponse response, final String message) {\n        if (response.getStatus() == HttpStatus.BAD_REQUEST.value()) {\n            logger.warn(message);\n        }\n    }\n\n}\n</code></pre>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 211
+  }
+}

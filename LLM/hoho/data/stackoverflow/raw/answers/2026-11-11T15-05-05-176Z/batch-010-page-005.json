@@ -1,0 +1,40 @@
+{
+  "fetched_at": "2026-11-11T15:05:32.623Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/69692842;31079081;22876978;31048953;32370994;27928372;30626030;32461229;50605219;31163693/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 5,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 17868603,
+          "reputation": 23,
+          "user_id": 12980424,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/8lI56.jpg?s=256",
+          "display_name": "Rock Patekar",
+          "link": "https://stackoverflow.com/users/12980424/rock-patekar"
+        },
+        "is_accepted": false,
+        "score": -9,
+        "last_activity_date": 1672824244,
+        "creation_date": 1672824244,
+        "answer_id": 75003365,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can not use any loop or other extra methods directly in JSX. Instead what you can do is make separate function for that and make loop statement and in that function return your component\nExample for above code:</p>\n<pre><code>function renderObjectRow (){\n   for (var i=0; i &lt; numrows; i++) {\n       return  &lt;ObjectRow/&gt;\n     } \n}\n\n&lt;tbody&gt;\n{renderObjectRow()}\n&lt;/tbody&gt;\n\n\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 150
+  }
+}

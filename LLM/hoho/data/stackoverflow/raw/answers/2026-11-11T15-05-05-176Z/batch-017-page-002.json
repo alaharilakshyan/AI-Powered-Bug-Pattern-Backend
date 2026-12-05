@@ -1,0 +1,2019 @@
+{
+  "fetched_at": "2026-11-11T15:05:44.633Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/3800551;3305561;338156;25969;653714;4849652;63447;16481379;49925;1293330/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 20051,
+          "reputation": 125058,
+          "user_id": 47529,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/41zJA.png?s=256",
+          "display_name": "chaos",
+          "link": "https://stackoverflow.com/users/47529/chaos"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 22,
+        "last_activity_date": 1230940107,
+        "creation_date": 1230940107,
+        "answer_id": 408332,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Singular.  I'd call an array containing a bunch of user row representation objects 'users', but the table is 'the user table'.  Thinking of the table as being nothing but the set of the rows it contains is wrong, IMO; the table is the metadata, and the set of rows is hierarchically attached to the table, it is not the table itself.</p>\n\n<p>I use ORMs all the time, of course, and it helps that ORM code written with plural table names looks stupid.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3454816,
+          "reputation": 221,
+          "user_id": 2893556,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/c57abc2e9a05b380d2e954c05ee44fd9?s=256&d=identicon&r=PG",
+          "display_name": "Ritesh Varma-MCA",
+          "link": "https://stackoverflow.com/users/2893556/ritesh-varma-mca"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1384765488,
+        "last_edit_date": 1384765488,
+        "creation_date": 1382080320,
+        "answer_id": 19443705,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT  [TABLE_NAME] ,\n        [INFORMATION_SCHEMA].COLUMNS.COLUMN_NAME\nFROM    INFORMATION_SCHEMA.COLUMNS\nWHERE   INFORMATION_SCHEMA.COLUMNS.COLUMN_NAME LIKE '%NAME%' ;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3723736,
+          "reputation": 956,
+          "user_id": 3098077,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/3UqaM.gif?s=256",
+          "display_name": "RameezAli",
+          "link": "https://stackoverflow.com/users/3098077/rameezali"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1453247431,
+        "last_edit_date": 1453247431,
+        "creation_date": 1392294206,
+        "answer_id": 21754160,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Simple insertion when table column sequence is known:</p>\n\n<pre><code>    Insert into Table1\n    values(1,2,...)\n</code></pre>\n\n<p>Simple insertion mentioning column:</p>\n\n<pre><code>    Insert into Table1(col2,col4)\n    values(1,2)\n</code></pre>\n\n<p>Bulk insertion when number of selected columns of a table(#table2) are equal to insertion table(Table1)</p>\n\n<pre><code>    Insert into Table1 {Column sequence}\n    Select * -- column sequence should be same.\n       from #table2\n</code></pre>\n\n<p>Bulk insertion when you want to insert only into desired column of a table(table1):</p>\n\n<pre><code>    Insert into Table1 (Column1,Column2 ....Desired Column from Table1)  \n    Select Column1,Column2..desired column from #table2\n       from #table2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1084233,
+          "reputation": 44058,
+          "user_id": 1080354,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/1207fdf336ae1e728f6cbe3f36c94e5c?s=256&d=identicon&r=PG",
+          "display_name": "gotqn",
+          "link": "https://stackoverflow.com/users/1080354/gotqn"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1515054810,
+        "last_edit_date": 1515054810,
+        "creation_date": 1433332070,
+        "answer_id": 30619234,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In order to insert the first record set of a stored procedure into a temporary table you need to know the following:</p>\n\n<ol>\n<li>only the first row set of the stored procedure can be inserted into a temporary table</li>\n<li>the stored procedure must not execute dynamic T-SQL statement (<code>sp_executesql</code>)</li>\n<li>you need to define the structure of the temporary table first</li>\n</ol>\n\n<p>The above may look as limitation, but IMHO it perfectly makes sense - if you are using <code>sp_executesql</code> you can once return two columns and once ten, and if you have multiple result sets, you cannot insert them into several tables as well - you can insert maximum in two table in one T-SQL statement (using <code>OUTPUT</code> clause and no triggers).</p>\n\n<p>So, the issue is mainly how to define the temporary table structure before performing the <code>EXEC ... INTO ...</code> statement.</p>\n\n<ul>\n<li><a href=\"https://msdn.microsoft.com/en-us/library/ff878236.aspx\" rel=\"noreferrer\">sys.dm_exec_describe_first_result_set_for_object</a></li>\n<li><a href=\"https://msdn.microsoft.com/en-us/library/ff878258.aspx\" rel=\"noreferrer\">sys.dm_exec_describe_first_result_set</a></li>\n<li><a href=\"https://msdn.microsoft.com/en-us/library/ff878602.aspx\" rel=\"noreferrer\">sp_describe_first_result_set</a></li>\n</ul>\n\n<p>The first works with <code>OBJECT_ID</code> while the second and the third works with Ad-hoc queries as well. I prefer to use the DMV instead of the sp as you can use <code>CROSS APPLY</code> and build the temporary table definitions for multiple procedures at the same time.</p>\n\n<pre><code>SELECT p.name, r.* \nFROM sys.procedures AS p\nCROSS APPLY sys.dm_exec_describe_first_result_set_for_object(p.object_id, 0) AS r;\n</code></pre>\n\n<p>Also, pay attention to the <code>system_type_name</code> field as it can be very useful. It stores the column complete definition. For, example:</p>\n\n<pre><code>smalldatetime\nnvarchar(max)\nuniqueidentifier\nnvarchar(1000)\nreal\nsmalldatetime\ndecimal(18,2)\n</code></pre>\n\n<p>and you can use it directly in most of the cases to create the table definition.</p>\n\n<p>So, I think in most of the cases (if the stored procedure match certain criteria) you can easily build dynamic statements for solving such issues (create the temporary table, insert the stored procedure result in it, do what you need with the data).</p>\n\n<hr>\n\n<p>Note, that the objects above fail to define the first result set data in some <a href=\"https://msdn.microsoft.com/en-us/library/ff878258.aspx#Anchor_3\" rel=\"noreferrer\">cases</a> like when dynamic T-SQL statements are executed or temporary tables are used in the stored procedure. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 394924,
+          "reputation": 3432,
+          "user_id": 1127732,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cbf50a128608800d7c43129ba90e7ae9?s=256&d=identicon&r=PG",
+          "display_name": "khaled_gomaa",
+          "link": "https://stackoverflow.com/users/1127732/khaled-gomaa"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1596316322,
+        "last_edit_date": 1596316322,
+        "creation_date": 1521907887,
+        "answer_id": 49466938,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The Query:</p>\n<pre><code>SELECT purchases.*\nFROM purchases\nLEFT JOIN purchases as p \nON \n  p.customer = purchases.customer \n  AND \n  purchases.total &lt; p.total\nWHERE p.total IS NULL\n</code></pre>\n<p><strong>HOW DOES THAT WORK!</strong> (I've been there)</p>\n<p>We want to make sure that we only have the highest total for each purchase.</p>\n<hr />\n<p><strong>Some Theoretical Stuff</strong> (skip this part if you only want to understand the query)</p>\n<p>Let Total be a function T(customer,id) where it returns a value given the name and id\nTo prove that the given total (T(customer,id)) is the highest we have to prove that\nWe want to prove either</p>\n<ul>\n<li>∀x T(customer,id) &gt; T(customer,x) (this total is higher than all other\ntotal for that customer)</li>\n</ul>\n<p>OR</p>\n<ul>\n<li>¬∃x T(customer, id) &lt; T(customer, x)   (there exists no higher total for\nthat customer)</li>\n</ul>\n<p>The first approach will need us to get all the records for that name which I do not really like.</p>\n<p>The second one will need a smart way to say there can be no record higher than this one.</p>\n<hr />\n<p><strong>Back to SQL</strong></p>\n<p>If we left joins the table on the name and total being less than the joined table:</p>\n<pre><code>LEFT JOIN purchases as p \nON \np.customer = purchases.customer \nAND \npurchases.total &lt; p.total\n</code></pre>\n<p>we make sure that all records that have another record with the higher total for the same user to be joined:</p>\n<pre><code>+--------------+---------------------+-----------------+------+------------+---------+\n| purchases.id |  purchases.customer | purchases.total | p.id | p.customer | p.total |\n+--------------+---------------------+-----------------+------+------------+---------+\n|            1 | Tom                 |             200 |    2 | Tom        |     300 |\n|            2 | Tom                 |             300 |      |            |         |\n|            3 | Bob                 |             400 |    4 | Bob        |     500 |\n|            4 | Bob                 |             500 |      |            |         |\n|            5 | Alice               |             600 |    6 | Alice      |     700 |\n|            6 | Alice               |             700 |      |            |         |\n+--------------+---------------------+-----------------+------+------------+---------+\n</code></pre>\n<p>That will help us filter for the highest total for each purchase with no grouping needed:</p>\n<pre><code>WHERE p.total IS NULL\n    \n+--------------+----------------+-----------------+------+--------+---------+\n| purchases.id | purchases.name | purchases.total | p.id | p.name | p.total |\n+--------------+----------------+-----------------+------+--------+---------+\n|            2 | Tom            |             300 |      |        |         |\n|            4 | Bob            |             500 |      |        |         |\n|            6 | Alice          |             700 |      |        |         |\n+--------------+----------------+-----------------+------+--------+---------+\n</code></pre>\n<p>And that's the answer we need.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19281,
+          "reputation": 31567,
+          "user_id": 45066,
+          "user_type": "registered",
+          "accept_rate": 76,
+          "profile_image": "https://www.gravatar.com/avatar/3cf3ae12398ee69e6f01ac84567d914f?s=256&d=identicon&r=PG",
+          "display_name": "Yada",
+          "link": "https://stackoverflow.com/users/45066/yada"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1258399036,
+        "creation_date": 1258399036,
+        "answer_id": 1744246,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Another example why SQL isn't really portable.</p>\n\n<p>For MySQL it would be:</p>\n\n<pre><code>update ud, sale\nset ud.assid = sale.assid\nwhere sale.udid = ud.id;\n</code></pre>\n\n<p>For more info read multiple table update:\n<a href=\"http://dev.mysql.com/doc/refman/5.0/en/update.html\" rel=\"noreferrer\">http://dev.mysql.com/doc/refman/5.0/en/update.html</a></p>\n\n<pre><code>UPDATE [LOW_PRIORITY] [IGNORE] table_references\n    SET col_name1={expr1|DEFAULT} [, col_name2={expr2|DEFAULT}] ...\n    [WHERE where_condition]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 802992,
+          "reputation": 7167,
+          "user_id": 913569,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://www.gravatar.com/avatar/e6aa3f731ba7c52727b91b35b1fe5af2?s=256&d=identicon&r=PG",
+          "display_name": "damd",
+          "link": "https://stackoverflow.com/users/913569/damd"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1770433044,
+        "last_edit_date": 1770433044,
+        "creation_date": 1492588895,
+        "answer_id": 43489867,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With <a href=\"https://github.com/mongodb-js/compass\" rel=\"nofollow noreferrer\">MongoDB Compass</a>, you need to use the strict mode syntax, as such:</p>\n<pre><code>{ &quot;text&quot;: { &quot;$regex&quot;: &quot;^Foo.*&quot;, &quot;$options&quot;: &quot;i&quot; } }\n</code></pre>\n<p>(In MongoDB Compass, it's important that you use <code>&quot;</code> instead of <code>'</code>.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2005496,
+          "reputation": 1,
+          "user_id": 1795518,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/7f36307986f559ea3877fac9b05df5c0?s=256&d=identicon&r=PG",
+          "display_name": "Richard",
+          "link": "https://stackoverflow.com/users/1795518/richard"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1351892901,
+        "score": 18,
+        "last_activity_date": 1524922468,
+        "last_edit_date": 1524922468,
+        "creation_date": 1351892901,
+        "answer_id": 13203503,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If we look at <code>MS SQL Server's</code> system tables, their names as assigned by Microsoft are in <code>plural</code>.</p>\n\n<p>The Oracle's system tables are named in <code>singular</code>. Although a few of them are plural.\nOracle recommends plural for user-defined table names.\nThat doesn't make much sense that they recommend one thing and follow another.\nThat the architects at these two software giants have named their tables using different conventions, doesn't make much sense either... After all, what are these guys ... PhD's?</p>\n\n<p>I do remember in academia, the recommendation was singular.</p>\n\n<p>For example, when we say:</p>\n\n<pre><code>select OrderHeader.ID FROM OrderHeader WHERE OrderHeader.Reference = 'ABC123'\n</code></pre>\n\n<p>maybe b/c each <code>ID</code> is selected from a particular single row ...?</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2798702,
+          "reputation": 2313,
+          "user_id": 2407394,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://i.sstatic.net/rVZLV.jpg?s=256",
+          "display_name": "cosmos",
+          "link": "https://stackoverflow.com/users/2407394/cosmos"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1371501549,
+        "last_edit_date": 1371501549,
+        "creation_date": 1371492124,
+        "answer_id": 17153835,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The solution is not very efficient as pointed by Erwin, because of presence of SubQs</p>\n\n<pre><code>select * from purchases p1 where total in\n(select max(total) from purchases where p1.customer=customer) order by total desc;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3391760,
+          "reputation": 1269,
+          "user_id": 2846450,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/aKbVY.jpg?s=256",
+          "display_name": "Devansh",
+          "link": "https://stackoverflow.com/users/2846450/devansh"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1597834439,
+        "last_edit_date": 1597834439,
+        "creation_date": 1380945818,
+        "answer_id": 19193824,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ol>\n<li><p>I'm creating a table with the following schema and data.</p>\n</li>\n<li><p>Create a stored procedure.</p>\n</li>\n<li><p>Now I know what the result of my procedure is, so I am performing the following query.</p>\n<pre><code> CREATE TABLE [dbo].[tblTestingTree](\n     [Id] [int] IDENTITY(1,1) NOT NULL,\n     [ParentId] [int] NULL,\n     [IsLeft] [bit] NULL,\n     [IsRight] [bit] NULL,\n CONSTRAINT [PK_tblTestingTree] PRIMARY KEY CLUSTERED\n (\n     [Id] ASC\n ) WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]\n ) ON [PRIMARY]\n GO\n SET IDENTITY_INSERT [dbo].[tblTestingTree] ON\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (1, NULL, NULL, NULL)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (2, 1, 1, NULL)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (3, 1, NULL, 1)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (4, 2, 1, NULL)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (5, 2, NULL, 1)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (6, 3, 1, NULL)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (7, 3, NULL, 1)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (8, 4, 1, NULL)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (9, 4, NULL, 1)\n INSERT [dbo].[tblTestingTree] ([Id], [ParentId], [IsLeft], [IsRight]) VALUES (10, 5, 1, NULL)\n\n SET IDENTITY_INSERT [dbo].[tblTestingTree] OFF\n VALUES (10, 5, 1, NULL)\n SET IDENTITY_INSERT [dbo].[tblTestingTree] On\n\n\n create procedure GetDate\n as\n begin\n     select Id,ParentId from tblTestingTree\n end\n\n create table tbltemp\n (\n     id int,\n     ParentId int\n )\n insert into tbltemp\n exec GetDate\n\n select * from tbltemp;\n</code></pre>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2798389,
+          "reputation": 701,
+          "user_id": 2407144,
+          "user_type": "registered",
+          "accept_rate": 12,
+          "profile_image": "https://i.sstatic.net/jZ3ee.jpg?s=256",
+          "display_name": "cmarrero01",
+          "link": "https://stackoverflow.com/users/2407144/cmarrero01"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1620742726,
+        "last_edit_date": 1620742726,
+        "creation_date": 1407179943,
+        "answer_id": 25125945,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use the new feature of MongoDB 2.6:</p>\n<pre><code>db.foo.insert({desc: &quot;This is a string with text&quot;});\ndb.foo.insert({desc:&quot;This is a another string with Text&quot;});\ndb.foo.ensureIndex({&quot;desc&quot;:&quot;text&quot;});\ndb.foo.find({\n    $text:{\n        $search:&quot;text&quot;\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8494,
+          "reputation": 57529,
+          "user_id": 15354,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/2ca5a87d982422410d9f14aa89c0a842?s=256&d=identicon&r=PG",
+          "display_name": "onedaywhen",
+          "link": "https://stackoverflow.com/users/15354/onedaywhen"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1462982190,
+        "creation_date": 1462982190,
+        "answer_id": 37167739,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT 1 AS Saleable, *\n  FROM @Product\n WHERE ( Obsolete = 'N' OR InStock = 'Y' )\nUNION\nSELECT 0 AS Saleable, *\n  FROM @Product\n WHERE NOT ( Obsolete = 'N' OR InStock = 'Y' )\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2722,
+          "reputation": 95960,
+          "user_id": 3827,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://www.gravatar.com/avatar/8f41595db400be30176f6f04630c2842?s=256&d=identicon&r=PG",
+          "display_name": "Eugene Yokota",
+          "link": "https://stackoverflow.com/users/3827/eugene-yokota"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 17,
+        "last_activity_date": 1228332489,
+        "creation_date": 1228332489,
+        "answer_id": 338431,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>I don't like plural table names because some nouns in English are not countable (water, soup, cash) or the meaning changes when you make it countable (chicken vs a chicken; meat vs bird).\nI also dislike using abbreviations for table name or column name because doing so adds extra slope to the already steep learning curve.</p>\n\n<p>Ironically, I might make <code>User</code> an exception and call it <code>Users</code> because of <a href=\"http://msdn.microsoft.com/en-us/library/ms186738.aspx\" rel=\"noreferrer\">USER (Transac-SQL)</a>, because I too don't like using brackets around tables if I don't have to.</p>\n\n<p>I also like to name all the ID columns as <code>Id</code>, not  <code>ChickenId</code> or <code>ChickensId</code> (what do plural guys do about this?).</p>\n\n<p>All this is because I don't have proper respect for the database systems, I am just reapplying one-trick-pony knowledge from OO naming conventions like <a href=\"http://java.sun.com/docs/codeconv/html/CodeConventions.doc8.html\" rel=\"noreferrer\">Java's</a> out of habit and laziness. I wish there were better IDE support for complicated SQL.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20341,
+          "reputation": 241807,
+          "user_id": 48523,
+          "user_type": "registered",
+          "accept_rate": 68,
+          "profile_image": "https://www.gravatar.com/avatar/1c787bc735dbe80ec2f88824e1d10c6c?s=256&d=identicon&r=PG",
+          "display_name": "Andrew",
+          "link": "https://stackoverflow.com/users/48523/andrew"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 17,
+        "last_activity_date": 1259184180,
+        "creation_date": 1259184180,
+        "answer_id": 1800047,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Tables: plural</p>\n\n<blockquote>\n  <p>Multiple users are listed in the users table.</p>\n</blockquote>\n\n<p>Models: singular</p>\n\n<blockquote>\n  <p>A singular user can be selected from the users table.</p>\n</blockquote>\n\n<p>Controllers: plural</p>\n\n<blockquote>\n  <p><a href=\"http://myapp.com/users\" rel=\"noreferrer\">http://myapp.com/users</a> would list multiple users.</p>\n</blockquote>\n\n<p>That's my take on it anyway.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1546281,
+          "reputation": 227,
+          "user_id": 1439766,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/b5a0102d7eb0f08af3617f5963a1eab7?s=256&d=identicon&r=PG",
+          "display_name": "SWATI BISWAS",
+          "link": "https://stackoverflow.com/users/1439766/swati-biswas"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1363969733,
+        "last_edit_date": 1363969733,
+        "creation_date": 1338986470,
+        "answer_id": 10914430,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is another example where source is taken using more than one table:</p>\n\n<pre><code>INSERT INTO cesc_pf_stmt_ext_wrk( \n  PF_EMP_CODE    ,\n  PF_DEPT_CODE   ,\n  PF_SEC_CODE    ,\n  PF_PROL_NO     ,\n  PF_FM_SEQ      ,\n  PF_SEQ_NO      ,\n  PF_SEP_TAG     ,\n  PF_SOURCE) \nSELECT\n  PFl_EMP_CODE    ,\n  PFl_DEPT_CODE   ,\n  PFl_SEC         ,\n  PFl_PROL_NO     ,\n  PF_FM_SEQ       ,\n  PF_SEQ_NO       ,\n  PFl_SEP_TAG     ,\n  PF_SOURCE\n FROM cesc_pf_stmt_ext,\n      cesc_pfl_emp_master\n WHERE pfl_sep_tag LIKE '0'\n   AND pfl_emp_code=pf_emp_code(+);\n\nCOMMIT;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1217859,
+          "reputation": 1807,
+          "user_id": 1185107,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/4130e673684dd5ed0b6c684f7532224e?s=256&d=identicon&r=PG",
+          "display_name": "Ihor Vorotnov",
+          "link": "https://stackoverflow.com/users/1185107/ihor-vorotnov"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1344816230,
+        "creation_date": 1344816230,
+        "answer_id": 11926815,
+        "question_id": 49925,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can avoid duplicates and still run much faster than UNION DISTINCT (which is actually same as UNION) by running query like this:</p>\n\n<p><code>SELECT * FROM mytable WHERE a=X UNION ALL SELECT * FROM mytable WHERE b=Y AND a!=X</code></p>\n\n<p>Notice the <code>AND a!=X</code> part. This is much faster then UNION.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1504327,
+          "reputation": 2442,
+          "user_id": 1408096,
+          "user_type": "registered",
+          "accept_rate": 69,
+          "profile_image": "https://www.gravatar.com/avatar/5bb575e41dc47935b4f46ffc543da8ee?s=256&d=identicon&r=PG",
+          "display_name": "xhudik",
+          "link": "https://stackoverflow.com/users/1408096/xhudik"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1694181596,
+        "last_edit_date": 1694181596,
+        "creation_date": 1404382938,
+        "answer_id": 24551088,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Teradata's <a href=\"https://en.wikipedia.org/wiki/Teradata#Technology_and_products\" rel=\"nofollow noreferrer\">Aster</a> offers another interesting way how to achieve the goal:</p>\n<pre><code>MERGE INTO ud --what table should be updated\nUSING sale -- from what table/relation update info should be taken\nON ud.id = sale.udid --join condition\nWHEN MATCHED THEN \n    UPDATE SET ud.assid = sale.assid; -- how to update\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3771249,
+          "reputation": 16885,
+          "user_id": 3133388,
+          "user_type": "registered",
+          "accept_rate": 44,
+          "profile_image": "https://www.gravatar.com/avatar/9e2faee21724d05d99a647ddb8c85f0b?s=256&d=identicon&r=PG",
+          "display_name": "Shaishab Roy",
+          "link": "https://stackoverflow.com/users/3133388/shaishab-roy"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1620743516,
+        "last_edit_date": 1620743516,
+        "creation_date": 1439286438,
+        "answer_id": 31938474,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In a <strong>Node.js</strong> project and using <a href=\"https://en.wikipedia.org/wiki/Mongoose_%28web_server%29\" rel=\"nofollow noreferrer\">Mongoose</a>, use a <em>like</em> query:</p>\n<pre><code>var User = mongoose.model('User');\n\nvar searchQuery = {};\nsearchQuery.email = req.query.email;\nsearchQuery.name = {$regex: req.query.name, $options: 'i'};\nUser.find(searchQuery, function(error, user) {\n                if(error || user === null) {\n                    return res.status(500).send(error);\n                }\n                return res.status(200).send(user);\n            });\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 59262,
+          "reputation": 5361,
+          "user_id": 177347,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://www.gravatar.com/avatar/34b961c2d2fb8d513179e1e8cf976f48?s=256&d=identicon&r=PG",
+          "display_name": "Ciar&#225;n Bruen",
+          "link": "https://stackoverflow.com/users/177347/ciar%c3%a1n-bruen"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1458750895,
+        "last_edit_date": 1458750895,
+        "creation_date": 1458743512,
+        "answer_id": 36181014,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here's how to insert from multiple tables. This particular example is where you have a mapping table in a many to many scenario:</p>\n\n<pre><code>insert into StudentCourseMap (StudentId, CourseId) \nSELECT  Student.Id, Course.Id FROM Student, Course \nWHERE Student.Name = 'Paddy Murphy' AND Course.Name = 'Basket weaving for beginners'\n</code></pre>\n\n<p>(I realise matching on the student name might return more than one value but you get the idea. Matching on something other than an Id is necessary when the Id is an Identity column and is unknown.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5254815,
+          "reputation": 381,
+          "user_id": 4197995,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8eb146f67a5ff2822d9b0a02eb238c5f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "dev_2014",
+          "link": "https://stackoverflow.com/users/4197995/dev-2014"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1595784795,
+        "last_edit_date": 1595784795,
+        "creation_date": 1595334393,
+        "answer_id": 63014539,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In MS SQL Server Database, use this query to get the tables and respective column names that contains the input text:</p>\n<pre><code>SELECT t.name AS tableName, c.name AS columnName \nFROM sys.tables as t \nINNER JOIN sys.columns AS c ON t.object_id=c.object_id \nWHERE c.name LIKE '%&lt;your_search_string&gt;%'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14948,
+          "reputation": 1542,
+          "user_id": 31122,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1159215778/picture?type=large",
+          "display_name": "Michel",
+          "link": "https://stackoverflow.com/users/31122/michel"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 16,
+        "last_activity_date": 1524925561,
+        "last_edit_date": 1524925561,
+        "creation_date": 1228335657,
+        "answer_id": 338562,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The system <code>tables/views</code> of the server itself (<code>SYSCAT.TABLES</code>, <code>dbo.sysindexes</code>, <code>ALL_TABLES</code>, <code>information_schema.columns</code>, etc.) are almost always plural.  I guess for the sake of consistency I'd follow their lead.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 30014,
+          "reputation": 20860,
+          "user_id": 81520,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://i.sstatic.net/LMhtf.png?s=256",
+          "display_name": "Peter Perh&#225;č",
+          "link": "https://stackoverflow.com/users/81520/peter-perh%c3%a1%c4%8d"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1370512535,
+        "creation_date": 1370512535,
+        "answer_id": 16959029,
+        "question_id": 49925,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Just to add my two cents to the discussion here: one could understand the <code>UNION</code> operator as a pure, SET-oriented UNION - e.g. set A={2,4,6,8}, set B={1,2,3,4}, A UNION B = {1,2,3,4,6,8}</p>\n\n<p>When dealing with sets, you would not want numbers 2 and 4 appearing twice, as an element either <em>is</em> or <em>is not</em> in a set.</p>\n\n<p>In the world of SQL, though, you might want to see all the elements from the two sets together in one \"bag\" {2,4,6,8,1,2,3,4}. And for this purpose T-SQL offers the operator <code>UNION ALL</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1124793,
+          "reputation": 3037,
+          "user_id": 1112325,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://i.sstatic.net/9TQdH.png?s=256",
+          "display_name": "briba",
+          "link": "https://stackoverflow.com/users/1112325/briba"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1620742210,
+        "last_edit_date": 1620742210,
+        "creation_date": 1378392807,
+        "answer_id": 18639571,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use a <em>where</em> statement to build any JavaScript script:</p>\n<pre><code>db.myCollection.find( { $where: &quot;this.name.toLowerCase().indexOf('m') &gt;= 0&quot; } );\n</code></pre>\n<p>Reference: <em><a href=\"http://docs.mongodb.org/manual/reference/operator/where/\" rel=\"noreferrer\">$where</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 237236,
+          "reputation": 1089,
+          "user_id": 505256,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/mz8TT.png?s=256",
+          "display_name": "Ken Goh",
+          "link": "https://stackoverflow.com/users/505256/ken-goh"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1694181795,
+        "last_edit_date": 1694181795,
+        "creation_date": 1416385458,
+        "answer_id": 27012052,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was thinking the SQL Server one in the top post would work for <a href=\"https://en.wikipedia.org/wiki/Sybase\" rel=\"nofollow noreferrer\">Sybase</a> since they are both T-SQL, but unfortunately not.</p>\n<p>For Sybase, I found the update needs to be on the table itself, not the alias:</p>\n<pre><code>update ud\nset u.assid = s.assid\nfrom ud u\n    inner join sale s on\n        u.id = s.udid\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1080146,
+          "reputation": 5798,
+          "user_id": 1077346,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/tBoZo.png?s=256",
+          "display_name": "Mohammad Atiour Islam",
+          "link": "https://stackoverflow.com/users/1077346/mohammad-atiour-islam"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1440495886,
+        "creation_date": 1440495886,
+        "answer_id": 32200662,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT CASE WHEN profile.nrefillno = 0 THEN 'N' ELSE 'R'END as newref\nFrom profile\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2789526,
+          "reputation": 633,
+          "user_id": 2400033,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/92a8d18a3fb48e6d43db91018386a78f?s=256&d=identicon&r=PG",
+          "display_name": "ProblemSolver",
+          "link": "https://stackoverflow.com/users/2400033/problemsolver"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1441693701,
+        "last_edit_date": 1441693701,
+        "creation_date": 1441625834,
+        "answer_id": 32437758,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If the query doesn't contain parameter, use <code>OpenQuery</code> else use <code>OpenRowset</code>.</p>\n\n<p>Basic thing would be to create schema as per stored procedure and insert into that table. e.g.:</p>\n\n<pre><code>DECLARE @abc TABLE(\n                  RequisitionTypeSourceTypeID INT\n                , RequisitionTypeID INT\n                , RequisitionSourcingTypeID INT\n                , AutoDistOverride INT\n                , AllowManagerToWithdrawDistributedReq INT\n                , ResumeRequired INT\n                , WarnSupplierOnDNRReqSubmission  INT\n                , MSPApprovalReqd INT\n                , EnableMSPSupplierCounterOffer INT\n                , RequireVendorToAcceptOffer INT\n                , UseCertification INT\n                , UseCompetency INT\n                , RequireRequisitionTemplate INT\n                , CreatedByID INT\n                , CreatedDate DATE\n                , ModifiedByID INT\n                , ModifiedDate DATE\n                , UseCandidateScheduledHours INT\n                , WeekEndingDayOfWeekID INT\n                , AllowAutoEnroll INT\n                )\nINSERT INTO @abc\nEXEC [dbo].[usp_MySp] 726,3\nSELECT * FROM @abc\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user6628772"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1625123066,
+        "last_edit_date": 1625123066,
+        "creation_date": 1564485720,
+        "answer_id": 57270484,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>String yourdb={deepakparmar, dipak, parmar}</p>\n<pre><code>db.getCollection('yourdb').find({&quot;name&quot;:/^dee/})\n</code></pre>\n<p>ans <strong>deepakparmar</strong></p>\n<pre><code>db.getCollection('yourdb').find({&quot;name&quot;:/d/})\n</code></pre>\n<p>ans <strong>deepakparmar, dipak</strong></p>\n<pre><code>db.getCollection('yourdb').find({&quot;name&quot;:/mar$/})\n</code></pre>\n<p>ans <strong>deepakparmar, parmar</strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7060552,
+          "reputation": 21433,
+          "user_id": 5405967,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/b464064be975b5cd11a74fe78377c0a1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "MarredCheese",
+          "link": "https://stackoverflow.com/users/5405967/marredcheese"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1583185707,
+        "creation_date": 1583185707,
+        "answer_id": 60497145,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wanted something for <strong>tables</strong> <em>and</em> <strong>views</strong> that didn't make my eyes bleed.</p>\n\n<p><strong>Query</strong></p>\n\n<pre><code>SELECT\n    t.TABLE_TYPE AS [Type],\n    c.TABLE_NAME AS [Object],\n    c.COLUMN_NAME AS [Column]\nFROM\n    INFORMATION_SCHEMA.COLUMNS AS c\n    LEFT JOIN INFORMATION_SCHEMA.TABLES AS t ON\n        t.TABLE_CATALOG = c.TABLE_CATALOG AND \n        t.TABLE_SCHEMA = c.TABLE_SCHEMA AND\n        t.TABLE_NAME = c.TABLE_NAME\nWHERE\n    c.COLUMN_NAME LIKE '%myName%'\nORDER BY\n    [Type],\n    [Object],\n    [Column]\n</code></pre>\n\n<p><strong>Result</strong></p>\n\n<pre><code>Type        Object   Column\n----------------------------\nBASE TABLE  Table1   myName1\nBASE TABLE  Table2   myName2\nVIEW        View1    myName1\nVIEW        View2    myName2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7330,
+          "reputation": 5091,
+          "user_id": 12702,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/vWg7o.jpg?s=256",
+          "display_name": "stephbu",
+          "link": "https://stackoverflow.com/users/12702/stephbu"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 15,
+        "last_activity_date": 1228332251,
+        "creation_date": 1228332251,
+        "answer_id": 338421,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>We run similar standards, when scripting we demand [ ] around names, and where appropriate schema qualifiers - primarily it hedges your bets against future name grabs by the SQL syntax.  </p>\n\n<pre><code>SELECT [Name] FROM [dbo].[Customer] WHERE [Location] = 'WA'\n</code></pre>\n\n<p>This has saved our souls in the past - some of our database systems have run 10+ years from SQL 6.0 through SQL 2005 - way past their intended lifespans.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3198146,
+          "reputation": 554,
+          "user_id": 2700841,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://www.gravatar.com/avatar/93aa53acc0f93077114e5b6348454f17?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Bharath theorare",
+          "link": "https://stackoverflow.com/users/2700841/bharath-theorare"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1466159325,
+        "creation_date": 1466159325,
+        "answer_id": 37879263,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You could try this if you want to insert all column using <code>SELECT * INTO</code> table.</p>\n\n<pre><code>SELECT  *\nINTO    Table2\nFROM    Table1;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12189926,
+          "reputation": 2432,
+          "user_id": 8897909,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-G3qvJHkAmYU/AAAAAAAAAAI/AAAAAAAAARY/DRD4pbyerWM/s256-rj/photo.jpg",
+          "display_name": "Rinku Choudhary",
+          "link": "https://stackoverflow.com/users/8897909/rinku-choudhary"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1662641040,
+        "creation_date": 1662641040,
+        "answer_id": 73649301,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>It will return table_name , schema_name , column_name</strong></p>\n<pre><code>SELECT t.name AS table_name,\nSCHEMA_NAME(schema_id) AS schema_name,\nc.name AS column_name\nFROM sys.tables AS t\nINNER JOIN sys.columns c\nON t.object_id = c.object_id\nWHERE c.name LIKE '%colName%'\nORDER BY schema_name,\ntable_name;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "Just Some Guy"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 14,
+        "last_activity_date": 1476079899,
+        "last_edit_date": 1476079899,
+        "creation_date": 1287625037,
+        "answer_id": 3983666,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I've always used singular simply because that's what I was taught.  However, while creating a new schema recently, for the first time in a long time, I actively decided to maintain this convention simply because... it's shorter.  Adding an 's' to the end of every table name seems as useless to me as adding 'tbl_' in front of every one.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 30418,
+          "reputation": 5473,
+          "user_id": 82961,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/c8f335b3921cc7f540f72fa21fc9168d?s=256&d=identicon&r=PG",
+          "display_name": "Faiz",
+          "link": "https://stackoverflow.com/users/82961/faiz"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1426060457,
+        "last_edit_date": 1426060457,
+        "creation_date": 1350493004,
+        "answer_id": 12939439,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For Microsoft SQL Server, I will recommend learning to interpret the SYNTAX provided on MSDN. With Google it's easier than ever, to look for syntax.</p>\n\n<p>For this particular case, try </p>\n\n<blockquote>\n  <p>Google: insert site:microsoft.com</p>\n</blockquote>\n\n<p>The first result will be <a href=\"http://msdn.microsoft.com/en-us/library/ms174335.aspx\" rel=\"noreferrer\">http://msdn.microsoft.com/en-us/library/ms174335.aspx</a></p>\n\n<p>scroll down to the example (\"Using the SELECT and EXECUTE options to insert data from other tables\") if you find it difficult to interpret the syntax given at the top of the page.</p>\n\n<pre><code>[ WITH &lt;common_table_expression&gt; [ ,...n ] ]\nINSERT \n{\n        [ TOP ( expression ) [ PERCENT ] ] \n        [ INTO ] \n        { &lt;object&gt; | rowset_function_limited \n          [ WITH ( &lt;Table_Hint_Limited&gt; [ ...n ] ) ]\n        }\n    {\n        [ ( column_list ) ] \n        [ &lt;OUTPUT Clause&gt; ]\n        { VALUES ( { DEFAULT | NULL | expression } [ ,...n ] ) [ ,...n     ] \n        | derived_table       &lt;&lt;&lt;&lt;------- Look here ------------------------\n        | execute_statement   &lt;&lt;&lt;&lt;------- Look here ------------------------\n        | &lt;dml_table_source&gt;  &lt;&lt;&lt;&lt;------- Look here ------------------------\n        | DEFAULT VALUES \n        }\n    }\n}\n[;]\n</code></pre>\n\n<p>This should be applicable for any other RDBMS available there. There is no point in remembering all the syntax for all products IMO.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1191304,
+          "reputation": 678,
+          "user_id": 1164019,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/85219468102ec42aae5a113218e2e3b9?s=256&d=identicon&r=PG",
+          "display_name": "Grungondola",
+          "link": "https://stackoverflow.com/users/1164019/grungondola"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1363964226,
+        "creation_date": 1363964226,
+        "answer_id": 15573450,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I actually prefer the following in SQL Server 2008:</p>\n\n<pre><code>SELECT Table1.Column1, Table1.Column2, Table2.Column1, Table2.Column2, 'Some String' AS SomeString, 8 AS SomeInt\nINTO Table3\nFROM Table1 INNER JOIN Table2 ON Table1.Column1 = Table2.Column3\n</code></pre>\n\n<p>It eliminates the step of adding the Insert () set, and you just select which values go in the table.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3612297,
+          "reputation": 373,
+          "user_id": 3013029,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/89edd6c3233bde132b6744c8e8e7d94e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "elijah7",
+          "link": "https://stackoverflow.com/users/3013029/elijah7"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1384951421,
+        "last_edit_date": 1384951421,
+        "creation_date": 1384949968,
+        "answer_id": 20095817,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This worked for me:</p>\n\n<pre><code>insert into table1 select * from table2\n</code></pre>\n\n<p>The sentence is a bit different from Oracle's.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user2312578"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1620742347,
+        "last_edit_date": 1620742347,
+        "creation_date": 1395093016,
+        "answer_id": 22466227,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In Go and the <em>mgo</em> driver:</p>\n<pre><code>Collection.Find(bson.M{&quot;name&quot;: bson.RegEx{&quot;m&quot;, &quot;&quot;}}).All(&amp;result)\n</code></pre>\n<p>where the result is the struct instance of the sought-after type.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2760920,
+          "reputation": 2078,
+          "user_id": 2377836,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Fh0c7.jpg?s=256",
+          "display_name": "MADHAIYAN M",
+          "link": "https://stackoverflow.com/users/2377836/madhaiyan-m"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1620742558,
+        "last_edit_date": 1620742558,
+        "creation_date": 1395227385,
+        "answer_id": 22503923,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In SQL, the ‘<strong>like</strong>’ query looks like this:</p>\n<pre><code>select * from users where name like '%m%'\n</code></pre>\n<p>In the MongoDB console, it looks like this:</p>\n<pre><code>db.users.find({&quot;name&quot;: /m/})     // Not JSON formatted\n\ndb.users.find({&quot;name&quot;: /m/}).pretty()  // JSON formatted\n</code></pre>\n<p>In addition, the <code>pretty()</code> method will produce a formatted JSON structure in all the places which is more readable.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 297036,
+          "reputation": 7805,
+          "user_id": 602340,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://www.gravatar.com/avatar/c813559e4994a45eb8eedca722399fa0?s=256&d=identicon&r=PG",
+          "display_name": "matiu",
+          "link": "https://stackoverflow.com/users/602340/matiu"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1426028127,
+        "last_edit_date": 1426028127,
+        "creation_date": 1426000790,
+        "answer_id": 28967506,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I use this way (postgresql only): <a href=\"https://wiki.postgresql.org/wiki/First/last_%28aggregate%29\">https://wiki.postgresql.org/wiki/First/last_%28aggregate%29</a></p>\n\n<pre><code>-- Create a function that always returns the first non-NULL item\nCREATE OR REPLACE FUNCTION public.first_agg ( anyelement, anyelement )\nRETURNS anyelement LANGUAGE sql IMMUTABLE STRICT AS $$\n        SELECT $1;\n$$;\n\n-- And then wrap an aggregate around it\nCREATE AGGREGATE public.first (\n        sfunc    = public.first_agg,\n        basetype = anyelement,\n        stype    = anyelement\n);\n\n-- Create a function that always returns the last non-NULL item\nCREATE OR REPLACE FUNCTION public.last_agg ( anyelement, anyelement )\nRETURNS anyelement LANGUAGE sql IMMUTABLE STRICT AS $$\n        SELECT $2;\n$$;\n\n-- And then wrap an aggregate around it\nCREATE AGGREGATE public.last (\n        sfunc    = public.last_agg,\n        basetype = anyelement,\n        stype    = anyelement\n);\n</code></pre>\n\n<p>Then your example should work <em>almost</em> as is:</p>\n\n<pre><code>SELECT FIRST(id), customer, FIRST(total)\nFROM  purchases\nGROUP BY customer\nORDER BY FIRST(total) DESC;\n</code></pre>\n\n<p>CAVEAT: It ignore's NULL rows</p>\n\n<hr>\n\n<h1>Edit 1 - Use the postgres extension instead</h1>\n\n<p>Now I use this way: <a href=\"http://pgxn.org/dist/first_last_agg/\">http://pgxn.org/dist/first_last_agg/</a></p>\n\n<p>To install on ubuntu 14.04:</p>\n\n<pre><code>apt-get install postgresql-server-dev-9.3 git build-essential -y\ngit clone git://github.com/wulczer/first_last_agg.git\ncd first_last_app\nmake &amp;&amp; sudo make install\npsql -c 'create extension first_last_agg'\n</code></pre>\n\n<p>It's a postgres extension that gives you first and last functions; apparently faster than the above way.</p>\n\n<hr>\n\n<h1>Edit 2 - Ordering and filtering</h1>\n\n<p>If you use aggregate functions (like these), you can order the results, without the need to have the data already ordered:</p>\n\n<pre><code>http://www.postgresql.org/docs/current/static/sql-expressions.html#SYNTAX-AGGREGATES\n</code></pre>\n\n<p>So the equivalent example, with ordering would be something like:</p>\n\n<pre><code>SELECT first(id order by id), customer, first(total order by id)\n  FROM purchases\n GROUP BY customer\n ORDER BY first(total);\n</code></pre>\n\n<p>Of course you can order and filter as you deem fit within the aggregate; it's very powerful syntax.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3121987,
+          "reputation": 15093,
+          "user_id": 2641576,
+          "user_type": "registered",
+          "accept_rate": 99,
+          "profile_image": "https://i.sstatic.net/K9yqy.png?s=256",
+          "display_name": "Matt",
+          "link": "https://stackoverflow.com/users/2641576/matt"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1432111454,
+        "creation_date": 1432111454,
+        "answer_id": 30344570,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>INSERT INTO yourtable\nSELECT fielda, fieldb, fieldc\nFROM donortable;\n</code></pre>\n\n<p>This works on all DBMS</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 273292,
+          "reputation": 1500,
+          "user_id": 564810,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://www.gravatar.com/avatar/67071d39c7362cd3d78753c95eed416a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "JustJohn",
+          "link": "https://stackoverflow.com/users/564810/justjohn"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1476172839,
+        "last_edit_date": 1476172839,
+        "creation_date": 1455226521,
+        "answer_id": 35350520,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This isn't an answer, just an example of a CASE statement in use where I work. It has a nested CASE statement. Now you know why my eyes are crossed. </p>\n\n<pre><code> CASE orweb2.dbo.Inventory.RegulatingAgencyName\n    WHEN 'Region 1'\n        THEN orweb2.dbo.CountyStateAgContactInfo.ContactState\n    WHEN 'Region 2'\n        THEN orweb2.dbo.CountyStateAgContactInfo.ContactState\n    WHEN 'Region 3'\n        THEN orweb2.dbo.CountyStateAgContactInfo.ContactState\n    WHEN 'DEPT OF AGRICULTURE'\n        THEN orweb2.dbo.CountyStateAgContactInfo.ContactAg\n    ELSE (\n            CASE orweb2.dbo.CountyStateAgContactInfo.IsContract\n                WHEN 1\n                    THEN orweb2.dbo.CountyStateAgContactInfo.ContactCounty\n                ELSE orweb2.dbo.CountyStateAgContactInfo.ContactState\n                END\n            )\n    END AS [County Contact Name]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1856852,
+          "reputation": 315,
+          "user_id": 1682233,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/30255af7b5b64c90e542c54f65243ba6?s=256&d=identicon&r=PG",
+          "display_name": "Sheryar Nizar",
+          "link": "https://stackoverflow.com/users/1682233/sheryar-nizar"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1694181825,
+        "last_edit_date": 1694181825,
+        "creation_date": 1459942468,
+        "answer_id": 36449923,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The following statement with the FROM keyword is used to update multiple rows with a join:</p>\n<pre><code>UPDATE users\nset users.DivisionId=divisions.DivisionId\nfrom divisions join users on divisions.Name=users.Division\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9103004,
+          "reputation": 1102,
+          "user_id": 6774506,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-TZi7l96G9ek/AAAAAAAAAAI/AAAAAAAACHA/BcB6WC7RtAM/s256-rj/photo.jpg",
+          "display_name": "Kemal AL GAZZAH",
+          "link": "https://stackoverflow.com/users/6774506/kemal-al-gazzah"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1694182045,
+        "last_edit_date": 1694182045,
+        "creation_date": 1556039239,
+        "answer_id": 55816213,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The simplest way is to use <a href=\"https://www.essentialsql.com/introduction-common-table-expressions-ctes/\" rel=\"nofollow noreferrer\">the Common Table Expression</a> (CTE) introduced in <a href=\"https://en.wikipedia.org/wiki/History_of_Microsoft_SQL_Server#SQL_Server_2005\" rel=\"nofollow noreferrer\">SQL Server 2005</a>:</p>\n<pre><code>with cte as\n(select u.assid col1 ,s.assid col2 from ud u inner join sale s on u.id = s.udid)\nupdate cte set col1=col2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 276707,
+          "reputation": 1105,
+          "user_id": 570304,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e3f32c8a876cbcd3ab997ba19e8077ae?s=256&d=identicon&r=PG",
+          "display_name": "SoftwareARM",
+          "link": "https://stackoverflow.com/users/570304/softwarearm"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1306891564,
+        "last_edit_date": 1306891564,
+        "creation_date": 1299781805,
+        "answer_id": 5264063,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Code</strong></p>\n\n<pre><code>CREATE TABLE #T1\n(\n    col1 INT NOT NULL,\n    col2 NCHAR(50) NOT NULL,\n    col3 TEXT NOT NULL,\n    col4 DATETIME NULL,\n    col5 NCHAR(50) NULL,\n    col6 CHAR(2) NULL,\n    col6 NCHAR(100) NULL,\n    col7 INT NULL,\n    col8 NCHAR(50) NULL,\n    col9 DATETIME NULL,\n    col10 DATETIME NULL\n)\n\nDECLARE @Para1 int\nDECLARE @Para2 varchar(32)\nDECLARE @Para3 varchar(100)\nDECLARE @Para4 varchar(15)\nDECLARE @Para5 varchar (12)\nDECLARE @Para6 varchar(1)\nDECLARE @Para7 varchar(1)\n\n\nSET @Para1 = 1025\nSET @Para2 = N'6as54fsd56f46sd4f65sd'\nSET @Para3 = N'XXXX\\UserName'\nSET @Para4 = N'127.0.0.1'\nSET @Para5 = N'XXXXXXX'\nSET @Para6 = N'X'\nSET @Para7 = N'X'\n\nINSERT INTO #T1\n(\n    col1,\n    col2,\n    col3,\n    col4,\n    col5,\n    col6,\n    col6,\n    col7,\n    col8,\n    col9,\n    col10,\n)\nEXEC [dbo].[usp_ProcedureName] @Para1, @Para2, @Para3, @Para4, @Para5, @Para6, @Para6\n</code></pre>\n\n<p>I hope this helps. Please qualify as appropriate.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4721080,
+          "reputation": 361,
+          "user_id": 3818892,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://www.gravatar.com/avatar/b31cec8cb191026a9f37fd6792e4d4b7?s=256&d=identicon&r=PG",
+          "display_name": "Alz",
+          "link": "https://stackoverflow.com/users/3818892/alz"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1404971645,
+        "creation_date": 1404971645,
+        "answer_id": 24669352,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>i have just tried it and this works perfectly</p>\n\n<pre><code>USE YourDatabseName\nGO\nSELECT t.name AS table_name,\nSCHEMA_NAME(schema_id) AS schema_name,\nc.name AS column_name\nFROM sys.tables AS t\nINNER JOIN sys.columns c ON t.OBJECT_ID = c.OBJECT_ID\nWHERE c.name LIKE '%YourColumnName%'\nORDER BY schema_name, table_name;\n</code></pre>\n\n<p>Only change YourDatbaseName to your database and YourcolumnName to your column name that you are looking for the rest keep it as it is.</p>\n\n<p>Hope this has helped</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2544914,
+          "reputation": 2361,
+          "user_id": 2209909,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/qdaUf.jpg?s=256",
+          "display_name": "Dap",
+          "link": "https://stackoverflow.com/users/2209909/dap"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1620742846,
+        "last_edit_date": 1620742846,
+        "creation_date": 1410985245,
+        "answer_id": 25899654,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For PHP mongo <em>Like</em>.</p>\n<p>I had several issues with PHP mongo <em>like</em>. I found that concatenating the regular expression parameters helps in some situations - <em><a href=\"https://stackoverflow.com/questions/25872398/php-mongo-find-field-starts-with\">PHP mongo find field starts with</a></em>.</p>\n<p>For example,</p>\n<pre><code>db()-&gt;users-&gt;insert(['name' =&gt; 'john']);\ndb()-&gt;users-&gt;insert(['name' =&gt; 'joe']);\ndb()-&gt;users-&gt;insert(['name' =&gt; 'jason']);\n\n// starts with\n$like_var = 'jo';\n$prefix = '/^';\n$suffix = '/';\n$name = $prefix . $like_var . $suffix;\ndb()-&gt;users-&gt;find(['name' =&gt; array('$regex'=&gt;new MongoRegex($name))]);\noutput: (joe, john)\n\n// contains\n$like_var = 'j';\n$prefix = '/';\n$suffix = '/';\n$name = $prefix . $like_var . $suffix;\ndb()-&gt;users-&gt;find(['name' =&gt; array('$regex'=&gt;new MongoRegex($name))]);\n\noutput: (joe, john, jason)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6592950,
+          "reputation": 5901,
+          "user_id": 5093602,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hpV0c.gif?s=256",
+          "display_name": "Chanukya",
+          "link": "https://stackoverflow.com/users/5093602/chanukya"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1449663336,
+        "creation_date": 1449663336,
+        "answer_id": 34178590,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>case statement some what similar to if in SQL server\n\nSELECT CASE \n            WHEN Obsolete = 'N' or InStock = 'Y' \n               THEN 1 \n               ELSE 0 \n       END as Saleable, * \nFROM Product\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8657821,
+          "reputation": 323,
+          "user_id": 6481481,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/oFbkf.jpg?s=256",
+          "display_name": "DBA",
+          "link": "https://stackoverflow.com/users/6481481/dba"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1466529882,
+        "creation_date": 1466529882,
+        "answer_id": 37950816,
+        "question_id": 49925,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>UNION - results in <strong>distinct</strong> records <br><br> while <br><br> \nUNION ALL - results in all the records including duplicates.</p>\n\n<p>Both are blocking operators and hence I personally prefer using JOINS over Blocking Operators(UNION, INTERSECT, UNION ALL etc. ) anytime.</p>\n\n<p>To illustrate why Union operation performs poorly in comparison to Union All checkout the following example.</p>\n\n<pre><code>CREATE TABLE #T1 (data VARCHAR(10))\n\nINSERT INTO #T1\nSELECT 'abc'\nUNION ALL\nSELECT 'bcd'\nUNION ALL\nSELECT 'cde'\nUNION ALL\nSELECT 'def'\nUNION ALL\nSELECT 'efg'\n\n\nCREATE TABLE #T2 (data VARCHAR(10))\n\nINSERT INTO #T2\nSELECT 'abc'\nUNION ALL\nSELECT 'cde'\nUNION ALL\nSELECT 'efg'\n</code></pre>\n\n<p><a href=\"https://i.sstatic.net/kdD4p.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/kdD4p.jpg\" alt=\"enter image description here\"></a></p>\n\n<p><strong>Following are results of UNION ALL and UNION operations.</strong></p>\n\n<p><a href=\"https://i.sstatic.net/LpjWD.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/LpjWD.jpg\" alt=\"enter image description here\"></a></p>\n\n<p><strong>A UNION statement effectively does a SELECT DISTINCT on the results set. If you know that all the records returned are unique from your union, use UNION ALL instead, it gives faster results.</strong>  </p>\n\n<p>Using UNION results in <strong>Distinct Sort</strong> operations in the Execution Plan. Proof to prove this statement is shown below:</p>\n\n<p><a href=\"https://i.sstatic.net/QmQlL.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/QmQlL.jpg\" alt=\"enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6697618,
+          "reputation": 704,
+          "user_id": 5453464,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SfMRW.jpg?s=256",
+          "display_name": "Luke Watts",
+          "link": "https://stackoverflow.com/users/5453464/luke-watts"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1688042818,
+        "last_edit_date": 1688042818,
+        "creation_date": 1518195474,
+        "answer_id": 48710663,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>MySQL</h1>\n<p>You'll get the best performance if you forget the where clause and place all conditions in the ON expression.</p>\n<p>I think this is because the query first has to join the tables and then runs the where clause on that, so if you can reduce what is required to join then that's the fasted way to get the results/do the update.</p>\n<h2>Example</h2>\n<h3>Scenario</h3>\n<p>You have a table of users. They can log in using their <code>username</code> or <code>email</code> or <code>phone_number</code>. These accounts can be active (1) or inactive (0). This table has 50000 rows</p>\n<p>You then have a table of users to disable (blacklist) at one go because you find out they've all done something bad.</p>\n<p>A script runs that checks for users in the <code>blacklist_users</code> table and disables them in the <code>users</code> table.</p>\n<p>This <code>blacklist_users</code> table however, only has one column with <code>usernames</code>, <code>emails</code> and <code>account numbers</code> all mixed together.</p>\n<p>The <code>blacklist_users</code> table also has a &quot;has_run&quot; indicator which needs to be set to 1 (true) when it has been run so it can be skipped in future queries.</p>\n<p>So if you have a WHERE clause here, internally, the results are getting brought back in the join and then the WHERE clause is being queried against that dataset. Instead, we can move all the where clause conditions into the join, and internally, remove the second query completely.</p>\n<p>Therefore, this is the most optimal query to avoid needless lookups of the <code>users</code> table...</p>\n<h3>Query</h3>\n<pre><code>UPDATE users User\n    INNER JOIN\n        blacklist_users BlacklistUser\n        ON\n        (\n            User.username = BlacklistUser.account_ref\n            OR\n            User.email = BlacklistedUser.account_ref\n            OR\n            User.phone_number = BlacklistUser.account_ref\n            AND\n            User.is_active = 1\n            AND\n            BlacklistUser.has_run = 0\n        )\n    SET\n        User.is_active = 0,\n        BlacklistUser.has_run = 1;\n</code></pre>\n<h3>Reasoning</h3>\n<p>If we had to join on just the OR conditions it would essentially need to check each row 4 times (1 for <code>email</code>, 1 for <code>phone_number</code>, 1 for <code>username</code>, 1 for <code>is_active</code>) to see if it should join, and potentially return a lot more rows. However, by giving it more conditions it can &quot;skip&quot; every row we're not updating.</p>\n<h3>Bonus</h3>\n<p>It's more readable. All the conditions are in one place and the rows to update are in another place.</p>\n<p>I hope all that makes sense.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11643301,
+          "reputation": 667,
+          "user_id": 8527035,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/cTh8V.png?s=256",
+          "display_name": "Gaurav",
+          "link": "https://stackoverflow.com/users/8527035/gaurav"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1534119268,
+        "last_edit_date": 1534119268,
+        "creation_date": 1518539720,
+        "answer_id": 48771455,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>INSERT INTO FIRST_TABLE_NAME (COLUMN_NAME)\nSELECT  COLUMN_NAME\nFROM    ANOTHER_TABLE_NAME \nWHERE CONDITION;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20806,
+          "reputation": 1575,
+          "user_id": 50031,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/5c35f867d4748635e4ff292b5ff67e1a?s=256&d=identicon&r=PG",
+          "display_name": "Shane Delmore",
+          "link": "https://stackoverflow.com/users/50031/shane-delmore"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 12,
+        "last_activity_date": 1230940258,
+        "creation_date": 1230940258,
+        "answer_id": 408335,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>I am a fan of singular table names as they make my ER diagrams using CASE syntax easier to read, but by reading these responses I'm getting the feeling it never caught on very well?  I personally love it.  There is a good overview with examples of how readable your models can be when you use singular table names, add action verbs to your relationships and form good sentences for every relationships.  It's all a bit of overkill for a 20 table database but if you have a DB with hundreds of tables and a complex design how will your developers ever understand it without a good readable diagram?</p>\n\n<p><a href=\"http://www.aisintl.com/case/method.html\" rel=\"noreferrer\">http://www.aisintl.com/case/method.html</a></p>\n\n<p>As for prefixing tables and views I absolutely hate that practice.  Give a person no information at all before giving them possibly bad information.  Anyone browsing a db for objects can quite easily tell a table from a view, but if I have a table named tblUsers that for some reason I decide to restructure in the future into two tables, with a view unifying them to keep from breaking old code I now have a view named tblUsers.  At this point I am left with two unappealing options, leave a view named with a tbl prefix which may confuse some developers, or force another layer, either middle tier or application to be rewritten to reference my new structure or name viewUsers.  That negates a large part of the value of views IMHO.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 413063,
+          "reputation": 375,
+          "user_id": 786484,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/bb51785b019fe95e00ed15e7f1dbd088?s=256&d=identicon&r=PG",
+          "display_name": "Bruce Patin",
+          "link": "https://stackoverflow.com/users/786484/bruce-patin"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1354292935,
+        "score": 12,
+        "last_activity_date": 1354292935,
+        "creation_date": 1354292935,
+        "answer_id": 13649168,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I once used \"Dude\" for the User table - same short number of characters, no conflict with keywords, still a reference to a generic human.  If I weren't concerned about the stuffy heads that might see the code, I would have kept it that way.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1511134,
+          "reputation": 1421,
+          "user_id": 1413235,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7b9344e2911176da23b06121479e1119?s=256&d=identicon&r=PG",
+          "display_name": "Alejandro Salamanca Mazuelo",
+          "link": "https://stackoverflow.com/users/1413235/alejandro-salamanca-mazuelo"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1470172551,
+        "last_edit_date": 1470172551,
+        "creation_date": 1396973613,
+        "answer_id": 22942571,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Very fast solution</p>\n\n<pre><code>SELECT a.* \nFROM\n    purchases a \n    JOIN ( \n        SELECT customer, min( id ) as id \n        FROM purchases \n        GROUP BY customer \n    ) b USING ( id );\n</code></pre>\n\n<p>and really very fast if table is indexed by id:</p>\n\n<pre><code>create index purchases_id on purchases (id);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8412084,
+          "reputation": 1552,
+          "user_id": 6313628,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://graph.facebook.com/951251151661538/picture?type=large",
+          "display_name": "Manish Vadher",
+          "link": "https://stackoverflow.com/users/6313628/manish-vadher"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1528354775,
+        "creation_date": 1528354775,
+        "answer_id": 50734798,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Best way to insert multiple records from any other tables.   </p>\n\n<pre><code>INSERT  INTO dbo.Users\n            ( UserID ,\n              Full_Name ,\n              Login_Name ,\n              Password\n            )\n            SELECT  UserID ,\n                    Full_Name ,\n                    Login_Name ,\n                    Password\n            FROM    Users_Table\n            (INNER JOIN / LEFT JOIN ...)\n            (WHERE CONDITION...)\n            (OTHER CLAUSE)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7110039,
+          "reputation": 7429,
+          "user_id": 5438323,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/191891977810879/picture?type=large",
+          "display_name": "Valentin Podkamennyi",
+          "link": "https://stackoverflow.com/users/5438323/valentin-podkamennyi"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1554411834,
+        "last_edit_date": 1554411834,
+        "creation_date": 1554411276,
+        "answer_id": 55524742,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <code>ARRAY_AGG</code> function for <a href=\"https://www.postgresql.org/docs/9.5/functions-aggregate.html\" rel=\"noreferrer\">PostgreSQL</a>, <a href=\"https://learn.microsoft.com/en-us/u-sql/functions/aggregate/array-agg\" rel=\"noreferrer\">U-SQL</a>, <a href=\"https://www.ibm.com/support/knowledgecenter/en/SSEPGG_10.5.0/com.ibm.db2.luw.sql.ref.doc/doc/r0050494.html\" rel=\"noreferrer\">IBM DB2</a>, and <a href=\"https://cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators#array_agg\" rel=\"noreferrer\">Google BigQuery SQL</a>:</p>\n\n<pre><code>SELECT customer, (ARRAY_AGG(id ORDER BY total DESC))[1], MAX(total)\nFROM purchases\nGROUP BY customer\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1741,
+          "reputation": 35983,
+          "user_id": 2361,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://i.sstatic.net/GPBvD.jpg?s=256",
+          "display_name": "Jakub Šturc",
+          "link": "https://stackoverflow.com/users/2361/jakub-%c5%a0turc"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1432983565,
+        "last_edit_date": 1432983565,
+        "creation_date": 1220888603,
+        "answer_id": 49965,
+        "question_id": 49925,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<blockquote>\n  <p>Not sure that it matters which database</p>\n</blockquote>\n\n<p><code>UNION</code> and <code>UNION ALL</code> should work on all SQL Servers.</p>\n\n<p>You should avoid of unnecessary <code>UNION</code>s they are huge performance leak. As a rule of thumb use <code>UNION ALL</code> if you are not sure which to use.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18651,
+          "reputation": 427,
+          "user_id": 42937,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ee4dfa05afc766fc9e95fcc940c26dcf?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Chris",
+          "link": "https://stackoverflow.com/users/42937/chris"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 11,
+        "last_activity_date": 1228331519,
+        "creation_date": 1228331519,
+        "answer_id": 338387,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>As others have mentioned here, conventions should be a tool for adding to the ease of use and readability. Not as a shackle or a club to torture developers. </p>\n\n<p>That said, my personal preference is to use singular names for both tables and columns. This probably comes from my programming background. Class names are generally singular unless they are some sort of collection. In my mind I am storing or reading individual records in the table in question, so singular makes sense to me. </p>\n\n<p>This practice also allows me to reserve plural table names for those that store many-to-many relationships between my objects.</p>\n\n<p>I try to avoid reserved words in my table and column names, as well. In the case in question here it makes more sense to go counter to the singular convention for Users to avoid the need to encapsulate a table that uses the reserved word of User.</p>\n\n<p>I like using prefixes in a limited manner (tbl for table names, sp_ for proc names, etc), though many believe this adds clutter. I also prefer CamelBack names to underscores because I always end up hitting the + instead of _ when typing the name. Many others disagree.</p>\n\n<p>Here is another good link for naming convention guidelines: <a href=\"http://www.xaprb.com/blog/2008/10/26/the-power-of-a-good-sql-naming-convention/\" rel=\"noreferrer\">http://www.xaprb.com/blog/2008/10/26/the-power-of-a-good-sql-naming-convention/</a></p>\n\n<p>Remember that the most important factor in your convention is that it make sense to the people interacting with the database in question. There is no \"One Ring to Rule Them All\" when it comes to naming conventions.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25180,
+          "reputation": 8355,
+          "user_id": 64555,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/zD2Pc.jpg?s=256",
+          "display_name": "kevchadders",
+          "link": "https://stackoverflow.com/users/64555/kevchadders"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1405198825,
+        "last_edit_date": 1405198825,
+        "creation_date": 1249544978,
+        "answer_id": 1237477,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I found <em><a href=\"http://www.codeproject.com/KB/database/PassingArraysIntoSPs.aspx\" rel=\"noreferrer\">Passing Arrays/DataTables into Stored Procedures</a></em> which might give you another idea on how you might go solving your problem.</p>\n\n<p>The link suggests to use an <strong>Image</strong> type parameter to pass into the stored procedure. Then in the stored procedure, the image is transformed into a table variable containing the original data.</p>\n\n<p>Maybe there is a way this can be used with a temporary table.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3307860,
+          "reputation": 2739,
+          "user_id": 2782112,
+          "user_type": "registered",
+          "accept_rate": 55,
+          "profile_image": "https://graph.facebook.com/680947804/picture?type=large",
+          "display_name": "Matthew Baker",
+          "link": "https://stackoverflow.com/users/2782112/matthew-baker"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1574789943,
+        "last_edit_date": 1574789943,
+        "creation_date": 1485517966,
+        "answer_id": 41893382,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This can be done in SQL Server 2014+ provided the stored procedure only returns one table. If anyone finds a way of doing this for multiple tables I'd love to know about it.</p>\n\n<pre><code>DECLARE @storedProcname NVARCHAR(MAX) = ''\nSET @storedProcname = 'myStoredProc'\n\nDECLARE @strSQL AS VARCHAR(MAX) = 'CREATE TABLE myTableName '\n\nSELECT @strSQL = @strSQL+STUFF((\nSELECT ',' +name+' ' + system_type_name \nFROM sys.dm_exec_describe_first_result_set_for_object (OBJECT_ID(@storedProcname),0)\nFOR XML PATH('')\n),1,1,'(') + ')'\n\nEXEC (@strSQL)\n\nINSERT INTO myTableName\n\nEXEC ('myStoredProc @param1=1, @param2=2')\n\nSELECT * FROM myTableName\n\nDROP TABLE myTableName\n</code></pre>\n\n<p>This pulls the definition of the returned table from system tables, and uses that to build the temp table for you. You can then populate it from the stored procedure as stated before.</p>\n\n<p>There are also variants of this that work with Dynamic SQL too.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11603721,
+          "reputation": 13443,
+          "user_id": 8500110,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-VfcBIVKXMB4/AAAAAAAAAAI/AAAAAAAABSc/mRViIS7GgnM/s256-rj/photo.jpg",
+          "display_name": "Serkan Arslan",
+          "link": "https://stackoverflow.com/users/8500110/serkan-arslan"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1663944994,
+        "last_edit_date": 1663944994,
+        "creation_date": 1517398267,
+        "answer_id": 48541127,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As an alternative solution to the <code>CASE</code> statement, a table-driven approach can be used:</p>\n<pre><code>DECLARE @Product TABLE (ID INT, Obsolete VARCHAR(10), InStock VARCHAR(10))\nINSERT INTO @Product VALUES\n(1,'N','Y'),\n(2,'A','B'),\n(3,'N','B'),\n(4,'A','Y')\n\nSELECT P.* , ISNULL(Stmt.Saleable,0) Saleable\nFROM\n    @Product P\n    LEFT JOIN\n        ( VALUES\n            ( 'N', 'Y', 1 )\n        ) Stmt (Obsolete, InStock, Saleable)\n        ON  P.InStock = Stmt.InStock OR P.Obsolete = Stmt.Obsolete\n</code></pre>\n<p>Result:</p>\n<pre class=\"lang-none prettyprint-override\"><code>ID          Obsolete   InStock    Saleable\n----------- ---------- ---------- -----------\n1           N          Y          1\n2           A          B          0\n3           N          B          1\n4           A          Y          1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3982995,
+          "reputation": 9148,
+          "user_id": 3284463,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://www.gravatar.com/avatar/3cd477ded891df946511795c78fbefd5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ikhlak S.",
+          "link": "https://stackoverflow.com/users/3284463/ikhlak-s"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1620748086,
+        "last_edit_date": 1620748086,
+        "creation_date": 1526450348,
+        "answer_id": 50363402,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Regular expressions are expensive to process.</p>\n<p>Another way is to create an index of text and then search it using <code>$search</code>.</p>\n<p>Create a text <em>index</em> of fields you want to make searchable:</p>\n<pre><code>db.collection.createIndex({name: 'text', otherField: 'text'});\n</code></pre>\n<p>Search for a string in the text index:</p>\n<pre><code>db.collection.find({\n  '$text'=&gt;{'$search': &quot;The string&quot;}\n})\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7246416,
+          "reputation": 1007,
+          "user_id": 5528160,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3f3aa070ecc0bcd9ccf92a1e8d9ff5a4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "besthost",
+          "link": "https://stackoverflow.com/users/5528160/besthost"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1528440202,
+        "creation_date": 1528440202,
+        "answer_id": 50754848,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using template literals with variables also works:</p>\n\n<p><code>{\"firstname\": {$regex : `^${req.body.firstname}.*` , $options: 'si' }}</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7590126,
+          "reputation": 879,
+          "user_id": 5758038,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/r2NeYxkZ.jpg?s=256",
+          "display_name": "Diwas Poudel",
+          "link": "https://stackoverflow.com/users/5758038/diwas-poudel"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1546099967,
+        "creation_date": 1546099967,
+        "answer_id": 53971176,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In SQL Server you can do this:</p>\n\n<pre><code>SELECT *\nFROM (\nSELECT ROW_NUMBER()\nOVER(PARTITION BY customer\nORDER BY total DESC) AS StRank, *\nFROM Purchases) n\nWHERE StRank = 1\n</code></pre>\n\n<p>Explaination:Here  <strong>Group by</strong> is done on the basis of customer and then order it by total then each such group is given serial number as StRank and we are taking out first 1 customer whose StRank is 1</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1980880,
+          "reputation": 157,
+          "user_id": 1777537,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4a6a578815b4548eff2e56defca8d02b?s=256&d=identicon&r=PG",
+          "display_name": "Robert B. Grossman",
+          "link": "https://stackoverflow.com/users/1777537/robert-b-grossman"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1663944711,
+        "last_edit_date": 1663944711,
+        "creation_date": 1351265418,
+        "answer_id": 13089905,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're inserting results into a table for the first time, rather than transferring results from one table to another, this works in <a href=\"https://en.wikipedia.org/wiki/Oracle_Database#Releases_and_versions\" rel=\"nofollow noreferrer\">Oracle 11.2g</a>:</p>\n<pre><code>INSERT INTO customers (last_name, first_name, city)\n    SELECT 'Doe', 'John', 'Chicago' FROM dual\n    WHERE NOT EXISTS\n        (SELECT '1' from customers\n            where last_name = 'Doe'\n            and first_name = 'John'\n            and city = 'Chicago');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3545025,
+          "reputation": 481,
+          "user_id": 3115912,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/703afac7cb69cf635a60a8367b6eca9d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Pavel",
+          "link": "https://stackoverflow.com/users/3115912/pavel"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1400420172,
+        "last_edit_date": 1400420172,
+        "creation_date": 1400358512,
+        "answer_id": 23715783,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>select *\ninto tmp\nfrom orders\n</code></pre>\n\n<p>Looks nice, but works only if tmp doesn't exists (creates it and fills). (SQL sever)</p>\n\n<p>To insert into existing tmp table: </p>\n\n<pre><code>set identity_insert tmp on\n\ninsert tmp \n([OrderID]\n      ,[CustomerID]\n      ,[EmployeeID]\n      ,[OrderDate]\n      ,[RequiredDate]\n      ,[ShippedDate]\n      ,[ShipVia]\n      ,[Freight]\n      ,[ShipName]\n      ,[ShipAddress]\n      ,[ShipCity]\n      ,[ShipRegion]\n      ,[ShipPostalCode]\n      ,[ShipCountry] )\n      select * from orders\n\nset identity_insert tmp off\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 443799,
+          "reputation": 987,
+          "user_id": 835239,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/87299aadd335390f49a0b7d19df5fe7b?s=256&d=identicon&r=PG",
+          "display_name": "zhongxiao37",
+          "link": "https://stackoverflow.com/users/835239/zhongxiao37"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1408353591,
+        "last_edit_date": 1495539207,
+        "creation_date": 1408353072,
+        "answer_id": 25359757,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I met the same problem and here is what I did for this from <a href=\"https://stackoverflow.com/a/15438582/835239\" title=\"Paul&#39;s suggestion\">Paul's suggestion</a>. The main part is here is to use <code>NEWID()</code> to avoid multiple users run the store procedures/scripts at the same time, the pain for global temporary table.</p>\n\n<pre><code>DECLARE @sql varchar(max) = '', \n@tmp_global_table varchar(255) = '##global_tmp_' + CONVERT(varchar(36), NEWID())\nSET @sql = @sql + 'select * into [' + @tmp_global_table + '] from YOURTABLE'\nEXEC(@sql)\n\nEXEC('SELECT * FROM [' + @tmp_global_table + ']')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2053957,
+          "reputation": 914,
+          "user_id": 1832250,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/7n8V8.jpg?s=256",
+          "display_name": "Richard",
+          "link": "https://stackoverflow.com/users/1832250/richard"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1694181926,
+        "last_edit_date": 1694181926,
+        "creation_date": 1488911908,
+        "answer_id": 42655807,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>And in <a href=\"https://en.wikipedia.org/wiki/Microsoft_Access\" rel=\"nofollow noreferrer\">Microsoft Access</a>:</p>\n<pre><code>UPDATE ud\nINNER JOIN sale ON ud.id = sale.udid\nSET ud.assid = sale.assid;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11344852,
+          "reputation": 173,
+          "user_id": 8317615,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-mJRMo1MdGk8/AAAAAAAAAAI/AAAAAAAABkE/-7hn8_jhOgE/s256-rj/photo.jpg",
+          "display_name": "HARSHIT RATHORE",
+          "link": "https://stackoverflow.com/users/8317615/harshit-rathore"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1694181958,
+        "last_edit_date": 1694181958,
+        "creation_date": 1542980577,
+        "answer_id": 53447831,
+        "question_id": 1293330,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this one. I think this will work for you.</p>\n<pre><code>update ud\n\nset ud.assid = sale.assid\n\nfrom ud\n\nInner join sale on ud.id = sale.udid\n\nwhere sale.udid is not null\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12147796,
+          "reputation": 1093,
+          "user_id": 8869361,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-KfEupD50ciw/AAAAAAAAAAI/AAAAAAAAAZc/VpwaZusm8YA/s256-rj/photo.jpg",
+          "display_name": "Rafael Xavier",
+          "link": "https://stackoverflow.com/users/8869361/rafael-xavier"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1610760657,
+        "last_edit_date": 1610760657,
+        "creation_date": 1598984925,
+        "answer_id": 63693455,
+        "question_id": 16481379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You could even do a sub-query. Like this code below:</p>\n<pre><code>DELETE FROM users WHERE id IN(\n    SELECT user_id FROM Employee WHERE Company = '1' AND Date = '2013-05-06'\n)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16557,
+          "reputation": 843,
+          "user_id": 36215,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/aa413a7dfbc71a271d1f4af030b8efa8?s=256&d=identicon&r=PG",
+          "display_name": "Borzio",
+          "link": "https://stackoverflow.com/users/36215/borzio"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 9,
+        "last_activity_date": 1228329193,
+        "creation_date": 1228329193,
+        "answer_id": 338244,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>This may be a bit redundant, but I would suggest being cautious.  Not necessarily that it's a bad thing to rename tables, but standardization is just that; a standard -- this database may already be \"standardized\", however badly :) -- I would suggest consistency to be a better goal given that this database already exists and presumably it consists of more than just 2 tables.</p>\n\n<p>Unless you can standardize the entire database, or at least are planning to work towards that end, I suspect that table names are just the tip of the iceberg and concentrating on the task at hand, enduring the pain of poorly named objects, may be in your best interest --</p>\n\n<p>Practical consistency sometimes is the best standard... :)</p>\n\n<p>my2cents ---</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 43283,
+          "reputation": 1245,
+          "user_id": 126459,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/c800832a2cc9f6857d50dcce66f11366?s=256&d=identicon&r=PG",
+          "display_name": "pierre",
+          "link": "https://stackoverflow.com/users/126459/pierre"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1306144487,
+        "last_edit_date": 1306144487,
+        "creation_date": 1249994765,
+        "answer_id": 1260121,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Another method is to create a type and use PIPELINED to then pass back your object. This is limited to knowing the columns however. But it has the advantage of being able to do:</p>\n\n<pre><code>SELECT * \nFROM TABLE(CAST(f$my_functions('8028767') AS my_tab_type))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 560136,
+          "reputation": 716,
+          "user_id": 922290,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/57d75a864b361860f3bc72385c9b6479?s=256&d=identicon&r=PG",
+          "display_name": "jleviaguirre",
+          "link": "https://stackoverflow.com/users/922290/jleviaguirre"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1317752603,
+        "score": 9,
+        "last_activity_date": 1317752603,
+        "creation_date": 1317752603,
+        "answer_id": 7652340,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>My take is in semantics depending on how you define your container. For example,  A \"bag of apples\" or simply \"apples\" or an \"apple bag\" or \"apple\". </p>\n\n<p>Example:\n    a \"college\" table can contain 0 or more colleges\n    a table of \"colleges\" can contain 0 or more collegues</p>\n\n<pre><code>a \"student\" table can contain 0 or more students \na table of \"students\" can contain 0 or more students.\n</code></pre>\n\n<p>My conclusion is that either is fine but you have to define how you (or people interacting with it) are going to approach when referring to the tables; \"a x table\" or a \"table of xs\"</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5720487,
+          "reputation": 17107,
+          "user_id": 4519059,
+          "user_type": "registered",
+          "accept_rate": 44,
+          "profile_image": "https://i.sstatic.net/MBHID.png?s=256",
+          "display_name": "shA.t",
+          "link": "https://stackoverflow.com/users/4519059/sha-t"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1428827662,
+        "creation_date": 1428827662,
+        "answer_id": 29587511,
+        "question_id": 49925,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>(From Microsoft SQL Server Book Online)</p>\n\n<p><strong>UNION [ALL]</strong> </p>\n\n<blockquote>\n  <p>Specifies that multiple result sets are to be combined and returned as a single result set.</p>\n</blockquote>\n\n<p><strong>ALL</strong> </p>\n\n<blockquote>\n  <p>Incorporates all rows into the results. This includes duplicates. If not specified, duplicate rows are removed.</p>\n</blockquote>\n\n<p><code>UNION</code> will take too long as a duplicate rows finding like <code>DISTINCT</code> is applied on the results.</p>\n\n<pre><code>SELECT * FROM Table1\nUNION\nSELECT * FROM Table2\n</code></pre>\n\n<p>is equivalent of:</p>\n\n<pre><code>SELECT DISTINCT * FROM (\n    SELECT * FROM Table1\n    UNION ALL\n    SELECT * FROM Table2) DT\n</code></pre>\n\n<hr>\n\n<blockquote>\n  <p>A side effect of applying <code>DISTINCT</code> over results is a <strong>sorting operation</strong> on results.</p>\n</blockquote>\n\n<p><code>UNION ALL</code> results will be shown as <em>arbitrary</em> order on results But <code>UNION</code> results will be shown as <code>ORDER BY 1, 2, 3, ..., n (n = column number of Tables)</code> applied on results. You can see this side effect when you don't have any duplicate row.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user8422856"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1502228032,
+        "creation_date": 1502228032,
+        "answer_id": 45578381,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT CASE WHEN Obsolete = 'N' or InStock = 'Y' THEN 1 ELSE 0 \n             END AS Saleable, * \nFROM Product\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 472977,
+          "reputation": 14745,
+          "user_id": 881798,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/9t68n.jpg?s=256",
+          "display_name": "Amit",
+          "link": "https://stackoverflow.com/users/881798/amit"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1560450416,
+        "creation_date": 1560450416,
+        "answer_id": 56586573,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>After searching around I found a way to create a temp table dynamically for any stored procedure without using <code>OPENROWSET</code> or <code>OPENQUERY</code> using a generic schema of Stored Procedure's result definition especially when you are not database Administrator. </p>\n\n<p>Sql server has a buit-in proc <code>sp_describe_first_result_set</code> that can provide you with schema of any procedures resultset. I created a schema table from results of this procedure and manually set all the field to NULLABLE.</p>\n\n<pre><code>declare @procname varchar(100) = 'PROCEDURENAME' -- your procedure name\ndeclare @param varchar(max) = '''2019-06-06''' -- your parameters \ndeclare @execstr nvarchar(max) = N'exec ' + @procname\ndeclare @qry nvarchar(max)\n\n-- Schema table to store the result from sp_describe_first_result_set.\ncreate table #d\n(is_hidden  bit  NULL, column_ordinal   int  NULL, name sysname NULL, is_nullable   bit  NULL, system_type_id   int  NULL, system_type_name nvarchar(256) NULL,\nmax_length  smallint  NULL, precision   tinyint  NULL,  scale   tinyint  NULL,  collation_name  sysname NULL, user_type_id  int NULL, user_type_database    sysname NULL,\nuser_type_schema    sysname NULL,user_type_name sysname NULL,assembly_qualified_type_name   nvarchar(4000),xml_collection_id    int NULL,xml_collection_database    sysname NULL,\nxml_collection_schema   sysname NULL,xml_collection_name    sysname NULL,is_xml_document    bit  NULL,is_case_sensitive bit  NULL,is_fixed_length_clr_type  bit  NULL,\nsource_server   sysname NULL,source_database    sysname NULL,source_schema  sysname NULL,source_table   sysname NULL,source_column  sysname NULL,is_identity_column bit NULL,\nis_part_of_unique_key   bit NULL,is_updateable  bit NULL,is_computed_column bit NULL,is_sparse_column_set   bit NULL,ordinal_in_order_by_list   smallint NULL,\norder_by_list_length    smallint NULL,order_by_is_descending    smallint NULL,tds_type_id   int  NULL,tds_length    int  NULL,tds_collation_id  int NULL,\ntds_collation_sort_id   tinyint NULL)\n\n\n-- Get result set definition of your procedure\ninsert into #d\nEXEC sp_describe_first_result_set @exestr, NULL, 0\n\n-- Create a query to generate and populate a global temp table from above results\nselect \n@qry = 'Create table ##t(' +\nstuff(  \n    (select ',' + name + ' '+ system_type_name + ' NULL'\n    from #d d For XML Path, TYPE)\n    .value(N'.[1]', N'nvarchar(max)')\n, 1,1,'')\n+ ')\n\ninsert into ##t \nExec '+@procname+' ' + @param\n\nExec sp_executesql @qry\n\n-- Use below global temp table to query the data as you may\nselect * from ##t\n\n-- **WARNING** Don't forget to drop the global temp table ##t.\n--drop table ##t\ndrop table #d \n</code></pre>\n\n<blockquote>\n  <p>Developed and tested on Sql Server version - Microsoft SQL Server 2016 (RTM) - 13.0.1601.5(Build 17134:) </p>\n</blockquote>\n\n<p>You can tweak the schema for your SQL server version that you are using (if needed).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1570544,
+          "reputation": 3586,
+          "user_id": 1458328,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/39e31e9db1234c2e55009330efc52acd?s=256&d=identicon&r=PG",
+          "display_name": "Saurabh Rana",
+          "link": "https://stackoverflow.com/users/1458328/saurabh-rana"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1629229608,
+        "creation_date": 1629229608,
+        "answer_id": 68823212,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This simple query worked for me.</p>\n<pre><code>SELECT TABLE_NAME, COLUMN_NAME\nFROM INFORMATION_SCHEMA.COLUMNS\nWHERE table_schema = 'schemaName'\nAND column_name like '%model%';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12633,
+          "reputation": 98499,
+          "user_id": 24995,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/1ab1a84303262a6ece61a224e5de370d?s=256&d=identicon&r=PG",
+          "display_name": "Dave Markle",
+          "link": "https://stackoverflow.com/users/24995/dave-markle"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 8,
+        "last_activity_date": 1230967253,
+        "last_edit_date": 1230967253,
+        "creation_date": 1228328108,
+        "answer_id": 338184,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Possible alternatives:</p>\n\n<ul>\n<li>Rename the table SystemUser</li>\n<li>Use brackets</li>\n<li>Keep the plural table names.</li>\n</ul>\n\n<p>IMO using brackets is technically the safest approach, though it is a bit cumbersome.  IMO it's 6 of one, half-a-dozen of the other, and your solution really just boils down to personal/team preference.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 76716,
+          "reputation": 1373,
+          "user_id": 219416,
+          "user_type": "registered",
+          "accept_rate": 93,
+          "profile_image": "https://www.gravatar.com/avatar/5f9bc286fb4edba792df7ef0b149c2e4?s=256&d=identicon&r=PG",
+          "display_name": "helloworlder",
+          "link": "https://stackoverflow.com/users/219416/helloworlder"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 8,
+        "last_activity_date": 1268219311,
+        "creation_date": 1268219311,
+        "answer_id": 2416310,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>I think using the singular is what we were taught in university. But at the same time you <em>could</em> argue that unlike in object oriented programming, a table is not an instance of its records. </p>\n\n<p>I think I'm tipping in favour of the singular at the moment because of plural irregularities in English. In German it's even worse due to no consistent plural forms - sometimes you cannot tell if a word is plural or not without the specifying article in front of it (der/die/das). And in Chinese languages there are no plural forms anyway.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1520758,
+          "reputation": 1,
+          "user_id": 1420481,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/0fefa47e0054e752324fdbe81084a895?s=256&d=identicon&r=PG",
+          "display_name": "bobby",
+          "link": "https://stackoverflow.com/users/1420481/bobby"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1338144713,
+        "score": 8,
+        "last_activity_date": 1338144713,
+        "creation_date": 1338144713,
+        "answer_id": 10776418,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I only use nouns for my table names that are spelled the same, whether singular or plural:</p>\n\n<p>moose\nfish\ndeer\naircraft\nyou\npants\nshorts\neyeglasses \nscissors\nspecies\noffspring</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3512485,
+          "reputation": 6322,
+          "user_id": 2936486,
+          "user_type": "registered",
+          "accept_rate": 68,
+          "profile_image": "https://i.sstatic.net/EPlZ7.jpg?s=256",
+          "display_name": "Mauro Bilotti",
+          "link": "https://stackoverflow.com/users/2936486/mauro-bilotti"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1394806866,
+        "creation_date": 1394806866,
+        "answer_id": 22407639,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>DECLARE @columnName as varchar(100)\nSET @columnName = 'ColumnName'\n\nSELECT t.name AS Table, c.name AS Column,\nty.name AS Type, c.max_length AS Length\nFROM sys.tables AS t\nINNER JOIN sys.columns c ON t.OBJECT_ID = c.OBJECT_ID\nINNER JOIN sys.types ty ON c.system_type_id = ty.system_type_id\nWHERE c.name LIKE @columnName\nORDER BY t.name, c.name\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3724626,
+          "reputation": 1354,
+          "user_id": 3098803,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/9Ncpo.jpg?s=256",
+          "display_name": "Ali",
+          "link": "https://stackoverflow.com/users/3098803/ali"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1610759189,
+        "last_edit_date": 1610759189,
+        "creation_date": 1405505803,
+        "answer_id": 24778245,
+        "question_id": 16481379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this query:</p>\n<pre><code>DELETE WorkRecord2, Employee \nFROM WorkRecord2 \nINNER JOIN Employee ON (tbl_name.EmployeeRun=tbl_name.EmployeeNo)\nWHERE tbl_name.Company = '1' \nAND tbl_name.Date = '2013-05-06';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6513968,
+          "reputation": 364,
+          "user_id": 5040378,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-H7RVW32eVrM/AAAAAAAAAAI/AAAAAAAAAWQ/CqWX33DZGsM/s256-rj/photo.jpg",
+          "display_name": "Shalabh Raizada",
+          "link": "https://stackoverflow.com/users/5040378/shalabh-raizada"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1463397625,
+        "last_edit_date": 1463397625,
+        "creation_date": 1449819349,
+        "answer_id": 34218334,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use regular expressions matching as below. The 'i' shows case insensitivity.</p>\n\n<pre><code>var collections = mongoDatabase.GetCollection(\"Abcd\");\n\nvar queryA = Query.And(\n         Query.Matches(\"strName\", new BsonRegularExpression(\"ABCD\", \"i\")), \n         Query.Matches(\"strVal\", new BsonRegularExpression(\"4121\", \"i\")));\n\nvar queryB = Query.Or(\n       Query.Matches(\"strName\", new BsonRegularExpression(\"ABCD\",\"i\")),\n       Query.Matches(\"strVal\", new BsonRegularExpression(\"33156\", \"i\")));\n\nvar getA = collections.Find(queryA);\nvar getB = collections.Find(queryB);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4597208,
+          "reputation": 53731,
+          "user_id": 3728901,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://www.gravatar.com/avatar/8621a1f0563a46ea809098b960d7923f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Philipp Schmid",
+          "link": "https://stackoverflow.com/users/3728901/philipp-schmid"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1493267714,
+        "creation_date": 1493267714,
+        "answer_id": 43648727,
+        "question_id": 49925,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I add an example, </p>\n\n<p><strong>UNION</strong>, it is merging with distinct --> slower, because it need comparing (In Oracle SQL developer, choose query, press F10 to see cost analysis).</p>\n\n<p><strong>UNION ALL</strong>, it is merging without distinct --> faster.</p>\n\n<pre><code>SELECT to_date(sysdate, 'yyyy-mm-dd') FROM dual\nUNION\nSELECT to_date(sysdate, 'yyyy-mm-dd') FROM dual;\n</code></pre>\n\n<p>and</p>\n\n<pre><code>SELECT to_date(sysdate, 'yyyy-mm-dd') FROM dual\nUNION ALL\nSELECT to_date(sysdate, 'yyyy-mm-dd') FROM dual;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user11127093"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1559577731,
+        "last_edit_date": 1559577731,
+        "creation_date": 1551380968,
+        "answer_id": 54932658,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can have two choices for this to actually implement:</p>\n\n<ol>\n<li><p>Using IIF, which got introduced from SQL Server 2012:</p>\n\n<pre><code>SELECT IIF ( (Obsolete = 'N' OR InStock = 'Y'), 1, 0) AS Saleable, * FROM Product\n</code></pre></li>\n<li><p>Using <code>Select Case</code>:</p>\n\n<pre><code>SELECT CASE\n    WHEN Obsolete = 'N' or InStock = 'Y'\n        THEN 1\n        ELSE 0\n    END as Saleable, *\n    FROM Product\n</code></pre></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9684215,
+          "reputation": 201,
+          "user_id": 12910157,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1b6d48793ad6dfe247dd6c337d7fc5a1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Tharuka Madumal",
+          "link": "https://stackoverflow.com/users/12910157/tharuka-madumal"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1663457416,
+        "last_edit_date": 1663457416,
+        "creation_date": 1582022520,
+        "answer_id": 60278997,
+        "question_id": 63447,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using SQL CASE is just like normal If / Else statements.\nIn the below query, if obsolete value = 'N' or if InStock value = 'Y' then the output will be 1. Otherwise the output will be 0.\nThen we put that 0 or 1 value under the Salable Column.</p>\n<pre><code>SELECT\n      CASE\n           WHEN obsolete = 'N' OR InStock = 'Y'\n          THEN 1\n        ELSE 0\n      END AS Salable\n      , *\nFROM PRODUCT\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7657379,
+          "reputation": 599,
+          "user_id": 5803730,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Q90rA.png?s=256",
+          "display_name": "S.M.Fazle Rabbi",
+          "link": "https://stackoverflow.com/users/5803730/s-m-fazle-rabbi"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1592169566,
+        "last_edit_date": 1592169566,
+        "creation_date": 1591024289,
+        "answer_id": 62135236,
+        "question_id": 25969,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>IF you want to insert some data into a table without want to write column name.</p>\n\n<pre><code>INSERT INTO CUSTOMER_INFO\n   (SELECT CUSTOMER_NAME,\n           MOBILE_NO,\n           ADDRESS\n      FROM OWNER_INFO cm)\n</code></pre>\n\n<p>Where the tables are:</p>\n\n<pre><code>            CUSTOMER_INFO               ||            OWNER_INFO\n----------------------------------------||-------------------------------------\nCUSTOMER_NAME | MOBILE_NO | ADDRESS     || CUSTOMER_NAME | MOBILE_NO | ADDRESS \n--------------|-----------|---------    || --------------|-----------|--------- \n      A       |     +1    |   DC        ||       B       |     +55   |   RR  \n</code></pre>\n\n<p><strong>Result:</strong></p>\n\n<pre><code>            CUSTOMER_INFO               ||            OWNER_INFO\n----------------------------------------||-------------------------------------\nCUSTOMER_NAME | MOBILE_NO | ADDRESS     || CUSTOMER_NAME | MOBILE_NO | ADDRESS \n--------------|-----------|---------    || --------------|-----------|--------- \n      A       |     +1    |   DC        ||       B       |     +55   |   RR\n      B       |     +55   |   RR        ||\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7342,
+          "reputation": 103976,
+          "user_id": 12725,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/98df3c7cc17f088af555c5accbdb2509?s=256&d=identicon&r=PG",
+          "display_name": "James Curran",
+          "link": "https://stackoverflow.com/users/12725/james-curran"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1292935752,
+        "score": 7,
+        "last_activity_date": 1228328267,
+        "creation_date": 1228328267,
+        "answer_id": 338187,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>I always thought that was a dumb convention.  I use plural table names.</p>\n\n<p>(I believe the rational behind that policy is that it make it easier for ORM code generators to produce object &amp; collection classes, since it is easier to produce a plural name from a singular name than vice-versa)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 242546,
+          "reputation": 1346,
+          "user_id": 514128,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/926a3a2f1a154b3c74050681c32c5e79?s=256&d=identicon&r=PG",
+          "display_name": "jerseyboy",
+          "link": "https://stackoverflow.com/users/514128/jerseyboy"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1361161945,
+        "score": 7,
+        "last_activity_date": 1361161945,
+        "creation_date": 1361161945,
+        "answer_id": 14929526,
+        "question_id": 338156,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I did not see this clearly articulated in any of the previous answers. Many programmers have no formal definition in mind when working with tables. We often communicate intuitively in terms of of \"records\" or \"rows\". However, with some exceptions for denormalized relations, tables are usually designed so that the relation between the non-key attributes and the key constitutes a set theoretic function. </p>\n\n<p>A function can be defined as a subset of a cross-product between two sets, in which each element of the set of keys occurs <em>at most once</em> in the mapping. Hence the terminology arising from from that perspective tends to be singular. One sees the same singular (or at least, non-plural) convention across other mathematical and computational theories involving functions (algebra and lambda calculus for instance). </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1233262,
+          "reputation": 2092,
+          "user_id": 1197405,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8d9fb113d5d11361d7912d8ff1f1ad57?s=256&d=identicon&r=PG",
+          "display_name": "Danimal111",
+          "link": "https://stackoverflow.com/users/1197405/danimal111"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1403819461,
+        "creation_date": 1403819461,
+        "answer_id": 24440836,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Hopefully this isn't a duplicate answer, but what I like to do is generate a sql statement within a sql statement that will allow me to search for the values I am looking for (not just the tables with those field names ( as it's usually necessary for me to then delete any info related to the id of the column name I am looking for):</p>\n\n<pre><code>  SELECT  'Select * from ' + t.name + ' where ' + c.name + ' = 148' AS SQLToRun\n  FROM sys.columns c, c.name as ColName, t.name as TableName\n  JOIN sys.tables t \n     ON c.object_id = t.object_id\n  WHERE c.name LIKE '%ProjectID%'\n</code></pre>\n\n<p>Then I can copy and paste run my 1st column \"SQLToRun\"... then I replace the \"Select * from ' with 'Delete from ' and it allows me to delete any references to that given ID! Write these results to file so you have them just in case.</p>\n\n<p>NOTE**** Make sure you eliminate any bakup tables prior to running your your delete statement... </p>\n\n<pre><code>  SELECT  'Delete from ' + t.name + ' where ' + c.name + ' = 148' AS SQLToRun\n  FROM sys.columns c, c.name as ColName, t.name as TableName\n  JOIN sys.tables t \n     ON c.object_id = t.object_id\n  WHERE c.name LIKE '%ProjectID%'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2543383,
+          "reputation": 846,
+          "user_id": 2208721,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://i.sstatic.net/Iyiga.jpg?s=256",
+          "display_name": "Rainhider",
+          "link": "https://stackoverflow.com/users/2208721/rainhider"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1435069034,
+        "creation_date": 1435069034,
+        "answer_id": 31005325,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I used this for the same purpose and it worked:</p>\n\n<pre><code>  select * from INFORMATION_SCHEMA.COLUMNS\n  where TABLE_CATALOG= 'theDatabase'\n  and COLUMN_NAME like 'theCol%'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5209274,
+          "reputation": 1369,
+          "user_id": 4166211,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/S2Qp8.jpg?s=256",
+          "display_name": "Pedro S Cord",
+          "link": "https://stackoverflow.com/users/4166211/pedro-s-cord"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1439473890,
+        "last_edit_date": 1439473890,
+        "creation_date": 1439472528,
+        "answer_id": 31989653,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>SELECT t.name AS table_name, \n    SCHEMA_NAME(schema_id) AS schema_name,\n    c.name AS column_name\nFROM sys.tables AS t INNER JOIN sys.columns c ON t.OBJECT_ID = c.OBJECT_ID\nWHERE c.name LIKE '%Label%'\nORDER BY schema_name, table_name;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 310458,
+          "reputation": 113,
+          "user_id": 623435,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/060ebf103dc1c327a29c61260dcd9355?s=256&d=identicon&r=PG",
+          "display_name": "Iceknight",
+          "link": "https://stackoverflow.com/users/623435/iceknight"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1446557639,
+        "last_edit_date": 1446557639,
+        "creation_date": 1446554992,
+        "answer_id": 33499584,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Like oracle you can find tables and columns with this:</p>\n\n<pre><code>select table_name, column_name\nfrom user_tab_columns \nwhere column_name \nlike '%myname%';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4078567,
+          "reputation": 94154,
+          "user_id": 3349551,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://i.sstatic.net/xodSn.jpg?s=256",
+          "display_name": "Pரதீப்",
+          "link": "https://stackoverflow.com/users/3349551/p%e0%ae%b0%e0%ae%a4%e0%af%80%e0%ae%aa%e0%af%8d"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1610760252,
+        "last_edit_date": 1610760252,
+        "creation_date": 1473519585,
+        "answer_id": 39427302,
+        "question_id": 16481379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another way is using <code>CTE</code>:</p>\n<pre><code>;WITH cte\n     AS (SELECT *\n         FROM   workrecord2 w\n         WHERE  EXISTS (SELECT 1\n                        FROM   employee e\n                        WHERE  employeerun = employeeno\n                               AND company = '1'\n                               AND date = '2013-05-06'))\nDELETE FROM cte\n</code></pre>\n<p><strong>Note:</strong> We cannot use <code>JOIN</code> inside <code>CTE</code> when you want to <code>delete</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 40542,
+          "reputation": 71811,
+          "user_id": 117471,
+          "user_type": "registered",
+          "accept_rate": 31,
+          "profile_image": "https://www.gravatar.com/avatar/959ccd33301cb3c15953c1a632a36763?s=256&d=identicon&r=PG",
+          "display_name": "Bruno Bronosky",
+          "link": "https://stackoverflow.com/users/117471/bruno-bronosky"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1620747682,
+        "last_edit_date": 1620747682,
+        "creation_date": 1484077162,
+        "answer_id": 41577000,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It seems that there are reasons for using both the JavaScript <code>/regex_pattern/</code> pattern as well as the MongoDB <code>{'$regex': 'regex_pattern'}</code> pattern. See: <a href=\"https://docs.mongodb.com/manual/reference/operator/query/regex/#syntax-restrictions\" rel=\"nofollow noreferrer\">MongoDB RegEx Syntax Restrictions</a></p>\n<p>This is not a complete regular expression tutorial, but I was inspired to run these tests after seeing a <a href=\"https://stackoverflow.com/a/23761146/117471\">highly voted ambiguous post above</a>.</p>\n<pre><code>&gt; ['abbbb','bbabb','bbbba'].forEach(function(v){db.test_collection.insert({val: v})})\n\n&gt; db.test_collection.find({val: /a/})\n{ &quot;val&quot; : &quot;abbbb&quot; }\n{ &quot;val&quot; : &quot;bbabb&quot; }\n{ &quot;val&quot; : &quot;bbbba&quot; }\n\n&gt; db.test_collection.find({val: /.*a.*/})\n{ &quot;val&quot; : &quot;abbbb&quot; }\n{ &quot;val&quot; : &quot;bbabb&quot; }\n{ &quot;val&quot; : &quot;bbbba&quot; }\n\n&gt; db.test_collection.find({val: /.+a.+/})\n{ &quot;val&quot; : &quot;bbabb&quot; }\n\n&gt; db.test_collection.find({val: /^a/})\n{ &quot;val&quot; : &quot;abbbb&quot; }\n\n&gt; db.test_collection.find({val: /a$/})\n{ &quot;val&quot; : &quot;bbbba&quot; }\n\n&gt; db.test_collection.find({val: {'$regex': 'a$'}})\n{ &quot;val&quot; : &quot;bbbba&quot; }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10031834,
+          "reputation": 91,
+          "user_id": 7418035,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AjvFR.jpg?s=256",
+          "display_name": "soheila sadeghian",
+          "link": "https://stackoverflow.com/users/7418035/soheila-sadeghian"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1484399941,
+        "last_edit_date": 1484399941,
+        "creation_date": 1484390316,
+        "answer_id": 41649013,
+        "question_id": 4849652,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can try this query:</p>\n\n<pre><code>USE AdventureWorks\nGO\nSELECT t.name AS table_name,\nSCHEMA_NAME(schema_id) AS schema_name,\nc.name AS column_name\nFROM sys.tables AS t\nINNER JOIN sys.columns c ON t.OBJECT_ID = c.OBJECT_ID\nWHERE c.name LIKE '%myName%'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7295753,
+          "reputation": 462,
+          "user_id": 5560669,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://www.gravatar.com/avatar/8dd98788f5fc123387be0e8287427877?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "PPJN",
+          "link": "https://stackoverflow.com/users/5560669/ppjn"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1570822899,
+        "last_edit_date": 1570822899,
+        "creation_date": 1487775017,
+        "answer_id": 42394775,
+        "question_id": 16481379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's what I currently use for deleting or even, updating:</p>\n\n<pre><code>DELETE           w\nFROM             WorkRecord2   w,\n                 Employee      e\nWHERE            w.EmployeeRun = e.EmployeeNo\n             AND w.Company = '1' \n             AND w.Date = '2013-05-06'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user8870331"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1575895748,
+        "creation_date": 1575895748,
+        "answer_id": 59249262,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In PostgreSQL, another possibility is to use the <a href=\"https://www.postgresql.org/docs/current/functions-window.html\" rel=\"noreferrer\"><code>first_value</code></a> window function in combination with <code>SELECT DISTINCT</code>:</p>\n\n<pre><code>select distinct customer_id,\n                first_value(row(id, total)) over(partition by customer_id order by total desc, id)\nfrom            purchases;\n</code></pre>\n\n<p>I created a composite <code>(id, total)</code>, so both values are returned by the same aggregate. You can of course always apply <code>first_value()</code> twice.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15618614,
+          "reputation": 796,
+          "user_id": 11268154,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/408136b758e450f38d8651a9174d0461?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "PraveenP",
+          "link": "https://stackoverflow.com/users/11268154/praveenp"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1644208232,
+        "creation_date": 1644208232,
+        "answer_id": 71013507,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is how we can achieve this by using windows function:</p>\n<pre><code>    create table purchases (id int4, customer varchar(10), total integer);\n    insert into purchases values (1, 'Joe', 5);\n    insert into purchases values (2, 'Sally', 3);\n    insert into purchases values (3, 'Joe', 2);\n    insert into purchases values (4, 'Sally', 1);\n    \n    select ID, CUSTOMER, TOTAL from (\n    select ID, CUSTOMER, TOTAL,\n    row_number () over (partition by CUSTOMER order by TOTAL desc) RN\n    from purchases) A where RN = 1;\n</code></pre>\n<p><a href=\"https://i.sstatic.net/uwrys.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/uwrys.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 192003,
+          "reputation": 31462,
+          "user_id": 432903,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/279725897f787bf1455ad43de9ef9826?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "prayag_upadhyay",
+          "link": "https://stackoverflow.com/users/432903/prayag-upadhyay"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1620743356,
+        "last_edit_date": 1620743356,
+        "creation_date": 1431942915,
+        "answer_id": 30300106,
+        "question_id": 3305561,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A <em>like</em> query would be as shown below:</p>\n<pre><code>db.movies.find({title: /.*Twelve Monkeys.*/}).sort({regularizedCorRelation : 1}).limit(10);\n</code></pre>\n<p>For the Scala <a href=\"http://reactivemongo.org/\" rel=\"nofollow noreferrer\">ReactiveMongo</a> API,</p>\n<pre><code>val query = BSONDocument(&quot;title&quot; -&gt; BSONRegex(&quot;.*&quot; + name + &quot;.*&quot;, &quot;&quot;)) // like\nval sortQ = BSONDocument(&quot;regularizedCorRelation&quot; -&gt; BSONInteger(1))\nval cursor = collection.find(query).sort(sortQ).options(QueryOpts().batchSize(10)).cursor[BSONDocument]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7726333,
+          "reputation": 1331,
+          "user_id": 5850848,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hN13W.jpg?s=256",
+          "display_name": "S Krishna",
+          "link": "https://stackoverflow.com/users/5850848/s-krishna"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1556362089,
+        "creation_date": 1556362089,
+        "answer_id": 55879749,
+        "question_id": 653714,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's a simple 2 step process: \n - create a temporary table\n - Insert into the temporary table.</p>\n\n<p>Code to perform the same: </p>\n\n<pre><code>CREATE TABLE #tempTable (Column1 int, Column2 varchar(max));\nINSERT INTO #tempTable \nEXEC [app].[Sproc_name]\n@param1 = 1,\n@param2 =2;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6559132,
+          "reputation": 183761,
+          "user_id": 5070879,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/efcd175252f8c20877eff4aaa9068cf0?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Lukasz Szozda",
+          "link": "https://stackoverflow.com/users/5070879/lukasz-szozda"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1766422386,
+        "last_edit_date": 1766422386,
+        "creation_date": 1574025590,
+        "answer_id": 58905304,
+        "question_id": 3800551,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Snowflake/Teradata supports <a href=\"https://docs.snowflake.net/manuals/sql-reference/constructs/qualify.html\" rel=\"nofollow noreferrer\"><code>QUALIFY</code></a> clause which works like <code>HAVING</code> for windowed functions:</p>\n<pre><code>SELECT id, customer, total\nFROM PURCHASES\nQUALIFY ROW_NUMBER() OVER(PARTITION BY p.customer ORDER BY p.total DESC) = 1;\n</code></pre>\n<p>Edit: Starting from <a href=\"https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Analytic-Functions.html\" rel=\"nofollow noreferrer\">release 26ai</a> qualify is supported</p>\n<blockquote>\n<p>Use the QUALIFY clause to filter the results of an analytic function that appears in a SELECT list or in the predicate specified within the QUALIFY clause.</p>\n</blockquote>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 129
+  }
+}

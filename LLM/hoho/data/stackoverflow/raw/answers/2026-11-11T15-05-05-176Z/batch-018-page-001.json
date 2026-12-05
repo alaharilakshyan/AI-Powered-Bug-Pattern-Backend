@@ -1,0 +1,2051 @@
+{
+  "fetched_at": "2026-11-11T15:05:45.545Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/7745609;8923114;4048151;2421388;276927;565620;82875;1586560;470542/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 1,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 8306,
+          "reputation": 60222,
+          "user_id": 14902,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/04c4396f3d538f5aad32adb496467de3?s=256&d=identicon&r=PG",
+          "display_name": "Smashery",
+          "link": "https://stackoverflow.com/users/14902/smashery"
+        },
+        "is_accepted": true,
+        "score": 2859,
+        "last_activity_date": 1596329399,
+        "last_edit_date": 1596329399,
+        "creation_date": 1268263441,
+        "answer_id": 2421441,
+        "question_id": 2421388,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>Group By X</code> means <strong>put all those with the same value for X in the one group</strong>.</p>\n<p><code>Group By X, Y</code> means <strong>put all those with the same values for both X and Y in the one group</strong>.</p>\n<p>To illustrate using an example, let's say we have the following table, to do with who is attending what subject at a university:</p>\n<pre><code>Table: Subject_Selection\n\n+---------+----------+----------+\n| Subject | Semester | Attendee |\n+---------+----------+----------+\n| ITB001  |        1 | John     |\n| ITB001  |        1 | Bob      |\n| ITB001  |        1 | Mickey   |\n| ITB001  |        2 | Jenny    |\n| ITB001  |        2 | James    |\n| MKB114  |        1 | John     |\n| MKB114  |        1 | Erica    |\n+---------+----------+----------+\n</code></pre>\n<p>When you use a <code>group by</code> on the subject column only; say:</p>\n<pre><code>select Subject, Count(*)\nfrom Subject_Selection\ngroup by Subject\n</code></pre>\n<p>You will get something like:</p>\n<pre><code>+---------+-------+\n| Subject | Count |\n+---------+-------+\n| ITB001  |     5 |\n| MKB114  |     2 |\n+---------+-------+\n</code></pre>\n<p>...because there are 5 entries for ITB001, and 2 for MKB114</p>\n<p>If we were to <code>group by</code> two columns:</p>\n<pre><code>select Subject, Semester, Count(*)\nfrom Subject_Selection\ngroup by Subject, Semester\n</code></pre>\n<p>we would get this:</p>\n<pre><code>+---------+----------+-------+\n| Subject | Semester | Count |\n+---------+----------+-------+\n| ITB001  |        1 |     3 |\n| ITB001  |        2 |     2 |\n| MKB114  |        1 |     2 |\n+---------+----------+-------+\n</code></pre>\n<p>This is because, when we group by two columns, it is saying <strong>&quot;Group them so that all of those with the same Subject and Semester are in the same group, and then calculate all the aggregate functions</strong> (Count, Sum, Average, etc.) <strong>for each of those groups&quot;</strong>. In this example, this is demonstrated by the fact that, when we count them, there are <strong>three</strong> people doing ITB001 in semester 1, and <strong>two</strong> doing it in semester 2. Both of the people doing MKB114 are in semester 1, so there is no row for semester 2 (no data fits into the group &quot;MKB114, Semester 2&quot;)</p>\n<p>Hopefully that makes sense.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1034241,
+          "reputation": 50134,
+          "user_id": 1041948,
+          "user_type": "registered",
+          "accept_rate": 48,
+          "profile_image": "https://www.gravatar.com/avatar/d30ba8f80edac7adf38a9c9ce92b5bbe?s=256&d=identicon&r=PG",
+          "display_name": "Niels",
+          "link": "https://stackoverflow.com/users/1041948/niels"
+        },
+        "is_accepted": true,
+        "score": 2668,
+        "last_activity_date": 1687970196,
+        "last_edit_date": 1687970196,
+        "creation_date": 1326962382,
+        "answer_id": 8923132,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can reset the counter with:</p>\n<pre><code>ALTER TABLE tablename AUTO_INCREMENT = 1\n</code></pre>\n<h2>InnoDB</h2>\n<p>For <a href=\"https://en.wikipedia.org/wiki/InnoDB\" rel=\"noreferrer\">InnoDB</a> you cannot set the <code>auto_increment</code> value lower or equal to the highest current index. (quote from <a href=\"http://viralpatel.net/blogs/reseting-mysql-autoincrement-column/\" rel=\"noreferrer\">ViralPatel</a>):</p>\n<blockquote>\n<p>Note that you cannot reset the counter to a value less than or equal\nto any that have already been used. For MyISAM, if the value is less\nthan or equal to the maximum value currently in the AUTO_INCREMENT\ncolumn, the value is reset to the current maximum plus one. For\nInnoDB, if the value is less than the current maximum value in the\ncolumn, no error occurs and the current sequence value is not changed.</p>\n</blockquote>\n<h2>Aria</h2>\n<p>In a table with the <a href=\"https://mariadb.com/kb/en/aria/\" rel=\"noreferrer\">Aria</a> storage engine the <em>auto_increment</em> value can be set to any value, even lower than that of the current maximum. The next insert however <em>will</em> use the next available value (max + 1) ignoring the set value. If set to a higher value it will continue to use and increment from that. The documentation is not particular clear on that but this was observed with Mariadb 10.11.3</p>\n<h2>See also</h2>\n<p>See <em><a href=\"https://stackoverflow.com/questions/2410689/how-can-i-reset-an-mysql-autoincrement-using-a-max-value-from-another-table\">How can I reset an MySQL AutoIncrement using a MAX value from another table?</a></em> on how to dynamically get an acceptable value.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 276639,
+          "reputation": 58835,
+          "user_id": 570191,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://www.gravatar.com/avatar/48427d43e2b819f978aa8246fc453b82?s=256&d=identicon&r=PG",
+          "display_name": "Adriano Carneiro",
+          "link": "https://stackoverflow.com/users/570191/adriano-carneiro"
+        },
+        "is_accepted": true,
+        "score": 2598,
+        "last_activity_date": 1636373740,
+        "last_edit_date": 1636373740,
+        "creation_date": 1318448633,
+        "answer_id": 7745635,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>At first glance...</h2>\n<p>All you need is a <code>GROUP BY</code> clause with the <code>MAX</code> aggregate function:</p>\n<pre><code>SELECT id, MAX(rev)\nFROM YourTable\nGROUP BY id\n</code></pre>\n<h2>It's never that simple, is it?</h2>\n<p>I just noticed you need the <code>content</code> column as well.</p>\n<p>This is a very common question in SQL: find the whole data for the row with some max value in a column per some group identifier. I heard that a lot during my career. Actually, it was one the questions I answered in my current job's technical interview.</p>\n<p>It is, actually, so common that Stack Overflow community has created a single tag just to deal with questions like that: <a href=\"/questions/tagged/greatest-n-per-group\" class=\"post-tag\" title=\"show questions tagged &#39;greatest-n-per-group&#39;\" rel=\"tag\">greatest-n-per-group</a>.</p>\n<p>Basically, you have two approaches to solve that problem:</p>\n<h2>Joining with simple <code>group-identifier, max-value-in-group</code> Sub-query</h2>\n<p>In this approach, you first find the <code>group-identifier, max-value-in-group</code> (already solved above) in a sub-query. Then you join your table to the sub-query with equality on both <code>group-identifier</code> and <code>max-value-in-group</code>:</p>\n<pre><code>SELECT a.id, a.rev, a.contents\nFROM YourTable a\nINNER JOIN (\n    SELECT id, MAX(rev) rev\n    FROM YourTable\n    GROUP BY id\n) b ON a.id = b.id AND a.rev = b.rev\n</code></pre>\n<h2>Left Joining with self, tweaking join conditions and filters</h2>\n<p>In this approach, you left join the table with itself. Equality goes in the <code>group-identifier</code>. Then, 2 smart moves:</p>\n<ol>\n<li>The second join condition is having left side value less than right value</li>\n<li>When you do step 1, the row(s) that actually have the max value will have <code>NULL</code> in the right side (it's a <code>LEFT JOIN</code>, remember?). Then, we filter the joined result, showing only the rows where the right side is <code>NULL</code>.</li>\n</ol>\n<p>So you end up with:</p>\n<pre><code>SELECT a.*\nFROM YourTable a\nLEFT OUTER JOIN YourTable b\n    ON a.id = b.id AND a.rev &lt; b.rev\nWHERE b.id IS NULL;\n</code></pre>\n<h2>Conclusion</h2>\n<p>Both approaches bring the exact same result.</p>\n<p>If you have two rows with <code>max-value-in-group</code> for <code>group-identifier</code>, both rows will be in the result in both approaches.</p>\n<p>Both approaches are SQL ANSI compatible, thus, will work with your favorite RDBMS, regardless of its &quot;flavor&quot;.</p>\n<p>Both approaches are also performance friendly, however your mileage may vary (RDBMS, DB Structure, Indexes, etc.). So when you pick one approach over the other, <em>benchmark</em>. And make sure you pick the one which make most of sense to you.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4990,
+          "reputation": 12353,
+          "user_id": 7806,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/1595b03e30f6846f4232cba7e3583ddd?s=256&d=identicon&r=PG",
+          "display_name": "che",
+          "link": "https://stackoverflow.com/users/7806/che"
+        },
+        "is_accepted": true,
+        "community_owned_date": 1331050616,
+        "score": 2118,
+        "last_activity_date": 1604035178,
+        "last_edit_date": 1604035178,
+        "creation_date": 1226285291,
+        "answer_id": 276949,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use <a href=\"https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_group-concat\" rel=\"noreferrer\"><code>GROUP_CONCAT</code></a>:</p>\n<pre><code>SELECT person_id,\n   GROUP_CONCAT(hobbies SEPARATOR ', ')\nFROM peoples_hobbies\nGROUP BY person_id;\n</code></pre>\n<p>As Ludwig stated in <a href=\"https://stackoverflow.com/questions/276927/can-i-concatenate-multiple-mysql-rows-into-one-field#comment14513101_276949\">his comment,</a> you can add the <code>DISTINCT</code> operator to avoid duplicates:</p>\n<pre><code>SELECT person_id,\n   GROUP_CONCAT(DISTINCT hobbies SEPARATOR ', ')\nFROM peoples_hobbies\nGROUP BY person_id;\n</code></pre>\n<p>As Jan stated in <a href=\"https://stackoverflow.com/questions/276927/can-i-concatenate-multiple-mysql-rows-into-one-field#comment72475644_276949\">their comment,</a> you can also sort the values before imploding it using <code>ORDER BY</code>:</p>\n<pre><code>SELECT person_id, \n       GROUP_CONCAT(hobbies ORDER BY hobbies ASC SEPARATOR ', ')\nFROM peoples_hobbies\nGROUP BY person_id;\n</code></pre>\n<p>As Dag stated in <a href=\"https://stackoverflow.com/questions/276927/can-i-concatenate-multiple-mysql-rows-into-one-field/276949#comment12638055_276949\">his comment,</a> there is a 1024 byte limit on the result. To solve this, run this query before your query:</p>\n<pre><code>SET group_concat_max_len = 2048;\n</code></pre>\n<p>Of course, you can change <code>2048</code> according to your needs. To calculate and assign the value:</p>\n<pre><code>SET group_concat_max_len = CAST(\n                     (SELECT SUM(LENGTH(hobbies)) + COUNT(*) * LENGTH(', ')\n                           FROM peoples_hobbies\n                           GROUP BY person_id) AS UNSIGNED);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 28117,
+          "reputation": 108106,
+          "user_id": 74757,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/10331bb0b4eb995500acc85fb0d16aea?s=256&d=identicon&r=PG",
+          "display_name": "Cᴏʀʏ",
+          "link": "https://stackoverflow.com/users/74757/c%e1%b4%8f%ca%80%ca%8f"
+        },
+        "is_accepted": true,
+        "score": 2046,
+        "last_activity_date": 1714751788,
+        "last_edit_date": 1714751788,
+        "creation_date": 1255915851,
+        "answer_id": 1586588,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Single quotes are escaped by doubling them up</strong>, just as you've shown us in your example. The following SQL illustrates this functionality. I tested it on SQL Server 2008:</p>\n<pre class=\"lang-sql prettyprint-override\"><code>DECLARE @my_table TABLE (\n    [value] VARCHAR(200)\n)\n    \nINSERT INTO @my_table VALUES ('hi, my name''s tim.')\n\nSELECT * FROM @my_table\n</code></pre>\n<h3>Results</h3>\n<pre class=\"lang-none prettyprint-override\"><code>value\n==================\nhi, my name's tim.\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 252,
+          "reputation": 27814,
+          "user_id": 312,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/52daff5fed12d353f8664d22fd980eec?s=256&d=identicon&r=PG",
+          "display_name": "palehorse",
+          "link": "https://stackoverflow.com/users/312/palehorse"
+        },
+        "is_accepted": true,
+        "score": 1635,
+        "last_activity_date": 1417451704,
+        "last_edit_date": 1417451704,
+        "creation_date": 1235055021,
+        "answer_id": 565640,
+        "question_id": 565620,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>They are functionally equivalent, but <code>INNER JOIN</code> can be a bit clearer to read, especially if the query has other join types (i.e. <code>LEFT</code> or <code>RIGHT</code> or <code>CROSS</code>) included in it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8713,
+          "reputation": 15635,
+          "user_id": 15828,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/be15fcac5aca97f5a0107caeaadd1b32?s=256&d=identicon&r=PG",
+          "display_name": "Mark Janssen",
+          "link": "https://stackoverflow.com/users/15828/mark-janssen"
+        },
+        "is_accepted": false,
+        "score": 1508,
+        "last_activity_date": 1397660705,
+        "last_edit_date": 1397660705,
+        "creation_date": 1221656571,
+        "answer_id": 82899,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There are a few steps to see the tables in an SQLite database:</p>\n\n<ol>\n<li><p>List the tables in your database:</p>\n\n<pre><code>.tables\n</code></pre></li>\n<li><p>List how the table looks:</p>\n\n<pre><code>.schema tablename\n</code></pre></li>\n<li><p>Print the entire table:</p>\n\n<pre><code>SELECT * FROM tablename;\n</code></pre></li>\n<li><p>List all of the available SQLite prompt commands:</p>\n\n<pre><code>.help\n</code></pre></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23088,
+          "reputation": 23424,
+          "user_id": 57601,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/7686f864c5f288c6d9f1760546abe64a?s=256&d=identicon&r=PG",
+          "display_name": "Kosi2801",
+          "link": "https://stackoverflow.com/users/57601/kosi2801"
+        },
+        "is_accepted": true,
+        "score": 1082,
+        "last_activity_date": 1705052097,
+        "last_edit_date": 1705052097,
+        "creation_date": 1232654158,
+        "answer_id": 470571,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use a subquery for this like</p>\n<pre><code>select *\nfrom  \n( select * \n  from emp \n  order by sal desc ) \nwhere ROWNUM &lt;= 5;\n</code></pre>\n<p>Have also a look at the topic <a href=\"https://blogs.oracle.com/oraclemagazine/post/on-rownum-and-limiting-results\" rel=\"noreferrer\">On ROWNUM and limiting results</a> at Oracle/AskTom for more information.</p>\n<p><strong>Update</strong>:\nTo limit the result with both lower and upper bounds things get a bit more bloated with</p>\n<pre><code>select * from \n( select a.*, ROWNUM rnum from \n  ( &lt;your_query_goes_here, with order by&gt; ) a \n  where ROWNUM &lt;= :MAX_ROW_TO_FETCH )\nwhere rnum  &gt;= :MIN_ROW_TO_FETCH;\n</code></pre>\n<p>(Copied from specified AskTom-article)</p>\n<p><strong>Update 2</strong>:\nStarting with Oracle 12c (12.1) there is a syntax available to limit rows or start at offsets.</p>\n<pre><code>-- only get first 10 results\nSELECT * \nFROM   sometable\nORDER BY name\nFETCH FIRST 10 ROWS ONLY;\n\n-- get result rows 20-30\nSELECT * \nFROM   sometable\nORDER BY name\nOFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;\n</code></pre>\n<p>See <a href=\"https://stackoverflow.com/a/26051830/57601\">this answer</a> for more examples. Thanks to Krumia for the hint.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1574615,
+          "reputation": 22450,
+          "user_id": 1461424,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/XkdSo.jpg?s=256",
+          "display_name": "sampathsris",
+          "link": "https://stackoverflow.com/users/1461424/sampathsris"
+        },
+        "is_accepted": false,
+        "score": 908,
+        "last_activity_date": 1580721531,
+        "last_edit_date": 1592644375,
+        "creation_date": 1411704084,
+        "answer_id": 26051830,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Starting from Oracle 12c R1 (12.1), there <em>is</em> a <a href=\"http://www.oracle-base.com/articles/12c/row-limiting-clause-for-top-n-queries-12cr1.php\" rel=\"noreferrer\">row limiting clause</a>. It does not use familiar <code>LIMIT</code> syntax, but it can do the job better with more options. You can find the <a href=\"http://docs.oracle.com/database/121/SQLRF/statements_10002.htm#BABBADDD\" rel=\"noreferrer\">full syntax here</a>. (Also read more on how this works internally in Oracle in <a href=\"https://stackoverflow.com/a/57547541/1461424\">this answer</a>).</p>\n<p>To answer the original question, here's the query:</p>\n<pre><code>SELECT * \nFROM   sometable\nORDER BY name\nOFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;\n</code></pre>\n<p>(For earlier Oracle versions, please refer to other answers in this question)</p>\n<hr />\n<h2>Examples:</h2>\n<p>Following examples were quoted from <a href=\"http://www.oracle-base.com/articles/12c/row-limiting-clause-for-top-n-queries-12cr1.php\" rel=\"noreferrer\">linked page</a>, in the hope of preventing link rot.</p>\n<h3>Setup</h3>\n<pre><code>CREATE TABLE rownum_order_test (\n  val  NUMBER\n);\n\nINSERT ALL\n  INTO rownum_order_test\nSELECT level\nFROM   dual\nCONNECT BY level &lt;= 10;\n\nCOMMIT;\n</code></pre>\n<h3>What's in the table?</h3>\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val;\n\n       VAL\n----------\n         1\n         1\n         2\n         2\n         3\n         3\n         4\n         4\n         5\n         5\n         6\n         6\n         7\n         7\n         8\n         8\n         9\n         9\n        10\n        10\n\n20 rows selected.\n</code></pre>\n<h3>Get first <code>N</code> rows</h3>\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val DESC\nFETCH FIRST 5 ROWS ONLY;\n\n       VAL\n----------\n        10\n        10\n         9\n         9\n         8\n\n5 rows selected.\n</code></pre>\n<h3>Get first <code>N</code> rows, if <code>N</code><sup>th</sup> row has ties, get all the tied rows</h3>\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val DESC\nFETCH FIRST 5 ROWS WITH TIES;\n\n       VAL\n----------\n        10\n        10\n         9\n         9\n         8\n         8\n\n6 rows selected.\n</code></pre>\n<h3>Top <code>x</code>% of rows</h3>\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val\nFETCH FIRST 20 PERCENT ROWS ONLY;\n\n       VAL\n----------\n         1\n         1\n         2\n         2\n\n4 rows selected.\n</code></pre>\n<h3>Using an offset, very useful for pagination</h3>\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val\nOFFSET 4 ROWS FETCH NEXT 4 ROWS ONLY;\n\n       VAL\n----------\n         3\n         3\n         4\n         4\n\n4 rows selected.\n</code></pre>\n<h3>You can combine offset with percentages</h3>\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val\nOFFSET 4 ROWS FETCH NEXT 20 PERCENT ROWS ONLY;\n\n       VAL\n----------\n         3\n         3\n         4\n         4\n\n4 rows selected.\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3832,
+          "reputation": 69339,
+          "user_id": 5597,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/014ef33a9f0e7e3ac5a12e7446d2d619?s=256&d=identicon&r=PG",
+          "display_name": "Anthony Williams",
+          "link": "https://stackoverflow.com/users/5597/anthony-williams"
+        },
+        "is_accepted": true,
+        "score": 716,
+        "last_activity_date": 1221658200,
+        "creation_date": 1221658200,
+        "answer_id": 83195,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>The <code>.tables</code>, and <code>.schema</code> \"helper\" functions don't look into ATTACHed databases: they just query the <code>SQLITE_MASTER</code> table for the \"main\" database. Consequently, if you used</p>\n\n<pre><code>ATTACH some_file.db AS my_db;\n</code></pre>\n\n<p>then you need to do</p>\n\n<pre><code>SELECT name FROM my_db.sqlite_master WHERE type='table';\n</code></pre>\n\n<p>Note that temporary tables don't show up with <code>.tables</code> either: you have to list <code>sqlite_temp_master</code> for that:</p>\n\n<pre><code>SELECT name FROM sqlite_temp_master WHERE type='table';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 213,
+          "reputation": 394664,
+          "user_id": 267,
+          "user_type": "registered",
+          "accept_rate": 87,
+          "profile_image": "https://www.gravatar.com/avatar/1b11262da6d1cd26b1b0bc99a2620cee?s=256&d=identicon&r=PG",
+          "display_name": "Lasse V. Karlsen",
+          "link": "https://stackoverflow.com/users/267/lasse-v-karlsen"
+        },
+        "is_accepted": false,
+        "score": 476,
+        "last_activity_date": 1402563162,
+        "last_edit_date": 1402563162,
+        "creation_date": 1221656508,
+        "answer_id": 82889,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>It appears you need to go through the <strong>sqlite_master</strong> table, like this:</p>\n\n<pre><code>SELECT * FROM dbname.sqlite_master WHERE type='table';\n</code></pre>\n\n<p>And then manually go through each table with a <code>SELECT</code> or similar to look at the rows.</p>\n\n<p>The <code>.DUMP</code> and <code>.SCHEMA</code> commands doesn't appear to see the database at all.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 428599,
+          "reputation": 11992,
+          "user_id": 811035,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c8c93db21f5c7fa63f36bcb6867c5b3d?s=256&d=identicon&r=PG",
+          "display_name": "Kevin Burton",
+          "link": "https://stackoverflow.com/users/811035/kevin-burton"
+        },
+        "is_accepted": false,
+        "score": 413,
+        "last_activity_date": 1387199330,
+        "last_edit_date": 1387199330,
+        "creation_date": 1318448861,
+        "answer_id": 7745679,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>My preference is to use as little code as possible...</p>\n\n<p>You can do it using <code>IN</code>\ntry this:</p>\n\n<pre><code>SELECT * \nFROM t1 WHERE (id,rev) IN \n( SELECT id, MAX(rev)\n  FROM t1\n  GROUP BY id\n)\n</code></pre>\n\n<p>to my mind it is less complicated... easier to read and maintain.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22397,
+          "reputation": 428387,
+          "user_id": 55159,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/b5428af26786d8751d34a7d96434ff18?s=256&d=identicon&r=PG",
+          "display_name": "Quassnoi",
+          "link": "https://stackoverflow.com/users/55159/quassnoi"
+        },
+        "is_accepted": false,
+        "score": 372,
+        "last_activity_date": 1235054921,
+        "creation_date": 1235054921,
+        "answer_id": 565627,
+        "question_id": 565620,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>No, there is no difference, pure <a href=\"http://en.wikipedia.org/wiki/Syntax_sugar\" rel=\"noreferrer\"><strong>syntactic sugar</strong></a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23666,
+          "reputation": 19989,
+          "user_id": 59470,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/XR1wa.png?s=256",
+          "display_name": "topchef",
+          "link": "https://stackoverflow.com/users/59470/topchef"
+        },
+        "is_accepted": false,
+        "score": 260,
+        "last_activity_date": 1656630175,
+        "last_edit_date": 1656630175,
+        "creation_date": 1470756557,
+        "answer_id": 38854846,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I am flabbergasted that no answer offered SQL window function solution:</p>\n<pre><code>SELECT a.id, a.rev, a.contents\n  FROM (SELECT id, rev, contents,\n               ROW_NUMBER() OVER (PARTITION BY id ORDER BY rev DESC) ranked_order\n          FROM YourTable) a\n WHERE a.ranked_order = 1 \n</code></pre>\n<p>Added in SQL standard ANSI/ISO Standard SQL:2003  and later extended with ANSI/ISO Standard SQL:2008, window (or windowing) functions are available with all major vendors now. There are more types of rank functions available to deal with a tie issue: <code>RANK, DENSE_RANK, PERSENT_RANK</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 145448,
+          "reputation": 10321,
+          "user_id": 355264,
+          "user_type": "registered",
+          "accept_rate": 93,
+          "profile_image": "https://www.gravatar.com/avatar/d7c90c1dd3221dccbdcbbfe89c98e8d7?s=256&d=identicon&r=PG",
+          "display_name": "net_prog",
+          "link": "https://stackoverflow.com/users/355264/net-prog"
+        },
+        "is_accepted": false,
+        "score": 241,
+        "last_activity_date": 1668591987,
+        "last_edit_date": 1668591987,
+        "creation_date": 1330417394,
+        "answer_id": 9478538,
+        "question_id": 565620,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>INNER JOIN = JOIN</p>\n<ul>\n<li><p>INNER JOIN is the <strong>default if you don't specify</strong> the type when you use the word JOIN.</p>\n<p>You can also use LEFT OUTER JOIN or RIGHT OUTER JOIN, in which case the word OUTER is optional, or you can specify CROSS JOIN.</p>\n</li>\n</ul>\n<p>OR</p>\n<ul>\n<li><p>For an INNER JOIN, the syntax is:</p>\n<pre><code>SELECT ...\nFROM TableA\n[INNER] JOIN TableB\n</code></pre>\n<p>(In other words, the INNER keyword is <strong>optional</strong>--results are the same with or without it.)</p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7254,
+          "reputation": 18673,
+          "user_id": 12534,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://www.gravatar.com/avatar/c248df6104953c22e814d3f4f65b3839?s=256&d=identicon&r=PG",
+          "display_name": "Christian Dav&#233;n",
+          "link": "https://stackoverflow.com/users/12534/christian-dav%c3%a9n"
+        },
+        "is_accepted": false,
+        "score": 200,
+        "last_activity_date": 1221656763,
+        "creation_date": 1221656763,
+        "answer_id": 82930,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>To show all tables, use</p>\n\n<pre><code>SELECT name FROM sqlite_master WHERE type = \"table\"\n</code></pre>\n\n<p>To show all rows, I guess you can iterate through all tables and just do a SELECT * on each one. But maybe a DUMP is what you're after?</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 117485,
+          "reputation": 4923,
+          "user_id": 307665,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/b257f3777ee583918316818d094512a2?s=256&d=identicon&r=PG",
+          "display_name": "zeldi",
+          "link": "https://stackoverflow.com/users/307665/zeldi"
+        },
+        "is_accepted": false,
+        "score": 199,
+        "last_activity_date": 1530264419,
+        "last_edit_date": 1530264419,
+        "creation_date": 1309443624,
+        "answer_id": 6536249,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I did some performance testing for the following approaches:</p>\n\n<h3>Asktom</h3>\n\n<pre class=\"lang-sql prettyprint-override\"><code>select * from (\n  select a.*, ROWNUM rnum from (\n    &lt;select statement with order by clause&gt;\n  ) a where rownum &lt;= MAX_ROW\n) where rnum &gt;= MIN_ROW\n</code></pre>\n\n<h3>Analytical</h3>\n\n<pre class=\"lang-sql prettyprint-override\"><code>select * from (\n  &lt;select statement with order by clause&gt;\n) where myrow between MIN_ROW and MAX_ROW\n</code></pre>\n\n<h3>Short Alternative</h3>\n\n<pre class=\"lang-sql prettyprint-override\"><code>select * from (\n  select statement, rownum as RN with order by clause\n) where a.rn &gt;= MIN_ROW and a.rn &lt;= MAX_ROW\n</code></pre>\n\n<h1>Results</h1>\n\n<p>Table had 10 million records, sort was on an unindexed datetime row:</p>\n\n<ul>\n<li>Explain plan showed same value for all three selects (323168)</li>\n<li>But the winner is AskTom (with analytic following close behind)</li>\n</ul>\n\n<p>Selecting first 10 rows took:</p>\n\n<ul>\n<li>AskTom: 28-30 seconds</li>\n<li>Analytical: 33-37 seconds</li>\n<li>Short alternative: 110-140 seconds</li>\n</ul>\n\n<p>Selecting rows between 100,000 and 100,010:</p>\n\n<ul>\n<li>AskTom: 60 seconds</li>\n<li>Analytical: 100 seconds</li>\n</ul>\n\n<p>Selecting rows between 9,000,000 and 9,000,010:</p>\n\n<ul>\n<li>AskTom: 130 seconds</li>\n<li>Analytical: 150 seconds</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3078350,
+          "reputation": 4798,
+          "user_id": 2607177,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://www.gravatar.com/avatar/aef8db1038a4d67c3655c0f50930d47a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Nghiệp",
+          "link": "https://stackoverflow.com/users/2607177/nghi%e1%bb%87p"
+        },
+        "is_accepted": false,
+        "score": 190,
+        "last_activity_date": 1655155017,
+        "last_edit_date": 1655155017,
+        "creation_date": 1399220504,
+        "answer_id": 23458602,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>SET  @num := 0;\n\nUPDATE your_table SET id = @num := (@num+1);\n\nALTER TABLE your_table AUTO_INCREMENT =1;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16479,
+          "reputation": 13291,
+          "user_id": 35935,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/fed873e71df0fbcaa3a6b5dca40c3b69?s=256&d=identicon&r=PG",
+          "display_name": "lpfavreau",
+          "link": "https://stackoverflow.com/users/35935/lpfavreau"
+        },
+        "is_accepted": false,
+        "score": 127,
+        "last_activity_date": 1504253599,
+        "last_edit_date": 1504253599,
+        "creation_date": 1226285334,
+        "answer_id": 276951,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Have a look at <code>GROUP_CONCAT</code> if your MySQL version (4.1) supports it. See <a href=\"http://dev.mysql.com/doc/refman/5.0/en/group-by-functions.html#function_group-concat\" rel=\"noreferrer\">the documentation</a> for more details.</p>\n\n<p>It would look something like:</p>\n\n<pre><code>  SELECT GROUP_CONCAT(hobbies SEPARATOR ', ') \n  FROM peoples_hobbies \n  WHERE person_id = 5 \n  GROUP BY 'all';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1550472,
+          "reputation": 5832,
+          "user_id": 1442987,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/281f774789671ada41171e03fc78021f?s=256&d=identicon&r=PG",
+          "display_name": "Vajk Hermecz",
+          "link": "https://stackoverflow.com/users/1442987/vajk-hermecz"
+        },
+        "is_accepted": false,
+        "score": 116,
+        "last_activity_date": 1390486571,
+        "creation_date": 1390486571,
+        "answer_id": 21310671,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Yet another solution is to use a correlated subquery:</p>\n\n<pre><code>select yt.id, yt.rev, yt.contents\n    from YourTable yt\n    where rev = \n        (select max(rev) from YourTable st where yt.id=st.id)\n</code></pre>\n\n<p>Having an index on (id,rev) renders the subquery almost as a simple lookup...</p>\n\n<p>Following are comparisons to the solutions in @AdrianCarneiro's answer (subquery, leftjoin), based on MySQL measurements with InnoDB table of ~1million records, group size being: 1-3.</p>\n\n<p>While for full table scans subquery/leftjoin/correlated timings relate to each other as 6/8/9, when it comes to direct lookups or batch (<code>id in (1,2,3)</code>), subquery is much slower then the others (Due to rerunning the subquery). However I couldnt differentiate between leftjoin and correlated solutions in speed.</p>\n\n<p>One final note, as leftjoin creates n*(n+1)/2 joins in groups, its performance can be heavily affected by the size of groups...</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5066829,
+          "reputation": 2655,
+          "user_id": 4066742,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/VebTa.jpg?s=256",
+          "display_name": "Samuel Mayol",
+          "link": "https://stackoverflow.com/users/4066742/samuel-mayol"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1701787524,
+        "score": 113,
+        "last_activity_date": 1784401276,
+        "last_edit_date": 1784401276,
+        "creation_date": 1481840071,
+        "answer_id": 41174185,
+        "question_id": 2421388,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here I am going to explain not only the GROUP clause use, but also the Aggregate functions use.</p>\n<p>The <code>GROUP BY</code> clause is used in conjunction with the aggregate functions to group the result-set by one or more columns. e.g.:</p>\n<pre><code>-- GROUP BY with one parameter:\nSELECT column_name, AGGREGATE_FUNCTION(column_name)\nFROM table_name\nWHERE column_name operator value\nGROUP BY column_name;\n\n-- GROUP BY with two parameters:\nSELECT\n    column_name1,\n    column_name2,\n    AGGREGATE_FUNCTION(column_name3)\nFROM\n    table_name\nGROUP BY\n    column_name1,\n    column_name2;\n</code></pre>\n<p>I wrote <strong>Introduction to the Structured Query Language (SQL)</strong> – <em><strong>In Only a Few Pages</strong></em>, a concise beginner's guide to SQL. <a href=\"https://rads.stackoverflow.com/amzn/click/com/B0GP6ZYJMX\" rel=\"nofollow noreferrer\" rel=\"nofollow noreferrer\">https://www.amazon.com/Introduction-Structured-Query-Language-Pages/dp/B0GP6ZYJMX</a></p>\n<p><strong>Remember this order:</strong></p>\n<blockquote>\n<ol>\n<li><p>SELECT (is used to select data from a database)</p>\n</li>\n<li><p>FROM (clause is used to list the tables)</p>\n</li>\n<li><p>WHERE (clause is used to filter records)</p>\n</li>\n<li><p>GROUP BY (clause can be used in a SELECT statement to collect data\nacross multiple records and group the results by one or more columns)</p>\n</li>\n<li><p>HAVING (clause is used in combination with the GROUP BY clause to\nrestrict the groups of returned rows to only those whose the condition\nis TRUE)</p>\n</li>\n<li><p>ORDER BY (keyword is used to sort the result-set)</p>\n</li>\n</ol>\n</blockquote>\n<p>You can use all of these if you are using aggregate functions, and this is the order that they must be set, otherwise you can get an error.</p>\n<p><strong>Aggregate Functions are:</strong></p>\n<blockquote>\n<p>MIN()            returns the smallest value in a given column</p>\n<p>MAX() returns the maximum value in a given column.</p>\n<p>SUM()    returns the sum of the numeric values in a given column</p>\n<p>AVG()            returns the average value of a given column</p>\n<p>COUNT()      returns the total number of values in a given column</p>\n<p>COUNT(*)  returns the number of rows in a table</p>\n</blockquote>\n<p><strong>SQL script examples about using aggregate functions:</strong></p>\n<p>Let's say we need to find the sale orders whose total sale is greater than $950. We combine the <code>HAVING</code> clause and the <code>GROUP BY</code> clause to accomplish this:</p>\n<pre><code>SELECT \n    orderId, SUM(unitPrice * qty) Total\nFROM\n    OrderDetails\nGROUP BY orderId\nHAVING Total &gt; 950;\n</code></pre>\n<p>Counting all orders and grouping them customerID and sorting the result ascendant. We combine the <code>COUNT</code> function and the <code>GROUP BY</code>, <code>ORDER BY</code> clauses and <code>ASC</code>:</p>\n<pre><code>SELECT \n    customerId, COUNT(*)\nFROM\n    Orders\nGROUP BY customerId\nORDER BY COUNT(*) ASC;\n</code></pre>\n<p>Retrieve the category that has an average Unit Price greater than $10, using <code>AVG</code> function combine with <code>GROUP BY</code> and <code>HAVING</code> clauses:</p>\n<pre><code>SELECT \n    categoryName, AVG(unitPrice)\nFROM\n    Products p\nINNER JOIN\n    Categories c ON c.categoryId = p.categoryId\nGROUP BY categoryName\nHAVING AVG(unitPrice) &gt; 10;\n</code></pre>\n<p>Getting the less expensive product by each category, using the <code>MIN</code> function in a subquery:</p>\n<pre><code>SELECT categoryId,\n       productId,\n       productName,\n       unitPrice\nFROM Products p1\nWHERE unitPrice = (\n                SELECT MIN(unitPrice)\n                FROM Products p2\n                WHERE p2.categoryId = p1.categoryId)\n</code></pre>\n<p>The following will show you how to select <strong>the most recent date item</strong> &quot;<em>productDate</em>&quot;, using <code>MAX</code> function in a subquery:</p>\n<pre><code>SELECT categoryId,\n       productId,\n       productName,\n       unitPrice,\n       productDate\nFROM Products p1\nWHERE productDate= (\n                  SELECT MAX(productDate) \n                  FROM Products p2\n                  WHERE p2.categoryId = p1.categoryId)\n</code></pre>\n<p>The following statement groups rows with the same values in both <em><strong>categoryId</strong></em> and <em><strong>productId</strong></em> columns:</p>\n<pre><code>SELECT \n    categoryId, categoryName, productId, SUM(unitPrice)\nFROM\n    Products p\nINNER JOIN\n    Categories c ON c.categoryId = p.categoryId\nGROUP BY categoryId, productId\n</code></pre>\n<p>To answer a question: - what if use GROUP BY but no aggregate function?\nThe answer is: <em>We can also use the GROUP BY without applying the Aggregate function</em>. Here is an example where we are grouping by <em><strong>categoryId</strong></em>:</p>\n<pre><code>SELECT categoryId,\n       productId,\n       productName,\n       unitPrice\nFROM Products\nGROUP BY categoryId\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 120686,
+          "reputation": 3559,
+          "user_id": 313265,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c57695082083e0656b1e712ec260755c?s=256&d=identicon&r=PG",
+          "display_name": "Jeff Moden",
+          "link": "https://stackoverflow.com/users/313265/jeff-moden"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1362363405,
+        "score": 110,
+        "last_activity_date": 1362363761,
+        "last_edit_date": 1362363761,
+        "creation_date": 1362363405,
+        "answer_id": 15193554,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>My favorite answer is as what the first sentence in this thread suggested.  Use an Adjacency List to maintain the hierarchy and use Nested Sets to query the hierarchy.</p>\n\n<p>The problem up until now has been that the coversion method from an Adjacecy List to Nested Sets has been frightfully slow because most people use the extreme RBAR method known as a \"Push Stack\" to do the conversion and has been considered to be way to expensive to reach the Nirvana of the simplicity of maintenance by the Adjacency List and the awesome performance of Nested Sets.  As a result, most people end up having to settle for one or the other especially if there are more than, say, a lousy 100,000 nodes or so.  Using the push stack method can take a whole day to do the conversion on what MLM'ers would consider to be a small million node hierarchy.</p>\n\n<p>I thought I'd give Celko a bit of competition by coming up with a method to convert an Adjacency List to Nested sets at speeds that just seem impossible. Here's the performance of the push stack method on my i5 laptop.</p>\n\n<pre><code>Duration for     1,000 Nodes = 00:00:00:870 \nDuration for    10,000 Nodes = 00:01:01:783 (70 times slower instead of just 10)\nDuration for   100,000 Nodes = 00:49:59:730 (3,446 times slower instead of just 100) \nDuration for 1,000,000 Nodes = 'Didn't even try this'\n</code></pre>\n\n<p>And here's the duration for the new method (with the push stack method in parenthesis).</p>\n\n<pre><code>Duration for     1,000 Nodes = 00:00:00:053 (compared to 00:00:00:870)\nDuration for    10,000 Nodes = 00:00:00:323 (compared to 00:01:01:783)\nDuration for   100,000 Nodes = 00:00:03:867 (compared to 00:49:59:730)\nDuration for 1,000,000 Nodes = 00:00:54:283 (compared to something like 2 days!!!)\n</code></pre>\n\n<p>Yes, that's correct.  1 million nodes converted in less than a minute and 100,000 nodes in under 4 seconds.</p>\n\n<p>You can read about the new method and get a copy of the code at the following URL.\n<a href=\"http://www.sqlservercentral.com/articles/Hierarchy/94040/\">http://www.sqlservercentral.com/articles/Hierarchy/94040/</a></p>\n\n<p>I also developed a \"pre-aggregated\" hierarchy using similar methods.  MLM'ers and people making bills of materials will be particularly interested in this article.\n<a href=\"http://www.sqlservercentral.com/articles/T-SQL/94570/\">http://www.sqlservercentral.com/articles/T-SQL/94570/</a></p>\n\n<p>If you do stop by to take a look at either article, jump into the \"Join the discussion\" link and let me know what you think.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2141246,
+          "reputation": 3951,
+          "user_id": 3965565,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b6dfdf0a422a91a1658bfd30a86973e0?s=256&d=identicon&r=PG",
+          "display_name": "elbowlobstercowstand",
+          "link": "https://stackoverflow.com/users/3965565/elbowlobstercowstand"
+        },
+        "is_accepted": false,
+        "score": 94,
+        "last_activity_date": 1679080788,
+        "last_edit_date": 1679080788,
+        "creation_date": 1411504006,
+        "answer_id": 26004156,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I found myself wanting to <strong>select multiple, individual rows</strong>—instead of a group—and concatenate on a certain field.</p>\n<h3>Given:</h3>\n<p>Let's say you have a table of product ids and their names and prices:</p>\n<pre><code>+------------+--------------------+-------+\n| product_id | name               | price |\n+------------+--------------------+-------+\n|         13 | Double Double      |     5 |\n|         14 | Neapolitan Shake   |     2 |\n|         15 | Animal Style Fries |     3 |\n|         16 | Root Beer          |     2 |\n|         17 | Lame T-Shirt       |    15 |\n+------------+--------------------+-------+\n</code></pre>\n<p>Then you have some fancy-schmancy ajax that lists these puppies off as checkboxes.</p>\n<p>Your hungry-hippo user selects <code>13, 15, 16</code>. No dessert for her today...</p>\n<h3>Find:</h3>\n<p>A way to summarize your user's order in one line, with pure mysql.</p>\n<h3>Solution:</h3>\n<p>Use <code>GROUP_CONCAT</code> with the <a href=\"http://dev.mysql.com/doc/refman/5.1/en/comparison-operators.html#function_in\" rel=\"noreferrer\">the <code>IN</code> clause</a>:</p>\n<pre><code>mysql&gt; SELECT GROUP_CONCAT(name SEPARATOR ' + ') AS order_summary FROM product WHERE product_id IN (13, 15, 16);\n</code></pre>\n<p>Which outputs:</p>\n<pre><code>+------------------------------------------------+\n| order_summary                                  |\n+------------------------------------------------+\n| Double Double + Animal Style Fries + Root Beer |\n+------------------------------------------------+\n</code></pre>\n<h3>Bonus Solution:</h3>\n<p>If you want the total price too, toss in <a href=\"http://dev.mysql.com/doc/refman/5.0/en/group-by-functions.html#function_sum\" rel=\"noreferrer\"><code>SUM()</code></a>:</p>\n<pre><code>mysql&gt; SELECT GROUP_CONCAT(name SEPARATOR ' + ') AS order_summary, SUM(price) AS total FROM product WHERE product_id IN (13, 15, 16);\n+------------------------------------------------+-------+\n| order_summary                                  | total |\n+------------------------------------------------+-------+\n| Double Double + Animal Style Fries + Root Beer |    10 |\n+------------------------------------------------+-------+\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 493152,
+          "reputation": 1209,
+          "user_id": 1874674,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/922ba8aaa298a7dce57ca3fac6dcfb01?s=256&d=identicon&r=PG",
+          "display_name": "Brad303",
+          "link": "https://stackoverflow.com/users/1874674/brad303"
+        },
+        "is_accepted": false,
+        "score": 93,
+        "last_activity_date": 1395162683,
+        "last_edit_date": 1395162683,
+        "creation_date": 1378423228,
+        "answer_id": 18647452,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If escaping your single quote with another single quote isn't working for you (like it didn't for one of my recent <code>REPLACE()</code> queries), you can use <code>SET QUOTED_IDENTIFIER OFF</code> before your query, then <code>SET QUOTED_IDENTIFIER ON</code> after your query.</p>\n\n<p>For example</p>\n\n<pre><code>SET QUOTED_IDENTIFIER OFF;\n\nUPDATE TABLE SET NAME = REPLACE(NAME, \"'S\", \"S\");\n\nSET QUOTED_IDENTIFIER ON;\n-- set OFF then ON again\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 431962,
+          "reputation": 21009,
+          "user_id": 816374,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/4d027a133826fa9ffe9ccbc7aeffe4de?s=256&d=identicon&r=PG",
+          "display_name": "fyr",
+          "link": "https://stackoverflow.com/users/816374/fyr"
+        },
+        "is_accepted": false,
+        "score": 82,
+        "last_activity_date": 1628188427,
+        "last_edit_date": 1628188427,
+        "creation_date": 1326962420,
+        "answer_id": 8923140,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simply like this:</p>\n<pre><code>ALTER TABLE tablename AUTO_INCREMENT = value;\n</code></pre>\n<p>Reference: <em><a href=\"http://dev.mysql.com/doc/refman/5.1/en/alter-table.html\" rel=\"noreferrer\">13.1.9 ALTER TABLE Statement</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1015576,
+          "reputation": 23431,
+          "user_id": 1027198,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0975bbbfae6652365fb546350ddda081?s=256&d=identicon&r=PG",
+          "display_name": "Michał Powaga",
+          "link": "https://stackoverflow.com/users/1027198/micha%c5%82-powaga"
+        },
+        "is_accepted": false,
+        "score": 82,
+        "last_activity_date": 1526727473,
+        "last_edit_date": 1526727473,
+        "creation_date": 1337088786,
+        "answer_id": 10601858,
+        "question_id": 565620,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n  <p>Does it differ between different SQL implementations?</p>\n</blockquote>\n\n<p>Yes, <a href=\"http://en.wikipedia.org/wiki/Microsoft_Access\" rel=\"noreferrer\">Microsoft Access</a> doesn't allow just <code>join</code>. It requires <a href=\"http://msdn.microsoft.com/en-us/library/bb208854%28v=office.12%29.aspx\" rel=\"noreferrer\"><code>inner join</code></a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 435981,
+          "reputation": 965,
+          "user_id": 822864,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0c81addcf5d0cf60c656880adc843302?s=256&d=identicon&r=PG",
+          "display_name": "Antony.H",
+          "link": "https://stackoverflow.com/users/822864/antony-h"
+        },
+        "is_accepted": false,
+        "score": 76,
+        "last_activity_date": 1402562332,
+        "last_edit_date": 1402562332,
+        "creation_date": 1314764009,
+        "answer_id": 7252488,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use <code>.help</code> to check for available commands.</p>\n\n<pre><code>.table\n</code></pre>\n\n<p>This command would show all tables under your current database.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10743095,
+          "reputation": 2344,
+          "user_id": 7905444,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JKrraN2C.png?s=256",
+          "display_name": "Arulmouzhi",
+          "link": "https://stackoverflow.com/users/7905444/arulmouzhi"
+        },
+        "is_accepted": false,
+        "score": 76,
+        "last_activity_date": 1628352408,
+        "last_edit_date": 1628352408,
+        "creation_date": 1572496216,
+        "answer_id": 58636941,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Many of us know that the Popular Method of Escaping Single Quotes is by <strong>Doubling them up</strong> easily like below.</p>\n<pre><code>PRINT 'It''s me, Arul.';\n</code></pre>\n<p><a href=\"https://i.sstatic.net/rLIBL.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/rLIBL.jpg\" alt=\"Doubling the Single Quotes Method\" /></a></p>\n<p>we are going to look on some <em><strong>other alternate ways of escaping the single quotes</strong></em>.</p>\n<p><strong>1. UNICODE Characters</strong></p>\n<p>39 is the UNICODE character of Single Quote. So we can use it like below.</p>\n<pre><code>PRINT 'Hi,it'+CHAR(39)+'s Arul.';\nPRINT 'Helo,it'+NCHAR(39)+'s Arul.';\n</code></pre>\n<p><a href=\"https://i.sstatic.net/fztj8.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/fztj8.jpg\" alt=\"UNICODE Characters\" /></a></p>\n<p><strong>2. QUOTED_IDENTIFIER</strong></p>\n<p>Another simple and best alternate solution is to use QUOTED_IDENTIFIER.\nWhen QUOTED_IDENTIFIER is set to OFF, the strings can be enclosed in double quotes.\nIn this scenario, we don’t need to escape single quotes.\nSo,this way would be very helpful while using lot of string values with single quotes.\nIt will be very much helpful while using so many lines of INSERT/UPDATE scripts where column values having single quotes.</p>\n<pre><code>SET QUOTED_IDENTIFIER OFF;\nPRINT &quot;It's Arul.&quot;\nSET QUOTED_IDENTIFIER ON;\n</code></pre>\n<p><a href=\"https://i.sstatic.net/V5orX.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/V5orX.jpg\" alt=\"QUOTE_IDENTIFIER\" /></a></p>\n<p>CONCLUSION</p>\n<p>The above mentioned methods are applicable to both AZURE and On Premises .</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 55190,
+          "reputation": 64225,
+          "user_id": 165216,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/kaQqn.jpg?s=256",
+          "display_name": "PaulMcG",
+          "link": "https://stackoverflow.com/users/165216/paulmcg"
+        },
+        "is_accepted": false,
+        "score": 74,
+        "last_activity_date": 1591571655,
+        "last_edit_date": 1591571655,
+        "creation_date": 1255915487,
+        "answer_id": 1586579,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>How about:</p>\n\n<pre><code>insert into my_table values('hi, my name' + char(39) + 's tim.')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1012936,
+          "reputation": 156592,
+          "user_id": 1025118,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/D9ELN.jpg?s=256",
+          "display_name": "Vlad Mihalcea",
+          "link": "https://stackoverflow.com/users/1025118/vlad-mihalcea"
+        },
+        "is_accepted": false,
+        "score": 65,
+        "last_activity_date": 1610259592,
+        "last_edit_date": 1610259592,
+        "creation_date": 1565725683,
+        "answer_id": 57484427,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>SQL Standard</h2>\n<p>Since version 12c Oracle supports the SQL:2008 Standard, which provides the following syntax to limit the SQL result set:</p>\n<pre><code>SELECT\n    title\nFROM\n    post\nORDER BY\n    id DESC\nFETCH FIRST 50 ROWS ONLY\n</code></pre>\n<h2>Oracle 11g and older versions</h2>\n<p>Prior to version 12c, to fetch the <a href=\"https://vladmihalcea.com/sql-query-limit-top-n-rows/\" rel=\"noreferrer\">Top-N</a> records, you had to use a derived table and the <code>ROWNUM</code> pseudocolumn:</p>\n<pre><code>SELECT *\nFROM (\n    SELECT\n        title\n    FROM\n        post\n    ORDER BY\n        id DESC\n)\nWHERE ROWNUM &lt;= 50\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1088233,
+          "reputation": 4159,
+          "user_id": 1083453,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://www.gravatar.com/avatar/ebe83360dab66cefa2f45177942960f1?s=256&d=identicon&r=PG",
+          "display_name": "Miles M.",
+          "link": "https://stackoverflow.com/users/1083453/miles-m"
+        },
+        "is_accepted": false,
+        "score": 64,
+        "last_activity_date": 1628191074,
+        "last_edit_date": 1628191074,
+        "creation_date": 1399148422,
+        "answer_id": 23449385,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><img src=\"https://i.sstatic.net/YxbA4.png\" alt=\"Enter image description here\" /></p>\n<p>There is a very easy way with <a href=\"https://en.wikipedia.org/wiki/PhpMyAdmin\" rel=\"noreferrer\">phpMyAdmin</a> under the &quot;operations&quot; tab. In the table options you can set autoincrement to the number you want.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13442,
+          "reputation": 6712,
+          "user_id": 27010,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/640f857c8d4784e52ea29a80c858b25a?s=256&d=identicon&r=PG",
+          "display_name": "Leigh Riffel",
+          "link": "https://stackoverflow.com/users/27010/leigh-riffel"
+        },
+        "is_accepted": false,
+        "score": 61,
+        "last_activity_date": 1452768738,
+        "last_edit_date": 1452768738,
+        "creation_date": 1232720888,
+        "answer_id": 473071,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>An analytic solution with only one nested query:</p>\n\n<pre><code>SELECT * FROM\n(\n   SELECT t.*, Row_Number() OVER (ORDER BY name) MyRow FROM sometable t\n) \nWHERE MyRow BETWEEN 10 AND 20;\n</code></pre>\n\n<p><code>Rank()</code> could be substituted for <code>Row_Number()</code> but might return more records than you are expecting if there are duplicate values for name.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25546,
+          "reputation": 4321,
+          "user_id": 65703,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/42eb6e4c08b4ce5617460ee6b76d3791?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Kristen",
+          "link": "https://stackoverflow.com/users/65703/kristen"
+        },
+        "is_accepted": false,
+        "score": 61,
+        "last_activity_date": 1526727435,
+        "last_edit_date": 1526727435,
+        "creation_date": 1235056176,
+        "answer_id": 565733,
+        "question_id": 565620,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Similarly with <code>OUTER JOINs</code>, the word <code>\"OUTER\"</code> is optional. It's the <code>LEFT</code> or <code>RIGHT</code> keyword that makes the <code>JOIN</code> an <code>\"OUTER\" JOIN</code>.</p>\n\n<p>However for some reason I always use <code>\"OUTER\"</code> as in <code>LEFT OUTER JOIN</code> and never <code>LEFT JOIN</code>, but I never use <code>INNER JOIN</code>, but rather I just use <code>\"JOIN\"</code>:</p>\n\n<pre><code>SELECT ColA, ColB, ...\nFROM MyTable AS T1\n     JOIN MyOtherTable AS T2\n         ON T2.ID = T1.ID\n     LEFT OUTER JOIN MyOptionalTable AS T3\n         ON T3.ID = T1.ID\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "flubba"
+        },
+        "is_accepted": false,
+        "score": 56,
+        "last_activity_date": 1714406887,
+        "last_edit_date": 1714406887,
+        "creation_date": 1221656790,
+        "answer_id": 82935,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is a command available for this on the SQLite command line:</p>\n<pre class=\"lang-none prettyprint-override\"><code>.tables ?PATTERN?      List names of tables matching a LIKE pattern\n</code></pre>\n<p>Which converts to the following SQL:</p>\n<pre><code>SELECT name FROM sqlite_master\nWHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%'\nUNION ALL\nSELECT name FROM sqlite_temp_master\nWHERE type IN ('table','view')\nORDER BY 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2808585,
+          "reputation": 841,
+          "user_id": 2415307,
+          "user_type": "registered",
+          "accept_rate": 53,
+          "profile_image": "https://www.gravatar.com/avatar/c1a6fe4e3aef0a7bcd25aa097db7abe4?s=256&d=identicon&r=PG",
+          "display_name": "salouri",
+          "link": "https://stackoverflow.com/users/2415307/salouri"
+        },
+        "is_accepted": false,
+        "score": 51,
+        "last_activity_date": 1628191429,
+        "last_edit_date": 1628191429,
+        "creation_date": 1410907165,
+        "answer_id": 25879519,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The best solution that worked for me:</p>\n<pre><code>ALTER TABLE my_table MODIFY COLUMN ID INT(10) UNSIGNED;\nCOMMIT;\nALTER TABLE my_table MODIFY COLUMN ID INT(10) UNSIGNED AUTO_INCREMENT;\nCOMMIT;\n</code></pre>\n<p>It's fast, works with InnoDB, and I don't need to know the current maximum value!</p>\n<p>This way. the auto increment counter will reset and it will start automatically from the maximum value exists.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2987479,
+          "reputation": 669,
+          "user_id": 2535890,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/73ae37fa0f585970755674abcbc73305?s=256&d=identicon&r=PG",
+          "display_name": "David Foster",
+          "link": "https://stackoverflow.com/users/2535890/david-foster"
+        },
+        "is_accepted": false,
+        "score": 48,
+        "last_activity_date": 1372572150,
+        "creation_date": 1372572150,
+        "answer_id": 17387638,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I can't vouch for the performance, but here's a trick inspired by the limitations of Microsoft Excel.  It has some good features</p>\n\n<p><strong>GOOD STUFF</strong></p>\n\n<ul>\n<li>It should force return of only one \"max record\" even if there is a tie (sometimes useful)</li>\n<li>It doesn't require a join</li>\n</ul>\n\n<p><strong>APPROACH</strong></p>\n\n<p>It is a little bit ugly and requires that you know something about the range of valid values of the <strong><em>rev</em></strong> column.  Let us assume that we know the <strong><em>rev</em></strong> column is a number between 0.00 and 999 including decimals but that there will only ever be two digits to the right of the decimal point (e.g. 34.17 would be a valid value).</p>\n\n<p>The gist of the thing is that you create a single synthetic column by string concatenating/packing the primary comparison field along with the data you want.  In this way, you can force SQL's MAX() aggregate function to return all of the data (because it has been packed into a single column).  Then you have to unpack the data.</p>\n\n<p>Here's how it looks with the above example, written in SQL</p>\n\n<pre><code>SELECT id, \n       CAST(SUBSTRING(max(packed_col) FROM 2 FOR 6) AS float) as max_rev,\n       SUBSTRING(max(packed_col) FROM 11) AS content_for_max_rev \nFROM  (SELECT id, \n       CAST(1000 + rev + .001 as CHAR) || '---' || CAST(content AS char) AS packed_col\n       FROM yourtable\n      ) \nGROUP BY id\n</code></pre>\n\n<p>The packing begins by forcing the <strong><em>rev</em></strong> column to be a number of known character length regardless of the value of <strong><em>rev</em></strong> so that for example</p>\n\n<ul>\n<li>3.2    becomes    1003.201</li>\n<li>57     becomes    1057.001</li>\n<li>923.88 becomes    1923.881</li>\n</ul>\n\n<p>If you do it right, string comparison of two numbers should yield the same \"max\" as numeric comparison of the two numbers and it's easy to convert back to the original number using the substring function (which is available in one form or another pretty much everywhere).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3809070,
+          "reputation": 18703,
+          "user_id": 3160597,
+          "user_type": "registered",
+          "accept_rate": 47,
+          "profile_image": "https://i.sstatic.net/EicHh.jpg?s=256",
+          "display_name": "azerafati",
+          "link": "https://stackoverflow.com/users/3160597/azerafati"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1446717800,
+        "score": 46,
+        "last_activity_date": 1680076042,
+        "last_edit_date": 1680076042,
+        "creation_date": 1446717800,
+        "answer_id": 33541621,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Adjacency Model + Nested Sets Model</h2>\n<p>I went for it because I could insert new items to the tree easily (you just need a branch's id to insert a new item to it) and also query it quite fast.</p>\n<pre><code>+-------------+----------------------+--------+-----+-----+\n| category_id | name                 | parent | lft | rgt |\n+-------------+----------------------+--------+-----+-----+\n|           1 | ELECTRONICS          |   NULL |   1 |  20 |\n|           2 | TELEVISIONS          |      1 |   2 |   9 |\n|           3 | TUBE                 |      2 |   3 |   4 |\n|           4 | LCD                  |      2 |   5 |   6 |\n|           5 | PLASMA               |      2 |   7 |   8 |\n|           6 | PORTABLE ELECTRONICS |      1 |  10 |  19 |\n|           7 | MP3 PLAYERS          |      6 |  11 |  14 |\n|           8 | FLASH                |      7 |  12 |  13 |\n|           9 | CD PLAYERS           |      6 |  15 |  16 |\n|          10 | 2 WAY RADIOS         |      6 |  17 |  18 |\n+-------------+----------------------+--------+-----+-----+\n</code></pre>\n<ul>\n<li>Every time you need all children of any parent you just query the <code>parent</code> column.</li>\n<li>If you needed all descendants of any parent you query for items which have their <code>lft</code> between <code>lft</code> and <code>rgt</code> of parent.</li>\n<li>If you needed all parents of any node up to the root of the tree, you query for items having <code>lft</code> lower than the node's <code>lft</code> and <code>rgt</code> bigger than the node's <code>rgt</code> and sort the by <code>parent</code>.</li>\n</ul>\n<p><strong>I needed to make accessing and querying the tree faster than inserts, that's why I chose this</strong></p>\n<p>The only problem is to fix the <code>left</code> and <code>right</code> columns when inserting new items. well I created a stored procedure for it and called it every time I inserted a new item which was rare in my case but it is really fast.\nI got the idea from the Joe Celko's book, and the stored procedure and how I came up with it is explained here in DBA SE\n<a href=\"https://dba.stackexchange.com/q/89051/41481\">https://dba.stackexchange.com/q/89051/41481</a></p>\n<p>Although this solution allows for rapid searches to locate descendants, it is not ideal for handling large datasets that require frequent inserts or deletes due to its slow performance in these operations. Therefore, it is best suited for tables that won't chnage frequently.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2828461,
+          "reputation": 21468,
+          "user_id": 2430549,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7bfc7728cf3e556a8b9da88e662f4fd3?s=256&d=identicon&r=PG",
+          "display_name": "HoldOffHunger",
+          "link": "https://stackoverflow.com/users/2430549/holdoffhunger"
+        },
+        "is_accepted": false,
+        "score": 46,
+        "last_activity_date": 1612229497,
+        "last_edit_date": 1612229497,
+        "creation_date": 1473812916,
+        "answer_id": 39480824,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>Unique Identifiers?  Yes!  Unique identifiers!</h3>\n<p>One of the best ways to develop a MySQL DB is <a href=\"https://dev.mysql.com/doc/refman/8.0/en/example-auto-increment.html\" rel=\"noreferrer\">to have each <code>id</code> <code>AUTOINCREMENT</code></a> (Source MySQL.com).  This allows a variety of advantages, too many to cover here.  The problem with the question is that its example has duplicate ids.  This disregards these tremendous advantages of unique identifiers, and at the same time, is confusing to those familiar with this already.</p>\n<h3>Cleanest Solution</h3>\n<p><a href=\"https://www.db-fiddle.com/f/8AmYpUxAo2z3yoR7yr9TKp/0\" rel=\"noreferrer\">DB Fiddle</a></p>\n<p>Newer versions of MySQL come with <code>ONLY_FULL_GROUP_BY</code> enabled by default, and many of the solutions here will <em>fail</em> in testing with this condition.</p>\n<p>Even so, we can simply select <code>DISTINCT</code> <em>someuniquefield</em>, <code>MAX(</code> <em>whateverotherfieldtoselect</em> <code>)</code>, <code>(</code> *somethirdfield <code>)</code>, etc., and have no worries understanding the result or how the query works :</p>\n<pre><code>SELECT DISTINCT t1.id, MAX(t1.rev), MAX(t2.content)\nFROM Table1 AS t1\nJOIN Table1 AS t2 ON t2.id = t1.id AND t2.rev = (\n    SELECT MAX(rev) FROM Table1 t3 WHERE t3.id = t1.id\n)\nGROUP BY t1.id;\n</code></pre>\n<ul>\n<li><code>SELECT DISTINCT Table1.id, max(Table1.rev), max(Table2.content)</code> : Return <code>DISTINCT</code> somefield, <code>MAX()</code> some otherfield, the last <code>MAX()</code> is redundant, because I know it's just one row, but it's required by the query.</li>\n<li><code>FROM Employee</code> : Table searched on.</li>\n<li><code>JOIN Table1 AS Table2 ON Table2.rev = Table1.rev</code> : Join the second table on the first, because, we need to get the max(table1.rev)'s comment.</li>\n<li><code>GROUP BY Table1.id</code>: Force the top-sorted, Salary row of each employee to be the returned result.</li>\n</ul>\n<p>Note that since &quot;content&quot; was &quot;...&quot; in OP's question, there's no way to test that this works.  So, I changed that to &quot;..a&quot;, &quot;..b&quot;, so, we can actually now see that the results are correct:</p>\n<pre><code>id  max(Table1.rev) max(Table2.content)\n1   3   ..d\n2   1   ..b\n</code></pre>\n<p><em>Why is it clean?</em>  <code>DISTINCT()</code>, <code>MAX()</code>, etc., all make wonderful use of MySQL indices.  This will be faster.  Or, it will be much faster, if you have indexing, and you compare it to a query that looks at all rows.</p>\n<h3>Original Solution</h3>\n<p>With <code>ONLY_FULL_GROUP_BY</code> disabled, we can use still use <code>GROUP BY</code>, but then we are only using it on the Salary, and not the id:</p>\n<pre><code>SELECT *\nFROM\n    (SELECT *\n    FROM Employee\n    ORDER BY Salary DESC)\nAS employeesub\nGROUP BY employeesub.Salary;\n</code></pre>\n<ul>\n<li><code>SELECT *</code> : Return all fields.</li>\n<li><code>FROM Employee</code> : Table searched on.</li>\n<li><code>(SELECT *...)</code> subquery : Return all people, sorted by Salary.</li>\n<li><code>GROUP BY employeesub.Salary</code>: Force the top-sorted, Salary row of each employee to be the returned result.</li>\n</ul>\n<h3>Unique-Row Solution</h3>\n<p>Note the <a href=\"https://en.wikipedia.org/wiki/Relational_database\" rel=\"noreferrer\">Definition of a Relational Database</a>: &quot;Each row in a table has its own unique key.&quot;  This would mean that, in the question's example, id would <em>have to be</em> unique, and in that case, we can just do :</p>\n<pre><code>SELECT *\nFROM Employee\nWHERE Employee.id = 12345\nORDER BY Employee.Salary DESC\nLIMIT 1\n</code></pre>\n<p>Hopefully this is a solution that solves the problem and helps everyone better understand what's happening in the DB.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7094,
+          "reputation": 45629,
+          "user_id": 12166,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/8ae44dc366eacfc7e7eede0ae0ac065c?s=256&d=identicon&r=PG",
+          "display_name": "Rafał Dowgird",
+          "link": "https://stackoverflow.com/users/12166/rafa%c5%82-dowgird"
+        },
+        "is_accepted": false,
+        "score": 44,
+        "last_activity_date": 1363166363,
+        "last_edit_date": 1363166363,
+        "creation_date": 1221656697,
+        "answer_id": 82917,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>To list the tables you can also do:</p>\n\n<pre><code>SELECT name FROM sqlite_master\nWHERE type='table';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 27657,
+          "reputation": 458578,
+          "user_id": 73226,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/Tdqly.png?s=256",
+          "display_name": "Martin Smith",
+          "link": "https://stackoverflow.com/users/73226/martin-smith"
+        },
+        "is_accepted": false,
+        "score": 43,
+        "last_activity_date": 1438533513,
+        "creation_date": 1438533513,
+        "answer_id": 31774101,
+        "question_id": 565620,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As the other answers already state there is no difference in your example.</p>\n\n<p>The relevant bit of grammar is <a href=\"https://msdn.microsoft.com/en-us/library/ms177634.aspx\" rel=\"noreferrer\">documented here</a></p>\n\n<pre><code>&lt;join_type&gt; ::= \n    [ { INNER | { { LEFT | RIGHT | FULL } [ OUTER ] } } [ &lt;join_hint&gt; ] ]\n    JOIN\n</code></pre>\n\n<p>Showing that all are optional. The page further clarifies that </p>\n\n<blockquote>\n  <p><code>INNER</code> Specifies all matching pairs of rows are returned. Discards\n  unmatched rows from both tables. <strong>When no join type is specified, this\n  is the default</strong>.</p>\n</blockquote>\n\n<p>The grammar does also indicate that there is one time where the <code>INNER</code> <em>is</em> required though. When specifying a join hint.</p>\n\n<p>See the example below</p>\n\n<pre><code>CREATE TABLE T1(X INT);\nCREATE TABLE T2(Y INT);\n\nSELECT *\nFROM   T1\n       LOOP JOIN T2\n         ON X = Y;\n\nSELECT *\nFROM   T1\n       INNER LOOP JOIN T2\n         ON X = Y;\n</code></pre>\n\n<p><a href=\"https://i.sstatic.net/J4DX4.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/J4DX4.png\" alt=\"enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 349130,
+          "reputation": 60384,
+          "user_id": 684229,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/EOwM4.png?s=256",
+          "display_name": "Tomas",
+          "link": "https://stackoverflow.com/users/684229/tomas"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1390045857,
+        "score": 42,
+        "last_activity_date": 1565683960,
+        "last_edit_date": 1592644375,
+        "creation_date": 1390045857,
+        "answer_id": 21203701,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This design was not mentioned yet:</p>\n<h2><a href=\"https://stackoverflow.com/a/6802687/684229\">Multiple lineage columns</a></h2>\n<p>Though it has limitations, if you can bear them, it's very simple and very efficient. Features:</p>\n<ul>\n<li>Columns: one for each lineage level, refers to all the parents up to the root, levels below the current items' level are set to 0 (or NULL)</li>\n<li>There is a fixed limit to how deep the hierarchy can be</li>\n<li>Cheap ancestors, descendants, level</li>\n<li>Cheap insert, delete, move of the leaves</li>\n<li>Expensive insert, delete, move of the internal nodes</li>\n</ul>\n<p>Here follows an example - taxonomic tree of birds so the hierarchy is Class/Order/Family/Genus/Species - species is the lowest level, 1 row = 1 taxon (which corresponds to species in the case of the leaf nodes):</p>\n<pre><code>CREATE TABLE `taxons` (\n  `TaxonId` smallint(6) NOT NULL default '0',\n  `ClassId` smallint(6) default NULL,\n  `OrderId` smallint(6) default NULL,\n  `FamilyId` smallint(6) default NULL,\n  `GenusId` smallint(6) default NULL,\n  `Name` varchar(150) NOT NULL default ''\n);\n</code></pre>\n<p>and the example of the data:</p>\n<pre><code>+---------+---------+---------+----------+---------+-------------------------------+\n| TaxonId | ClassId | OrderId | FamilyId | GenusId | Name                          |\n+---------+---------+---------+----------+---------+-------------------------------+\n|     254 |       0 |       0 |        0 |       0 | Aves                          |\n|     255 |     254 |       0 |        0 |       0 | Gaviiformes                   |\n|     256 |     254 |     255 |        0 |       0 | Gaviidae                      |\n|     257 |     254 |     255 |      256 |       0 | Gavia                         |\n|     258 |     254 |     255 |      256 |     257 | Gavia stellata                |\n|     259 |     254 |     255 |      256 |     257 | Gavia arctica                 |\n|     260 |     254 |     255 |      256 |     257 | Gavia immer                   |\n|     261 |     254 |     255 |      256 |     257 | Gavia adamsii                 |\n|     262 |     254 |       0 |        0 |       0 | Podicipediformes              |\n|     263 |     254 |     262 |        0 |       0 | Podicipedidae                 |\n|     264 |     254 |     262 |      263 |       0 | Tachybaptus                   |\n</code></pre>\n<p>This is great because this way you accomplish all the needed operations in a very easy way, as long as the internal categories don't change their level in the tree.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 51846,
+          "reputation": 4755,
+          "user_id": 154922,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/838b8cf8209caa7339d586ebbca15dba?s=256&d=identicon&r=PG",
+          "display_name": "pau.moreno",
+          "link": "https://stackoverflow.com/users/154922/pau-moreno"
+        },
+        "is_accepted": false,
+        "score": 41,
+        "last_activity_date": 1380291908,
+        "last_edit_date": 1380291908,
+        "creation_date": 1270726375,
+        "answer_id": 2599426,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can change the max length of the <code>GROUP_CONCAT</code> value by setting the <code>group_concat_max_len</code> parameter.</p>\n\n<p>See details in the <a href=\"http://dev.mysql.com/doc/refman/5.0/en/group-by-functions.html#function_group-concat\" rel=\"noreferrer\">MySQL documantation</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 75156,
+          "reputation": 12364,
+          "user_id": 215651,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/a558b4bc6d9297599eb5a23c3b9a2679?s=256&d=identicon&r=PG",
+          "display_name": "lreeder",
+          "link": "https://stackoverflow.com/users/215651/lreeder"
+        },
+        "is_accepted": false,
+        "score": 40,
+        "last_activity_date": 1554473175,
+        "last_edit_date": 1554473175,
+        "creation_date": 1386621597,
+        "answer_id": 20480308,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The highest rated answers to this question all recommend \"ALTER yourtable AUTO_INCREMENT= value\".   However, this only works when <code>value</code> in the alter is greater than the current max value of the autoincrement column.   <a href=\"https://dev.mysql.com/doc/refman/8.0/en/\" rel=\"noreferrer\">According to the MySQL 8 documentation</a>:  </p>\n\n<blockquote>\n  <p>You cannot reset the counter to a value less than or equal to the value that is currently in use. For both InnoDB and MyISAM, if the value is less than or equal to the maximum value currently in the AUTO_INCREMENT column, the value is reset to the current maximum AUTO_INCREMENT column value plus one.</p>\n</blockquote>\n\n<p>In essence, you can only alter AUTO_INCREMENT to increase the value of the autoincrement column, not reset it to 1, as the OP asks in the second part of the question.  For options that actually allow you set the AUTO_INCREMENT downward from its current max, take a look at <a href=\"https://stackoverflow.com/questions/740358/mysql-reorder-reset-auto-increment-primary-key\">Reorder / reset auto increment primary key</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 272648,
+          "reputation": 6718,
+          "user_id": 563848,
+          "user_type": "registered",
+          "accept_rate": 76,
+          "profile_image": "https://i.sstatic.net/M8H0T.png?s=256",
+          "display_name": "GameLoading",
+          "link": "https://stackoverflow.com/users/563848/gameloading"
+        },
+        "is_accepted": false,
+        "score": 40,
+        "last_activity_date": 1504227202,
+        "last_edit_date": 1504227202,
+        "creation_date": 1438441984,
+        "answer_id": 31763337,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I use this query to get it:</p>\n\n<pre><code>SELECT name FROM sqlite_master WHERE type='table'\n</code></pre>\n\n<p>And to use in iOS:</p>\n\n<pre><code>NSString *aStrQuery=[NSString stringWithFormat:@\"SELECT name FROM sqlite_master WHERE type='table'\"];\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 48050,
+          "reputation": 1397,
+          "user_id": 142548,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/bc7013207a73e653d7a984309b684a84?s=256&d=identicon&r=PG",
+          "display_name": "Luiz Geron",
+          "link": "https://stackoverflow.com/users/142548/luiz-geron"
+        },
+        "is_accepted": false,
+        "score": 36,
+        "last_activity_date": 1363166191,
+        "last_edit_date": 1363166191,
+        "creation_date": 1275879222,
+        "answer_id": 2986841,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Try <code>PRAGMA table_info(table-name);</code><br>\n<a href=\"http://www.sqlite.org/pragma.html#schema\" rel=\"noreferrer\">http://www.sqlite.org/pragma.html#schema</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 73150,
+          "reputation": 15367,
+          "user_id": 210818,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://www.gravatar.com/avatar/11494fdf50cf7a2c91b73120395c5424?s=256&d=identicon&r=PG",
+          "display_name": "CesarGon",
+          "link": "https://stackoverflow.com/users/210818/cesargon"
+        },
+        "is_accepted": false,
+        "score": 35,
+        "last_activity_date": 1501077782,
+        "last_edit_date": 1501077782,
+        "creation_date": 1288312455,
+        "answer_id": 4048190,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This is a very partial answer to your question, but I hope still useful.</p>\n\n<p>Microsoft SQL Server 2008 implements two features that are extremely useful for managing hierarchical data:</p>\n\n<ul>\n<li>the <a href=\"http://msdn.microsoft.com/en-au/library/bb677290.aspx\" rel=\"noreferrer\">HierarchyId</a> data type.</li>\n<li>common table expressions, using the <a href=\"http://msdn.microsoft.com/en-us/library/ms175972.aspx\" rel=\"noreferrer\">with</a> keyword.</li>\n</ul>\n\n<p>Have a look at <a href=\"https://web.archive.org/web/20081226162645/http://msdn.microsoft.com/en-us/magazine/cc794278.aspx\" rel=\"noreferrer\">\"Model Your Data Hierarchies With SQL Server 2008\"</a> by Kent Tegels on MSDN for starts. See also my own question: <a href=\"https://stackoverflow.com/q/1757370/\">Recursive same-table query in SQL Server 2008</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 109541,
+          "reputation": 4551,
+          "user_id": 290182,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/4ed4ce7a63ebece709984db4a4d9703c?s=256&d=identicon&r=PG",
+          "display_name": "beldaz",
+          "link": "https://stackoverflow.com/users/290182/beldaz"
+        },
+        "is_accepted": false,
+        "score": 33,
+        "last_activity_date": 1417072617,
+        "last_edit_date": 1417072617,
+        "creation_date": 1379992196,
+        "answer_id": 18972336,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>On Oracle 12c (see row limiting clause in <a href=\"http://docs.oracle.com/database/121/SQLRF/statements_10002.htm#SQLRF01702\" rel=\"noreferrer\">SQL reference</a>):</p>\n\n<pre><code>SELECT * \nFROM sometable\nORDER BY name\nOFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8332,
+          "reputation": 32552,
+          "user_id": 14966,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/7e039d6aad8ab7ebe721efb30188dc6c?s=256&d=identicon&r=PG",
+          "display_name": "Dean Rather",
+          "link": "https://stackoverflow.com/users/14966/dean-rather"
+        },
+        "is_accepted": false,
+        "score": 31,
+        "last_activity_date": 1467068591,
+        "last_edit_date": 1467068591,
+        "creation_date": 1226285318,
+        "answer_id": 276950,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There's a GROUP Aggregate function, <a href=\"http://dev.mysql.com/doc/refman/5.0/en/group-by-functions.html#function_group-concat\" rel=\"noreferrer\">GROUP_CONCAT</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5361776,
+          "reputation": 623,
+          "user_id": 4272804,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://i.sstatic.net/qyRo5.jpg?s=256",
+          "display_name": "Manohar Kumar",
+          "link": "https://stackoverflow.com/users/4272804/manohar-kumar"
+        },
+        "is_accepted": false,
+        "score": 29,
+        "last_activity_date": 1658502794,
+        "last_edit_date": 1658502794,
+        "creation_date": 1431669451,
+        "answer_id": 30252499,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p><strong>Beware!</strong> <code>TRUNCATE TABLE your_table</code> will <strong>delete everything</strong> in your <code>your_table</code>.</p>\n</blockquote>\n<p>You can also use the syntax <code>TRUNCATE</code> table like this:</p>\n<pre><code>TRUNCATE TABLE table_name\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 317537,
+          "reputation": 10024,
+          "user_id": 634275,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://i.sstatic.net/huXXP.jpg?s=256",
+          "display_name": "Fedir RYKHTIK",
+          "link": "https://stackoverflow.com/users/634275/fedir-rykhtik"
+        },
+        "is_accepted": false,
+        "score": 28,
+        "last_activity_date": 1402392271,
+        "creation_date": 1402392271,
+        "answer_id": 24137378,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In my case I had a row of Ids, and it was neccessary to cast it to char, otherwise, the result was encoded into binary format :</p>\n\n<pre><code>SELECT CAST(GROUP_CONCAT(field SEPARATOR ',') AS CHAR) FROM table\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6497196,
+          "reputation": 663,
+          "user_id": 5029424,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1cb614518209a79f5e7d748969590136?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "SeanN",
+          "link": "https://stackoverflow.com/users/5029424/seann"
+        },
+        "is_accepted": false,
+        "score": 28,
+        "last_activity_date": 1628191622,
+        "last_edit_date": 1628191622,
+        "creation_date": 1443209291,
+        "answer_id": 32789322,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As of MySQL 5.6 you <em>can</em> use the simple ALTER TABLE with InnoDB:</p>\n<pre><code>ALTER TABLE tablename AUTO_INCREMENT = 1;\n</code></pre>\n<p>The documentation are updated to reflect this:</p>\n<p><em><a href=\"http://dev.mysql.com/doc/refman/5.6/en/alter-table.html\" rel=\"noreferrer\">13.1.7 ALTER TABLE Statement</a></em></p>\n<p>My testing also shows that the table is <em>not</em> copied. The value is simply changed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 915477,
+          "reputation": 3969,
+          "user_id": 948359,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/f6P38.jpg?s=256",
+          "display_name": "schlebe",
+          "link": "https://stackoverflow.com/users/948359/schlebe"
+        },
+        "is_accepted": false,
+        "score": 26,
+        "last_activity_date": 1551002137,
+        "last_edit_date": 1551002137,
+        "creation_date": 1519117642,
+        "answer_id": 48881412,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another manner to do the job is using <code>MAX()</code> analytic function in OVER PARTITION clause</p>\n\n<pre><code>SELECT t.*\n  FROM\n    (\n    SELECT id\n          ,rev\n          ,contents\n          ,MAX(rev) OVER (PARTITION BY id) as max_rev\n      FROM YourTable\n    ) t\n  WHERE t.rev = t.max_rev \n</code></pre>\n\n<p>The other <code>ROW_NUMBER()</code> OVER PARTITION solution already documented in this post is</p>\n\n<pre><code>SELECT t.*\n  FROM\n    (\n    SELECT id\n          ,rev\n          ,contents\n          ,ROW_NUMBER() OVER (PARTITION BY id ORDER BY rev DESC) rank\n      FROM YourTable\n    ) t\n  WHERE t.rank = 1 \n</code></pre>\n\n<p>This 2 SELECT work well on Oracle 10g.</p>\n\n<p>MAX() solution runs certainly FASTER that <code>ROW_NUMBER()</code> solution because <code>MAX()</code> complexity is <code>O(n)</code> while <code>ROW_NUMBER()</code> complexity is at minimum <code>O(n.log(n))</code> where <code>n</code> represent the number of records in table !</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 40721,
+          "reputation": 361822,
+          "user_id": 118068,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/077db5466d3b58e7bbbd498dca173f04?s=256&d=identicon&r=PG",
+          "display_name": "Marc B",
+          "link": "https://stackoverflow.com/users/118068/marc-b"
+        },
+        "is_accepted": false,
+        "score": 25,
+        "last_activity_date": 1596384706,
+        "last_edit_date": 1596384706,
+        "creation_date": 1318448925,
+        "answer_id": 7745697,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Something like this?</p>\n<pre><code>SELECT yourtable.id, rev, content\nFROM yourtable\nINNER JOIN (\n    SELECT id, max(rev) as maxrev\n    FROM yourtable\n    GROUP BY id\n) AS child ON (yourtable.id = child.id) AND (yourtable.rev = maxrev)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5646887,
+          "reputation": 37257,
+          "user_id": 4468648,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://i.sstatic.net/0JwPM.png?s=256",
+          "display_name": "Xin",
+          "link": "https://stackoverflow.com/users/4468648/xin"
+        },
+        "is_accepted": false,
+        "score": 25,
+        "last_activity_date": 1579128628,
+        "last_edit_date": 1579128628,
+        "creation_date": 1489542072,
+        "answer_id": 42799702,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>2 ways to work around this:</strong></p>\n\n<hr>\n\n<p>for <code>'</code> you can simply double it in the string, e.g. \n<code>select 'I''m happpy'</code> -- will get: <code>I'm happy</code></p>\n\n<hr>\n\n<p>For any charactor you are not sure of: in sql server you can get any char's unicode by <code>select unicode(':')</code> (you keep the number)</p>\n\n<p>So this case you can also <code>select 'I'+nchar(39)+'m happpy'</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 32371,
+          "reputation": 155510,
+          "user_id": 89771,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/be9e4cbcfa96b7e4ad4bc28c88cfdb2b?s=256&d=identicon&r=PG",
+          "display_name": "Alix Axel",
+          "link": "https://stackoverflow.com/users/89771/alix-axel"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1628265681,
+        "last_edit_date": 1628265681,
+        "creation_date": 1359629229,
+        "answer_id": 14623907,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>According to <a href=\"http://www.sqlite.org/sqlite.html\" rel=\"nofollow noreferrer\">the documentation</a>, the equivalent of MySQL's <code>SHOW TABLES;</code> is:</p>\n<blockquote>\n<p>The &quot;.tables&quot; command is similar to setting list mode then executing\nthe following query:</p>\n</blockquote>\n<pre><code>SELECT name FROM sqlite_master\n  WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%'\nUNION ALL\nSELECT name FROM sqlite_temp_master\n  WHERE type IN ('table','view')\nORDER BY 1;\n</code></pre>\n<p>However, if you are checking if a single table exists (or to get its details), see <a href=\"https://stackoverflow.com/a/2986841/89771\">LuizGeron's answer</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1523390,
+          "reputation": 277,
+          "user_id": 1422435,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/639a628a9530a4c34ff6732928a55c8e?s=256&d=identicon&r=PG",
+          "display_name": "Bartek",
+          "link": "https://stackoverflow.com/users/1422435/bartek"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1397323970,
+        "creation_date": 1397323970,
+        "answer_id": 23033823,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Pagination queries with ordering are really tricky in Oracle. </p>\n\n<p>Oracle provides a ROWNUM pseudocolumn that returns a number indicating the order in which the database selects the row from a table or set of joined views. </p>\n\n<p>ROWNUM is a pseudocolumn that gets many people into trouble. A ROWNUM value is not permanently assigned to a row (this is a common misunderstanding). It may be confusing when a ROWNUM value is actually assigned. A ROWNUM value is assigned to a row <strong>after it passes filter predicates</strong> of the query but <strong>before query aggregation or sorting</strong>. </p>\n\n<p>What is more, a ROWNUM value is incremented only after it is assigned.</p>\n\n<p>This is why the followin query returns no rows:</p>\n\n<pre><code> select * \n from (select *\n       from some_table\n       order by some_column)\n where ROWNUM &lt;= 4 and ROWNUM &gt; 1; \n</code></pre>\n\n<p>The first row of the query result does not pass ROWNUM > 1 predicate, so ROWNUM does not increment to 2. For this reason, no ROWNUM value gets greater than 1, consequently, the query returns no rows.</p>\n\n<p>Correctly defined query should look like this:</p>\n\n<pre><code>select *\nfrom (select *, ROWNUM rnum\n      from (select *\n            from skijump_results\n            order by points)\n      where ROWNUM &lt;= 4)\nwhere rnum &gt; 1; \n</code></pre>\n\n<p>Find out more about pagination queries in my articles on <a href=\"http://www.vertabelo.com/\">Vertabelo</a> blog:</p>\n\n<ul>\n<li><a href=\"http://www.vertabelo.com/blog/oracle-rownum\">Oracle ROWNUM Explained</a></li>\n<li><a href=\"http://www.vertabelo.com/blog/pagination-queries\">Top-N and pagination queries</a></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 943863,
+          "reputation": 691,
+          "user_id": 971500,
+          "user_type": "registered",
+          "accept_rate": 14,
+          "profile_image": "https://www.gravatar.com/avatar/a1ec46f6f7a7bbb523ba0228678716e2?s=256&d=identicon&r=PG",
+          "display_name": "Alex Bowyer",
+          "link": "https://stackoverflow.com/users/971500/alex-bowyer"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1430325334,
+        "creation_date": 1430325334,
+        "answer_id": 29949607,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I had a more complicated query, and found that I had to use <code>GROUP_CONCAT</code> in an outer query to get it to work:</p>\n\n<h2>Original Query:</h2>\n\n<pre><code>SELECT DISTINCT userID \nFROM event GROUP BY userID \nHAVING count(distinct(cohort))=2);\n</code></pre>\n\n<h2>Imploded:</h2>\n\n<pre><code>SELECT GROUP_CONCAT(sub.userID SEPARATOR ', ') \nFROM (SELECT DISTINCT userID FROM event \nGROUP BY userID HAVING count(distinct(cohort))=2) as sub;\n</code></pre>\n\n<p>Hope this might help someone.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 34048,
+          "reputation": 890319,
+          "user_id": 95810,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/e8d5fe90f1fe2148bf130cccd4dc311c?s=256&d=identicon&r=PG",
+          "display_name": "Alex Martelli",
+          "link": "https://stackoverflow.com/users/95810/alex-martelli"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1255916024,
+        "creation_date": 1255916024,
+        "answer_id": 1586596,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>The doubling up of the quote should have worked, so it's peculiar that it didn't work for you; however, an alternative is using double quote characters, instead of single ones, around the string.  I.e.,</p>\n\n<p><code>insert into my_table values(\"hi, my name's tim.\"</code>);</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1965614,
+          "reputation": 1455,
+          "user_id": 1765981,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://lh5.googleusercontent.com/-7lfS2-f6jh8/AAAAAAAAAAI/AAAAAAAAAEM/FqBCpJR9Xy4/s256-rj/photo.jpg",
+          "display_name": "Shen liang",
+          "link": "https://stackoverflow.com/users/1765981/shen-liang"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1380307645,
+        "creation_date": 1380307645,
+        "answer_id": 19057956,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use MySQL(5.6.13) session variable and assignment operator like the following</p>\n\n<pre><code>SELECT @logmsg := CONCAT_ws(',',@logmsg,items) FROM temp_SplitFields a;\n</code></pre>\n\n<p>then you can get </p>\n\n<pre><code>test1,test11\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 295480,
+          "reputation": 6999,
+          "user_id": 599911,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/77e675a98e6c0da7ece42fe56918f921?s=256&d=identicon&r=PG",
+          "display_name": "Bulat",
+          "link": "https://stackoverflow.com/users/599911/bulat"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1556259486,
+        "last_edit_date": 1556259486,
+        "creation_date": 1409954308,
+        "answer_id": 25694562,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I like to use a <code>NOT EXIST</code>-based solution for this problem:</p>\n\n<pre><code>SELECT \n  id, \n  rev\n  -- you can select other columns here\nFROM YourTable t\nWHERE NOT EXISTS (\n   SELECT * FROM YourTable t WHERE t.id = id AND rev &gt; t.rev\n)\n</code></pre>\n\n<p>This will select all records with max value within the group and allows you to select other columns.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2462272,
+          "reputation": 2217,
+          "user_id": 2146169,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/b63643435e5114d60fe12267ae197a3c?s=256&d=identicon&r=PG",
+          "display_name": "pepper",
+          "link": "https://stackoverflow.com/users/2146169/pepper"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1447873416,
+        "last_edit_date": 1447873416,
+        "creation_date": 1410220765,
+        "answer_id": 25734826,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As of the latest versions of SQLite&nbsp;3 you can issue:</p>\n\n<pre><code>.fullschema\n</code></pre>\n\n<p>to see all of your create statements.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2769381,
+          "reputation": 490,
+          "user_id": 2384284,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/65bd9e4c5aebde25ebf16d599339d570?s=256&d=identicon&r=PG",
+          "display_name": "Adam Sanderson",
+          "link": "https://stackoverflow.com/users/2384284/adam-sanderson"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1368592510,
+        "score": 17,
+        "last_activity_date": 1676387435,
+        "last_edit_date": 1676387435,
+        "creation_date": 1368592510,
+        "answer_id": 16556942,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If your database supports arrays, you can also implement a lineage column or materialized path as an array of parent ids.</p>\n<p>Specifically with Postgres you can then use the set operators to query the hierarchy, and get excellent performance with GIN indices.  This makes finding parents, children, and depth pretty trivial in a single query.  Updates are pretty manageable as well.</p>\n<p>I have a full write up of using <a href=\"http://www.monkeyandcrow.com/blog/hierarchies_with_postgres/\" rel=\"nofollow noreferrer\">arrays for materialized paths</a> if you're curious.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8801068,
+          "reputation": 1264,
+          "user_id": 8314878,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-rxXHfkDW1g0/AAAAAAAAAAI/AAAAAAAAAOY/J5887FVQqMU/s256-rj/photo.jpg",
+          "display_name": "Abdul Aziz Al Basyir",
+          "link": "https://stackoverflow.com/users/8314878/abdul-aziz-al-basyir"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1628191823,
+        "last_edit_date": 1628191823,
+        "creation_date": 1491375063,
+        "answer_id": 43223826,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is for an empty table:</p>\n<pre><code>ALTER TABLE `table_name` AUTO_INCREMENT = 1;\n</code></pre>\n<p>If you have data, but you want to tidy up it, I recommend to use this:</p>\n<pre><code>ALTER TABLE `table_name` DROP `auto_colmn`;\nALTER TABLE `table_name` ADD  `auto_colmn` INT( {many you want} ) NOT NULL AUTO_INCREMENT FIRST ,ADD PRIMARY KEY (`auto_colmn`);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1076897,
+          "reputation": 2879,
+          "user_id": 1074834,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/3d5182190355712cc33d36d0bed97148?s=256&d=identicon&r=PG",
+          "display_name": "Oleg Abrazhaev",
+          "link": "https://stackoverflow.com/users/1074834/oleg-abrazhaev"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1556270761,
+        "creation_date": 1556270761,
+        "answer_id": 55864579,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For somebody looking here how to use <code>GROUP_CONCAT</code> with subquery - posting this example</p>\n\n<pre><code>SELECT i.*,\n(SELECT GROUP_CONCAT(userid) FROM favourites f WHERE f.itemid = i.id) AS idlist\nFROM items i\nWHERE i.id = $someid\n</code></pre>\n\n<p>So <code>GROUP_CONCAT</code> must be used inside the subquery, not wrapping it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6559132,
+          "reputation": 183761,
+          "user_id": 5070879,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/efcd175252f8c20877eff4aaa9068cf0?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Lukasz Szozda",
+          "link": "https://stackoverflow.com/users/5070879/lukasz-szozda"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1566154968,
+        "creation_date": 1566154968,
+        "answer_id": 57547541,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As an extension of <a href=\"https://stackoverflow.com/a/26051830/5070879\">accepted answer</a> Oracle internally uses <code>ROW_NUMBER/RANK</code> functions. <code>OFFSET FETCH</code> syntax is a syntax sugar.</p>\n\n<p>It could be observed by using <strong><code>DBMS_UTILITY.EXPAND_SQL_TEXT</code></strong> procedure:</p>\n\n<p>Preparing sample:</p>\n\n<pre><code>CREATE TABLE rownum_order_test (\n  val  NUMBER\n);\n\nINSERT ALL\n  INTO rownum_order_test\nSELECT level\nFROM   dual\nCONNECT BY level &lt;= 10;\nCOMMIT;\n</code></pre>\n\n<p>Query:</p>\n\n<pre><code>SELECT val\nFROM   rownum_order_test\nORDER BY val DESC\nFETCH FIRST 5 ROWS ONLY;\n</code></pre>\n\n<p>is regular:</p>\n\n<pre><code>SELECT \"A1\".\"VAL\" \"VAL\" \nFROM  (SELECT \"A2\".\"VAL\" \"VAL\",\"A2\".\"VAL\" \"rowlimit_$_0\",\n               ROW_NUMBER() OVER ( ORDER BY \"A2\".\"VAL\" DESC ) \"rowlimit_$$_rownumber\" \n      FROM \"ROWNUM_ORDER_TEST\" \"A2\") \"A1\" \nWHERE \"A1\".\"rowlimit_$$_rownumber\"&lt;=5 ORDER BY \"A1\".\"rowlimit_$_0\" DESC;\n</code></pre>\n\n<p><strong><a href=\"https://dbfiddle.uk/?rdbms=oracle_18&amp;fiddle=a2de7bf87764e964393ecb76bdc1cb88\" rel=\"noreferrer\">db&lt;>fiddle demo</a></strong></p>\n\n<p>Fetching expanded SQL text:</p>\n\n<pre><code>declare\n  x VARCHAR2(1000);\nbegin\n dbms_utility.expand_sql_text(\n        input_sql_text =&gt; '\n          SELECT val\n          FROM   rownum_order_test\n          ORDER BY val DESC\n          FETCH FIRST 5 ROWS ONLY',\n        output_sql_text =&gt; x);\n\n  dbms_output.put_line(x);\nend;\n/\n</code></pre>\n\n<hr>\n\n<p><code>WITH TIES</code> is expanded as <code>RANK</code>:</p>\n\n<pre><code>declare\n  x VARCHAR2(1000);\nbegin\n dbms_utility.expand_sql_text(\n        input_sql_text =&gt; '\n          SELECT val\n          FROM   rownum_order_test\n          ORDER BY val DESC\n          FETCH FIRST 5 ROWS WITH TIES',\n        output_sql_text =&gt; x);\n\n  dbms_output.put_line(x);\nend;\n/\n\nSELECT \"A1\".\"VAL\" \"VAL\" \nFROM  (SELECT \"A2\".\"VAL\" \"VAL\",\"A2\".\"VAL\" \"rowlimit_$_0\",\n              RANK() OVER ( ORDER BY \"A2\".\"VAL\" DESC ) \"rowlimit_$$_rank\" \n       FROM \"ROWNUM_ORDER_TEST\" \"A2\") \"A1\" \nWHERE \"A1\".\"rowlimit_$$_rank\"&lt;=5 ORDER BY \"A1\".\"rowlimit_$_0\" DESC\n</code></pre>\n\n<p>and offset:</p>\n\n<pre><code>declare\n  x VARCHAR2(1000);\nbegin\n dbms_utility.expand_sql_text(\n        input_sql_text =&gt; '\n          SELECT val\nFROM   rownum_order_test\nORDER BY val\nOFFSET 4 ROWS FETCH NEXT 4 ROWS ONLY',\n        output_sql_text =&gt; x);\n\n  dbms_output.put_line(x);\nend;\n/\n\n\nSELECT \"A1\".\"VAL\" \"VAL\" \nFROM  (SELECT \"A2\".\"VAL\" \"VAL\",\"A2\".\"VAL\" \"rowlimit_$_0\",\n             ROW_NUMBER() OVER ( ORDER BY \"A2\".\"VAL\") \"rowlimit_$$_rownumber\" \n       FROM \"ROWNUM_ORDER_TEST\" \"A2\") \"A1\" \n       WHERE \"A1\".\"rowlimit_$$_rownumber\"&lt;=CASE  WHEN (4&gt;=0) THEN FLOOR(TO_NUMBER(4)) \n             ELSE 0 END +4 AND \"A1\".\"rowlimit_$$_rownumber\"&gt;4 \nORDER BY \"A1\".\"rowlimit_$_0\"\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2669986,
+          "reputation": 1523,
+          "user_id": 2307600,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zOHHEAp5.png?s=256",
+          "display_name": "Alin Razvan",
+          "link": "https://stackoverflow.com/users/2307600/alin-razvan"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1398923141,
+        "score": 14,
+        "last_activity_date": 1628188838,
+        "last_edit_date": 1628188838,
+        "creation_date": 1398922748,
+        "answer_id": 23402631,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>ALTER TABLE news_feed DROP id\n\nALTER TABLE news_feed ADD  id BIGINT( 200 ) NOT NULL AUTO_INCREMENT FIRST ,ADD PRIMARY KEY (id)\n</code></pre>\n<p>I used this in some of my scripts. The id field is dropped and then added back with previous settings. All the existent fields within the database table are filled in with the new auto increment values. This should also work with <a href=\"https://en.wikipedia.org/wiki/InnoDB\" rel=\"nofollow noreferrer\">InnoDB</a>.</p>\n<p><strong>Note that all the fields within the table will be recounted and will have other ids!!!.</strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7077,
+          "reputation": 15386,
+          "user_id": 12113,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/1a3521db0840c883d6ecb38d6d82ab08?s=256&d=identicon&r=PG",
+          "display_name": "Noah",
+          "link": "https://stackoverflow.com/users/12113/noah"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1714407284,
+        "last_edit_date": 1714407284,
+        "creation_date": 1233296388,
+        "answer_id": 494643,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The easiest way to do this is to open the database directly and use the <code>.dump</code> command, rather than attaching it after invoking the SQLite 3 shell tool.</p>\n<p>So instead of in the SQLite 3 shell tool,</p>\n<pre><code>ATTACH database.sqlite as &quot;attached&quot;\n</code></pre>\n<p>from your OS command line, open the database directly:</p>\n<pre><code>sqlite3 database.sqlite\n</code></pre>\n<p>And in the shell tool:</p>\n<pre><code>.dump\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2102438,
+          "reputation": 347,
+          "user_id": 1869683,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/yZCns.jpg?s=256",
+          "display_name": "Klaas-Z4us-V",
+          "link": "https://stackoverflow.com/users/1869683/klaas-z4us-v"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1628265788,
+        "last_edit_date": 1628265788,
+        "creation_date": 1510481096,
+        "answer_id": 47247535,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <em>.da</em> to see all databases - one is called '<strong>main</strong>'.</p>\n<p>Tables of this database can be seen by:</p>\n<pre><code>SELECT distinct tbl_name from sqlite_master order by 1;\n</code></pre>\n<p>The attached databases need prefixes you chose with AS in the statement ATTACH, e.g., <strong>aa</strong> (, bb, cc...) so:</p>\n<pre><code>SELECT distinct tbl_name from **aa.sqlite_master** order by 1;\n</code></pre>\n<p>Note that here you get the views as well. To exclude these add:</p>\n<pre><code>where type = 'table'\n</code></pre>\n<p>before ' order'</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3183830,
+          "reputation": 749,
+          "user_id": 2689973,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KOtay.jpg?s=256",
+          "display_name": "djhallx",
+          "link": "https://stackoverflow.com/users/2689973/djhallx"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1412084717,
+        "score": 12,
+        "last_activity_date": 1412084717,
+        "creation_date": 1412084717,
+        "answer_id": 26122462,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This is really a square peg, round hole question.</p>\n\n<p>If relational databases and SQL are the only hammer you have or are willing to use, then the answers that have been posted thus far are adequate. However, why not use a tool designed to handle hierarchical data? <a href=\"http://en.wikipedia.org/wiki/Graph_database\" rel=\"noreferrer\">Graph database</a> are ideal for complex hierarchical data.</p>\n\n<p>The inefficiencies of the relational model along with the complexities of any code/query solution to map a graph/hierarchical model onto a relational model is just not worth the effort when compared to the ease with which a graph database solution can solve the same problem.</p>\n\n<p>Consider a Bill of Materials as a common hierarchical data structure.</p>\n\n<pre><code>class Component extends Vertex {\n    long assetId;\n    long partNumber;\n    long material;\n    long amount;\n};\n\nclass PartOf extends Edge {\n};\n\nclass AdjacentTo extends Edge {\n};\n</code></pre>\n\n<p><strong>Shortest path between two sub-assemblies</strong>: Simple graph traversal algorithm. Acceptable paths can be qualified based on criteria.</p>\n\n<p><strong>Similarity</strong>: What is the degree of similarity between two assemblies? Perform a traversal on both sub-trees computing the intersection and union of the two sub-trees. The percent similar is the intersection divided by the union.</p>\n\n<p><strong>Transitive Closure</strong>: Walk the sub-tree and sum up the field(s) of interest, e.g. \"How much aluminum is in a sub-assembly?\"</p>\n\n<p>Yes, you can solve the problem with SQL and a relational database. However, there are much better approaches if you are willing to use the right tool for the job.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5343587,
+          "reputation": 15827,
+          "user_id": 4259761,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/yDRx2.png?s=256",
+          "display_name": "openwonk",
+          "link": "https://stackoverflow.com/users/4259761/openwonk"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1476395280,
+        "creation_date": 1476395280,
+        "answer_id": 40031557,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Via a <code>union all</code>, combine all tables into one list.</p>\n\n<pre><code>select name\nfrom sqlite_master \nwhere type='table'\n\nunion all \n\nselect name \nfrom sqlite_temp_master \nwhere type='table'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1738954,
+          "reputation": 497,
+          "user_id": 1590898,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://i.sstatic.net/sfi3W.jpg?s=256",
+          "display_name": "Mrityunjay Singh",
+          "link": "https://stackoverflow.com/users/1590898/mrityunjay-singh"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1447873612,
+        "last_edit_date": 1447873612,
+        "creation_date": 1444723631,
+        "answer_id": 33097341,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use:</p>\n\n<pre><code>import sqlite3\n\nTABLE_LIST_QUERY = \"SELECT * FROM sqlite_master where type='table'\"\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1078134,
+          "reputation": 14327,
+          "user_id": 5962802,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/2zAfR.png?s=256",
+          "display_name": "IVO GELOV",
+          "link": "https://stackoverflow.com/users/5962802/ivo-gelov"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1470062022,
+        "score": 11,
+        "last_activity_date": 1470062022,
+        "creation_date": 1470062022,
+        "answer_id": 38701519,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I am using PostgreSQL with closure tables for my hierarchies.\nI have one universal stored procedure for the whole database:</p>\n\n<pre><code>CREATE FUNCTION nomen_tree() RETURNS trigger\n    LANGUAGE plpgsql\n    AS $_$\nDECLARE\n  old_parent INTEGER;\n  new_parent INTEGER;\n  id_nom INTEGER;\n  txt_name TEXT;\nBEGIN\n-- TG_ARGV[0] = name of table with entities with PARENT-CHILD relationships (TBL_ORIG)\n-- TG_ARGV[1] = name of helper table with ANCESTOR, CHILD, DEPTH information (TBL_TREE)\n-- TG_ARGV[2] = name of the field in TBL_ORIG which is used for the PARENT-CHILD relationship (FLD_PARENT)\n    IF TG_OP = 'INSERT' THEN\n    EXECUTE 'INSERT INTO ' || TG_ARGV[1] || ' (child_id,ancestor_id,depth) \n        SELECT $1.id,$1.id,0 UNION ALL\n      SELECT $1.id,ancestor_id,depth+1 FROM ' || TG_ARGV[1] || ' WHERE child_id=$1.' || TG_ARGV[2] USING NEW;\n    ELSE                                                           \n    -- EXECUTE does not support conditional statements inside\n    EXECUTE 'SELECT $1.' || TG_ARGV[2] || ',$2.' || TG_ARGV[2] INTO old_parent,new_parent USING OLD,NEW;\n    IF COALESCE(old_parent,0) &lt;&gt; COALESCE(new_parent,0) THEN\n      EXECUTE '\n      -- prevent cycles in the tree\n      UPDATE ' || TG_ARGV[0] || ' SET ' || TG_ARGV[2] || ' = $1.' || TG_ARGV[2]\n        || ' WHERE id=$2.' || TG_ARGV[2] || ' AND EXISTS(SELECT 1 FROM '\n        || TG_ARGV[1] || ' WHERE child_id=$2.' || TG_ARGV[2] || ' AND ancestor_id=$2.id);\n      -- first remove edges between all old parents of node and its descendants\n      DELETE FROM ' || TG_ARGV[1] || ' WHERE child_id IN\n        (SELECT child_id FROM ' || TG_ARGV[1] || ' WHERE ancestor_id = $1.id)\n        AND ancestor_id IN\n        (SELECT ancestor_id FROM ' || TG_ARGV[1] || ' WHERE child_id = $1.id AND ancestor_id &lt;&gt; $1.id);\n      -- then add edges for all new parents ...\n      INSERT INTO ' || TG_ARGV[1] || ' (child_id,ancestor_id,depth) \n        SELECT child_id,ancestor_id,d_c+d_a FROM\n        (SELECT child_id,depth AS d_c FROM ' || TG_ARGV[1] || ' WHERE ancestor_id=$2.id) AS child\n        CROSS JOIN\n        (SELECT ancestor_id,depth+1 AS d_a FROM ' || TG_ARGV[1] || ' WHERE child_id=$2.' \n        || TG_ARGV[2] || ') AS parent;' USING OLD, NEW;\n    END IF;\n  END IF;\n  RETURN NULL;\nEND;\n$_$;\n</code></pre>\n\n<p>Then for each table where I have a hierarchy, I create a trigger</p>\n\n<pre><code>CREATE TRIGGER nomenclature_tree_tr AFTER INSERT OR UPDATE ON nomenclature FOR EACH ROW EXECUTE PROCEDURE nomen_tree('my_db.nomenclature', 'my_db.nom_helper', 'parent_id');\n</code></pre>\n\n<p>For populating a closure table from existing hierarchy I use this stored procedure:</p>\n\n<pre><code>CREATE FUNCTION rebuild_tree(tbl_base text, tbl_closure text, fld_parent text) RETURNS void\n    LANGUAGE plpgsql\n    AS $$\nBEGIN\n    EXECUTE 'TRUNCATE ' || tbl_closure || ';\n    INSERT INTO ' || tbl_closure || ' (child_id,ancestor_id,depth) \n        WITH RECURSIVE tree AS\n      (\n        SELECT id AS child_id,id AS ancestor_id,0 AS depth FROM ' || tbl_base || '\n        UNION ALL \n        SELECT t.id,ancestor_id,depth+1 FROM ' || tbl_base || ' AS t\n        JOIN tree ON child_id = ' || fld_parent || '\n      )\n      SELECT * FROM tree;';\nEND;\n$$;\n</code></pre>\n\n<p>Closure tables are defined with 3 columns - ANCESTOR_ID, DESCENDANT_ID, DEPTH. It is possible (and I even advice) to store records with same value for ANCESTOR and DESCENDANT, and a value of zero for DEPTH. This will simplify the queries for retrieval of the hierarchy. And they are very simple indeed:</p>\n\n<pre><code>-- get all descendants\nSELECT tbl_orig.*,depth FROM tbl_closure LEFT JOIN tbl_orig ON descendant_id = tbl_orig.id WHERE ancestor_id = XXX AND depth &lt;&gt; 0;\n-- get only direct descendants\nSELECT tbl_orig.* FROM tbl_closure LEFT JOIN tbl_orig ON descendant_id = tbl_orig.id WHERE ancestor_id = XXX AND depth = 1;\n-- get all ancestors\nSELECT tbl_orig.* FROM tbl_closure LEFT JOIN tbl_orig ON ancestor_id = tbl_orig.id WHERE descendant_id = XXX AND depth &lt;&gt; 0;\n-- find the deepest level of children\nSELECT MAX(depth) FROM tbl_closure WHERE ancestor_id = XXX;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2873564,
+          "reputation": 2025,
+          "user_id": 2466310,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://i.sstatic.net/aIVNK.jpg?s=256",
+          "display_name": "thejustv",
+          "link": "https://stackoverflow.com/users/2466310/thejustv"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1614139302,
+        "last_edit_date": 1614139302,
+        "creation_date": 1424964338,
+        "answer_id": 28746324,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this:</p>\n<pre><code>DECLARE @Hobbies NVARCHAR(200) = ' '\n\nSELECT @Hobbies = @Hobbies + hobbies + ',' FROM peoples_hobbies WHERE person_id = 5;\n</code></pre>\n<p>TL;DR;</p>\n<pre><code>set @sql='';\nset @result='';\nset @separator=' union \\r\\n';\nSELECT \n@sql:=concat('select ''',INFORMATION_SCHEMA.COLUMNS.COLUMN_NAME  ,''' as col_name,',\nINFORMATION_SCHEMA.COLUMNS.CHARACTER_MAXIMUM_LENGTH ,' as def_len ,' ,\n'MAX(CHAR_LENGTH(',INFORMATION_SCHEMA.COLUMNS.COLUMN_NAME , '))as  max_char_len',\n' FROM ',\nINFORMATION_SCHEMA.COLUMNS.TABLE_NAME\n) as sql_piece, if(@result:=if(@result='',@sql,concat(@result,@separator,@sql)),'','') as dummy\nFROM INFORMATION_SCHEMA.COLUMNS \nWHERE \nINFORMATION_SCHEMA.COLUMNS.DATA_TYPE like '%char%'\nand INFORMATION_SCHEMA.COLUMNS.TABLE_SCHEMA='xxx' \nand INFORMATION_SCHEMA.COLUMNS.TABLE_NAME='yyy';\nselect @result;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1374764,
+          "reputation": 6061,
+          "user_id": 1308990,
+          "user_type": "registered",
+          "accept_rate": 76,
+          "profile_image": "https://www.gravatar.com/avatar/697e9c6c0378749511532a7dccccb5f9?s=256&d=identicon&r=PG",
+          "display_name": "oiyio",
+          "link": "https://stackoverflow.com/users/1308990/oiyio"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1714407513,
+        "last_edit_date": 1714407513,
+        "creation_date": 1428009891,
+        "answer_id": 29422734,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I think it may be useful to refer to the official reference of SQLite under this heading:</p>\n<p><em><a href=\"https://www.sqlite.org/cli.html\" rel=\"nofollow noreferrer\">Command Line Shell For SQLite</a></em></p>\n<p>You can manipulate your database using the commands described in there. Besides, if you are using <em>Windows</em> and do not know where the command shell is, that is on the SQLite site's <a href=\"https://www.sqlite.org/download.html\" rel=\"nofollow noreferrer\">download page</a>.</p>\n<p>After downloading it, click the <em>sqlite3.exe</em> file to initialize the SQLite command shell. When it is initialized, by default this SQLite session is using an in-memory database, not a file on disk, and so all changes will be lost when the session exits. To use a persistent disk file as the database, enter the &quot;.open ex1.db&quot; command immediately after the terminal window starts up.</p>\n<p>The example above causes the database file named &quot;ex1.db&quot; to be opened and used, and created if it does not previously exist. You might want to use a full pathname to ensure that the file is in the directory that you think it is in. Use forward slashes as the directory separator character. In other words use &quot;c:/work/ex1.db&quot;, not &quot;c:\\work\\ex1.db&quot;.</p>\n<p>To see all tables in the database you have previously chosen, type the command <strong>.tables</strong> as it is said in the above link.</p>\n<p>If you work in Windows, I think it might be useful to move this <em>sqlite.exe</em> file to the same folder with the other Python files. In this way, the Python file writes to and the SQLite shell reads from <em>.db</em> files are in the same path.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3865685,
+          "reputation": 543,
+          "user_id": 3202287,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Lkmm5.jpg?s=256",
+          "display_name": "narasimharaosp",
+          "link": "https://stackoverflow.com/users/3202287/narasimharaosp"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1655983106,
+        "last_edit_date": 1655983106,
+        "creation_date": 1502454670,
+        "answer_id": 45635313,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To update to the latest plus one id:</p>\n<pre><code> ALTER TABLE table_name AUTO_INCREMENT = \n (SELECT (id+1) id FROM table_name order by id desc limit 1);\n</code></pre>\n<p>Edit:</p>\n<pre><code>SET @latestId = SELECT MAX(id) FROM table_name;\nSET @nextId = @latestId + 1;\nALTER TABLE table_name AUTO_INCREMENT = @nextId;\n</code></pre>\n<p>Not tested please test before you run*</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9189645,
+          "reputation": 521,
+          "user_id": 6830635,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://i.sstatic.net/H42i7.jpg?s=256",
+          "display_name": "bdalina",
+          "link": "https://stackoverflow.com/users/6830635/bdalina"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1658502567,
+        "last_edit_date": 1658502567,
+        "creation_date": 1530021103,
+        "answer_id": 51044572,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>Warning: If your column has constraints or is connected as a foreign key to other tables this will have bad effects.</p>\n</blockquote>\n<p>First, drop the column:</p>\n<pre><code>ALTER TABLE tbl_name DROP COLUMN column_id\n</code></pre>\n<p>Next, recreate the column and set it as FIRST (if you want it as the first column I assume):</p>\n<pre><code>ALTER TABLE tbl_access ADD COLUMN `access_id` int(10) NOT NULL PRIMARY KEY AUTO_INCREMENT FIRST\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2059606,
+          "reputation": 8746,
+          "user_id": 2265190,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/d32f6995bb7d289992984715b10c8c8b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Hafiz Muhammad Shafiq",
+          "link": "https://stackoverflow.com/users/2265190/hafiz-muhammad-shafiq"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1641109707,
+        "creation_date": 1641109707,
+        "answer_id": 70554386,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With 21c version, you can simple apply a limit as follows:</p>\n<pre><code>select * from course where ROWNUM &lt;=10;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11426510,
+          "reputation": 129,
+          "user_id": 8376512,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/eb84afed9be47765b1f26f0997da24b1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "guru008",
+          "link": "https://stackoverflow.com/users/8376512/guru008"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1550860212,
+        "last_edit_date": 1550860212,
+        "creation_date": 1501438366,
+        "answer_id": 45403083,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>SELECT *\nFROM Employee\nwhere Employee.Salary in (select max(salary) from Employee group by Employe_id)\nORDER BY Employee.Salary\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10270855,
+          "reputation": 476,
+          "user_id": 7579270,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/293364727746452/picture?type=large",
+          "display_name": "Mihai Galan",
+          "link": "https://stackoverflow.com/users/7579270/mihai-galan"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1564684212,
+        "creation_date": 1564684212,
+        "answer_id": 57315051,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>SET @num := 0;\nUPDATE your_table SET id = @num := (@num+1);\nALTER TABLE your_table AUTO_INCREMENT =1;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7039173,
+          "reputation": 81,
+          "user_id": 5392169,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b66f0157c9539fe4a5003ba25a921165?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "santosh mahule",
+          "link": "https://stackoverflow.com/users/5392169/santosh-mahule"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1655155123,
+        "last_edit_date": 1655155123,
+        "creation_date": 1526898613,
+        "answer_id": 50446901,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>ALTER TABLE tablename AUTO_INCREMENT = 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4547930,
+          "reputation": 103,
+          "user_id": 3693962,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/20459807ad81e697c4a45a63fa36340c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "artsafin",
+          "link": "https://stackoverflow.com/users/3693962/artsafin"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1542137201,
+        "creation_date": 1542137201,
+        "answer_id": 53288188,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As of MySQL 5.6 the approach below works faster due to <a href=\"https://dev.mysql.com/doc/refman/5.6/en/innodb-online-ddl-operations.html\" rel=\"noreferrer\">online DDL</a> (note <code>algorithm=inplace</code>):</p>\n\n<p><code>alter table tablename auto_increment=1, algorithm=inplace;\n</code></p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "trf"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1221656720,
+        "creation_date": 1221656720,
+        "answer_id": 82920,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>The \".schema\" commando will list available tables and their rows, by showing you the statement used to create said tables:</p>\n\n<pre>\nsqlite> create table_a (id int, a int, b int);\nsqlite> .schema table_a\nCREATE TABLE table_a (id int, a int, b int);\n</pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 716586,
+          "reputation": 103,
+          "user_id": 641356,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/6b03269afb6a6dc2514dc04c80ad08ca?s=256&d=identicon&r=PG",
+          "display_name": "Felipe Q. Giovanoni",
+          "link": "https://stackoverflow.com/users/641356/felipe-q-giovanoni"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1299076832,
+        "last_edit_date": 1299076832,
+        "creation_date": 1299076352,
+        "answer_id": 5168922,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Less SELECT statements. Also, less performance consuming. Credits to: anibal@upf.br</p>\n\n<pre><code>SELECT *\n    FROM   (SELECT t.*,\n                   rownum AS rn\n            FROM   shhospede t) a\n    WHERE  a.rn &gt;= in_first\n    AND    a.rn &lt;= in_first;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1448254,
+          "reputation": 31394,
+          "user_id": 1366033,
+          "user_type": "moderator",
+          "accept_rate": 87,
+          "profile_image": "https://www.gravatar.com/avatar/8c68413a839369d73dc9e9013faa0637?s=256&d=identicon&r=PG",
+          "display_name": "KyleMit",
+          "link": "https://stackoverflow.com/users/1366033/kylemit"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1724952860,
+        "last_edit_date": 1724952860,
+        "creation_date": 1401457673,
+        "answer_id": 23956147,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>NOT mySQL</strong>, but for other people finding this question and using SQL, another way to resolve the <a href=\"/questions/tagged/greatest-n-per-group\" class=\"s-tag post-tag\" title=\"show questions tagged &#39;greatest-n-per-group&#39;\" aria-label=\"show questions tagged &#39;greatest-n-per-group&#39;\" rel=\"tag\" aria-labelledby=\"tag-greatest-n-per-group-tooltip-container\" data-tag-menu-origin=\"Unknown\">greatest-n-per-group</a> problem is using <a href=\"http://technet.microsoft.com/en-us/library/ms175156(v=sql.105).aspx\" rel=\"nofollow noreferrer\"><code>Cross Apply</code></a> in MS SQL</p>\n<pre><code>WITH DocIds AS (SELECT DISTINCT id FROM docs)\n\nSELECT d2.id, d2.rev, d2.content\nFROM DocIds d1\nCROSS APPLY (\n  SELECT Top 1 * FROM docs d\n  WHERE d.id = d1.id\n  ORDER BY rev DESC\n) d2\n</code></pre>\n<h3><a href=\"https://sqlfiddle.com/sql-server/online-compiler?&amp;id=c53793dd-ddd7-4c7e-ad48-bd919258bece\" rel=\"nofollow noreferrer\">Here's an example in SqlFiddle</a></h3>\n"
+      },
+      {
+        "owner": {
+          "account_id": 255283,
+          "reputation": 1776,
+          "user_id": 535229,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/adba0c88151c266923dc729dd3af6207?s=256&d=identicon&r=PG",
+          "display_name": "Jannes",
+          "link": "https://stackoverflow.com/users/535229/jannes"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1646932754,
+        "last_edit_date": 1646932754,
+        "creation_date": 1412942220,
+        "answer_id": 26298892,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em>Note: I probably wouldn't recommend this anymore in MySQL 8+ days. Haven't used it in years.</em></p>\n<p>A third solution I hardly ever see mentioned is MySQL specific and looks like this:</p>\n<pre><code>SELECT id, MAX(rev) AS rev\n , 0+SUBSTRING_INDEX(GROUP_CONCAT(numeric_content ORDER BY rev DESC), ',', 1) AS numeric_content\nFROM t1\nGROUP BY id\n</code></pre>\n<p>Yes it looks awful (converting to string and back etc.) but in my experience it's usually faster than the other solutions. Maybe that's just for my use cases, but I have used it on tables with millions of records and many unique ids. Maybe it's because MySQL is pretty bad at optimizing the other solutions (at least in the 5.0 days when I came up with this solution).</p>\n<p>One important thing is that GROUP_CONCAT has a maximum length for the string it can build up. You probably want to raise this limit by setting the <code>group_concat_max_len</code> variable. And keep in mind that this will be a limit on scaling if you have a large number of rows.</p>\n<p>Anyway, the above doesn't directly work if your content field is already text. In that case you probably want to use a different separator, like \\0 maybe. You'll also run into the <code>group_concat_max_len</code> limit quicker.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2762209,
+          "reputation": 401,
+          "user_id": 2378870,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hVct2.jpg?s=256",
+          "display_name": "Daniel Schmidt",
+          "link": "https://stackoverflow.com/users/2378870/daniel-schmidt"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1441143934,
+        "creation_date": 1441143934,
+        "answer_id": 32341396,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Also another thing to be careful of is whether or not it is really stored as a classic ASCII ' (ASCII 27) or Unicode 2019 (which looks similar, but not the same). <BR><BR>This isn't a big deal on inserts, but it can mean the world on selects and updates. <br> If it's the unicode value then escaping the ' in a WHERE clause (e.g where blah = 'Workers''s Comp') will return like the value you are searching for isn't there if the ' in \"Worker's Comp\" is actually the unicode value.<BR><BR>If your client application supports free-key, as well as copy and paste based input, it could be Unicode in some rows, and ASCII in others!<BR><BR>\nA simple way to confirm this is by doing some kind of open ended query that will bring back the value you are searching for, and then copy and paste that into notepad++ or some other unicode supporting editor.<BR><BR> The differing appearance between the ascii value and the unicode one should be obvious to the eyes, but if you lean towards the anal, it will show up as 27 (ascii) or 92 (unicode) in a hex editor.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14839718,
+          "reputation": 107,
+          "user_id": 10716803,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-7CLiLRRCieE/AAAAAAAAAAI/AAAAAAAABCI/nZ2frcjcqq8/s256-rj/photo.jpg",
+          "display_name": "Abhishek Rana",
+          "link": "https://stackoverflow.com/users/10716803/abhishek-rana"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1546081218,
+        "creation_date": 1546081218,
+        "answer_id": 53968916,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I think, You want this?</p>\n\n<pre><code>select * from docs where (id, rev) IN (select id, max(rev) as rev from docs group by id order by id)  \n</code></pre>\n\n<p>SQL Fiddle :\n<a href=\"http://sqlfiddle.com/#!9/a6c585/82473/0\" rel=\"noreferrer\">Check here</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15496633,
+          "reputation": 1,
+          "user_id": 11179336,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/M6gzmFKp.jpg?s=256",
+          "display_name": "Ajeet Verma",
+          "link": "https://stackoverflow.com/users/11179336/ajeet-verma"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1714179178,
+        "last_edit_date": 1714179178,
+        "creation_date": 1698656956,
+        "answer_id": 77387364,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To get a list of tables in a SQLite database, you can use a simple SQL query. In SQLite, there's a table called <code>sqlite_master</code> that stores metadata about the database schema, including the table names. You can query this table to retrieve the names of all tables in the database.</p>\n<p>Let's assume, for example, we have two tables, <code>table1</code> and <code>table2</code> in the SQLite database.</p>\n<p>Here's the SQL query to fetch the list of tables in the SQLite database:</p>\n<pre><code>SELECT name FROM sqlite_master WHERE type='table';\n</code></pre>\n<p>Output:</p>\n<pre><code>[('table1',), ('sqlite_sequence',), ('table2',)]\n</code></pre>\n<p>Filter the results to only include entries of type 'table' while excluding internal SQLite tables (those starting with <code>sqlite_</code>).</p>\n<pre><code>SELECT name FROM sqlite_master\nWHERE type='table' AND name NOT LIKE 'sqlite_%';\n</code></pre>\n<p>Output:</p>\n<pre><code>[('table1',), ('table2',)]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13454797,
+          "reputation": 1657,
+          "user_id": 9708628,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/gU5MN.jpg?s=256",
+          "display_name": "Shabeer K",
+          "link": "https://stackoverflow.com/users/9708628/shabeer-k"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1628192596,
+        "last_edit_date": 1628192596,
+        "creation_date": 1561220191,
+        "answer_id": 56717107,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try to run this query:</p>\n<pre><code> ALTER TABLE tablename AUTO_INCREMENT = value;\n</code></pre>\n<p>Or try this query for the reset auto increment</p>\n<pre><code> ALTER TABLE `tablename` CHANGE `id` `id` INT(10) UNSIGNED NOT NULL;\n</code></pre>\n<p>And set auto increment and then run this query:</p>\n<pre><code>  ALTER TABLE `tablename` CHANGE `id` `id` INT(10) UNSIGNED NOT NULL AUTO_INCREMENT;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6671331,
+          "reputation": 417,
+          "user_id": 5147392,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://graph.facebook.com/1005283906159758/picture?type=large",
+          "display_name": "AlinPaul8806",
+          "link": "https://stackoverflow.com/users/5147392/alinpaul8806"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1569338206,
+        "creation_date": 1569338206,
+        "answer_id": 58083447,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The following syntax will escape you ONLY ONE quotation mark:</p>\n\n<pre><code>SELECT ''''\n</code></pre>\n\n<p>The result will be  a single quote. Might be very helpful for creating dynamic SQL :).\n<a href=\"https://i.sstatic.net/7eaUv.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/7eaUv.png\" alt=\"enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3668447,
+          "reputation": 2179,
+          "user_id": 3056160,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rArx6.jpg?s=256",
+          "display_name": "rchacko",
+          "link": "https://stackoverflow.com/users/3056160/rchacko"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1595494744,
+        "creation_date": 1595494744,
+        "answer_id": 63050574,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Double quotes option helped me</p>\n<pre><code>SET QUOTED_IDENTIFIER OFF;\ninsert into my_table values(&quot;hi, my name's tim.&quot;);\nSET QUOTED_IDENTIFIER ON;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1079937,
+          "reputation": 3842,
+          "user_id": 1077177,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/wuyjG.jpg?s=256",
+          "display_name": "Yuriy Nakonechnyy",
+          "link": "https://stackoverflow.com/users/1077177/yuriy-nakonechnyy"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1555620143,
+        "last_edit_date": 1555620143,
+        "creation_date": 1404398014,
+        "answer_id": 24556626,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Since this is most popular question with regard to this problem, I'll re-post another answer to it here as well:</p>\n\n<p>It looks like there is simpler way to do this (but <strong>only in MySQL</strong>):</p>\n\n<pre><code>select *\nfrom (select * from mytable order by id, rev desc ) x\ngroup by id\n</code></pre>\n\n<p><strong>Please credit answer of user Bohemian</strong> in <a href=\"https://stackoverflow.com/questions/12102200/get-records-with-max-value-for-each-group-of-grouped-sql-results\">this question</a> for providing such a concise and elegant answer to this problem.</p>\n\n<blockquote>\n  <p><strong>Edit:</strong> though this solution works for many people it may not be stable in the long run, since MySQL doesn't guarantee that GROUP BY statement will return meaningful values for columns not in GROUP BY list. So use this solution at your own risk!</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5676633,
+          "reputation": 991,
+          "user_id": 4489551,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b5080d9c42885e030503b38e958b8a2b?s=256&d=identicon&r=PG",
+          "display_name": "Marek Wysmułek",
+          "link": "https://stackoverflow.com/users/4489551/marek-wysmu%c5%82ek"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1425492730,
+        "creation_date": 1425492730,
+        "answer_id": 28861793,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I would use this:</p>\n\n<pre><code>select t.*\nfrom test as t\njoin\n   (select max(rev) as rev\n    from test\n    group by id) as o\non o.rev = t.rev\n</code></pre>\n\n<p>Subquery SELECT is not too eficient maybe, but in JOIN clause seems to be usable. I'm not an expert in optimizing queries, but I've tried at MySQL, PostgreSQL, FireBird and it does work very good.</p>\n\n<p>You can use this schema in multiple joins and with WHERE clause. It is my working example (solving identical to yours problem with table \"firmy\"):</p>\n\n<pre><code>select *\nfrom platnosci as p\njoin firmy as f\non p.id_rel_firmy = f.id_rel\njoin (select max(id_obj) as id_obj\n      from firmy\n      group by id_rel) as o\non o.id_obj = f.id_obj and p.od &gt; '2014-03-01'\n</code></pre>\n\n<p>It is asked on tables having teens thusands of records, and it takes less then 0,01 second on really not too strong machine.</p>\n\n<p>I wouldn't use IN clause (as it is mentioned somewhere above). IN is given to use with short lists of constans, and not as to be the query filter built on subquery. It is because subquery in IN is performed for every scanned record which can made query taking very loooong time.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6009941,
+          "reputation": 566,
+          "user_id": 4720686,
+          "user_type": "registered",
+          "accept_rate": 69,
+          "profile_image": "https://www.gravatar.com/avatar/b16f4c77ef6577a5dcdc79476fd39557?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "arjun gaur",
+          "link": "https://stackoverflow.com/users/4720686/arjun-gaur"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1464777062,
+        "creation_date": 1464777062,
+        "answer_id": 37566111,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I'v started preparing for Oracle 1z0-047 exam, validated against 12c\nWhile prepping for it i came across a 12c enhancement known as 'FETCH FIRST'\nIt enables you to fetch rows /limit rows as per your convenience.\nSeveral options are available with it</p>\n\n<pre><code>- FETCH FIRST n ROWS ONLY\n - OFFSET n ROWS FETCH NEXT N1 ROWS ONLY // leave the n rows and display next N1 rows\n - n % rows via FETCH FIRST N PERCENT ROWS ONLY\n</code></pre>\n\n<p>Example: </p>\n\n<pre><code>Select * from XYZ a\norder by a.pqr\nFETCH FIRST 10 ROWS ONLY\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11078123,
+          "reputation": 4370,
+          "user_id": 8134164,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EMkEu.jpg?s=256",
+          "display_name": "Indrajith Ekanayake",
+          "link": "https://stackoverflow.com/users/8134164/indrajith-ekanayake"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1608993238,
+        "creation_date": 1608993238,
+        "answer_id": 65457421,
+        "question_id": 2421388,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In simple English from <code>GROUP BY</code> with two parameters what we are doing is <strong>looking for similar value pairs and get the count to a 3rd column.</strong></p>\n<p>Look at the following example for reference. Here I'm using <a href=\"https://www.kaggle.com/martj42/international-football-results-from-1872-to-2017/notebooks?datasetId=4305&amp;sortBy=voteCount\" rel=\"nofollow noreferrer\">International football results from 1872 to 2020</a></p>\n<pre><code>+----------+----------------+--------+---+---+--------+---------+-------------------+-----+\n|       _c0|             _c1|     _c2|_c3|_c4|     _c5|      _c6|                _c7|  _c8|\n+----------+----------------+--------+---+---+--------+---------+-------------------+-----+\n|1872-11-30|        Scotland| England|  0|  0|Friendly|  Glasgow|           Scotland|FALSE|\n|1873-03-08|         England|Scotland|  4|  2|Friendly|   London|            England|FALSE|\n|1874-03-07|        Scotland| England|  2|  1|Friendly|  Glasgow|           Scotland|FALSE|\n|1875-03-06|         England|Scotland|  2|  2|Friendly|   London|            England|FALSE|\n|1876-03-04|        Scotland| England|  3|  0|Friendly|  Glasgow|           Scotland|FALSE|\n|1876-03-25|        Scotland|   Wales|  4|  0|Friendly|  Glasgow|           Scotland|FALSE|\n|1877-03-03|         England|Scotland|  1|  3|Friendly|   London|            England|FALSE|\n|1877-03-05|           Wales|Scotland|  0|  2|Friendly|  Wrexham|              Wales|FALSE|\n|1878-03-02|        Scotland| England|  7|  2|Friendly|  Glasgow|           Scotland|FALSE|\n|1878-03-23|        Scotland|   Wales|  9|  0|Friendly|  Glasgow|           Scotland|FALSE|\n|1879-01-18|         England|   Wales|  2|  1|Friendly|   London|            England|FALSE|\n|1879-04-05|         England|Scotland|  5|  4|Friendly|   London|            England|FALSE|\n|1879-04-07|           Wales|Scotland|  0|  3|Friendly|  Wrexham|              Wales|FALSE|\n|1880-03-13|        Scotland| England|  5|  4|Friendly|  Glasgow|           Scotland|FALSE|\n|1880-03-15|           Wales| England|  2|  3|Friendly|  Wrexham|              Wales|FALSE|\n|1880-03-27|        Scotland|   Wales|  5|  1|Friendly|  Glasgow|           Scotland|FALSE|\n|1881-02-26|         England|   Wales|  0|  1|Friendly|Blackburn|            England|FALSE|\n|1881-03-12|         England|Scotland|  1|  6|Friendly|   London|            England|FALSE|\n|1881-03-14|           Wales|Scotland|  1|  5|Friendly|  Wrexham|              Wales|FALSE|\n|1882-02-18|Northern Ireland| England|  0| 13|Friendly|  Belfast|Republic of Ireland|FALSE|\n+----------+----------------+--------+---+---+--------+---------+-------------------+-----+\n</code></pre>\n<p>And now I'm going to group by similar country(column <code>_c7</code>) and tournament(<code>_c5</code>) value pairs by <code>GROUP BY</code> operation,</p>\n<pre><code>SELECT `_c5`,`_c7`,count(*)  FROM res GROUP BY `_c5`,`_c7`\n\n+--------------------+-------------------+--------+\n|                 _c5|                _c7|count(1)|\n+--------------------+-------------------+--------+\n|            Friendly|  Southern Rhodesia|      11|\n|            Friendly|            Ecuador|      68|\n|African Cup of Na...|           Ethiopia|      41|\n|Gold Cup qualific...|Trinidad and Tobago|       9|\n|AFC Asian Cup qua...|             Bhutan|       7|\n|African Nations C...|              Gabon|       2|\n|            Friendly|           China PR|     170|\n|FIFA World Cup qu...|             Israel|      59|\n|FIFA World Cup qu...|              Japan|      61|\n|UEFA Euro qualifi...|            Romania|      62|\n|AFC Asian Cup qua...|              Macau|       9|\n|            Friendly|        South Sudan|       1|\n|CONCACAF Nations ...|           Suriname|       3|\n|         Copa Newton|          Argentina|      12|\n|            Friendly|        Philippines|      38|\n|FIFA World Cup qu...|              Chile|      68|\n|African Cup of Na...|         Madagascar|      29|\n|FIFA World Cup qu...|       Burkina Faso|      30|\n| UEFA Nations League|            Denmark|       4|\n|        Atlantic Cup|           Paraguay|       2|\n+--------------------+-------------------+--------+\n</code></pre>\n<p><strong>Explanation:</strong> The meaning of the first row is there were 11 Friendly tournaments held on Southern Rhodesia in total.</p>\n<p><strong>Note:</strong> Here it's mandatory to use a counter column in this case.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 298287,
+          "reputation": 2874,
+          "user_id": 604237,
+          "user_type": "registered",
+          "accept_rate": 47,
+          "profile_image": "https://www.gravatar.com/avatar/3484b0c82e0a5567a4279cb3bff6b404?s=256&d=identicon&r=PG",
+          "display_name": "inor",
+          "link": "https://stackoverflow.com/users/604237/inor"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1546098703,
+        "last_edit_date": 1546098703,
+        "creation_date": 1373818181,
+        "answer_id": 17641122,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>How about this:</p>\n\n<pre><code>SELECT all_fields.*  \nFROM (SELECT id, MAX(rev) FROM yourtable GROUP BY id) AS max_recs  \nLEFT OUTER JOIN yourtable AS all_fields \nON max_recs.id = all_fields.id\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6752075,
+          "reputation": 1932,
+          "user_id": 5201805,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-EiTMx9Wu-ds/AAAAAAAAAAI/AAAAAAAAAEA/ZbGdHS6NI2w/s256-rj/photo.jpg",
+          "display_name": "seahawk",
+          "link": "https://stackoverflow.com/users/5201805/seahawk"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1441344802,
+        "creation_date": 1441344802,
+        "answer_id": 32390752,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you have many fields in select statement and you want latest  value for all of those fields through optimized code:</p>\n\n<pre><code>select * from\n(select * from table_name\norder by id,rev desc) temp\ngroup by id \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5131544,
+          "reputation": 5017,
+          "user_id": 4111568,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/n9FXK.jpg?s=256",
+          "display_name": "Kristijan Iliev",
+          "link": "https://stackoverflow.com/users/4111568/kristijan-iliev"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1628192137,
+        "last_edit_date": 1628192137,
+        "creation_date": 1507703461,
+        "answer_id": 46681252,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The auto-increment counter for a table can be (re)set in two ways:</p>\n<ol>\n<li><p>By executing a query, like others already explained:</p>\n<p><code>ALTER TABLE &lt;table_name&gt; AUTO_INCREMENT=&lt;table_id&gt;;</code></p>\n</li>\n<li><p>Using <a href=\"https://en.wikipedia.org/wiki/MySQL_Workbench\" rel=\"nofollow noreferrer\">Workbench</a> or another visual database design tool. I am going to show in Workbench how it is done - but it shouldn't be much different in other tools as well. By right clicking over the desired table and choosing <code>Alter table</code> from the context menu. On the bottom you can see all the available options for altering a table. Choose <code>Options</code> and you will get this form:</p>\n<p><a href=\"https://i.sstatic.net/LTHG1.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/LTHG1.png\" alt=\"Enter image description here\" /></a></p>\n</li>\n</ol>\n<p>Then just set the desired value in the field <code>Auto increment</code> as shown in the image. This will basically execute the query shown in the first option.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4777913,
+          "reputation": 2573,
+          "user_id": 3860531,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/gmxnT.jpg?s=256",
+          "display_name": "Sumesh TG",
+          "link": "https://stackoverflow.com/users/3860531/sumesh-tg"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1552467008,
+        "last_edit_date": 1552467008,
+        "creation_date": 1539594805,
+        "answer_id": 52813339,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For each row returned by a query, the ROWNUM pseudocolumn returns a number indicating the order in which Oracle selects the row from a table or set of joined rows. The first row selected has a ROWNUM of 1, the second has 2, and so on.</p>\n\n<pre><code>  SELECT * FROM sometable1 so\n    WHERE so.id IN (\n    SELECT so2.id from sometable2 so2\n    WHERE ROWNUM &lt;=5\n    )\n    AND ORDER BY so.somefield AND ROWNUM &lt;= 100 \n</code></pre>\n\n<p>I have implemented this in <code>oracle</code> server <code>11.2.0.1.0</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15036872,
+          "reputation": 41,
+          "user_id": 10852928,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-fwJLfBkVkH8/AAAAAAAAAAI/AAAAAAAAANg/6gLrNHY5_Eo/s256-rj/photo.jpg",
+          "display_name": "laxman Thapa",
+          "link": "https://stackoverflow.com/users/10852928/laxman-thapa"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1701959524,
+        "last_edit_date": 1701959524,
+        "creation_date": 1561412010,
+        "answer_id": 56744213,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just insert a ' before anything to be inserted. It will be like an escape character in SQL Server</p>\n<p>Example:</p>\n<p>When you have a field as, <strong>I'm fine</strong>.</p>\n<p>you can do:</p>\n<pre><code>UPDATE my_table SET row ='I''m fine.';\n</code></pre>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 127
+  }
+}

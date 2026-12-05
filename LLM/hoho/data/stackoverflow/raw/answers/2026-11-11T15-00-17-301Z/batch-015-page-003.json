@@ -1,0 +1,117 @@
+{
+  "fetched_at": "2026-11-11T15:00:51.081Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/17353327;33744875;8297215;18336277;16332092;51221777;32997352;3652090;35531661;38549/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 302993,
+          "reputation": 4605,
+          "user_id": 611677,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cd2bab7c8bb83cfb2292f2309156296d?s=256&d=identicon&r=PG",
+          "display_name": "Michel Samia",
+          "link": "https://stackoverflow.com/users/611677/michel-samia"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1724406144,
+        "last_edit_date": 1724406144,
+        "creation_date": 1724249373,
+        "answer_id": 78897448,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The example below works for me in Kotlin. You can use AI to translate it to Java or you can start coding in Kotlin, it is backwards compatible (you can import java modules) :)</p>\n<p>MyComponent.kt:</p>\n<pre><code>package com.example.demo\n\nimport org.springframework.beans.factory.annotation.Value\nimport org.springframework.stereotype.Component\n\n@Component\nclass MyComponent (\n    @Value(&quot;\\${com.example.hostname}&quot;) val hostname: String\n){\n    fun getHostnameFromProperties(): String {\n        return hostname\n    }\n}\n</code></pre>\n<p>MyComponentTest:</p>\n<pre><code>package com.example.demo\n\nimport org.junit.jupiter.api.Test\nimport org.springframework.beans.factory.annotation.Autowired\nimport org.springframework.boot.test.context.SpringBootTest\n\n@SpringBootTest\nclass MyComponentTest @Autowired constructor (\n    val myComponent: MyComponent\n) {\n\n    @Test\n    fun getHostname() {\n        assert( myComponent.getHostnameFromProperties() == &quot;example.com&quot; )\n    }\n}\n</code></pre>\n<p>In some cases (probably older versions of spring/springboot/kotlin) you also have to use @SpringBootConfiguration and @Import(MyClass::class) annotations on the test class.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17882582,
+          "reputation": 1,
+          "user_id": 12990968,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ac951e898a198a8d800197a0aac1e63a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "mike.murad.you",
+          "link": "https://stackoverflow.com/users/12990968/mike-murad-you"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1590067327,
+        "creation_date": 1590067327,
+        "answer_id": 61935515,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I think when importing modules you have imported another package, Go to modules and remove al of them. After that import modules from the package of the project</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8748397,
+          "reputation": 26,
+          "user_id": 6542703,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-stgTvp-YmK8/AAAAAAAAAAI/AAAAAAAAABU/TOIBXQXPs4E/s256-rj/photo.jpg",
+          "display_name": "Girma Duresso",
+          "link": "https://stackoverflow.com/users/6542703/girma-duresso"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1553550187,
+        "creation_date": 1553550187,
+        "answer_id": 55346868,
+        "question_id": 51221777,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Adding h2 dependency to the pom file can resolve such issues. \n \n       ......\n        \n            com.h2database\n            h2\n        \n        ......\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4103613,
+          "reputation": 110,
+          "user_id": 3370635,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/xNCp5.png?s=256",
+          "display_name": "Zetared",
+          "link": "https://stackoverflow.com/users/3370635/zetared"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1595595215,
+        "creation_date": 1595595215,
+        "answer_id": 63073971,
+        "question_id": 17353327,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Spring Boot do a lot of automatically things to us but when we use the annotation <code>@SpringBootTest</code> we think that everything will be automatically solved by Spring boot.</p>\n<p>There are a lot of documentation, but the minimal is to choose one <strong>engine</strong> (<code>@RunWith(SpringRunner.class)</code>) and indicate the class that will be used create the <strong>context</strong> to load the configuration (<code>resources/applicationl.properties</code>).</p>\n<p>In a simple way you need the <strong>engine</strong> and the <strong>context</strong>:</p>\n<pre class=\"lang-java prettyprint-override\"><code>@RunWith(SpringRunner.class)\n@SpringBootTest(classes = MyClassTest .class)\npublic class MyClassTest {\n\n    @Value(&quot;${my.property}&quot;)\n    private String myProperty;\n\n    @Test\n    public void checkMyProperty(){\n        Assert.assertNotNull(my.property);\n    }\n}\n</code></pre>\n<p>Of course, if you look the Spring Boot documentation you will find thousands os ways to do that.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19498714,
+          "reputation": 165,
+          "user_id": 14265327,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c60ca5ad63a08845fb725d69d97d322e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "erfanmorsali",
+          "link": "https://stackoverflow.com/users/14265327/erfanmorsali"
+        },
+        "is_accepted": false,
+        "score": -6,
+        "last_activity_date": 1646570315,
+        "creation_date": 1646570315,
+        "answer_id": 71370341,
+        "question_id": 33744875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>you can use Aspect Oriented Programming To Handle All These In One Plcae.</p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 208
+  }
+}

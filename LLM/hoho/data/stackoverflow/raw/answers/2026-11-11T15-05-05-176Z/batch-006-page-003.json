@@ -1,0 +1,431 @@
+{
+  "fetched_at": "2026-11-11T15:05:21.633Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/606191;1436703;17071871;1024847;3437059;6996603;1132941;36901;4906977;3207219/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 14899597,
+          "reputation": 113,
+          "user_id": 10758805,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b36f5898ec896d39ba042d4c6f03db9b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "phu",
+          "link": "https://stackoverflow.com/users/10758805/phu"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1682085712,
+        "creation_date": 1682085712,
+        "answer_id": 76073921,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import os\n\ndef del_dir(rootdir):\n    for (dirpath, dirnames, filenames) in os.walk(rootdir):\n        for filename in filenames: os.remove(rootdir+'/'+filename)\n        for dirname in dirnames: del_dir(rootdir+'/'+dirname)\n    os.rmdir(rootdir)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1576311,
+          "reputation": 176,
+          "user_id": 1462634,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/073465eb4f14ebd1cc8217c83c4b5c0e?s=256&d=identicon&r=PG",
+          "display_name": "Anthony M.",
+          "link": "https://stackoverflow.com/users/1462634/anthony-m"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1685056691,
+        "creation_date": 1685056691,
+        "answer_id": 76336771,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is a simple and effective way to remove all files and directories using List Comprehension.</p>\n<pre class=\"lang-py prettyprint-override\"><code> import glob\n from os import path, remove, rmdir\n \n #The directory you wish to empty...\n your_dir = &quot;/path/to/dir/with/contents&quot;\n # Use list comprehension to ensure we don't compromise on speed\n [            \n    remove(f) if path.isfile(f)\n    else [remove(ff) for ff in glob.glob(path.join(f, &quot;*&quot;))] + [rmdir(f)]\n    for f in glob.glob(path.join(your_dir, &quot;*&quot;))\n ]\n</code></pre>\n<p>This is what it works:</p>\n<ol>\n<li>We first use glob to get all files and directories in the directory you want to empty. In this case, &quot;your_dir&quot; <code>for f in glob.glob(path.join(your_dir, &quot;*&quot;))</code></li>\n<li>Then we remove any files within this &quot;parent directory&quot; <code>remove(f) if path.isfile(f)</code></li>\n<li>This line <code>else [remove(ff) for ff in glob.glob(path.join(f, &quot;*&quot;))] + [rmdir(f)]</code> is the most interesting.</li>\n</ol>\n<ul>\n<li>First, because these will be directories we empty them using the <code>glob</code> and <code>remove</code> combination <code>[remove(ff) for ff in glob.glob(path.join(f, &quot;*&quot;))]</code></li>\n<li>Now that the &quot;child directory&quot; is empty, we need <code>rmdir</code> to remove it. To do so, we use a hack; <strong>list concatenation</strong>. By adding <code>+ [rmdir(f)]</code> we force python to evaluate <code>rmdir(f)</code> and thus remove the directory for us. Viola!</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14143881,
+          "reputation": 928,
+          "user_id": 10217732,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/imvr2.jpg?s=256",
+          "display_name": "Suyog Shimpi",
+          "link": "https://stackoverflow.com/users/10217732/suyog-shimpi"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1687085848,
+        "creation_date": 1687085848,
+        "answer_id": 76500188,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One of the best ways to convert to string without caring about any encoding type is as follows -</p>\n<pre class=\"lang-py prettyprint-override\"><code>import json\n\n\nb_string = b'test string'\nstring = b_string.decode(\n    json.detect_encoding(b_string)  # detect_encoding - used to detect encoding\n)\nprint(string)\n</code></pre>\n<p>Here, we used <code>json.detect_encoding</code> method to detect the encoding.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3873970,
+          "reputation": 23206,
+          "user_id": 4281353,
+          "user_type": "registered",
+          "accept_rate": 69,
+          "profile_image": "https://www.gravatar.com/avatar/2c965e9fbb680e2527285a75b1712497?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "mon",
+          "link": "https://stackoverflow.com/users/4281353/mon"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1706833679,
+        "creation_date": 1706833679,
+        "answer_id": 77924077,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Move file or directory under a temp directory and delete it. This will be also atomic</p>\n<pre><code>import os\nimport pathlib\nimport tempfile\n\n\ndef rm(path: str):\n    &quot;&quot;&quot;Remove file or directory&quot;&quot;&quot;\n    _path = pathlib.Path(path).expanduser()\n    with tempfile.TemporaryDirectory(dir=_path.parent) as _dir:\n        _path.replace(os.path.join(_dir, _path.name))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 315703,
+          "reputation": 1782,
+          "user_id": 631517,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4ed24aa91cbba94eabb8148ac4825049?s=256&d=identicon&r=PG",
+          "display_name": "Leonardo Filipe",
+          "link": "https://stackoverflow.com/users/631517/leonardo-filipe"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1528065885,
+        "creation_date": 1528065885,
+        "answer_id": 50671646,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>def toString(string):    \n    try:\n        return v.decode(\"utf-8\")\n    except ValueError:\n        return string\n\nb = b'97.080.500'\ns = '97.080.500'\nprint(toString(b))\nprint(toString(s))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2003048,
+          "reputation": 1073,
+          "user_id": 1793606,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://www.gravatar.com/avatar/98ab4e6f9b33da0b035bb9fa185f6c6b?s=256&d=identicon&r=PG",
+          "display_name": "HCLivess",
+          "link": "https://stackoverflow.com/users/1793606/hclivess"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1569669280,
+        "last_edit_date": 1569669280,
+        "creation_date": 1559356256,
+        "answer_id": 56403437,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to convert any bytes, not just string converted to bytes:</p>\n\n<pre><code>with open(\"bytesfile\", \"rb\") as infile:\n    str = base64.b85encode(imageFile.read())\n\nwith open(\"bytesfile\", \"rb\") as infile:\n    str2 = json.dumps(list(infile.read()))\n</code></pre>\n\n<p>This is not very efficient, however. It will turn a 2 MB picture into 9 MB.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7527048,
+          "reputation": 55,
+          "user_id": 5716832,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/de7d69705d7a1baaf2a8469a06f840ee?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "L. Astola",
+          "link": "https://stackoverflow.com/users/5716832/l-astola"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1645046001,
+        "creation_date": 1645046001,
+        "answer_id": 71149332,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Great answers. Only, when the <strong>size of the dataframe approaches million rows</strong>, many of the methods tend to take ages when using <code>df[df['col']==val]</code>. I wanted to have all possible values of &quot;another_column&quot; that correspond to specific values in &quot;some_column&quot; (in this case in a dictionary). This worked and fast.</p>\n<pre><code>s=datetime.datetime.now()\n\nmy_dict={}\n\nfor i, my_key in enumerate(df['some_column'].values): \n    if i%100==0:\n        print(i)  # to see the progress\n    if my_key not in my_dict.keys():\n        my_dict[my_key]={}\n        my_dict[my_key]['values']=[df.iloc[i]['another_column']]\n    else:\n        my_dict[my_key]['values'].append(df.iloc[i]['another_column'])\n        \ne=datetime.datetime.now()\n\nprint('operation took '+str(e-s)+' seconds')```\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18952362,
+          "reputation": 373,
+          "user_id": 13829776,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Gi6gtJQt-oPOE3P35RGhgPRZGmkKkfQJiOwoCrflQ=k-s256",
+          "display_name": "barii",
+          "link": "https://stackoverflow.com/users/13829776/barii"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1652518069,
+        "creation_date": 1652518069,
+        "answer_id": 72238659,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Basically <code>__str__</code> or <strong>str()</strong> is used for creating output that is human-readable are must be for end-users.\nOn the other hand, <strong>repr()</strong> or <code>__repr__</code> mainly returns canonical string representation of objects which serve the purpose of debugging and development helps the programmers.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1408383,
+          "reputation": 2698,
+          "user_id": 1335492,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/2bb7485134a4957636621aa28e6f9fae?s=256&d=identicon&r=PG",
+          "display_name": "david",
+          "link": "https://stackoverflow.com/users/1335492/david"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1676022285,
+        "creation_date": 1676022285,
+        "answer_id": 75409293,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Documentation failure</strong></p>\n<pre><code>def fn(&lt;mutable object&gt; = [manifest constant]):\n</code></pre>\n<p>This python syntax is for an optional <em>initializer</em> for a mutable object. Calling the manifest constant a <em>default</em> value is both wrong and confusing. It is particularly unfortunate that the official python documentation uses the misleading description, and that the painfully misleading term has been copied across the web, including in the question here.</p>\n<p>The problem would not be completely solved by correcting the documentation: people would still <em>want</em> python to implement a <em>default value</em> for mutable objects.  But it would be a start.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9923291,
+          "reputation": 65,
+          "user_id": 7345734,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-hHesmhqzlQY/AAAAAAAAAAI/AAAAAAAAAM8/Ey9HtSPi6Xs/s256-rj/photo.jpg",
+          "display_name": "happymancer",
+          "link": "https://stackoverflow.com/users/7345734/happymancer"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1680038058,
+        "creation_date": 1680038058,
+        "answer_id": 75871130,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The most simple explanation is just that * is *args, which passes a tuple, and ** is **kwargs, which passes a dictionary. Those are just general names that are default.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2808060,
+          "reputation": 9708,
+          "user_id": 2414894,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/922mb.jpg?s=256",
+          "display_name": "SachaDee",
+          "link": "https://stackoverflow.com/users/2414894/sachadee"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1685660081,
+        "creation_date": 1685660081,
+        "answer_id": 76386180,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My prefered method <em><strong>os.walk</strong></em> and <em><strong>os.remove</strong></em> with <a href=\"https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions\" rel=\"nofollow noreferrer\">list comprehension</a>:</p>\n<p>To delete <strong>all files</strong> in <strong>one</strong> directory:</p>\n<pre><code>import os\nfrom os import walk\n\npath1 = './mypath1/'\n\n[os.remove(path1+ff) for ff in next(walk(path1), (None, None, []))[2]]\n</code></pre>\n<p>If you have <strong>various directories</strong> you want to delete <strong>all files</strong>:</p>\n<pre><code>import os\nfrom os import walk\n\npath1 = &quot;./mypath1/&quot;\npath2 = &quot;./mypath2/&quot;\npath3 = &quot;./mypath3/&quot;\n\nfor p in [path1,path2,path3]:\n    [os.remove(p+ff) for ff in next(walk(p), (None, None, []))[2]]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 26948246,
+          "reputation": 111,
+          "user_id": 26380045,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/bm6MTeuU.jpg?s=256",
+          "display_name": "joana",
+          "link": "https://stackoverflow.com/users/26380045/joana"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1721175531,
+        "creation_date": 1721175531,
+        "answer_id": 78757185,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can just use based on boolean indexing, just selecting rows on Pandas lib. SQL will be like this, for example:</p>\n<pre class=\"lang-py prettyprint-override\"><code>import pandas as pd\n# create dataset\ndata = {\n    'ramal': [991, 990, 989, 988, 987],\n    'wave': ['p', 'q', 'r', 'v', 's'],\n    'suite': [102, 118, 301, 206, 209]\n}\n\ndf = pd.DataFrame(data)\n</code></pre>\n<p>Knowing column equals 'p', you might select rows which <code>wave</code>, is like for those example, as I show on position of some “wave” parameter.</p>\n<pre class=\"lang-py prettyprint-override\"><code>result = df[df['wave'] == 'p']\n</code></pre>\n<p>based on the question could be use the general one</p>\n<pre><code>result = df.query('col == @val')\n</code></pre>\n<p>So, the indexing of syntax select rows on a column value.</p>\n<pre class=\"lang-py prettyprint-override\"><code>result = df[df['column_wave'] == some_value]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1875874,
+          "reputation": 75755,
+          "user_id": 1697099,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/gerXo.png?s=256",
+          "display_name": "Premraj",
+          "link": "https://stackoverflow.com/users/1697099/premraj"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1535865245,
+        "creation_date": 1535865245,
+        "answer_id": 52134172,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><code>def foo(param1, *param2):</code> is a method can accept arbitrary number of values for <code>*param2</code>,</li>\n<li><code>def bar(param1, **param2):</code> is a method can accept arbitrary number of values with keys for <code>*param2</code></li>\n<li><code>param1</code> is a simple parameter.</li>\n</ul>\n\n<p>For example, the syntax for implementing <strong>varargs</strong> in Java as follows:</p>\n\n<pre><code>accessModifier methodName(datatype… arg) {\n    // method body\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14009436,
+          "reputation": 606,
+          "user_id": 11071949,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-Zwk-T9paDg8/AAAAAAAAAAI/AAAAAAAAA7Q/13maWqISZto/s256-rj/photo.jpg",
+          "display_name": "Ratul Hasan",
+          "link": "https://stackoverflow.com/users/11071949/ratul-hasan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1663605072,
+        "last_edit_date": 1663605072,
+        "creation_date": 1621364878,
+        "answer_id": 67592546,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try using this one; this function will ignore all the non-character sets (like UTF-8) binaries and return a clean string. It is tested for Python 3.6 and above.</p>\n<pre class=\"lang-py prettyprint-override\"><code>def bin2str(text, encoding = 'utf-8'):\n    &quot;&quot;&quot;Converts a binary to Unicode string by removing all non Unicode char\n    text: binary string to work on\n    encoding: output encoding *utf-8&quot;&quot;&quot;\n\n    return text.decode(encoding, 'ignore')\n</code></pre>\n<p>Here, the function will take the binary and decode it (converts binary data to characters using the Python predefined character set and the <code>ignore</code> argument ignores all non-character set data from your binary and finally returns your desired <code>string</code> value.</p>\n<p>If you are not sure about the encoding, use <code>sys.getdefaultencoding()</code> to get the default encoding of your device.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22728955,
+          "reputation": 25,
+          "user_id": 16892196,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/dab8171d22290b26d7f2ec38c6452df8?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "partisani",
+          "link": "https://stackoverflow.com/users/16892196/partisani"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1659207907,
+        "creation_date": 1659207907,
+        "answer_id": 73178373,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>&quot;Infinite&quot; Args with *args and **kwargs</h3>\n<p><code>*args</code> and <code>**kwargs</code> are just some way to input unlimited characters to functions, like:</p>\n<pre class=\"lang-py prettyprint-override\"><code>\ndef print_all(*args, **kwargs):\n    print(args) # print any number of arguments like: &quot;print_all(&quot;foo&quot;, &quot;bar&quot;)&quot;\n    print(kwargs.get(&quot;to_print&quot;)) # print the value of the keyworded argument &quot;to_print&quot;\n\n\n# example:\nprint_all(&quot;Hello&quot;, &quot;World&quot;, to_print=&quot;!&quot;)\n# will print:\n&quot;&quot;&quot;\n('Hello', 'World')\n!\n&quot;&quot;&quot;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1212368,
+          "reputation": 1071,
+          "user_id": 2862241,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/323994f0cb6ce563fe4fbbdf4d0d491d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Anton Shepelev",
+          "link": "https://stackoverflow.com/users/2862241/anton-shepelev"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1677661955,
+        "creation_date": 1677661955,
+        "answer_id": 75601589,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can write a function for doing that, e.g.:</p>\n<pre><code>def dict_ins( d, key, value ):\n    if key in d: raise Exception('This key is already in the dictionary.')\n    d[key] = value\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25055428,
+          "reputation": 522,
+          "user_id": 18910865,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/yreW6ov0.png?s=256",
+          "display_name": "Nauel",
+          "link": "https://stackoverflow.com/users/18910865/nauel"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1715244312,
+        "creation_date": 1715244312,
+        "answer_id": 78453274,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Something that I find very useful while handling messy dfs is the possibility to  use a combination of both <code>regex</code> and the <code>contains()</code> function, in order to identify certain patterns, as follows:</p>\n<h2>🔍 Finding pattern X/X12 (where &quot;X&quot; can be anything)</h2>\n<pre><code>import pandas as pd\nimport numpy as np\n\ncolumn_names = [\n    'id_num',\n    'abc/def12',\n    'test/test12',\n    'pattern/12312',\n    'no_match',\n    'other_column',\n    'qwerty/asdfgh12'\n]\n\n# DATAFRAME\ndata = np.random.rand(2, len(column_names))\ndf = pd.DataFrame(data, columns=column_names)\n\n# REGEX PATTERN\npattern = r'.+/.*12$'\n\n# SELECT COLUMNS\nselected_columns = df.columns[(df.columns.str.contains(pattern)) | (df.columns == 'id_num')]\ndf_selected = df[selected_columns]\n</code></pre>\n<hr />\n<p>Original DF:</p>\n<pre><code>|    |   id_num |   abc/def12 |   test/test12 |   pattern/12312 |   no_match |   other_column |   qwerty/asdfgh12 |\n|---:|---------:|------------:|--------------:|----------------:|-----------:|---------------:|------------------:|\n|  0 | 0.344517 |    0.481556 |     0.215228  |        0.962699 | 0.393522   |       0.946116 |          0.672584 |\n|  1 | 0.277832 |    0.674059 |     0.0142862 |        0.430597 | 0.00497118 |       0.948237 |          0.90443  |\n</code></pre>\n<p>Final DF:</p>\n<pre><code>|    |   id_num |   abc/def12 |   test/test12 |   pattern/12312 |   qwerty/asdfgh12 |\n|---:|---------:|------------:|--------------:|----------------:|------------------:|\n|  0 | 0.344517 |    0.481556 |     0.215228  |        0.962699 |          0.672584 |\n|  1 | 0.277832 |    0.674059 |     0.0142862 |        0.430597 |          0.90443  |\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8422119,
+          "reputation": 3027,
+          "user_id": 6320608,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://lh4.googleusercontent.com/-AGqmV6M99ag/AAAAAAAAAAI/AAAAAAAAABQ/GAle2yVNuuI/s256-rj/photo.jpg",
+          "display_name": "Bojian Zheng",
+          "link": "https://stackoverflow.com/users/6320608/bojian-zheng"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1741225302,
+        "creation_date": 1741225302,
+        "answer_id": 79488049,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As a follow up, there is a difference if you are using self-documenting f-string, a new feature that is introduced in Python 3.8. Example (tested with Python 3.11):</p>\n<pre><code>class Sic(object):\n    def __repr__(self):\n        return &quot;foo (repr ver.)&quot;\n\n    def __str__(self):\n        return &quot;foo&quot;\n\n\nprint(str(Sic()))\nprint(f&quot;{Sic()}&quot;)\nprint(f&quot;{Sic()=}&quot;)\n</code></pre>\n<p>Output with <code>__repr__</code>:</p>\n<pre><code>foo\nfoo\nSic()=foo (repr ver.)\n</code></pre>\n<p>Output with <code>__repr__</code> commented out:</p>\n<pre><code>foo\nfoo\nSic()=&lt;__main__.Sic object at 0x7f26a582fa90&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1904855,
+          "reputation": 6577,
+          "user_id": 1719931,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/d764dae6d3b6b39bc8ff40e28367d78a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "robertspierre",
+          "link": "https://stackoverflow.com/users/1719931/robertspierre"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1747187638,
+        "creation_date": 1747187638,
+        "answer_id": 79620628,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using <a href=\"https://pyjanitor-devs.github.io/pyjanitor/api/functions/#janitor.functions.filter\" rel=\"nofollow noreferrer\">pyjanitor</a> we can rely on <code>filter_column_isin</code>.</p>\n<p>For example:</p>\n<pre><code>&gt;&gt;&gt; import pandas as pd\n&gt;&gt;&gt; import janitor\n&gt;&gt;&gt; df = pd.DataFrame({&quot;names&quot;: [&quot;Jane&quot;, &quot;Jeremy&quot;, &quot;John&quot;], &quot;foo&quot;: list(&quot;xyz&quot;)})\n&gt;&gt;&gt; df\n    names foo\n0    Jane   x\n1  Jeremy   y\n2    John   z\n&gt;&gt;&gt; df.filter_column_isin(column_name=&quot;names&quot;, iterable=[&quot;James&quot;, &quot;John&quot;])\n  names foo\n2  John   z\n</code></pre>\n<p>The advantage with respect to</p>\n<p><code>df.loc[df['column_name'] == some_value]</code></p>\n<p>is that the former allows for method chaining (<code>pd.DataFrame.query</code> would also allows for method chaining, but with a different syntax).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2679033,
+          "reputation": 29825,
+          "user_id": 2314737,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://i.sstatic.net/RF6KX.jpg?s=256",
+          "display_name": "user2314737",
+          "link": "https://stackoverflow.com/users/2314737/user2314737"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1792140623,
+        "creation_date": 1792140623,
+        "answer_id": 80010502,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A fashion analogy:</p>\n<ul>\n<li><code>str()</code> the dress design shown to the customer.</li>\n<li><code>repr()</code> the technical description, including details useful to the designer.</li>\n</ul>\n<p>Example:</p>\n<pre><code>class Dress:    \n    def __init__(self, color, size):        \n        self.color = color        \n        self.size = size    \n        \n    def __str__(self):        \n        return f&quot;A beautiful {self.color} dress, size {self.size}&quot;    \n        \n    def __repr__(self):        \n        return f&quot;Dress(color={self.color!r}, size={self.size!r})&quot;\n</code></pre>\n<pre><code>dress = Dress(&quot;red&quot;, &quot;M&quot;)\n\nprint(str(dress))  # A beautiful red dress, size M\nprint(repr(dress)) # Dress(color='red', size='M')\n</code></pre>\n<p>In short: <code>str()</code> shows the dress; <code>repr()</code> tells you what kind of object it is and how its data is represented.</p>\n<p>The convention in Python is:</p>\n<ul>\n<li><code>str()</code> → a human-friendly, readable representation.</li>\n<li><code>repr()</code> → an informative, unambiguous representation for debugging, ideally allowing the object to be recreated.</li>\n</ul>\n<p>Note that there are no strict guidelines according to Python's <a href=\"https://docs.python.org/3/reference/datamodel.html#object.__repr__\" rel=\"nofollow noreferrer\">official Data Model documentation</a> <code>: __repr__()</code> should <em>look like</em> a valid Python expression that could be used to recreate an object <em>if at all possible</em>, whereas <code>__str()__</code> produces the <em>“informal” or nicely printable string representation of an object</em>.</p>\n<p>When defining your own classes, the content of both representations is up to you. By convention, <code>repr()</code> is usually more detailed and informative than <code>str()</code>, but this is not a strict requirement.</p>\n<p>Taking a look at built-in types, sometimes <code>str()</code> and <code>repr()</code> return the same result. For example, with an integer, they return the same representation:</p>\n<pre><code>x = 42\n\nprint(str(x))   # 42\nprint(repr(x))  # 42\n</code></pre>\n<p>but for fraction the representations differ:</p>\n<pre><code>from fractions import Fraction\n\nx = Fraction(1, 3)\n\nprint(str(x))   # 1/3\nprint(repr(x))  # Fraction(1, 3)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15999,
+          "reputation": 20706,
+          "user_id": 1320510,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/2c437d3c8dac4ec473243d7f15ca4a8c?s=256&d=identicon&r=PG",
+          "display_name": "Charles Merriam",
+          "link": "https://stackoverflow.com/users/1320510/charles-merriam"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1578446445,
+        "creation_date": 1578446445,
+        "answer_id": 59638236,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is a simple way to understand why this happens.</p>\n\n<p><strong>Python executes code, from top to bottom, in a namespace.</strong></p>\n\n<p>The 'internals' just embody of this rule.   </p>\n\n<p>The reason for this choice is to \"let the language fit in your head\".  All the odd corner cases tend to simplify to executing code in a namespace:  default immutables, nested functions, classes (with a little patch-up when done compiling), the self argument, etc.  Similarly, complex syntax could be written in simple syntax:  <code>a.foo(...)</code> is just <code>a.lookup('foo').__call__(a,...)</code>.  This works with list comprehensions; decorators; metaclasses; and more.  This gives you a near perfect  view of the strange corners.  The language fits in your head.</p>\n\n<p>You should keep at it.  Learning Python has a period of railing at the language, but it gets comfortable.  It's the only language I've worked in that gets simpler the more you look at corner cases. </p>\n\n<p>Keep Hacking!  Keep notes.</p>\n\n<p>For your specific code, in too much detail:</p>\n\n<pre><code>def foo(a=[]):\n    a.append(5)\n    return a\n\nfoo()\n</code></pre>\n\n<p>is one statement, equivalent to:</p>\n\n<ol>\n<li>Start making a code object.</li>\n<li>Interpreting <code>(a=[])</code> right now, as we go.  The <code>[]</code> is the default value of argument a.  It is of type list, as <code>[]</code> always is.</li>\n<li>Compile all the code after the <code>:</code> into Python bytecode and stick it in another list.</li>\n<li>Create the callable dictionary, with the arguments and code in the '<strong>code</strong>' field</li>\n<li>Add the callable to the current namespace in the 'foo' field.</li>\n</ol>\n\n<p>Then, it goes to the next line, <code>foo()</code>.</p>\n\n<ol>\n<li>It's not a reserved word, so <a href=\"https://stackoverflow.com/questions/291978/short-description-of-the-scoping-rules\">look it up in the namespace</a>.  </li>\n<li>Call the function, which will use the list as the default argument. Start executing its bytecode in its namespace. </li>\n<li><code>append</code> does not create a new list, so the old one is modified.</li>\n</ol>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 171
+  }
+}

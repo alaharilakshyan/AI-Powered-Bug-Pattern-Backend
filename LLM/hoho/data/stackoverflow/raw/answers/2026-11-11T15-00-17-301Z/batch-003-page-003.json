@@ -1,0 +1,2022 @@
+{
+  "fetched_at": "2026-11-11T15:00:22.998Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/21947452;574594;1128723;6343166;65035;285177;6827752;37628;1200621;409784/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 17577188,
+          "reputation": 169,
+          "user_id": 12751682,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/45a6661768b82c589b74952ab8193bfd?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Virangaa",
+          "link": "https://stackoverflow.com/users/12751682/virangaa"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1700492100,
+        "last_edit_date": 1700492100,
+        "creation_date": 1582308791,
+        "answer_id": 60344202,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>int[] x = new int[enter the size of array here];\n</code></pre>\n<p>Example:</p>\n<pre><code>int[] x = new int[10];\n</code></pre>\n<p>Or</p>\n<pre><code>int[] x = {enter the elements of array here];\n</code></pre>\n<p>Example:</p>\n<pre><code>int[] x = {10, 65, 40, 5, 48, 31};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22173831,
+          "reputation": 813,
+          "user_id": 16418724,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/7n6kB.jpg?s=256",
+          "display_name": "Nikhil S Marathe",
+          "link": "https://stackoverflow.com/users/16418724/nikhil-s-marathe"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1674034298,
+        "last_edit_date": 1674034298,
+        "creation_date": 1647253713,
+        "answer_id": 71466245,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><p>It is very simple way to print array without using any loop in JAVA.</p>\n<p>-&gt; For, Single or simple array:</p>\n<pre><code> int[] array = new int[]{1, 2, 3, 4, 5, 6};\n System.out.println(Arrays.toString(array));\n</code></pre>\n<p>The Output :</p>\n<pre><code>      [1, 2, 3, 4, 5, 6]\n</code></pre>\n<p>-&gt; So, this 2D array can't be printed with Arrays.toString()</p>\n<pre><code> int[][] array = new int[][]{{1, 2, 3, 4, 5, 6, 7}, {8, 9, 10, 11, 12,13,14}};\n System.out.println(Arrays.deepToString(array));\n</code></pre>\n<p>The Output:</p>\n<pre><code>   [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14]]\n</code></pre>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 66663,
+          "reputation": 1579,
+          "user_id": 195463,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4fa56a04d27cbb608964b21a01b196b6?s=256&d=identicon&r=PG",
+          "display_name": "SRG",
+          "link": "https://stackoverflow.com/users/195463/srg"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1660164869,
+        "last_edit_date": 1660164869,
+        "creation_date": 1262018615,
+        "answer_id": 1970326,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It may not be a good idea to embed all the dependencies in the project's JAR file itself.</p>\n<p>I see the point (ease of deployment / usage), but it depends of the use case of your project (and there may be alternatives (see below)).</p>\n<p>If you use it fully standalone, why not?</p>\n<p>But if you use your project in other contexts (like in a web application, or dropped in a folder where other JARs are sitting), you may have JAR duplicates in your classpath (the ones in the folder, the one in the JAR files). Maybe not a bid deal, but I usually avoid this.</p>\n<p>A good alternative:</p>\n<ul>\n<li>deploy your application as a ZIP or <a href=\"https://en.wikipedia.org/wiki/WAR_(file_format)\" rel=\"nofollow noreferrer\">WAR</a> file: the archive contains your project's JAR file and all dependent JAR files;</li>\n<li>use a dynamic classloader mechanism (see <a href=\"https://en.wikipedia.org/wiki/Spring_Framework\" rel=\"nofollow noreferrer\">Spring Framework</a>, or you can easily do this yourself) to have a single entry point of your project (a single class to start - see the Manifest mechanism in another answer), which will add (dynamically) to the current classpath all the other needed JAR files.</li>\n</ul>\n<p>Like this, with in the end just a manifest and a &quot;special dynamic classloader main&quot;, you can start your project with:</p>\n<pre><code>java -jar ProjectMainJar.jar com.stackoverflow.projectName.MainDynamicClassLoaderClass\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 324587,
+          "reputation": 18867,
+          "user_id": 645226,
+          "user_type": "registered",
+          "accept_rate": 74,
+          "profile_image": "https://www.gravatar.com/avatar/7fe6d6b2743134509f3bd42adb0e8d79?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sachin",
+          "link": "https://stackoverflow.com/users/645226/sachin"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1318521715,
+        "creation_date": 1318521715,
+        "answer_id": 7756997,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If an exception is thrown, finally runs. If an exception is not thrown, finally runs. If the exception is caught, finally runs. If the exception is not caught, finally runs.</p>\n\n<p>Only time it does not run is when JVM exits.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 306540,
+          "reputation": 3306,
+          "user_id": 2695990,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EVYyd.jpg?s=256",
+          "display_name": "fascynacja",
+          "link": "https://stackoverflow.com/users/2695990/fascynacja"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1660166674,
+        "last_edit_date": 1660166674,
+        "creation_date": 1380039076,
+        "answer_id": 18986754,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Something that has worked for me was:</p>\n<pre><code>  &lt;plugin&gt;\n    &lt;artifactId&gt;maven-dependency-plugin&lt;/artifactId&gt;\n    &lt;executions&gt;\n      &lt;execution&gt;\n        &lt;id&gt;unpack-dependencies&lt;/id&gt;\n        &lt;phase&gt;prepare-package&lt;/phase&gt;\n        &lt;goals&gt;\n          &lt;goal&gt;unpack-dependencies&lt;/goal&gt;\n        &lt;/goals&gt;\n        &lt;configuration&gt;\n          &lt;outputDirectory&gt;${project.build.directory}/classes&lt;/outputDirectory&gt;\n        &lt;/configuration&gt;\n      &lt;/execution&gt;\n\n    &lt;/executions&gt;\n  &lt;/plugin&gt;\n\n  &lt;plugin&gt;\n    &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;\n    &lt;artifactId&gt;maven-jar-plugin&lt;/artifactId&gt;\n    &lt;executions&gt;\n      &lt;execution&gt;\n        &lt;id&gt;unpack-dependencies&lt;/id&gt;\n        &lt;phase&gt;package&lt;/phase&gt;\n      &lt;/execution&gt;\n    &lt;/executions&gt;\n    &lt;configuration&gt;\n      &lt;archive&gt;\n        &lt;manifest&gt;\n          &lt;addClasspath&gt;true&lt;/addClasspath&gt;\n          &lt;classpathPrefix&gt;lib/&lt;/classpathPrefix&gt;\n          &lt;mainClass&gt;SimpleKeyLogger&lt;/mainClass&gt;\n        &lt;/manifest&gt;\n      &lt;/archive&gt;\n    &lt;/configuration&gt;\n  &lt;/plugin&gt;\n</code></pre>\n<p>I had an extraordinary case, because my dependency was system one:</p>\n<pre><code>&lt;dependency&gt;\n  ..\n  &lt;scope&gt;system&lt;/scope&gt;\n  &lt;systemPath&gt;${project.basedir}/lib/myjar.jar&lt;/systemPath&gt;\n&lt;/dependency&gt;\n</code></pre>\n<p>I have changed the code <a href=\"https://stackoverflow.com/questions/574594/how-can-i-create-an-executable-jar-with-dependencies-using-maven/1559850#1559850\">provided by user189057</a> with changes:</p>\n<ol>\n<li>maven-dependency-plugin is executed in &quot;prepare-package&quot; phase</li>\n<li>I am extracting unpacked classes directly to &quot;target/classes&quot;</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 199012,
+          "reputation": 3490,
+          "user_id": 444028,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://www.gravatar.com/avatar/9dc65aeb146c0a632eefe07b54c83403?s=256&d=identicon&r=PG",
+          "display_name": "Abhishek Oza",
+          "link": "https://stackoverflow.com/users/444028/abhishek-oza"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1622571718,
+        "last_edit_date": 1622571718,
+        "creation_date": 1406121935,
+        "answer_id": 24911743,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use the following (the <code>contains()</code> method is <code>ArrayUtils.in()</code> in this code):</p>\n<p><em>ObjectUtils.java</em></p>\n<pre><code>public class ObjectUtils {\n    /**\n     * A null safe method to detect if two objects are equal.\n     * @param object1\n     * @param object2\n     * @return true if either both objects are null, or equal, else returns false.\n     */\n    public static boolean equals(Object object1, Object object2) {\n        return object1 == null ? object2 == null : object1.equals(object2);\n    }\n}\n</code></pre>\n<p><em>ArrayUtils.java</em></p>\n<pre><code>public class ArrayUtils {\n    /**\n     * Find the index of of an object is in given array,\n     * starting from given inclusive index.\n     * @param ts    Array to be searched in.\n     * @param t     Object to be searched.\n     * @param start The index from where the search must start.\n     * @return Index of the given object in the array if it is there, else -1.\n     */\n    public static &lt;T&gt; int indexOf(final T[] ts, final T t, int start) {\n        for (int i = start; i &lt; ts.length; ++i)\n            if (ObjectUtils.equals(ts[i], t))\n                return i;\n        return -1;\n    }\n\n    /**\n     * Find the index of of an object is in given array, starting from 0;\n     * @param ts Array to be searched in.\n     * @param t  Object to be searched.\n     * @return indexOf(ts, t, 0)\n     */\n    public static &lt;T&gt; int indexOf(final T[] ts, final T t) {\n        return indexOf(ts, t, 0);\n    }\n\n    /**\n     * Detect if the given object is in the given array.\n     * @param ts Array to be searched in.\n     * @param t  Object to be searched.\n     * @return If indexOf(ts, t) is greater than -1.\n     */\n    public static &lt;T&gt; boolean in(final T[] ts, final T t) {\n        return indexOf(ts, t) &gt; -1;\n    }\n}\n</code></pre>\n<p>As you can see in the code above, that there are other utility methods <code>ObjectUtils.equals()</code> and <code>ArrayUtils.indexOf()</code>, that were used at other places as well.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3906953,
+          "reputation": 12925,
+          "user_id": 3233398,
+          "user_type": "registered",
+          "accept_rate": 9,
+          "profile_image": "https://www.gravatar.com/avatar/c2ab25926e68d6897da205117b1fe9fd?s=256&d=identicon&r=PG",
+          "display_name": "EliuX",
+          "link": "https://stackoverflow.com/users/3233398/eliux"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1660168032,
+        "last_edit_date": 1660168032,
+        "creation_date": 1425939770,
+        "answer_id": 28952832,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is the best way I found:</p>\n<pre><code>&lt;plugin&gt;\n  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;\n  &lt;artifactId&gt;maven-jar-plugin&lt;/artifactId&gt;\n  &lt;version&gt;2.4&lt;/version&gt;\n  &lt;configuration&gt;\n    &lt;archive&gt;\n      &lt;manifest&gt;\n      &lt;addClasspath&gt;true&lt;/addClasspath&gt;\n      &lt;mainClass&gt;com.myDomain.etc.MainClassName&lt;/mainClass&gt;\n      &lt;classpathPrefix&gt;dependency-jars/&lt;/classpathPrefix&gt;\n      &lt;/manifest&gt;\n    &lt;/archive&gt;\n  &lt;/configuration&gt;\n&lt;/plugin&gt;\n\n&lt;plugin&gt;\n  &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;\n  &lt;artifactId&gt;maven-dependency-plugin&lt;/artifactId&gt;\n  &lt;version&gt;2.5.1&lt;/version&gt;\n  &lt;executions&gt;\n    &lt;execution&gt;\n      &lt;id&gt;copy-dependencies&lt;/id&gt;\n      &lt;phase&gt;package&lt;/phase&gt;\n      &lt;goals&gt;\n        &lt;goal&gt;copy-dependencies&lt;/goal&gt;\n      &lt;/goals&gt;\n      &lt;configuration&gt;\n        &lt;outputDirectory&gt;\n          ${project.build.directory}/dependency-jars/\n        &lt;/outputDirectory&gt;\n      &lt;/configuration&gt;\n    &lt;/execution&gt;\n  &lt;/executions&gt;\n&lt;/plugin&gt;\n</code></pre>\n<p>With this configuration, all dependencies will be located in <code>/dependency-jars</code>. My application has no <code>Main</code> class, just context ones, but one of my dependencies do have a <code>Main</code> class (<code>com.myDomain.etc.MainClassName</code>) that starts the JMX server, and receives a <code>start</code> or a <code>stop</code> parameter. So with this I was able to start my application like this:</p>\n<pre><code>java -jar ./lib/TestApp-1.0-SNAPSHOT.jar start\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5763342,
+          "reputation": 2270,
+          "user_id": 4549000,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/PbH24.jpg?s=256",
+          "display_name": "Krishna Satwaji Khandagale",
+          "link": "https://stackoverflow.com/users/4549000/krishna-satwaji-khandagale"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1688560551,
+        "last_edit_date": 1688560551,
+        "creation_date": 1450430601,
+        "answer_id": 34352221,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You are not allowed to implement network operations on the UI thread on Android. You will have to use AsyncTask class to perform network-related operations like sending API requests, downloading an image from a URL, etc., and using callback methods of <code>AsyncTask</code>, you can get your result in <code>onPostExecute</code> method and you will be in the UI thread and you can populate UI with data from web service or something like that.</p>\n<p>Example: Suppose you want to download an image from an URL: <a href=\"https://www.samplewebsite.com/sampleimage.jpg\" rel=\"nofollow noreferrer\">https://www.samplewebsite.com/sampleimage.jpg</a></p>\n<p>Solution using <code>AsyncTask</code>:\n<code>&lt;String, Void, Bitmap&gt;</code> are <code>&lt;Params, Progress, Result&gt;</code> respectively.</p>\n<pre><code>    public class MyDownloader extends AsyncTask&lt;String, Void, Bitmap&gt;\n    {\n        @Override\n        protected void onPreExecute() {\n            // Show progress dialog\n            super.onPreExecute();\n        }\n\n        @Override\n        protected void onPostExecute(Bitmap bitmap) {\n            //Populate Ui\n            super.onPostExecute(bitmap);\n        }\n\n        @Override\n        protected Bitmap doInBackground(String... params) {\n            // Open URL connection read bitmaps and return form here\n            return result;\n        }\n\n        @Override\n        protected void onProgressUpdate(Void... values) {\n            // Show progress update\n            super.onProgressUpdate(values);\n        }\n    }\n}\n</code></pre>\n<p>Note: Do not forget to add the Internet permission in the Android manifest file. It will work like a charm. :)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 192003,
+          "reputation": 31462,
+          "user_id": 432903,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/279725897f787bf1455ad43de9ef9826?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "prayag_upadhyay",
+          "link": "https://stackoverflow.com/users/432903/prayag-upadhyay"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1660355824,
+        "last_edit_date": 1660355824,
+        "creation_date": 1475191624,
+        "answer_id": 39781522,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are millions of answers already. I wanted to add you don't need <code>&lt;mainClass&gt;</code> if you don't need to add entryPoint to your application. For example, APIs may not have necessarily have a <code>main</code> method.</p>\n<h2>Maven plugin configuration</h2>\n<pre><code>  &lt;build&gt;\n    &lt;finalName&gt;log-enrichment&lt;/finalName&gt;\n    &lt;plugins&gt;\n      &lt;plugin&gt;\n        &lt;artifactId&gt;maven-assembly-plugin&lt;/artifactId&gt;\n        &lt;configuration&gt;\n          &lt;descriptorRefs&gt;\n            &lt;descriptorRef&gt;jar-with-dependencies&lt;/descriptorRef&gt;\n          &lt;/descriptorRefs&gt;\n        &lt;/configuration&gt;\n      &lt;/plugin&gt;\n    &lt;/plugins&gt;\n  &lt;/build&gt;\n</code></pre>\n<h2>Build</h2>\n<pre class=\"lang-none prettyprint-override\"><code>mvn clean compile assembly:single\n</code></pre>\n<h2>Verify</h2>\n<pre class=\"lang-none prettyprint-override\"><code>ll target/\ntotal 35100\ndrwxrwx--- 1 root vboxsf     4096 Sep 29 16:25 ./\ndrwxrwx--- 1 root vboxsf     4096 Sep 29 16:25 ../\ndrwxrwx--- 1 root vboxsf        0 Sep 29 16:08 archive-tmp/\ndrwxrwx--- 1 root vboxsf        0 Sep 29 16:25 classes/\ndrwxrwx--- 1 root vboxsf        0 Sep 29 16:25 generated-sources/\ndrwxrwx--- 1 root vboxsf        0 Sep 29 16:25 generated-test-sources/\n-rwxrwx--- 1 root vboxsf 35929841 Sep 29 16:10 log-enrichment-jar-with-dependencies.jar*\ndrwxrwx--- 1 root vboxsf        0 Sep 29 16:08 maven-status/\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5066829,
+          "reputation": 2655,
+          "user_id": 4066742,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/VebTa.jpg?s=256",
+          "display_name": "Samuel Mayol",
+          "link": "https://stackoverflow.com/users/4066742/samuel-mayol"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1489535596,
+        "last_edit_date": 1495540978,
+        "creation_date": 1489535596,
+        "answer_id": 42798699,
+        "question_id": 285177,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The keyword <strong><em>this</em></strong> can be used to call a constructor from a constructor, when writing several constructor for a class, there are times when you'd like to call one constructor from another to avoid duplicate code.</p>\n\n<p>Bellow is a link that I explain other topic about constructor and getters() and setters() and I used a class with two constructors. I hope the explanations and examples help you.</p>\n\n<p><a href=\"https://stackoverflow.com/questions/19359548/setter-methods-or-constructors/42798426#42798426\">Setter methods or constructors</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10160323,
+          "reputation": 522,
+          "user_id": 7504001,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/32fe79dfd18af8e94bfaedbb8d8362c2?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Vikas Suryawanshi",
+          "link": "https://stackoverflow.com/users/7504001/vikas-suryawanshi"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1496925700,
+        "creation_date": 1496925700,
+        "answer_id": 44436111,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you don't handle exception, before terminating the program, JVM executes finally block. It will not executed only if normal execution of program will fail mean's termination of program due to these following reasons..</p>\n\n<ol>\n<li><p>By causing a fatal error that causes the process to abort.</p></li>\n<li><p>Termination of program due to memory corrupt.</p></li>\n<li><p>By calling System.exit()</p></li>\n<li><p>If program goes into infinity loop.</p></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4749518,
+          "reputation": 415,
+          "user_id": 6656818,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a9682e2735cc186a71467094c8cdd76b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "J.D.1731",
+          "link": "https://stackoverflow.com/users/6656818/j-d-1731"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1626976838,
+        "last_edit_date": 1626976838,
+        "creation_date": 1499677615,
+        "answer_id": 45007912,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can either use <a href=\"https://en.wikipedia.org/wiki/Kotlin_(programming_language)\" rel=\"nofollow noreferrer\">Kotlin</a> and <a href=\"https://github.com/Kotlin/anko\" rel=\"nofollow noreferrer\">Anko</a>.</p>\n<p><strong>Kotlin</strong> is a new official language for <em>Android</em>. You can find  more about it here:\n<em><a href=\"https://kotlinlang.org/docs/tutorials/kotlin-android.html\" rel=\"nofollow noreferrer\">Kotlin for Android</a></em>.</p>\n<p><strong>Anko</strong> is a supported library for Kotlin in Android. Some documentation is on <a href=\"https://github.com/Kotlin/anko\" rel=\"nofollow noreferrer\">the GitHub page</a>.</p>\n<p>The solution which is really useful and has only a few lines of code written by @AntonioLeiva:\n<em><a href=\"https://antonioleiva.com/anko-background-kotlin-android/\" rel=\"nofollow noreferrer\">Using Anko to run background tasks with Kotlin in Android (KAD 09)</a></em>.</p>\n<pre><code>doAsync {\n    var result = runLongTask()\n    uiThread {\n        toast(result)\n    }\n}\n</code></pre>\n<p>Simple as it is, <code>NetworkOnMainThread</code> occurs when you run a background job on the UI thread, so one thing you have to do is to run your <em>longTask job</em> in the background. You can do this using this method and <strong>Kotlin</strong> with <strong>Anko</strong> in your Android app.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11795821,
+          "reputation": 129,
+          "user_id": 8630563,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/c5dd8ec28bf37f0947554966c981b035?s=256&d=identicon&r=PG",
+          "display_name": "Ravi Patel",
+          "link": "https://stackoverflow.com/users/8630563/ravi-patel"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1525783383,
+        "last_edit_date": 1525783383,
+        "creation_date": 1506346179,
+        "answer_id": 46406485,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>There Are Following way to print Array</strong>          </p>\n\n<pre><code> // 1) toString()  \n    int[] arrayInt = new int[] {10, 20, 30, 40, 50};  \n    System.out.println(Arrays.toString(arrayInt));\n\n// 2 for loop()\n    for (int number : arrayInt) {\n        System.out.println(number);\n    }\n\n// 3 for each()\n    for(int x: arrayInt){\n         System.out.println(x);\n     }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4899899,
+          "reputation": 4408,
+          "user_id": 3948862,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://i.sstatic.net/AQKF8.png?s=256",
+          "display_name": "D&#225;vid Horv&#225;th",
+          "link": "https://stackoverflow.com/users/3948862/d%c3%a1vid-horv%c3%a1th"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1513438596,
+        "creation_date": 1513438596,
+        "answer_id": 47847227,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Yes, because <strong>no control statement</strong> can prevent <code>finally</code> from being executed.</p>\n\n<p>Here is a reference example, where all code blocks will be executed:</p>\n\n<pre><code>| x | Current result | Code \n|---|----------------|------ - - -\n|   |                |     \n|   |                | public static int finallyTest() {\n| 3 |                |     int x = 3;\n|   |                |     try {\n|   |                |        try {\n| 4 |                |             x++;\n| 4 | return 4       |             return x;\n|   |                |         } finally {\n| 3 |                |             x--;\n| 3 | throw          |             throw new RuntimeException(\"Ahh!\");\n|   |                |         }\n|   |                |     } catch (RuntimeException e) {\n| 4 | return 4       |         return ++x;\n|   |                |     } finally {\n| 3 |                |         x--;\n|   |                |     }\n|   |                | }\n|   |                |\n|---|----------------|------ - - -\n|   | Result: 4      |\n</code></pre>\n\n<p>In the variant below, <code>return x;</code> will be skipped. Result is still <code>4</code>:</p>\n\n<pre><code>public static int finallyTest() {\n    int x = 3;\n    try {\n        try {\n            x++;\n            if (true) throw new RuntimeException(\"Ahh!\");\n            return x; // skipped\n        } finally {\n            x--;\n        }\n    } catch (RuntimeException e) {\n        return ++x;\n    } finally {\n        x--;\n    }\n}\n</code></pre>\n\n<p>References, of course, track their status. This example returns a reference with <code>value = 4</code>:</p>\n\n<pre><code>static class IntRef { public int value; }\npublic static IntRef finallyTest() {\n    IntRef x = new IntRef();\n    x.value = 3;\n    try {\n        return x;\n    } finally {\n        x.value++; // will be tracked even after return\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1229114,
+          "reputation": 6079,
+          "user_id": 1194067,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://i.sstatic.net/ODFpP.jpg?s=256",
+          "display_name": "Jeevan Patil",
+          "link": "https://stackoverflow.com/users/1194067/jeevan-patil"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1521615785,
+        "creation_date": 1521615785,
+        "answer_id": 49400133,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Explanation of stereotypes :</strong> </p>\n\n<ul>\n<li><code>@Service</code> - Annotate all your service classes with @Service. This layer knows the unit of work. All your business logic will be in Service classes. Generally methods of service layer are covered under transaction. You can make multiple DAO calls from service method, if one transaction fails all transactions should rollback.</li>\n<li><code>@Repository</code> - Annotate all your DAO classes with @Repository. All your database access logic should be in DAO classes.</li>\n<li><code>@Component</code> - Annotate your other components (for example REST resource classes) with component stereotype.</li>\n<li><code>@Autowired</code> - Let Spring auto-wire other beans into your classes using @Autowired annotation. </li>\n</ul>\n\n<p><code>@Component</code> is a generic stereotype for any Spring-managed component. <code>@Repository</code>, <code>@Service</code>, and <code>@Controller</code> are specializations of <code>@Component</code> for more specific use cases, for example, in the persistence, service, and presentation layers, respectively. </p>\n\n<p>Originally answered <a href=\"https://stackoverflow.com/questions/16051656/advantages-of-using-spring-stereotypes/16105106#16105106\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11045803,
+          "reputation": 1264,
+          "user_id": 8111997,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/9g7aA.jpg?s=256",
+          "display_name": "Poorna Senani Gamage",
+          "link": "https://stackoverflow.com/users/8111997/poorna-senani-gamage"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1523858469,
+        "creation_date": 1523858469,
+        "answer_id": 49850492,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>try</code>- <code>catch</code>- <code>finally</code> are the key words for using exception handling case.<br> \nAs normal explanotory</p>\n\n<pre><code>try {\n     //code statements\n     //exception thrown here\n     //lines not reached if exception thrown\n} catch (Exception e) {\n    //lines reached only when exception is thrown\n} finally {\n    // always executed when the try block is exited\n    //independent of an exception thrown or not\n}\n</code></pre>\n\n<p>The finally block  prevent executing...</p>\n\n<ul>\n<li>When you called <code>System.exit(0);</code></li>\n<li>If JVM exits.</li>\n<li>Errors in the JVM</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6833305,
+          "reputation": 3431,
+          "user_id": 5256337,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/d3GFu.jpg?s=256",
+          "display_name": "Lova Chittumuri",
+          "link": "https://stackoverflow.com/users/5256337/lova-chittumuri"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1572475880,
+        "last_edit_date": 1572475880,
+        "creation_date": 1565076350,
+        "answer_id": 57370920,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Difference between @Component, @Repository, @Controller &amp; @Service annotations</strong></p>\n\n<blockquote>\n  <p>@Component – generic and can be used across application.<br> @Service\n  – annotate classes at service layer level.<br> @Controller – annotate\n  classes at presentation layers level, mainly used in Spring MVC.<br>\n  @Repository – annotate classes at persistence layer, which will act as\n  database repository.</p>\n</blockquote>\n\n<p><code>@Controller</code> = @Component ( Internal Annotation ) + Presentation layer Features <br>\n<code>@Service</code> = @Component ( Internal Annotation ) + Service layer Features<br>\n<code>@Component</code> = Actual Components ( Beans )<br>\n<code>@Repository</code> = @Component ( Internal Annotation ) + Data Layer Features ( use for handling the Domain Beans )<br></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17659343,
+          "reputation": 775,
+          "user_id": 12818123,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mDCVe1goEcSmE-kxmduB1RusSBgL2_1mluTGXO_=k-s256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/12818123/zia"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1700491806,
+        "last_edit_date": 1700491806,
+        "creation_date": 1582262116,
+        "answer_id": 60332580,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>An array has two basic types.</p>\n<blockquote>\n<p><strong>Static Array:</strong> Fixed size array (its size should be declared at the start and can not be changed later)</p>\n</blockquote>\n<blockquote>\n<p><strong>Dynamic Array:</strong> No size limit is considered for this. (Pure dynamic arrays do not exist in Java. Instead, List is most encouraged.)</p>\n</blockquote>\n<p>To declare a static array of Integer, string, float, etc., use the below declaration and initialization statements.</p>\n<pre><code>int[] intArray = new int[10];\nString[] intArray = new int[10];\nfloat[] intArray = new int[10];\n\n// Here you have 10 index starting from 0 to 9\n</code></pre>\n<p>To use dynamic features, you have to use List...\nList is pure <strong>dynamic Array</strong> and there is no need to declare size at beginning.\nBelow is the proper way to declare a list in Java -</p>\n<pre><code>ArrayList&lt;String&gt; myArray = new ArrayList&lt;String&gt;();\nmyArray.add(&quot;Value 1: something&quot;);\nmyArray.add(&quot;Value 2: something more&quot;);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7584677,
+          "reputation": 664,
+          "user_id": 5754238,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d3efb92d3ece6eb90f9a2319ef0d97de?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "uwevil",
+          "link": "https://stackoverflow.com/users/5754238/uwevil"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1661862908,
+        "last_edit_date": 1661862908,
+        "creation_date": 1593088411,
+        "answer_id": 62575445,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wanted to migrate my Spring application (using Apereo Foundation's <a href=\"https://en.wikipedia.org/wiki/Jasig#Software_projects\" rel=\"noreferrer\">CAS client</a>) to Spring Boot 1.5. I ran into many problems, like:</p>\n<blockquote>\n<p>no main manifest attribute, in target/cas-client-web.jar</p>\n</blockquote>\n<p>I tried to make one unique JAR file with all dependencies. After searching on the Internet, I was able to do it with these lines:</p>\n<pre><code>&lt;plugin&gt;\n    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;\n    &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;\n    &lt;configuration&gt;\n        &lt;fork&gt;true&lt;/fork&gt;\n        &lt;mainClass&gt;${start-class}&lt;/mainClass&gt;\n    &lt;/configuration&gt;\n    &lt;executions&gt;\n        &lt;execution&gt;\n            &lt;goals&gt;\n                &lt;goal&gt;repackage&lt;/goal&gt;\n            &lt;/goals&gt;\n        &lt;/execution&gt;\n    &lt;/executions&gt;\n&lt;/plugin&gt;\n\n&lt;plugin&gt;\n    &lt;artifactId&gt;maven-assembly-plugin&lt;/artifactId&gt;\n    &lt;executions&gt;\n        &lt;execution&gt;\n            &lt;phase&gt;package&lt;/phase&gt;\n            &lt;goals&gt;\n                &lt;goal&gt;single&lt;/goal&gt;\n            &lt;/goals&gt;\n        &lt;/execution&gt;\n    &lt;/executions&gt;\n    &lt;configuration&gt;\n        &lt;archive&gt;\n            &lt;manifest&gt;\n                &lt;addClasspath&gt;true&lt;/addClasspath&gt;\n                &lt;mainClass&gt;${start-class}&lt;/mainClass&gt;\n            &lt;/manifest&gt;\n        &lt;/archive&gt;\n        &lt;descriptorRefs&gt;\n            &lt;descriptorRef&gt;jar-with-dependencies&lt;/descriptorRef&gt;\n        &lt;/descriptorRefs&gt;\n    &lt;/configuration&gt;\n&lt;/plugin&gt;\n</code></pre>\n<p><em>start-class</em> is my main class:</p>\n<pre><code>&lt;properties&gt;\n    &lt;java.version&gt;1.8&lt;/java.version&gt;\n    &lt;start-class&gt;com.test.Application&lt;/start-class&gt;\n&lt;/properties&gt;\n</code></pre>\n<p>And my <em>Application</em> is:</p>\n<pre><code>package com.test;\n\nimport java.util.Arrays;\n\nimport com.test.TestProperties;\nimport org.springframework.boot.CommandLineRunner;\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.EnableAutoConfiguration;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.boot.context.properties.EnableConfigurationProperties;\nimport org.springframework.context.ApplicationContext;\nimport org.springframework.context.annotation.Bean;\n\n@SpringBootApplication\n@EnableAutoConfiguration\n@EnableConfigurationProperties({TestProperties.class})\npublic class Application {\n\n    public static void main(String[] args) {\n        SpringApplication.run(Application.class, args);\n    }\n\n    @Bean\n    public CommandLineRunner commandLineRunner(ApplicationContext ctx) {\n        return args -&gt; {\n\n            System.out.println(&quot;Let's inspect the beans provided by Spring Boot:&quot;);\n\n            String[] beanNames = ctx.getBeanDefinitionNames();\n            Arrays.sort(beanNames);\n            for (String beanName : beanNames) {\n                System.out.println(beanName);\n            }\n        };\n    }\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15524669,
+          "reputation": 4006,
+          "user_id": 11199879,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CbYvXTsr.png?s=256",
+          "display_name": "Kaplan",
+          "link": "https://stackoverflow.com/users/11199879/kaplan"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1621071070,
+        "last_edit_date": 1621071070,
+        "creation_date": 1615013110,
+        "answer_id": 66503137,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em>the shortest solution</em><br />\n<em>the array</em> <code>VALUES</code> <em>may contain duplicates</em><br />\nsince Java 9</p>\n<pre><code>List.of(VALUES).contains(s);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user19443549"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1673520024,
+        "creation_date": 1673520024,
+        "answer_id": 75095020,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use below -</p>\n<pre><code>    String[] values = {&quot;AB&quot;,&quot;BC&quot;,&quot;CD&quot;,&quot;AE&quot;};\n    String s = &quot;A&quot;;\n    boolean contains = Arrays.stream(values).anyMatch(v -&gt; v.contains(s));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 653017,
+          "reputation": 67,
+          "user_id": 446986,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/80eeeb391c97c521cfddee492956fc88?s=256&d=identicon&r=PG",
+          "display_name": "Mayank ",
+          "link": "https://stackoverflow.com/users/446986/mayank"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1660165535,
+        "last_edit_date": 1660165535,
+        "creation_date": 1284439063,
+        "answer_id": 3706174,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To create an executable JAR from the command line itself, just run the below command from the project path:</p>\n<pre class=\"lang-none prettyprint-override\"><code>mvn assembly:assembly\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1659920,
+          "reputation": 23153,
+          "user_id": 1528401,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VsfsM.jpg?s=256",
+          "display_name": "Glen Best",
+          "link": "https://stackoverflow.com/users/1528401/glen-best"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1369035298,
+        "last_edit_date": 1495541910,
+        "creation_date": 1369035298,
+        "answer_id": 16644694,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<ol>\n<li><p>For arrays of limited length use the following (as given by <strong>camickr</strong>).  This is slow for repeated checks, especially for longer arrays (linear search).  </p>\n\n<pre><code> Arrays.asList(...).contains(...)\n</code></pre></li>\n<li><p>For fast performance if you repeatedly check against a larger set of elements</p>\n\n<ul>\n<li><p>An array is the wrong structure.  Use a <strong><code>TreeSet</code></strong> and add each element to it.  It sorts elements and has a fast <code>exist()</code> method (binary search).</p></li>\n<li><p><strong>If the elements implement <code>Comparable</code> &amp; you want the <code>TreeSet</code> sorted accordingly:</strong></p>\n\n<p><code>ElementClass.compareTo()</code> method must be compatable with <code>ElementClass.equals()</code>: see <a href=\"https://stackoverflow.com/questions/15795058/triads-not-showing-up-to-fight-java-set-missing-an-item/16453349#16453349\">Triads not showing up to fight? (Java Set missing an item)</a> </p>\n\n<pre><code>TreeSet myElements = new TreeSet();\n\n// Do this for each element (implementing *Comparable*)\nmyElements.add(nextElement);\n\n// *Alternatively*, if an array is forceably provided from other code:\nmyElements.addAll(Arrays.asList(myArray));\n</code></pre></li>\n<li><p><strong>Otherwise, use your own <code>Comparator</code>:</strong></p>\n\n<pre><code>class MyComparator implements Comparator&lt;ElementClass&gt; {\n     int compareTo(ElementClass element1; ElementClass element2) {\n          // Your comparison of elements\n          // Should be consistent with object equality\n     }\n\n     boolean equals(Object otherComparator) {\n          // Your equality of comparators\n     }\n}\n\n\n// construct TreeSet with the comparator\nTreeSet myElements = new TreeSet(new MyComparator());\n\n// Do this for each element (implementing *Comparable*)\nmyElements.add(nextElement);\n</code></pre></li>\n<li><p><strong>The payoff: check existence of some element:</strong></p>\n\n<pre><code>// Fast binary search through sorted elements (performance ~ log(size)):\nboolean containsElement = myElements.exists(someElement);\n</code></pre></li>\n</ul></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2939648,
+          "reputation": 4949,
+          "user_id": 2517838,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://www.gravatar.com/avatar/4eb82edc4a325854a6ac8d11c0d0eeb4?s=256&d=identicon&r=PG",
+          "display_name": "Roam",
+          "link": "https://stackoverflow.com/users/2517838/roam"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1398756871,
+        "creation_date": 1398756871,
+        "answer_id": 23358396,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There's one additional way if your array is of type char[]:</p>\n\n<pre><code>char A[] = {'a', 'b', 'c'}; \n\nSystem.out.println(A); // no other arguments\n</code></pre>\n\n<p>prints </p>\n\n<pre><code>abc\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2647347,
+          "reputation": 1531,
+          "user_id": 2289765,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/508912e7551ed0d5df1a7c76042af1b4?s=256&d=identicon&r=PG",
+          "display_name": "Rocky Inde",
+          "link": "https://stackoverflow.com/users/2289765/rocky-inde"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1660167088,
+        "last_edit_date": 1660167088,
+        "creation_date": 1412979078,
+        "answer_id": 26308794,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I tried the most upvoted answer here and was able to get the JAR file runnable. But the program didn't run correctly. I do not know what the reason was. When I try to run from <a href=\"https://en.wikipedia.org/wiki/Eclipse_%28software%29\" rel=\"nofollow noreferrer\">Eclipse</a>, I get a different result, but when I run the JAR file from command line I get a different result (it crashes with a program-specific runtime error).</p>\n<p>I had a similar requirement as the OP just that I had too many (Maven) dependencies for my project. Fortunately, the only solution that worked for me was that using Eclipse. It is very simple and very straightforward. This is not a solution for the OP, but it is a solution for someone who has a similar requirement, but with many Maven dependencies,</p>\n<ol>\n<li><p>Just right-click on your project folder (in Eclipse) and select <em>Export</em></p>\n</li>\n<li><p>Then select <em>Java</em> → <em>Runnable JAR</em></p>\n</li>\n<li><p>You will be asked to choose the location of the JAR file</p>\n</li>\n<li><p>Finally, select the class that has the <em>Main</em> method that you want to run and choose *Package dependencies with the JAR file and click <em>Finish</em></p>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4113517,
+          "reputation": 1311,
+          "user_id": 3375762,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/P0MrP.jpg?s=256",
+          "display_name": "salmanbw",
+          "link": "https://stackoverflow.com/users/3375762/salmanbw"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1660168602,
+        "last_edit_date": 1660168602,
+        "creation_date": 1448448027,
+        "answer_id": 33914333,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This could also be an option. You will be able to build your JAR file.</p>\n<pre><code>&lt;build&gt;\n    &lt;plugins&gt;\n        &lt;plugin&gt;\n            &lt;!-- Build an executable JAR --&gt;\n            &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;\n            &lt;artifactId&gt;maven-jar-plugin&lt;/artifactId&gt;\n            &lt;version&gt;2.4&lt;/version&gt;\n            &lt;configuration&gt;\n                &lt;archive&gt;\n                    &lt;manifest&gt;\n                        &lt;addClasspath&gt;true&lt;/addClasspath&gt;\n                        &lt;classpathPrefix&gt;lib/&lt;/classpathPrefix&gt;\n                        &lt;mainClass&gt;WordListDriver&lt;/mainClass&gt;\n                    &lt;/manifest&gt;\n                &lt;/archive&gt;\n            &lt;/configuration&gt;\n        &lt;/plugin&gt;\n    &lt;/plugins&gt;\n&lt;/build&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1450165,
+          "reputation": 4436,
+          "user_id": 1367344,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/iOMAocj8.png?s=256",
+          "display_name": "Adnan Abdollah Zaki",
+          "link": "https://stackoverflow.com/users/1367344/adnan-abdollah-zaki"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1466847661,
+        "last_edit_date": 1466847661,
+        "creation_date": 1452876474,
+        "answer_id": 34815939,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This exception is thrown when an application attempts to perform a networking operation on its main thread.\nIf your task took above five seconds, it takes a force close.</p>\n\n<p>Run your code in <code>AsyncTask</code>:</p>\n\n<pre><code>class RetrieveFeedTask extends AsyncTask&lt;String, Void, Boolean&gt; {\n\n    protected RSSFeed doInBackground(String... urls) {\n       // TODO: Connect\n    }\n\n    protected void onPostExecute(RSSFeed feed) {\n        // TODO: Check this.exception\n        // TODO: Do something with the feed\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2291803,
+          "reputation": 1106,
+          "user_id": 2014374,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/57ad363424103144895c629c34fcf396?s=256&d=identicon&r=PG",
+          "display_name": "bpr10",
+          "link": "https://stackoverflow.com/users/2014374/bpr10"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1627028233,
+        "last_edit_date": 1627028233,
+        "creation_date": 1463995935,
+        "answer_id": 37387412,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can also use <a href=\"https://stackoverflow.com/tags/rx-java/info\">RxJava</a> to move network operations to a background thread. And it's fairly simple as well.</p>\n<pre><code>webService.doSomething(someData)\n          .subscribeOn(Schedulers.newThread())-- This for background thread\n          .observeOn(AndroidSchedulers.mainThread()) -- for callback on UI\n          .subscribe(result -&gt; resultText.setText(&quot;It worked!&quot;),\n              e -&gt; handleError(e));\n</code></pre>\n<p>You can do a lot more stuff with RxJava. Here are some links for RxJava. Feel free to dig in.</p>\n<p><em><a href=\"https://stackoverflow.com/questions/29670452/rxjava-async-task-in-android\">RxJava async task in Android</a></em></p>\n<p><em><a href=\"https://stablekernel.com/article/replace-asynctask-and-asynctaskloader-with-rx-observable-rxjava-android-patterns/\" rel=\"nofollow noreferrer\">http://blog.stablekernel.com/replace-asynctask-asynctaskloader-rx-observable-rxjava-android-patterns/</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1638057,
+          "reputation": 117,
+          "user_id": 1511022,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0e5a855f463091028a64b36affdba416?s=256&d=identicon&r=PG",
+          "display_name": "Himanshu",
+          "link": "https://stackoverflow.com/users/1511022/himanshu"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1498911918,
+        "last_edit_date": 1498911918,
+        "creation_date": 1487503871,
+        "answer_id": 42326705,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can also resolve this issue by using Strict Mode using the below code. It's also an alternative to resolving this issue.</p>\n\n<pre><code>StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();\nStrictMode.setThreadPolicy(policy);\n</code></pre>\n\n<p>But the best practice would be to use AsyncTask.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8192283,
+          "reputation": 743,
+          "user_id": 6826372,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://lh6.googleusercontent.com/-68hU4fK0fPM/AAAAAAAAAAI/AAAAAAAAFOA/G3UMUf35OGQ/s256-rj/photo.jpg",
+          "display_name": "Sandip Solanki",
+          "link": "https://stackoverflow.com/users/6826372/sandip-solanki"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1510220501,
+        "creation_date": 1510220501,
+        "answer_id": 47198461,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The finally block will not be called after return in a couple of unique scenarios: if System.exit() is called first, or if the JVM crashes.</p>\n\n<p>Let me try to answer your question in the easiest possible way.</p>\n\n<p><strong>Rule 1</strong> : The finally block always run\n (Though there are exceptions to it. But let's stick to this for sometime.)</p>\n\n<p><strong>Rule 2</strong> : the statements in the finally block run when control leaves a try or a catch block.The transfer of control can occur as a result of normal execution ,of execution of a break , continue, goto or a return statement, or of a propogation of an exception.</p>\n\n<p>In case of a return statement specifically (since its captioned), the control has to leave the calling method , And hence calls the finally block of the corresponding  try-finally structure. The return statement is executed after the finally block.</p>\n\n<p>In case there's a return statement in the finally block also, it will definitely override the one pending at the try block , since its clearing the call stack.</p>\n\n<p>You can refer a better explanation here : <a href=\"http://msdn.microsoft.com/en-us/\" rel=\"noreferrer\">http://msdn.microsoft.com/en-us/</a>.... the concept is mostly same in all the high level languages.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7178727,
+          "reputation": 3952,
+          "user_id": 5483580,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-_nU33sjf1SI/AAAAAAAAAAI/AAAAAAAASgQ/VOkKnOIxP8g/s256-rj/photo.jpg",
+          "display_name": "Negi Rox",
+          "link": "https://stackoverflow.com/users/5483580/negi-rox"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1518530723,
+        "last_edit_date": 1518530723,
+        "creation_date": 1516772757,
+        "answer_id": 48415573,
+        "question_id": 285177,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I know there are so many examples of this question but what I found I am putting here to share my Idea. there are two ways to chain constructor. In Same class you can use this keyword. in Inheritance, you need to use super keyword.</p>\n\n<pre><code>    import java.util.*;\n    import java.lang.*;\n\n    class Test\n    {  \n        public static void main(String args[])\n        {\n            Dog d = new Dog(); // Both Calling Same Constructor of Parent Class i.e. 0 args Constructor.\n            Dog cs = new Dog(\"Bite\"); // Both Calling Same Constructor of Parent Class i.e. 0 args Constructor.\n\n            // You need to Explicitly tell the java compiler to use Argument constructor so you need to use \"super\" key word\n            System.out.println(\"------------------------------\");\n            Cat c = new Cat();\n            Cat caty = new Cat(\"10\");\n\n            System.out.println(\"------------------------------\");\n            // Self s = new Self();\n            Self ss = new Self(\"self\");\n        }\n    }\n\n    class Animal\n    {\n        String i;\n\n        public Animal()\n        {\n            i = \"10\";\n            System.out.println(\"Animal Constructor :\" +i);\n        }\n        public Animal(String h)\n        {\n            i = \"20\";\n            System.out.println(\"Animal Constructor Habit :\"+ i);\n        }\n    }\n\n    class Dog extends Animal\n    {\n        public Dog()\n        {\n            System.out.println(\"Dog Constructor\");\n        }\n        public Dog(String h)\n        {\n            System.out.println(\"Dog Constructor with habit\");\n        }\n    }\n\n    class Cat extends Animal\n    {\n        public Cat()\n        {\n            System.out.println(\"Cat Constructor\");\n        }\n        public Cat(String i)\n        {\n            super(i); // Calling Super Class Paremetrize Constructor.\n            System.out.println(\"Cat Constructor with habit\");\n        }\n    }\n\n    class Self\n    {\n        public Self()\n        {\n            System.out.println(\"Self Constructor\");\n        }\n        public Self(String h)\n        {\n            this(); // Explicitly calling 0 args constructor. \n            System.out.println(\"Slef Constructor with value\");\n        }\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7406733,
+          "reputation": 653,
+          "user_id": 5635466,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/952fW.jpg?s=256",
+          "display_name": "Danail Tsvetanov",
+          "link": "https://stackoverflow.com/users/5635466/danail-tsvetanov"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1522685172,
+        "creation_date": 1522685172,
+        "answer_id": 49614632,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Yes, it is written <a href=\"https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html\" rel=\"noreferrer\">here</a></p>\n\n<blockquote>\n  <p>If the JVM exits while the try or catch code is being executed, then the finally block may not execute. Likewise, if the thread executing the try or catch code is interrupted or killed, the finally block may not execute even though the application as a whole continues.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7060358,
+          "reputation": 100,
+          "user_id": 5405851,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-aKsBKim8Dy4/AAAAAAAAAAI/AAAAAAAAEe4/Z8QjvDReiq0/s256-rj/photo.jpg",
+          "display_name": "Akhil Babu Korkandi",
+          "link": "https://stackoverflow.com/users/5405851/akhil-babu-korkandi"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1537550182,
+        "creation_date": 1537550182,
+        "answer_id": 52448398,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you don't want it to be case sensitive </p>\n\n<pre><code>Arrays.stream(VALUES).anyMatch(s::equalsIgnoreCase);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8693451,
+          "reputation": 166,
+          "user_id": 6505685,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/53ac0c1f4ef16eaa452586f996e33eed?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Soni K",
+          "link": "https://stackoverflow.com/users/6505685/soni-k"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1589022973,
+        "last_edit_date": 1592644375,
+        "creation_date": 1564680925,
+        "answer_id": 57314267,
+        "question_id": 285177,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Yes, you can call constructors from another constructor. For example:</p>\n<pre><code>public class Animal {\n    private int animalType;\n\n    public Animal() {\n        this(1); //here this(1) internally make call to Animal(1);\n    }\n\n    public Animal(int animalType) {\n        this.animalType = animalType;\n    }\n}\n</code></pre>\n<p>you can also read in details from\n<a href=\"https://beginnersbook.com/2013/12/java-constructor-chaining-with-example/\" rel=\"nofollow noreferrer\">Constructor Chaining in Java</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6744132,
+          "reputation": 4503,
+          "user_id": 5196286,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-UoKCDxgO57k/AAAAAAAAAAI/AAAAAAAAAFQ/s3QdG350pMc/s256-rj/photo.jpg",
+          "display_name": "Zgpeace",
+          "link": "https://stackoverflow.com/users/5196286/zgpeace"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1609552572,
+        "last_edit_date": 1609552572,
+        "creation_date": 1579569121,
+        "answer_id": 59832904,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>An array can contain primitives data types as well as objects of a class depending on the definition of the array. In case of primitives data types, the actual values are stored in contiguous memory locations. In case of objects of a class, the actual objects are stored in the heap segment.</p>\n<p><img src=\"https://media.geeksforgeeks.org/wp-content/uploads/Arrays1.png\" alt=\"\" /><br></p>\n<p><strong>One-Dimensional Arrays:</strong></p>\n<p>The general form of a one-dimensional array declaration is</p>\n<pre><code>type var-name[];\nOR\ntype[] var-name;\n</code></pre>\n<p><strong>Instantiating an Array in Java</strong></p>\n<pre><code>var-name = new type [size];\n</code></pre>\n<p>For example,</p>\n<pre><code>int intArray[];  // Declaring an array\nintArray = new int[20];  // Allocating memory to the array\n\n// The below line is equal to line1 + line2\nint[] intArray = new int[20]; // Combining both statements in one\nint[] intArray = new int[]{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };\n\n// Accessing the elements of the specified array\nfor (int i = 0; i &lt; intArray.length; i++)\n    System.out.println(&quot;Element at index &quot; + i + &quot;: &quot;+ intArray[i]);\n</code></pre>\n<p>Ref: <em><a href=\"https://www.geeksforgeeks.org/arrays-in-java/\" rel=\"nofollow noreferrer\">Arrays in Java</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8152269,
+          "reputation": 3339,
+          "user_id": 6138892,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://i.sstatic.net/EzIOa.jpg?s=256",
+          "display_name": "Rahul",
+          "link": "https://stackoverflow.com/users/6138892/rahul"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1626976990,
+        "last_edit_date": 1626976990,
+        "creation_date": 1581416882,
+        "answer_id": 60166784,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>On Android, network operations cannot be run on the main thread. You can use <code>Thread</code>, <code>AsyncTask</code> (short-running tasks), <code>Service</code> (long-running tasks) to do network operations. <code>android.os.NetworkOnMainThreadException</code> is thrown when an application attempts to perform a networking operation on its main thread. If your task took above five seconds, it takes a force close.</p>\n<p>Run your code in <code>AsyncTask</code>:</p>\n<pre><code>class FeedTask extends AsyncTask&lt;String, Void, Boolean&gt; {\n\n    protected RSSFeed doInBackground(String... urls) {\n       // TODO: Connect\n    }\n\n    protected void onPostExecute(RSSFeed feed) {\n        // TODO: Check this.exception\n        // TODO: Do something with the feed\n    }\n}\n</code></pre>\n<p><em>Or</em></p>\n<pre><code>new Thread(new Runnable(){\n    @Override\n    public void run() {\n        try {\n            // Your implementation\n        }\n        catch (Exception ex) {\n            ex.printStackTrace();\n        }\n    }\n}).start();\n</code></pre>\n<p><strong>This is not recommended.</strong></p>\n<p>But for <em>debugging</em> purposes, you can disable the strict mode as well using the following code:</p>\n<pre><code>if (android.os.Build.VERSION.SDK_INT &gt; 9) {\n    StrictMode.ThreadPolicy policy =\n        new StrictMode.ThreadPolicy.Builder().permitAll().build();\n    StrictMode.setThreadPolicy(policy);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19110,
+          "reputation": 3658,
+          "user_id": 44512,
+          "user_type": "registered",
+          "accept_rate": 74,
+          "profile_image": "https://www.gravatar.com/avatar/8a66a5815953060b4bbcebbeee2c1a36?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "eric2323223",
+          "link": "https://stackoverflow.com/users/44512/eric2323223"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1688565236,
+        "last_edit_date": 1688565236,
+        "creation_date": 1334653616,
+        "answer_id": 10188271,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this code, you will understand the <strong>code in finally block is get executed after return statement</strong>.</p>\n<pre><code>public class TestTryCatchFinally {\n    static int x = 0;\n    \n    public static void main(String[] args) {\n        System.out.println(f1());\n        System.out.println(f2());\n    }\n    \n    public static int f1() {\n        try {\n            x = 1;\n            return x;\n        } finally {\n            x = 2;\n        }\n    }\n    \n    public static int f2() {\n        return x;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3657940,
+          "reputation": 3627,
+          "user_id": 3048442,
+          "user_type": "registered",
+          "accept_rate": 17,
+          "profile_image": "https://i.sstatic.net/pwlbD.jpg?s=256",
+          "display_name": "Mr.G",
+          "link": "https://stackoverflow.com/users/3048442/mr-g"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1515382064,
+        "last_edit_date": 1515382064,
+        "creation_date": 1386389998,
+        "answer_id": 20437529,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Try this:</p>\n\n<pre><code>ArrayList&lt;Integer&gt; arrlist = new ArrayList&lt;Integer&gt;(8);\n\n// use add() method to add elements in the list\narrlist.add(20);\narrlist.add(25);\narrlist.add(10);\narrlist.add(15);\n\nboolean retval = arrlist.contains(10);\nif (retval == true) {\n    System.out.println(\"10 is contained in the list\");\n}\nelse {\n    System.out.println(\"10 is not contained in the list\");\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4032073,
+          "reputation": 109,
+          "user_id": 3317784,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/034ee3bfca2dc6c0e76de561c2393320?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rohit Chugh",
+          "link": "https://stackoverflow.com/users/3317784/rohit-chugh"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1392626905,
+        "creation_date": 1392626905,
+        "answer_id": 21824431,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Finally block always execute whether exception  handle or not .if any exception occurred before try block then finally block will not execute.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4523499,
+          "reputation": 82,
+          "user_id": 3676027,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/100002296147119/picture?type=large",
+          "display_name": "SubbaRao Boddu",
+          "link": "https://stackoverflow.com/users/3676027/subbarao-boddu"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1622573403,
+        "last_edit_date": 1622573403,
+        "creation_date": 1401963566,
+        "answer_id": 24057535,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Check this</p>\n<pre><code>String[] VALUES = new String[]{&quot;AB&quot;, &quot;BC&quot;, &quot;CD&quot;, &quot;AE&quot;};\nString s;\n\nfor (int i = 0; i &lt; VALUES.length; i++) {\n    if (VALUES[i].equals(s)) {\n        // do your stuff\n    } else {\n        //do your stuff\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3841948,
+          "reputation": 442,
+          "user_id": 3184763,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/4dee67f0946e5ba73ebb02fc25d5cb1b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Mohamed Idris",
+          "link": "https://stackoverflow.com/users/3184763/mohamed-idris"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1424502745,
+        "last_edit_date": 1424502745,
+        "creation_date": 1424160156,
+        "answer_id": 28557241,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A simplified shortcut I've tried is this:</p>\n\n<pre><code>    int x[] = {1,2,3};\n    String printableText = Arrays.toString(x).replaceAll(\"[\\\\[\\\\]]\", \"\").replaceAll(\", \", \"\\n\");\n    System.out.println(printableText);\n</code></pre>\n\n<p>It will print</p>\n\n<pre><code>1\n2\n3\n</code></pre>\n\n<p>No loops required in this approach and it is best for small arrays only</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1783732,
+          "reputation": 12081,
+          "user_id": 1625740,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://i.sstatic.net/lJcps.png?s=256",
+          "display_name": "Haim Raman",
+          "link": "https://stackoverflow.com/users/1625740/haim-raman"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1439065094,
+        "last_edit_date": 1439065094,
+        "creation_date": 1438860295,
+        "answer_id": 31854518,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Using org.apache.commons.lang3.StringUtils.join(*) methods can be an option<br>\nFor example:</p>\n\n<pre><code>String[] strArray = new String[] { \"John\", \"Mary\", \"Bob\" };\nString arrayAsCSV = StringUtils.join(strArray, \" , \");\nSystem.out.printf(\"[%s]\", arrayAsCSV);\n//output: [John , Mary , Bob]\n</code></pre>\n\n<p>I used the following dependency </p>\n\n<pre><code>&lt;groupId&gt;org.apache.commons&lt;/groupId&gt;\n&lt;artifactId&gt;commons-lang3&lt;/artifactId&gt;\n&lt;version&gt;3.3.2&lt;/version&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4013696,
+          "reputation": 3239,
+          "user_id": 3306437,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/GR4Wx.jpg?s=256",
+          "display_name": "Lovekush Vishwakarma",
+          "link": "https://stackoverflow.com/users/3306437/lovekush-vishwakarma"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1479758712,
+        "last_edit_date": 1479758712,
+        "creation_date": 1475568051,
+        "answer_id": 39847133,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>How to fix android.os.NetworkOnMainThreadException</p>\n\n<p>What is NetworkOnMainThreadException:</p>\n\n<p>In Android all the UI operations we have to do on the UI thread (main thread). If we perform background operations or some network operation on the main thread then we risk this exception will occur and the app will not respond.</p>\n\n<p>How to fix it:</p>\n\n<p>To avoid this problem, you have to use another thread for background operations or network operations, like using asyncTask and use some library for network operations like Volley, AsyncHttp, etc.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9787867,
+          "reputation": 73,
+          "user_id": 7253597,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d221fcef1c3fbefa98d1d49ef4cfa85a?s=256&d=identicon&r=PG",
+          "display_name": "hasham.98",
+          "link": "https://stackoverflow.com/users/7253597/hasham-98"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1520796216,
+        "last_edit_date": 1520796216,
+        "creation_date": 1480968638,
+        "answer_id": 40982492,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For-each loop can also be used to print elements of array:</p>\n\n<pre><code>int array[] = {1, 2, 3, 4, 5};\nfor (int i:array)\n    System.out.println(i);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4389900,
+          "reputation": 1226,
+          "user_id": 3578677,
+          "user_type": "registered",
+          "accept_rate": 27,
+          "profile_image": "https://i.sstatic.net/aSQbU.jpg?s=256",
+          "display_name": "Mansuu....",
+          "link": "https://stackoverflow.com/users/3578677/mansuu"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1688560787,
+        "last_edit_date": 1688560787,
+        "creation_date": 1484542618,
+        "answer_id": 41669680,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>android.os.NetworkOnMainThreadException is thrown when network operations are performed on the main thread. You better do this in AsyncTask to remove this Exception. Write it this way:</p>\n<pre><code>    new AsyncTask&lt;Void, String, String&gt;() {\n\n        @Override\n        protected Void doInBackground(Void... params) {\n            // Perform your network operation.\n            // Get JSON or XML string from the server.\n            // Store in a local variable (say response) and return.\n            return response;\n        }\n\n        protected void onPostExecute(String results) {\n            // Response returned by doInBackGround() will be received\n            // by onPostExecute(String results).\n            // Now manipulate your jason/xml String(results).\n        }\n\n    }.execute();\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 215715,
+          "reputation": 3386,
+          "user_id": 470517,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/gWEdm.jpg?s=256",
+          "display_name": "Aydin K.",
+          "link": "https://stackoverflow.com/users/470517/aydin-k"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1660355482,
+        "last_edit_date": 1660355482,
+        "creation_date": 1498073738,
+        "answer_id": 44684869,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add to file <em>pom.xml</em>:</p>\n<pre><code>&lt;dependency&gt;\n    &lt;groupId&gt;com.jolira&lt;/groupId&gt;\n    &lt;artifactId&gt;onejar-maven-plugin&lt;/artifactId&gt;\n    &lt;version&gt;1.4.4&lt;/version&gt;\n&lt;/dependency&gt;\n</code></pre>\n<p>And</p>\n<pre><code>&lt;plugin&gt;\n    &lt;groupId&gt;com.jolira&lt;/groupId&gt;\n    &lt;artifactId&gt;onejar-maven-plugin&lt;/artifactId&gt;\n    &lt;version&gt;1.4.4&lt;/version&gt;\n    &lt;executions&gt;\n        &lt;execution&gt;\n            &lt;goals&gt;\n                &lt;goal&gt;one-jar&lt;/goal&gt;\n            &lt;/goals&gt;\n        &lt;/execution&gt;\n    &lt;/executions&gt;\n&lt;/plugin&gt;\n</code></pre>\n<p>That’s it. Next, the mvn package will also create one fat JAR additionally, including all dependency JAR files.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6323824,
+          "reputation": 1328,
+          "user_id": 4910851,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/5aa34e7f0fa758fd2da3e868493d313a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Clement.Xu",
+          "link": "https://stackoverflow.com/users/4910851/clement-xu"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1501832546,
+        "creation_date": 1501832546,
+        "answer_id": 45500932,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Another way to declare and initialize ArrayList:</p>\n\n<pre><code>private List&lt;String&gt; list = new ArrayList&lt;String&gt;(){{\n    add(\"e1\");\n    add(\"e2\");\n}};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3939784,
+          "reputation": 2619,
+          "user_id": 3254692,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/pg8j6.jpg?s=256",
+          "display_name": "Omar Faroque Anik",
+          "link": "https://stackoverflow.com/users/3254692/omar-faroque-anik"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1528313792,
+        "creation_date": 1528313792,
+        "answer_id": 50728250,
+        "question_id": 285177,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is called Telescoping Constructor anti-pattern or constructor chaining. Yes, you can definitely do. I see many examples above and I want to add by saying that if you know that you need only two or three constructor, it might be ok. But if you need more, please try to use different design pattern like Builder pattern. As for example: </p>\n\n<pre><code> public Omar(){};\n public Omar(a){};\n public Omar(a,b){};\n public Omar(a,b,c){};\n public Omar(a,b,c,d){};\n ...\n</code></pre>\n\n<p>You may need more. Builder pattern would be a great solution in this case. Here is an article, it might be helpful\n<a href=\"https://medium.com/@modestofiguereo/design-patterns-2-the-builder-pattern-and-the-telescoping-constructor-anti-pattern-60a33de7522e\" rel=\"nofollow noreferrer\">https://medium.com/@modestofiguereo/design-patterns-2-the-builder-pattern-and-the-telescoping-constructor-anti-pattern-60a33de7522e</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4903139,
+          "reputation": 1575,
+          "user_id": 3950690,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pGASh.png?s=256",
+          "display_name": "Brajesh",
+          "link": "https://stackoverflow.com/users/3950690/brajesh"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1530817917,
+        "creation_date": 1530817917,
+        "answer_id": 51198370,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In spring framework provides some special type of annotations,called stereotype annotations.\nThese are following:-</p>\n\n<pre><code>@RestController- Declare at controller level.\n@Controller – Declare at controller level.\n@Component – Declare at Bean/entity level.\n@Repository – Declare at DAO level.\n@Service – Declare at BO level.\n</code></pre>\n\n<p>above declared annotations are special because when we add <code>&lt;context:component-scan&gt;</code> into xxx-servlet.xml file ,spring will automatically create the object of those classes which are annotated with above annotation during context creation/loading phase.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20693,
+          "reputation": 21631,
+          "user_id": 1423922,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/04bc578d30953f3906ba64db9ac69aa5?s=256&d=identicon&r=PG",
+          "display_name": "Konstantin Spirin",
+          "link": "https://stackoverflow.com/users/1423922/konstantin-spirin"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1567877080,
+        "last_edit_date": 1567877080,
+        "creation_date": 1541003884,
+        "answer_id": 53088233,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With local variable type inference you only have to specify the type once:</p>\n\n<pre><code>var values = new int[] { 1, 2, 3 };\n</code></pre>\n\n<p>Or</p>\n\n<pre><code>int[] values = { 1, 2, 3 }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4463542,
+          "reputation": 3109,
+          "user_id": 3631743,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://i.sstatic.net/Y1ASY.jpg?s=256",
+          "display_name": "BSeitkazin",
+          "link": "https://stackoverflow.com/users/3631743/bseitkazin"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1543991757,
+        "creation_date": 1543991757,
+        "answer_id": 53626477,
+        "question_id": 37628,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I want to answer this question by example. First of all <code>Hibernate</code> project uses <code>Reflection API</code> to generate <code>CRUD</code> statements to bridge the chasm between the running application and the persistence store. When things change in the domain, the <code>Hibernate</code> has to know about them to persist them to the data store and vice versa.</p>\n\n<p>Alternatively works <code>Lombok Project</code>. It just injects code at compile time, result in code being inserted into your domain classes. (I think it is OK for getters and setters)</p>\n\n<p><code>Hibernate</code> chose <code>reflection</code> because it has minimal impact on the build process for an application.</p>\n\n<p>And from Java 7 we have <code>MethodHandles</code>, which works as <code>Reflection API</code>. In projects, to work with loggers we just copy-paste the next code:</p>\n\n<pre><code>Logger LOGGER = Logger.getLogger(MethodHandles.lookup().lookupClass().getName());\n</code></pre>\n\n<p>Because it is hard to make typo-error in this case. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1423626,
+          "reputation": 1721,
+          "user_id": 1347707,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/ff08d150225ce24ae812052a7fc71dfc?s=256&d=identicon&r=PG",
+          "display_name": "cprn",
+          "link": "https://stackoverflow.com/users/1347707/cprn"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1561380711,
+        "last_edit_date": 1561380711,
+        "creation_date": 1556271275,
+        "answer_id": 55864747,
+        "question_id": 37628,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As I find it best to explain by example and none of the answers seem to do that...</p>\n\n<p>A practical example of using reflections would be a Java Language Server written in Java or a PHP Language Server written in PHP, etc. Language Server gives your IDE abilities like autocomplete, jump to definition, context help, hinting types and more. In order to have all tag names (words that can be autocompleted) to show all the possible matches as you type the Language Server has to inspect everything about the class including doc blocks and private members. For that it needs a reflection of said class.</p>\n\n<p>A different example would be a unit-test of a private method. One way to do so is to create a reflection and change the method's scope to public in the test's set-up phase. Of course one can argue private methods shouldn't be tested directly but that's not the point.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15010717,
+          "reputation": 1183,
+          "user_id": 10835287,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/tTarp.jpg?s=256",
+          "display_name": "Vipul Prajapati",
+          "link": "https://stackoverflow.com/users/10835287/vipul-prajapati"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1560142947,
+        "last_edit_date": 1560142947,
+        "creation_date": 1560142255,
+        "answer_id": 56520664,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Do this in Background Thread using <code>AsycTask</code></p>\n\n<p><strong>Java</strong></p>\n\n<pre><code>class NetworkThread extends AsyncTask&lt;String, Void, String&gt; {\n\n    protected Void doInBackground(String... arg0) {\n        //Your implementation\n    }\n\n    protected void onPostExecute(String result) {\n        // TODO: do something with the feed\n    }\n}\n</code></pre>\n\n<p>Call wherever you need</p>\n\n<pre><code>new NetworkThread().execute(\"Your URL here\");\n</code></pre>\n\n<p><strong>Kotlin</strong></p>\n\n<pre><code>internal class MyNetworkTask : AsyncTask&lt;String, Void, RSSFeed&gt;() {\n\n    override fun doInBackground(vararg urls: String): RSSFeed? {\n        try {\n             // download\n             // prepare RSSFeeds\n             return RSSFeeds\n         } catch (e: Exception) {\n            //handle exception\n            return null\n        }\n    }\n\n    override fun onPostExecute(feed: RSSFeed) {\n        // TODO: check this.exception\n        // TODO: do something with the feed\n    }\n}\n</code></pre>\n\n<p>Call in kotlin</p>\n\n<pre><code>MyNetworkTask().execute(url)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7067192,
+          "reputation": 117,
+          "user_id": 5410150,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WvrS9.jpg?s=256",
+          "display_name": "Akshay Patel",
+          "link": "https://stackoverflow.com/users/5410150/akshay-patel"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1660721551,
+        "last_edit_date": 1660721551,
+        "creation_date": 1642177573,
+        "answer_id": 70713637,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I tried multiple solutions, but this is the one that worked perfectly in the scenario where we wanted to create a non-executable fat JAR file with all internal dependencies for external systems having no previous relevance. A production scenario was tested.</p>\n<p>Include this in the <em>pom.xml</em> file:</p>\n<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;\n&lt;build&gt;\n   &lt;sourceDirectory&gt;src&lt;/sourceDirectory&gt;\n   &lt;plugins&gt;\n      &lt;plugin&gt;\n         &lt;artifactId&gt;maven-compiler-plugin&lt;/artifactId&gt;\n         &lt;version&gt;3.8.1&lt;/version&gt;\n         &lt;configuration&gt;\n            &lt;source&gt;1.8&lt;/source&gt;\n            &lt;target&gt;1.8&lt;/target&gt;\n         &lt;/configuration&gt;\n      &lt;/plugin&gt;\n      &lt;plugin&gt;\n         &lt;artifactId&gt;maven-assembly-plugin&lt;/artifactId&gt;\n         &lt;configuration&gt;\n            &lt;descriptorRefs&gt;\n               &lt;descriptorRef&gt;jar-with-dependencies&lt;/descriptorRef&gt;\n            &lt;/descriptorRefs&gt;\n         &lt;/configuration&gt;\n      &lt;/plugin&gt;\n   &lt;/plugins&gt;\n&lt;/build&gt;\n</code></pre>\n<p>The command to run to build the fat JAR file:</p>\n<pre class=\"lang-none prettyprint-override\"><code>mvn assembly:assembly\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 311307,
+          "reputation": 11934,
+          "user_id": 624814,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/3a863d626cfeba2251bdf48ee8b38b7a?s=256&d=identicon&r=PG",
+          "display_name": "SMBiggs",
+          "link": "https://stackoverflow.com/users/624814/smbiggs"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1769018291,
+        "last_edit_date": 1769018291,
+        "creation_date": 1724682975,
+        "answer_id": 78914989,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is a big question, hence four pages of answers (many are old and should be culled)!  Yet no one has yet mentioned the current google-approved kotlin solution for code within an Activity (or Fragment).</p>\n<pre><code>lifecycleScope.launch(Dispatchers.IO) {\n    result = myApiCall()\n}\n</code></pre>\n<p>The <code>lifecycleScope.launch(Dispatchers.IO)</code> will honor the activity lifecycle.  This means that if the Activity is suspended or destroyed, the coroutine is also suspended or destroyed.  GlobalScope has the potential of running even after an Activity is destroyed (causing a nasty crash).</p>\n<p>If you are in a viewmodel, then your code is even easier:</p>\n<pre><code>class MyViewModel : ViewModel {\n...\n\n    viewModelScope.launch {\n        result = myApiCall()\n    }\n    \n    // if you want to launch on something other than the main thread:\n    viewModelScope.launch(Dispatchers.IO) {\n        result = myApiCall()\n    }\n\n...\n}\n</code></pre>\n<p>This code will honor the lifecycle of MyViewModel.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 80548,
+          "reputation": 18731,
+          "user_id": 227698,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://www.gravatar.com/avatar/874c1b0de39f3a9937e2744ad2431bf3?s=256&d=identicon&r=PG",
+          "display_name": "vodkhang",
+          "link": "https://stackoverflow.com/users/227698/vodkhang"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1273731587,
+        "creation_date": 1273731587,
+        "answer_id": 2824762,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Because the final is always be called in whatever cases you have. You don't have exception, it is still called, catch exception, it is still called</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 135304,
+          "reputation": 464,
+          "user_id": 338082,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/21566f3e76140136fe0db18983fb2df9?s=256&d=identicon&r=PG",
+          "display_name": "Gala101",
+          "link": "https://stackoverflow.com/users/338082/gala101"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1273751414,
+        "creation_date": 1273751414,
+        "answer_id": 2826472,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Consider this in a normal course of execution (i.e without any Exception being thrown): if method is not 'void' then it always explicitly returns something, yet, finally always gets executed</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 262668,
+          "reputation": 547,
+          "user_id": 547689,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://www.gravatar.com/avatar/93c9d62bd8a66c85d85335fe50d06faf?s=256&d=identicon&r=PG",
+          "display_name": "Chris",
+          "link": "https://stackoverflow.com/users/547689/chris"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1660166483,
+        "last_edit_date": 1660166483,
+        "creation_date": 1369424524,
+        "answer_id": 16742511,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The maven-assembly-plugin worked great for me.</p>\n<p>I spent hours with the maven-dependency-plugin and couldn't make it work. The main reason was that I had to define the artifact items explicitly in the configuration section which should be included as it is described in <a href=\"http://maven.apache.org/plugins/maven-dependency-plugin/usage.html\" rel=\"nofollow noreferrer\">the documentation</a>.</p>\n<p>There is an example there for the cases when you want to use it like: <code>mvn dependency:copy</code>, where there are not included any artifactItems, but it doesn't work.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 389881,
+          "reputation": 54109,
+          "user_id": 749588,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://i.sstatic.net/f7hIm.jpg?s=256",
+          "display_name": "Jean Logeart",
+          "link": "https://stackoverflow.com/users/749588/jean-logeart"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1415799504,
+        "last_edit_date": 1415799504,
+        "creation_date": 1392754886,
+        "answer_id": 21864471,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>To add to all the answers, printing the object as a JSON string is also an option.</p>\n\n<p>Using Jackson:</p>\n\n<pre><code>ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();\nSystem.out.println(ow.writeValueAsString(anyArray));\n</code></pre>\n\n<p>Using Gson:</p>\n\n<pre><code>Gson gson = new Gson();\nSystem.out.println(gson.toJson(anyArray));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3225424,
+          "reputation": 5717,
+          "user_id": 2721917,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://i.sstatic.net/LXHdu.jpg?s=256",
+          "display_name": "Subhalaxmi",
+          "link": "https://stackoverflow.com/users/2721917/subhalaxmi"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1466630234,
+        "last_edit_date": 1466630234,
+        "creation_date": 1419149867,
+        "answer_id": 27587768,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I solved this problem in a simple way...</p>\n\n<p>I added after <code>oncreate</code> <code>StrictMode.enableDefaults();</code> and solved this.</p>\n\n<p>Or</p>\n\n<p>use <code>Service</code> or <code>AsyncTask</code> to solve this</p>\n\n<p>Note:</p>\n\n<pre><code>Do not change SDK version\nDo not use a separate thread\n</code></pre>\n\n<p>For more, <a href=\"http://sevennet.org/2014/11/21/how-to-android-os-networkonmainthreadexception/\" rel=\"nofollow\">check this</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6089055,
+          "reputation": 321,
+          "user_id": 4752024,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/xMLG5.gif?s=256",
+          "display_name": "TheArchon",
+          "link": "https://stackoverflow.com/users/4752024/thearchon"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1537226980,
+        "last_edit_date": 1537226980,
+        "creation_date": 1430362627,
+        "answer_id": 29958235,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Arrays.asList() -> then calling the contains() method will always work, but a search algorithm is much better since you don't need to create a lightweight list wrapper around the array, which is what Arrays.asList() does.</p>\n\n<pre><code>public boolean findString(String[] strings, String desired){\n   for (String str : strings){\n       if (desired.equals(str)) {\n           return true;\n       }\n   }\n   return false; //if we get here… there is no desired String, return false.\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4943069,
+          "reputation": 1832,
+          "user_id": 5191731,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/b40db2c5507dcedbcf728edf0b95a804?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "HopefullyHelpful",
+          "link": "https://stackoverflow.com/users/5191731/hopefullyhelpful"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1688565379,
+        "last_edit_date": 1688565379,
+        "creation_date": 1461881492,
+        "answer_id": 36926373,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>finally</code> can also be exited prematurely if an <code>Exception</code> is <code>throw</code>n inside a <em>nested <code>finally</code> block</em>. The compiler will warn you that the <code>finally</code> block does not complete normally or give an error that you have unreachable code. The error for unreachable code will be shown only if the <code>throw</code> is not behind a conditional statement or inside a loop.</p>\n<pre><code>try {\n} finally {\n   try {\n   } finally {\n      // if (someCondition) --&gt; no error because of unreachable code\n      throw new RunTimeException();\n   }\n\n   int a = 5; // unreachable code\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8756575,
+          "reputation": 67,
+          "user_id": 6547976,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AlQ2Q.gif?s=256",
+          "display_name": "dibo",
+          "link": "https://stackoverflow.com/users/6547976/dibo"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1467644033,
+        "creation_date": 1467644033,
+        "answer_id": 38187529,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Same with the following code:</p>\n\n<pre><code>static int f() {\n    while (true) {\n        try {\n            return 1;\n        } finally {\n            break;\n        }\n    }\n    return 2;\n}\n</code></pre>\n\n<p>f will return 2!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6586984,
+          "reputation": 191,
+          "user_id": 5089473,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/EVfDj.jpg?s=256",
+          "display_name": "Akash Manngroliya",
+          "link": "https://stackoverflow.com/users/5089473/akash-manngroliya"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1688565331,
+        "last_edit_date": 1688565331,
+        "creation_date": 1473744990,
+        "answer_id": 39462828,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Yes, it will always be called but in one situation it is not called when you use <code>System.exit()</code>.</p>\n<pre><code>try {\n    // risky code\n} catch (Exception e) {\n    // exception handling code\n}\nfinally() {\n    // It is always executed, but if before this block there is any statement like System.exit(0); then this block will not be executed.\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13144315,
+          "reputation": 62,
+          "user_id": 9494831,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ed67bdd2b623a05a3b2ff0e62de9272a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "fjnk",
+          "link": "https://stackoverflow.com/users/9494831/fjnk"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1521164680,
+        "last_edit_date": 1521164680,
+        "creation_date": 1521163053,
+        "answer_id": 49311780,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>// array of primitives:\nint[] intArray = new int[] {1, 2, 3, 4, 5};\n\nSystem.out.println(Arrays.toString(intArray));\n\noutput: [1, 2, 3, 4, 5]\n</code></pre>\n\n<hr>\n\n<pre><code>// array of object references:\nString[] strArray = new String[] {\"John\", \"Mary\", \"Bob\"};\n\nSystem.out.println(Arrays.toString(strArray));\n\noutput: [John, Mary, Bob]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12520696,
+          "reputation": 617,
+          "user_id": 9112160,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/02d01bb0489ca0dcfb3cf4d3a0a5d505?s=256&d=identicon&r=PG",
+          "display_name": "UHDante",
+          "link": "https://stackoverflow.com/users/9112160/uhdante"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1588880493,
+        "last_edit_date": 1588880493,
+        "creation_date": 1529539817,
+        "answer_id": 50958679,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>@Component</code>, <code>@ Repository</code>, <code>@ Service</code>, <code>@Controller</code>:</p>\n\n<p><code>@Component</code> is a generic stereotype for the components managed by Spring <code>@Repository</code>, <code>@Service</code>, and <code>@Controller</code> are <code>@Component</code> specializations for more specific uses:</p>\n\n<ul>\n<li><code>@Repository</code> for persistence</li>\n<li><code>@Service</code> for services and transactions</li>\n<li><code>@Controller</code> for MVC controllers</li>\n</ul>\n\n<p>Why use <code>@Repository</code>, <code>@Service</code>, <code>@Controller</code> over <code>@Component</code>?\nWe can mark our component classes with @Component, but if instead we use the alternative that adapts to the expected functionality. Our classes are better suited to the functionality expected in each particular case.</p>\n\n<p>A class annotated with <code>@Repository</code> has a better translation and readable error handling with org.springframework.dao.DataAccessException. Ideal for implementing components that access data (DataAccessObject or DAO).</p>\n\n<p>An annotated class with <code>@Controller</code> plays a controller role in a Spring Web MVC application</p>\n\n<p>An annotated class with <code>@Service</code> plays a role in business logic services, example Facade pattern for DAO Manager (Facade) and transaction handling</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13377127,
+          "reputation": 839,
+          "user_id": 9653703,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-XdUIqdMkCWA/AAAAAAAAAAI/AAAAAAAAAAA/4252rscbv5M/s256-rj/photo.jpg",
+          "display_name": "Richard Kamere",
+          "link": "https://stackoverflow.com/users/9653703/richard-kamere"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1626977499,
+        "last_edit_date": 1626977499,
+        "creation_date": 1566149221,
+        "answer_id": 57546836,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had a similar problem. I just used the following in the <em>oncreate</em> method of your activity.</p>\n<pre><code>// Allow strict mode\nStrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();\nStrictMode.setThreadPolicy(policy);\n</code></pre>\n<p>And it worked well.</p>\n<p>The caveat is that using this for a network request that takes more than 100 milliseconds will cause noticeable UI freeze and potentially ANRs (Application Not Responding), so keep that in mind.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10538204,
+          "reputation": 2349,
+          "user_id": 7765316,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/l4Q0r.jpg?s=256",
+          "display_name": "majuran",
+          "link": "https://stackoverflow.com/users/7765316/majuran"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1626977587,
+        "last_edit_date": 1626977587,
+        "creation_date": 1577890330,
+        "answer_id": 59553481,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From <a href=\"https://developer.android.com/reference/android/os/AsyncTask.html\" rel=\"nofollow noreferrer\">developer-android</a>:</p>\n<blockquote>\n<p>AsyncTasks should ideally be used for short operations (a few seconds at the most.)</p>\n</blockquote>\n<p>Using <code>newCachedThreadPool</code> is the good one. also you can consider other options like <code>newSingleThreadExecutor</code>, <code>newFixedThreadPool</code></p>\n<pre><code>    ExecutorService myExecutor = Executors.newCachedThreadPool();\n    myExecutor.execute(new Runnable() {\n        @Override\n        public void run() {\n            URL url = new URL(urls[0]);\n            SAXParserFactory factory = SAXParserFactory.newInstance();\n            SAXParser parser = factory.newSAXParser();\n            XMLReader xmlreader = parser.getXMLReader();\n            RssHandler theRSSHandler = new RssHandler();\n            xmlreader.setContentHandler(theRSSHandler);\n            InputSource is = new InputSource(url.openStream());\n            xmlreader.parse(is);\n        }\n    });\n</code></pre>\n<blockquote>\n<p><a href=\"https://developer.android.com/reference/java/util/concurrent/ThreadPoolExecutor.html\" rel=\"nofollow noreferrer\">ThreadPoolExecutor</a> is a helper class to make this process easier. This\nclass manages the creation of a group of threads, sets their\npriorities, and manages how work is distributed among those threads.\nAs workload increases or decreases, the class spins up or destroys\nmore threads to adjust to the workload.</p>\n</blockquote>\n<p>See <a href=\"https://developer.android.com/topic/performance/threads\" rel=\"nofollow noreferrer\">this</a> for more information about Android threads.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18901007,
+          "reputation": 362,
+          "user_id": 13789009,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Ghny2ZFrjZ4jQQ8fXIM6s4_9Msec15UuHHzGzQRnw=k-s256",
+          "display_name": "Chiara Tumminelli",
+          "link": "https://stackoverflow.com/users/13789009/chiara-tumminelli"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1606842386,
+        "creation_date": 1606842386,
+        "answer_id": 65095101,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here a possible printing function:</p>\n<pre><code>  public static void printArray (int [] array){\n        System.out.print(&quot;{ &quot;);\n        for (int i = 0; i &lt; array.length; i++){\n            System.out.print(&quot;[&quot; + array[i] + &quot;] &quot;);\n        }\n        System.out.print(&quot;}&quot;);\n    }\n</code></pre>\n<p>For example, if main is like this</p>\n<pre><code>public static void main (String [] args){\n    int [] array = {1, 2, 3, 4};\n    printArray(array);\n}\n</code></pre>\n<p>the output will be { [1] [2] [3] [4] }</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7870611,
+          "reputation": 2779,
+          "user_id": 5948056,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10208535833893814/picture?type=large",
+          "display_name": "programandoconro",
+          "link": "https://stackoverflow.com/users/5948056/programandoconro"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1652172363,
+        "creation_date": 1652172363,
+        "answer_id": 72183216,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I solved using <code>Thread</code> in Kotlin. There are many examples using Java, so I wanted to add a solution that worked for me in Kotlin.</p>\n<pre><code> Thread {\n     println(&quot;NEW THREAD&quot;)\n     callAPI() // add your own task\n }.start()\n</code></pre>\n<p>So, as many others greatly explained, you cannot block the main thread with you call, so it is necessary to create a new thread.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2512943,
+          "reputation": 215,
+          "user_id": 2184966,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/c54306f98bc81eac10a9157b7606a3ef?s=256&d=identicon&r=PG",
+          "display_name": "Avenger",
+          "link": "https://stackoverflow.com/users/2184966/avenger"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1551041693,
+        "last_edit_date": 1551041693,
+        "creation_date": 1369897157,
+        "answer_id": 16829850,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <code>Array.BinarySearch(array,obj)</code> for finding the given object in array or not.</p>\n\n<p>Example:</p>\n\n<pre><code>if (Array.BinarySearch(str, i) &gt; -1)` → true --exists\n</code></pre>\n\n<p>false --not exists</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user3369011"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1428265848,
+        "last_edit_date": 1428265848,
+        "creation_date": 1411290712,
+        "answer_id": 25957641,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>public class printer {\n\n    public static void main(String[] args) {\n        String a[] = new String[4];\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"enter the data\");\n        for (int i = 0; i &lt; 4; i++) {\n            a[i] = sc.nextLine();\n        }\n        System.out.println(\"the entered data is\");\n        for (String i : a) {\n            System.out.println(i);\n        }\n      }\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8148844,
+          "reputation": 83,
+          "user_id": 6136614,
+          "user_type": "registered",
+          "accept_rate": 17,
+          "profile_image": "https://www.gravatar.com/avatar/7e31b9bf2b7402da7413635647d73711?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "aks",
+          "link": "https://stackoverflow.com/users/6136614/aks"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1498911800,
+        "last_edit_date": 1498911800,
+        "creation_date": 1488471374,
+        "answer_id": 42560499,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As Android is working on a single thread, you should not do any network operation on the main thread. There are various ways to avoid this.</p>\n\n<p>Use the following way to perform a network operation</p>\n\n<ul>\n<li><strong>Asysnctask</strong>: For small operations which don't take much time.</li>\n<li><strong>Intent Service</strong>: For network operation which take a big amount of time.</li>\n<li>Use a custom library like <strong>Volley</strong> and <strong>Retrofit</strong> for handling\ncomplex network operations</li>\n</ul>\n\n<p><strong>Never use StrictMode.setThreadPolicy(policy)</strong>, as it will freeze your UI and is not at all a good idea.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8213409,
+          "reputation": 119,
+          "user_id": 6180676,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-emttGcROwWU/AAAAAAAAAAI/AAAAAAAANa8/Ulmsa8KZ_oc/s256-rj/photo.jpg",
+          "display_name": "Hossain Ahamed",
+          "link": "https://stackoverflow.com/users/6180676/hossain-ahamed"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1498911851,
+        "last_edit_date": 1498911851,
+        "creation_date": 1489730444,
+        "answer_id": 42850269,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can not call network on the main thread or UI thread. On Android if you want to call network there are two options -</p>\n\n<ol>\n<li>Call asynctask, which will run one background thread to handle the network operation.</li>\n<li>You can create your own runnable thread to handle the network operation.</li>\n</ol>\n\n<p>Personally I prefer asynctask. For further information you can refer <a href=\"https://developer.android.com/training/basics/network-ops/connecting.html\" rel=\"nofollow noreferrer\">this link</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8995792,
+          "reputation": 314,
+          "user_id": 6706261,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c59061e46e147a194f386549358d63ca?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "aliceangel",
+          "link": "https://stackoverflow.com/users/6706261/aliceangel"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1524268652,
+        "creation_date": 1524268652,
+        "answer_id": 49951065,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>finally block is executed always even if you put a return statement in the try block. The finally block will be executed before the return statement.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9334294,
+          "reputation": 47,
+          "user_id": 6929015,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/27e467f00298c66a3c6e71b194b53fe4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rubin Luitel",
+          "link": "https://stackoverflow.com/users/6929015/rubin-luitel"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1525902727,
+        "creation_date": 1525902727,
+        "answer_id": 50262581,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Finally is always called at the end</p>\n\n<p>when you try, it executes some code, if something happens in try, then catch will catch that exception and you could print some mssg out or throw an error, then finally block is executed.</p>\n\n<p>Finally is normally used when doing cleanups, for instance, if you use a scanner in java, you should probably close the scanner as it leads to other problems such as not being able to open some file</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23121,
+          "reputation": 535621,
+          "user_id": 57695,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/53ee9941b3fefef67175daf212e62d41?s=256&d=identicon&r=PG",
+          "display_name": "Peter Lawrey",
+          "link": "https://stackoverflow.com/users/57695/peter-lawrey"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1529695611,
+        "last_edit_date": 1529695611,
+        "creation_date": 1529695030,
+        "answer_id": 50994364,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is marked as a duplicate for <a href=\"https://stackoverflow.com/questions/50977959/cannot-see-the-contents-of-the-array-printed-in-console\">printing a byte[]</a>. Note: for a byte array there are additional methods which may be appropriate.</p>\n\n<p>You can print it as a String if it contains ISO-8859-1 chars.</p>\n\n<pre><code>String s = new String(bytes, StandardChars.ISO_8559);\nSystem.out.println(s);\n// to reverse\nbyte[] bytes2 = s.getBytes(StandardChars.ISO_8559);\n</code></pre>\n\n<p>or if it contains a UTF-8 string</p>\n\n<pre><code>String s = new String(bytes, StandardChars.UTF_8);\nSystem.out.println(s);\n// to reverse\nbyte[] bytes2 = s.getBytes(StandardChars.UTF_8);\n</code></pre>\n\n<p>or if you want print it as hexadecimal.</p>\n\n<pre><code>String s = DatatypeConverter.printHexBinary(bytes);\nSystem.out.println(s);\n// to reverse\nbyte[] bytes2 = DatatypeConverter.parseHexBinary(s);\n</code></pre>\n\n<p>or if you want print it as base64.</p>\n\n<pre><code>String s = DatatypeConverter.printBase64Binary(bytes);\nSystem.out.println(s);\n// to reverse\nbyte[] bytes2 = DatatypeConverter.parseBase64Binary(s);\n</code></pre>\n\n<p>or if you want to print an array of signed byte values</p>\n\n<pre><code>String s = Arrays.toString(bytes);\nSystem.out.println(s);\n// to reverse\nString[] split = s.substring(1, s.length() - 1).split(\", \");\nbyte[] bytes2 = new byte[split.length];\nfor (int i = 0; i &lt; bytes2.length; i++)\n    bytes2[i] = Byte.parseByte(split[i]);\n</code></pre>\n\n<p>or if you want to print an array of unsigned byte values</p>\n\n<pre><code>String s = Arrays.toString(\n               IntStream.range(0, bytes.length).map(i -&gt; bytes[i] &amp; 0xFF).toArray());\nSystem.out.println(s);\n// to reverse\nString[] split = s.substring(1, s.length() - 1).split(\", \");\nbyte[] bytes2 = new byte[split.length];\nfor (int i = 0; i &lt; bytes2.length; i++)\n    bytes2[i] = (byte) Integer.parseInt(split[i]); // might need a range check.\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12511931,
+          "reputation": 4399,
+          "user_id": 9106684,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b7572f2a571bd2336bbf07564476721b?s=256&d=identicon&r=PG",
+          "display_name": "duyuanchao",
+          "link": "https://stackoverflow.com/users/9106684/duyuanchao"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1544428678,
+        "creation_date": 1544428678,
+        "answer_id": 53701558,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>if you are running jdk 8. </p>\n\n<pre><code>public static void print(int[] array) {\n    StringJoiner joiner = new StringJoiner(\",\", \"[\", \"]\");\n    Arrays.stream(array).forEach(element -&gt; joiner.add(element + \"\"));\n    System.out.println(joiner.toString());\n}\n\n\nint[] array = new int[]{7, 3, 5, 1, 3};\nprint(array);\n</code></pre>\n\n<p>output:</p>\n\n<pre><code>[7,3,5,1,3]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9794879,
+          "reputation": 11552,
+          "user_id": 7258332,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://graph.facebook.com/1162962850406223/picture?type=large",
+          "display_name": "Santanu Sur",
+          "link": "https://stackoverflow.com/users/7258332/santanu-sur"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1626977827,
+        "last_edit_date": 1626977827,
+        "creation_date": 1551461855,
+        "answer_id": 54949705,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use Kotlin <a href=\"https://en.wikipedia.org/wiki/Coroutine\" rel=\"nofollow noreferrer\">coroutines</a>:</p>\n<pre><code> class YoutActivity : AppCompatActivity, CoroutineScope {\n      \n      override fun onCreate(...) {\n         launch {  yourHeavyMethod() }\n      }\n\n      suspend fun yourHeavyMethod() {\n         with(Dispatchers.IO){ yourNetworkCall() }\n         ...\n         ...\n      }\n } \n</code></pre>\n<p>You can follow <a href=\"https://codelabs.developers.google.com/codelabs/kotlin-coroutines/#1\" rel=\"nofollow noreferrer\">this guide</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15387,
+          "reputation": 68158,
+          "user_id": 32453,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/bec38d63650c8912b6ba9b557fb953b9?s=256&d=identicon&r=PG",
+          "display_name": "rogerdpack",
+          "link": "https://stackoverflow.com/users/32453/rogerdpack"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1558717074,
+        "last_edit_date": 1558717074,
+        "creation_date": 1554769859,
+        "answer_id": 55583536,
+        "question_id": 285177,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Originally from an anser by Mirko Klemm, slightly modified to address the question:</p>\n\n<p>Just for completeness: There is also the <a href=\"https://stackoverflow.com/questions/3987428/what-is-an-initialization-block\">Instance initialization block</a> that gets executed always and before any other constructor is called. It consists simply of a block of statements \"{ ... }\" somewhere in the body of your class definition.  You can even have more than one.  You can't call them, but they're like \"shared constructor\" code if you want to reuse some code across constructors, similar to calling methods.</p>\n\n<p>So in your case</p>\n\n<pre><code>{ \n  System.out.println(\"this is shared constructor code executed before the constructor\");\n  field1 = 3;\n}\n</code></pre>\n\n<p>There is also a \"static\" version of this to initialize static members: \"static { ... }\"</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5225768,
+          "reputation": 1219,
+          "user_id": 4177869,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://lh6.googleusercontent.com/-NKia9vJgi5s/AAAAAAAAAAI/AAAAAAAAACc/FGwqkzEg9BE/s256-rj/photo.jpg",
+          "display_name": "Mohamed Sweelam",
+          "link": "https://stackoverflow.com/users/4177869/mohamed-sweelam"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1635928099,
+        "last_edit_date": 1635928099,
+        "creation_date": 1556655712,
+        "answer_id": 55928163,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In order to simplify this illustration, let us consider technicality by use case, These annotations are used to be injected and as I said literally &quot;<em>Used to be injected</em>&quot; , that mean, if you know how to use <strong>Dependency Injection &quot;DI&quot;</strong>  and you should, then you will always look for these annotations, and by annotating the classes with these <strong>Stereo Types</strong>, you are informing the <em>DI</em> container to scan them to be ready for Injection on other places, this is the practical target.</p>\n<p>Now lets move to each one; first <code>@Service</code>, If you are building some logic for specific business case you need to separate that in a place which will contain your business logic, this service is normal Class or you can use it as interface if you want , and it is written like this</p>\n<pre class=\"lang-java prettyprint-override\"><code>@Service\npublic class Doer {\n   // Your logic \n}\n</code></pre>\n<p>To use it in another class, suppose in Controller</p>\n<pre class=\"lang-java prettyprint-override\"><code>@Controller\npublic class XController {\n    // You have to inject it like this \n    @Autowired \n    private Doer doer;\n\n    // Your logic\n}\n</code></pre>\n<p>All are the same way when you inject them, <code>@Repository</code> it's an interface which apply the implementation for the <strong>Repository Pattern</strong> <a href=\"https://stackoverflow.com/questions/5166888/repository-design-pattern\">Repository design pattern</a>, generally it's used when you are dealing with some data store or database, and you will find that, it contains multiple ready implementation for you to handle database operations; it can be  <code>CrudRepository</code>, <code>JpaRepository</code> etc.</p>\n<p>For example:</p>\n<pre class=\"lang-java prettyprint-override\"><code>public interface DoerRepository implements JpaRepository&lt;Long, XEntity&gt; {\n}\n</code></pre>\n<p>Finally the <code>@Component</code>, this is the generic form for registered beans in Spring, that's spring is always looking for bean marked with <code>@Component</code> to be registered, then both <code>@Service</code> and <code>@Repository</code> are special cases of <code>@Component</code>, however the common use case for component is when you're making something purely technical not for covering direct business case! like formatting dates or handing special request serialization mechanism and so on.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 201558,
+          "reputation": 21454,
+          "user_id": 448078,
+          "user_type": "registered",
+          "accept_rate": 61,
+          "profile_image": "https://i.sstatic.net/i23wc.png?s=256",
+          "display_name": "Mykhaylo Adamovych",
+          "link": "https://stackoverflow.com/users/448078/mykhaylo-adamovych"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1565214838,
+        "creation_date": 1565214838,
+        "answer_id": 57402744,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here are some conditions which can bypass a finally block:</p>\n\n<ol>\n<li>If the JVM exits while the try or catch code is being executed, then the finally block may not execute. More on <a href=\"http://download.oracle.com/javase/tutorial/essential/exceptions/finally.html\" rel=\"nofollow noreferrer\">sun tutorial</a>  </li>\n<li>Normal Shutdown - this occurs either when the last non-daemon thread exits OR when Runtime.exit() (<a href=\"http://geekexplains.blogspot.com/2008/06/jvm-shutdown-jvm-shutdown-sequence.html\" rel=\"nofollow noreferrer\">some good blog</a>). When a thread exits, the JVM performs an inventory of running threads, and if the only threads that are left are daemon threads, it initiates an orderly shutdown. When the JVM halts, any remaining daemon threads are abandoned finally blocks are not executed, stacks are not unwound the JVM just exits. Daemon threads should be used sparingly few processing activities can be safely abandoned at any time with no cleanup. In particular, it is dangerous to use daemon threads for tasks that might perform any sort of I/O. Daemon threads are best saved for \"housekeeping\" tasks, such as a background thread that periodically removes expired entries from an in-memory cache (<a href=\"https://rads.stackoverflow.com/amzn/click/com/0321349601\" rel=\"nofollow noreferrer\" rel=\"nofollow noreferrer\">source</a>)</li>\n</ol>\n\n<p>Last non-daemon thread exits example:  </p>\n\n<pre><code>public class TestDaemon {\n    private static Runnable runnable = new Runnable() {\n        @Override\n        public void run() {\n            try {\n                while (true) {\n                    System.out.println(\"Is alive\");\n                    Thread.sleep(10);\n                    // throw new RuntimeException();\n                }\n            } catch (Throwable t) {\n                t.printStackTrace();\n            } finally {\n                System.out.println(\"This will never be executed.\");\n            }\n        }\n    };\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread daemon = new Thread(runnable);\n        daemon.setDaemon(true);\n        daemon.start();\n        Thread.sleep(100);\n        // daemon.stop();\n        System.out.println(\"Last non-daemon thread exits.\");\n    }\n}\n</code></pre>\n\n<p>Output:  </p>\n\n<pre><code>Is alive\nIs alive\nIs alive\nIs alive\nIs alive\nIs alive\nIs alive\nIs alive\nIs alive\nIs alive\nLast non-daemon thread exits.\nIs alive\nIs alive\nIs alive\nIs alive\nIs alive\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1079267,
+          "reputation": 823,
+          "user_id": 1076703,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d4ada444fee0f9d9bfdd851f09e8b1d0?s=256&d=identicon&r=PG",
+          "display_name": "Vipul Gulhane",
+          "link": "https://stackoverflow.com/users/1076703/vipul-gulhane"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1622610269,
+        "last_edit_date": 1622610269,
+        "creation_date": 1570029875,
+        "answer_id": 58204591,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try using Java 8 predicate test method</p>\n<p>Here is a full example of it.</p>\n<pre><code>import java.util.Arrays;\nimport java.util.List;\nimport java.util.function.Predicate;\n\npublic class Test {\n    public static final List&lt;String&gt; VALUES =\n            Arrays.asList(&quot;AA&quot;, &quot;AB&quot;, &quot;BC&quot;, &quot;CD&quot;, &quot;AE&quot;);\n\n    public static void main(String args[]) {\n        Predicate&lt;String&gt; containsLetterA = VALUES -&gt; VALUES.contains(&quot;AB&quot;);\n        for (String i : VALUES) {\n            System.out.println(containsLetterA.test(i));\n        }\n    }\n}\n</code></pre>\n<p><a href=\"http://mytechnologythought.blogspot.com/2019/10/java-8-predicate-test-method-example.html\" rel=\"nofollow noreferrer\">http://mytechnologythought.blogspot.com/2019/10/java-8-predicate-test-method-example.html</a></p>\n<p><a href=\"https://github.com/VipulGulhane1/java8/blob/master/Test.java\" rel=\"nofollow noreferrer\">https://github.com/VipulGulhane1/java8/blob/master/Test.java</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3404868,
+          "reputation": 4730,
+          "user_id": 2856202,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/o18GZ7A4.png?s=256",
+          "display_name": "daparic",
+          "link": "https://stackoverflow.com/users/2856202/daparic"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1582705154,
+        "creation_date": 1582705154,
+        "answer_id": 60409522,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As I'm dealing with low level Java using primitive types byte and byte[], the best so far I got is from <strong>bytes-java</strong> <a href=\"https://github.com/patrickfav/bytes-java\" rel=\"nofollow noreferrer\">https://github.com/patrickfav/bytes-java</a> seems a fine piece of work</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17330754,
+          "reputation": 1114,
+          "user_id": 12553922,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fc70d0bddaa4dfb4d546b4244b7a6d98?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Anis KCHAOU",
+          "link": "https://stackoverflow.com/users/12553922/anis-kchaou"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1617035817,
+        "creation_date": 1617035817,
+        "answer_id": 66858084,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using Java 11</p>\n<pre><code>import java.util.Arrays;\npublic class HelloWorld{\n\n     public static void main(String []args){\n        String[] array = { &quot;John&quot;, &quot;Mahta&quot;, &quot;Sara&quot; };\n       System.out.println(Arrays.toString(array).replace(&quot;,&quot;, &quot;&quot;).replace(&quot;[&quot;, &quot;&quot;).replace(&quot;]&quot;, &quot;&quot;));\n     }\n}\n</code></pre>\n<p>Output :</p>\n<pre><code>John Mahta Sara\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 93838,
+          "reputation": 13377,
+          "user_id": 256544,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/35faS.jpg?s=256",
+          "display_name": "splash",
+          "link": "https://stackoverflow.com/users/256544/splash"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1644849024,
+        "creation_date": 1644849024,
+        "answer_id": 71113499,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Sometimes I use this for initializing String arrays:</p>\n<pre><code>private static final String[] PROPS = &quot;lastStart,storetime,tstore&quot;.split(&quot;,&quot;);\n</code></pre>\n<p>It reduces the quoting clutter at the cost of a more expensive initialization.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 542708,
+          "reputation": 116,
+          "user_id": 911617,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/gJgwY.jpg?s=256",
+          "display_name": "Jan Ziegler",
+          "link": "https://stackoverflow.com/users/911617/jan-ziegler"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1660168147,
+        "last_edit_date": 1660168147,
+        "creation_date": 1432740115,
+        "answer_id": 30486689,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This blog post shows another approach with combining the maven-jar and maven-assembly plugins. With the assembly configuration XML file from the blog post it can also be controlled if dependencies will be expanded or just be collected in a folder and referenced by a classpath entry in the manifest:</p>\n<blockquote>\n<p>The ideal solution is to include the jars in a lib folder and the manifest.mf file of the main jar include all the jars in classpath.</p>\n</blockquote>\n<p>And exactly that one is described here: <em><a href=\"https://caffebig.wordpress.com/2013/04/05/executable-jar-file-with-dependent-jars-using-maven/\" rel=\"nofollow noreferrer\">Executable JAR file with dependent JAR files using Maven</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5380927,
+          "reputation": 1385,
+          "user_id": 4286151,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/ec20235ab46d9f52b57b3ce7b8653aa7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "BalaramNayak",
+          "link": "https://stackoverflow.com/users/4286151/balaramnayak"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1466847870,
+        "last_edit_date": 1466847870,
+        "creation_date": 1453197176,
+        "answer_id": 34873530,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The NetworkOnMainThread exception occurs because you have called some network operation on the default thread, that is, the UI thread. \nAs per Android version <a href=\"http://en.wikipedia.org/wiki/Android_version_history#Android_3.0_Honeycomb_.28API_level_11.29\" rel=\"nofollow\">Android&nbsp;3</a> (Honeycomb) which is not allowed, you should call network operation outside the main thread.</p>\n\n<p>You can use AsyncTask, IntentService, or creating your own thread and calling inside the run method.\nFor more information, visit <em><a href=\"http://developer.android.com/training/basics/network-ops/connecting.html\" rel=\"nofollow\">Connecting to the Network</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1782478,
+          "reputation": 1556,
+          "user_id": 1624839,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/040196ed887e3633755f1c491fb8367b?s=256&d=identicon&r=PG",
+          "display_name": "Mehdi",
+          "link": "https://stackoverflow.com/users/1624839/mehdi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1525809949,
+        "last_edit_date": 1525809949,
+        "creation_date": 1524248743,
+        "answer_id": 49947697,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In java 8 :</p>\n\n<pre><code>Arrays.stream(myArray).forEach(System.out::println);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9198926,
+          "reputation": 516,
+          "user_id": 6836652,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JnbIG.jpg?s=256",
+          "display_name": "mandy1339",
+          "link": "https://stackoverflow.com/users/6836652/mandy1339"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1526585860,
+        "creation_date": 1526585860,
+        "answer_id": 50399340,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Create a boolean initially set to false. Run a loop to check every value in the array and compare to the value you are checking against. If you ever get a match, set boolean to true and stop the looping. Then assert that the boolean is true.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9030732,
+          "reputation": 430,
+          "user_id": 6728443,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://www.gravatar.com/avatar/96c49978c921807b14ae6514e0c309d8?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Devix",
+          "link": "https://stackoverflow.com/users/6728443/devix"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1626977706,
+        "last_edit_date": 1626977706,
+        "creation_date": 1544479777,
+        "answer_id": 53714429,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are working in Kotlin and <a href=\"https://github.com/Kotlin/anko\" rel=\"nofollow noreferrer\">Anko</a> you can add:</p>\n<pre><code>doAsync {\n    method()\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13989048,
+          "reputation": 712,
+          "user_id": 10103431,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hD70T.png?s=256",
+          "display_name": "Pradip Karki",
+          "link": "https://stackoverflow.com/users/10103431/pradip-karki"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1546385651,
+        "creation_date": 1546385651,
+        "answer_id": 53999774,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If using <a href=\"https://commons.apache.org/proper/commons-lang/\" rel=\"nofollow noreferrer\">Commons.Lang library</a>, we could do:</p>\n\n<p><code>ArrayUtils.toString(array)</code></p>\n\n<pre><code>int[] intArray = new int[] {1, 2, 3, 4, 5};\nString[] strArray = new String[] {\"John\", \"Mary\", \"Bob\"};\nArrayUtils.toString(intArray);\nArrayUtils.toString(strArray);\n</code></pre>\n\n<p>Output:</p>\n\n<pre><code>{1,2,3,4,5}\n{John,Mary,Bob}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15979473,
+          "reputation": 111,
+          "user_id": 11531469,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4ba8cc55f78667648691ae9098f07ba1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "kundus",
+          "link": "https://stackoverflow.com/users/11531469/kundus"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1560128268,
+        "creation_date": 1560128268,
+        "answer_id": 56519463,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Declare Array: <code>int[] arr;</code></p>\n\n<p>Initialize Array: <code>int[] arr = new int[10];</code> 10 represents the number of elements allowed in the array</p>\n\n<p>Declare Multidimensional Array: <code>int[][] arr;</code></p>\n\n<p>Initialize Multidimensional Array: <code>int[][] arr = new int[10][17];</code> 10 rows and 17 columns and 170 elements because 10 times 17 is 170.</p>\n\n<p><strong>Initializing an array means specifying the size of it.</strong> </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3413345,
+          "reputation": 401,
+          "user_id": 2862834,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/5ITAM.png?s=256",
+          "display_name": "Youngrok Ko",
+          "link": "https://stackoverflow.com/users/2862834/youngrok-ko"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1581137125,
+        "creation_date": 1581137125,
+        "answer_id": 60123997,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>try-with-resoruce example</p>\n\n<pre><code>static class IamAutoCloseable implements AutoCloseable {\n    private final String name;\n    IamAutoCloseable(String name) {\n        this.name = name;\n    }\n    public void close() {\n        System.out.println(name);\n    }\n}\n\n@Test\npublic void withResourceFinally() {\n    try (IamAutoCloseable closeable1 = new IamAutoCloseable(\"closeable1\");\n         IamAutoCloseable closeable2 = new IamAutoCloseable(\"closeable2\")) {\n        System.out.println(\"try\");\n    } finally {\n        System.out.println(\"finally\");\n    }\n}\n</code></pre>\n\n<p>Test output:</p>\n\n<pre><code>try\ncloseable2\ncloseable1\nfinally\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1176846,
+          "reputation": 5309,
+          "user_id": 1152643,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/095bf83a49faf8a8c8282020b28dfb5b?s=256&d=identicon&r=PG",
+          "display_name": "Oleg Gryb",
+          "link": "https://stackoverflow.com/users/1152643/oleg-gryb"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1626977968,
+        "last_edit_date": 1626977968,
+        "creation_date": 1584144717,
+        "answer_id": 60678608,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>These answers need to be updated to use more contemporary way to connect to servers on the Internet and to process asynchronous tasks in general.</p>\n<p>For example, you can find examples where <strong>Tasks</strong> are used in a <a href=\"https://github.com/gsuitedevs/android-samples/tree/master/drive/deprecation\" rel=\"nofollow noreferrer\">Google Drive API sample</a>. The same should be used in this case. I'll use the OP's original code to demonstrate this approach.</p>\n<p>First, you'll need to define an off-main thread executor and you need to do it only once:</p>\n<pre><code>private val mExecutor: Executor = Executors.newSingleThreadExecutor()\n</code></pre>\n<p>Then process your logic in that executor, which will be running off main thread</p>\n<pre><code>Tasks.call (mExecutor, Callable&lt;String&gt; {\n\n        val url = URL(urlToRssFeed)\n        val factory = SAXParserFactory.newInstance()\n        val parser = factory.newSAXParser()\n        val xmlreader = parser.getXMLReader()\n        val theRSSHandler = RssHandler()\n        xmlreader.setContentHandler(theRSSHandler)\n        val is = InputSource(url.openStream())\n        xmlreader.parse(is)\n        theRSSHandler.getFeed()\n\n        // Complete processing and return a String or other object.\n        // E.g., you could return Boolean indicating a success or failure.\n        return@Callable someResult\n}).continueWith{\n    // it.result here is what your asynchronous task has returned\n    processResult(it.result)\n}\n</code></pre>\n<p><strong>continueWith</strong> clause will be executed after your asynchronous task is completed and you will have an access to a value that has been returned by the task through <strong>it.result</strong>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6615151,
+          "reputation": 7839,
+          "user_id": 5108695,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4OG0U.jpg?s=256",
+          "display_name": "Dupinder Singh",
+          "link": "https://stackoverflow.com/users/5108695/dupinder-singh"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1609551994,
+        "last_edit_date": 1609551994,
+        "creation_date": 1590944750,
+        "answer_id": 62119703,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One another full example with a movies class:</p>\n<pre><code>public class A {\n\n    public static void main(String[] args) {\n\n        class Movie {\n\n            String movieName;\n            String genre;\n            String movieType;\n            String year;\n            String ageRating;\n            String rating;\n\n            public Movie(String [] str)\n            {\n                this.movieName = str[0];\n                this.genre = str[1];\n                this.movieType = str[2];\n                this.year = str[3];\n                this.ageRating = str[4];\n                this.rating = str[5];\n            }\n        }\n\n        String [] movieDetailArr = {&quot;Inception&quot;, &quot;Thriller&quot;, &quot;MovieType&quot;, &quot;2010&quot;, &quot;13+&quot;, &quot;10/10&quot;};\n\n        Movie mv = new Movie(movieDetailArr);\n\n        System.out.println(&quot;Movie Name: &quot;+ mv.movieName);\n        System.out.println(&quot;Movie genre: &quot;+ mv.genre);\n        System.out.println(&quot;Movie type: &quot;+ mv.movieType);\n        System.out.println(&quot;Movie year: &quot;+ mv.year);\n        System.out.println(&quot;Movie age : &quot;+ mv.ageRating);\n        System.out.println(&quot;Movie  rating: &quot;+ mv.rating);\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12511931,
+          "reputation": 4399,
+          "user_id": 9106684,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b7572f2a571bd2336bbf07564476721b?s=256&d=identicon&r=PG",
+          "display_name": "duyuanchao",
+          "link": "https://stackoverflow.com/users/9106684/duyuanchao"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1609551881,
+        "last_edit_date": 1609551881,
+        "creation_date": 1601862935,
+        "answer_id": 64201568,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>package com.examplehub.basics;\n\nimport java.util.Arrays;\n\npublic class Array {\n\n    public static void main(String[] args) {\n        int[] numbers = {1, 2, 3, 4, 5};\n\n        /*\n         * numbers[0] = 1\n         * numbers[1] = 2\n         * numbers[2] = 3\n         * numbers[3] = 4\n         * numbers[4] = 5\n         */\n        System.out.println(&quot;numbers[0] = &quot; + numbers[0]);\n        System.out.println(&quot;numbers[1] = &quot; + numbers[1]);\n        System.out.println(&quot;numbers[2] = &quot; + numbers[2]);\n        System.out.println(&quot;numbers[3] = &quot; + numbers[3]);\n        System.out.println(&quot;numbers[4] = &quot; + numbers[4]);\n\n        /*\n         * Array index is out of bounds\n         */\n        //System.out.println(numbers[-1]);\n        //System.out.println(numbers[5]);\n\n\n        /*\n         * numbers[0] = 1\n         * numbers[1] = 2\n         * numbers[2] = 3\n         * numbers[3] = 4\n         * numbers[4] = 5\n         */\n        for (int i = 0; i &lt; 5; i++) {\n            System.out.println(&quot;numbers[&quot; + i + &quot;] = &quot; + numbers[i]);\n        }\n\n        /*\n         * Length of numbers = 5\n         */\n        System.out.println(&quot;length of numbers = &quot; + numbers.length);\n\n        /*\n         * numbers[0] = 1\n         * numbers[1] = 2\n         * numbers[2] = 3\n         * numbers[3] = 4\n         * numbers[4] = 5\n         */\n        for (int i = 0; i &lt; numbers.length; i++) {\n            System.out.println(&quot;numbers[&quot; + i + &quot;] = &quot; + numbers[i]);\n        }\n\n        /*\n         * numbers[4] = 5\n         * numbers[3] = 4\n         * numbers[2] = 3\n         * numbers[1] = 2\n         * numbers[0] = 1\n         */\n        for (int i = numbers.length - 1; i &gt;= 0; i--) {\n            System.out.println(&quot;numbers[&quot; + i + &quot;] = &quot; + numbers[i]);\n        }\n\n        /*\n         * 12345\n         */\n        for (int number : numbers) {\n            System.out.print(number);\n        }\n        System.out.println();\n\n        /*\n         * [1, 2, 3, 4, 5]\n         */\n        System.out.println(Arrays.toString(numbers));\n\n\n\n        String[] company = {&quot;Google&quot;, &quot;Facebook&quot;, &quot;Amazon&quot;, &quot;Microsoft&quot;};\n\n        /*\n         * company[0] = Google\n         * company[1] = Facebook\n         * company[2] = Amazon\n         * company[3] = Microsoft\n         */\n        for (int i = 0; i &lt; company.length; i++) {\n            System.out.println(&quot;company[&quot; + i + &quot;] = &quot; + company[i]);\n        }\n\n        /*\n         * Google\n         * Facebook\n         * Amazon\n         * Microsoft\n         */\n        for (String c : company) {\n            System.out.println(c);\n        }\n\n        /*\n         * [Google, Facebook, Amazon, Microsoft]\n         */\n        System.out.println(Arrays.toString(company));\n\n        int[][] twoDimensionalNumbers = {\n                {1, 2, 3},\n                {4, 5, 6, 7},\n                {8, 9},\n                {10, 11, 12, 13, 14, 15}\n        };\n\n        /*\n         * total rows  = 4\n         */\n        System.out.println(&quot;total rows  = &quot; + twoDimensionalNumbers.length);\n\n        /*\n         * row 0 length = 3\n         * row 1 length = 4\n         * row 2 length = 2\n         * row 3 length = 6\n         */\n        for (int i = 0; i &lt; twoDimensionalNumbers.length; i++) {\n            System.out.println(&quot;row &quot; + i + &quot; length = &quot; + twoDimensionalNumbers[i].length);\n        }\n\n        /*\n         * row 0 = 1 2 3\n         * row 1 = 4 5 6 7\n         * row 2 = 8 9\n         * row 3 = 10 11 12 13 14 15\n         */\n        for (int i = 0; i &lt; twoDimensionalNumbers.length; i++) {\n            System.out.print(&quot;row &quot; + i + &quot; = &quot;);\n            for (int j = 0; j &lt; twoDimensionalNumbers[i].length; j++) {\n                System.out.print(twoDimensionalNumbers[i][j] + &quot; &quot;);\n            }\n            System.out.println();\n        }\n\n        /*\n         * row 0 = [1, 2, 3]\n         * row 1 = [4, 5, 6, 7]\n         * row 2 = [8, 9]\n         * row 3 = [10, 11, 12, 13, 14, 15]\n         */\n        for (int i = 0; i &lt; twoDimensionalNumbers.length; i++) {\n            System.out.println(&quot;row &quot; + i + &quot; = &quot; + Arrays.toString(twoDimensionalNumbers[i]));\n        }\n\n        /*\n         * 1 2 3\n         * 4 5 6 7\n         * 8 9\n         * 10 11 12 13 14 15\n         */\n        for (int[] ints : twoDimensionalNumbers) {\n            for (int num : ints) {\n                System.out.print(num + &quot; &quot;);\n            }\n            System.out.println();\n        }\n\n        /*\n         * [1, 2, 3]\n         * [4, 5, 6, 7]\n         * [8, 9]\n         * [10, 11, 12, 13, 14, 15]\n         */\n        for (int[] ints : twoDimensionalNumbers) {\n            System.out.println(Arrays.toString(ints));\n        }\n\n\n        int length = 5;\n        int[] array = new int[length];\n        for (int i = 0; i &lt; 5; i++) {\n            array[i] = i + 1;\n        }\n\n        /*\n         * [1, 2, 3, 4, 5]\n         */\n        System.out.println(Arrays.toString(array));\n\n    }\n}\n</code></pre>\n<p><a href=\"https://github.com/examplehub/Java/blob/master/src/main/java/com/examplehub/basics/Array.java\" rel=\"nofollow noreferrer\">Source from examplehub/java</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17849762,
+          "reputation": 106,
+          "user_id": 12965752,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/NJxiD.jpg?s=256",
+          "display_name": "Bhushan",
+          "link": "https://stackoverflow.com/users/12965752/bhushan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1640602325,
+        "creation_date": 1640602325,
+        "answer_id": 70494517,
+        "question_id": 37628,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I am using reflection to create an object based on class name(class name in String) and call the method of that class</p>\n<pre><code>Object obj = Class.forName(config.getClassPath())\n                    .getDeclaredConstructor()\n                    .newInstance();\nMethod method = obj.getClass().getMethod(&quot;getCustomer&quot;, SearchObject.class, ObjectConfig.class,\n                HttpServletRequest.class);\nmethod.invoke(obj, searchObject, config, request);\n</code></pre>\n<p>But one major problem is that if you Autowired something on that class that will <strong>re-initialized to null</strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 684610,
+          "reputation": 1857,
+          "user_id": 540725,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6809c753855df3fe5fd025e539a51691?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "N4ppeL",
+          "link": "https://stackoverflow.com/users/540725/n4ppel"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1672925904,
+        "creation_date": 1672925904,
+        "answer_id": 75019294,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>for initializing with default value other than 0:</p>\n<pre class=\"lang-java prettyprint-override\"><code>var arr = new int[1000];\nArrays.fill(arr, 1);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1709332,
+          "reputation": 321,
+          "user_id": 1567686,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b0b39cf078378ea57aeafb0be3f8faaf?s=256&d=identicon&r=PG",
+          "display_name": "Afsar",
+          "link": "https://stackoverflow.com/users/1567686/afsar"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1709759290,
+        "creation_date": 1709759290,
+        "answer_id": 78117463,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>does the annotation also influence the behavior and functionality of the class?</p>\n</blockquote>\n<p>Yes, Each of annotation serves a special purpose, provides additional features and behavior.</p>\n<p><em><strong>@Repository</strong></em>: This provides additional features related to data access, persistence, class will be eligible for Spring data exceptions and other persistence related features.</p>\n<p><em><strong>@Controller</strong></em>: This indicates handling &amp; mapping of http request (Even you can use specialized annotation for API calls as @RestController)</p>\n<p><em><strong>@Service</strong></em>: This acts as a business layer, having business logic, application specific logic, workflow.</p>\n<p>We never know, in future spring releases, Each of the annotation could possibly enhance with purpose specific functionality add-on. So adhere to use annotation based on purpose will make future upgrade easier.</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 256
+  }
+}

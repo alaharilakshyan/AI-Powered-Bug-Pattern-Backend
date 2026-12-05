@@ -1,0 +1,10 @@
+{
+  "run_id": "2026-11-11T15-07-01-530Z",
+  "fetched_questions": 60,
+  "fetched_answers": 2586,
+  "total_stored_questions": 179,
+  "total_stored_answers": 5786,
+  "questions_file": "data/stackoverflow/processed/questions.json",
+  "answers_file": "data/stackoverflow/processed/answers.json",
+  "raw_directory": "data/stackoverflow/raw"
+}

@@ -1,0 +1,1372 @@
+{
+  "fetched_at": "2026-11-11T15:05:38.888Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/14014086;7142622;19896870;10604298;1061717;1079114;3153546;17193365;30118683;20485059/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 6833305,
+          "reputation": 3431,
+          "user_id": 5256337,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/d3GFu.jpg?s=256",
+          "display_name": "Lova Chittumuri",
+          "link": "https://stackoverflow.com/users/5256337/lova-chittumuri"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1654008423,
+        "last_edit_date": 1654008423,
+        "creation_date": 1542956325,
+        "answer_id": 53441972,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can use any one of these in the <em>application.properties</em> file:</p>\n<pre class=\"lang-none prettyprint-override\"><code>spring.jpa.show-sql=true\n</code></pre>\n<p>Example:</p>\n<pre class=\"lang-none prettyprint-override\"><code>//Hibernate: select country0_.id as id1_0_, country0_.name as name2_0_ from country country0_\n</code></pre>\n<p>or</p>\n<pre class=\"lang-none prettyprint-override\"><code>logging.level.org.hibernate.SQL=debug\n</code></pre>\n<p>Example:</p>\n<pre class=\"lang-none prettyprint-override\"><code>2018-11-23 12:28:02.990 DEBUG 12972 --- [nio-8086-exec-2] org.hibernate.SQL   : select country0_.id as id1_0_, country0_.name as name2_0_ from country country0_\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 611603,
+          "reputation": 71,
+          "user_id": 335530,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/d5ae8eb80c895e50796b77712f218130?s=256&d=identicon&r=PG",
+          "display_name": "sundary",
+          "link": "https://stackoverflow.com/users/335530/sundary"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1273243374,
+        "creation_date": 1273243374,
+        "answer_id": 2789388,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>It is better to have it in the service layer! This is clearly explained on one of the article that I came across yesterday! Here is <a href=\"http://javaprogrammingtips4u.blogspot.com/2010/04/how-to-use-transaction-manager-with.html\" rel=\"noreferrer\">the link</a> that you can check out!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7556341,
+          "reputation": 204,
+          "user_id": 5735806,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3c20d05d4a8ef120b69bb75af08ba72e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Jitender Chahar",
+          "link": "https://stackoverflow.com/users/5735806/jitender-chahar"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1565812869,
+        "last_edit_date": 1565812869,
+        "creation_date": 1458294448,
+        "answer_id": 36081076,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You just need to annotate your service class <code>UserServiceImpl</code> with annotation:</p>\n\n<pre><code>@Service(\"userService\")\n</code></pre>\n\n<p>Spring container will take care of the life cycle of this class as it register as service.</p>\n\n<p>Then in your controller you can auto wire (instantiate) it and use its functionality:</p>\n\n<pre><code>@Autowired\nUserService userService;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4443559,
+          "reputation": 846,
+          "user_id": 3617511,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/984ce958f12126392008eff7c582c26c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "msucil",
+          "link": "https://stackoverflow.com/users/3617511/msucil"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1484076847,
+        "last_edit_date": 1484076847,
+        "creation_date": 1484071226,
+        "answer_id": 41575363,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I think you have missed to instruct spring to scan classes with annotation. </p>\n\n<p>You can use <code>@ComponentScan(\"packageToScan\")</code> on the configuration class of your spring application to instruct spring to scan.</p>\n\n<p><code>@Service, @Component</code> etc annotations add meta description.\n<br> </p>\n\n<p>Spring only injects instances of those classes which are either created as bean or marked with annotation.</p>\n\n<p>Classes marked with annotation need to be identified by spring before injecting, <code>@ComponentScan</code> instruct spring look for the classes marked with annotation. When Spring finds <code>@Autowired</code> it searches for the related bean, and injects the required instance.</p>\n\n<p>Adding annotation only, does not fix or facilitate the dependency injection, Spring needs to know where to look for.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2214376,
+          "reputation": 480,
+          "user_id": 1955404,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/aad27be8f7d6b0a70c8156c5693c9669?s=256&d=identicon&r=PG",
+          "display_name": "smaiakov",
+          "link": "https://stackoverflow.com/users/1955404/smaiakov"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1494945811,
+        "last_edit_date": 1494945811,
+        "creation_date": 1494614241,
+        "answer_id": 43944493,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>First of all let's define where we have to use <strong>transaction</strong>? </p>\n\n<p>I think correct answer is - when we need to make sure that sequence of actions will be finished together as one atomic operation or no changes will be made even if one of the actions fails.</p>\n\n<p>It is well known practice to put business logic into services. So service methods may contain different actions which must be performed as a single logical unit of work. If so - then such method must be marked as <strong>Transactional</strong>. Of course, not every method requires such limitation, so you don't need to mark whole service as <em>transactional</em>. </p>\n\n<p>And even more - don't forget to take into account that <strong>@Transactional</strong> obviously, may reduce method performance. \nIn order to see whole picture you have to know transaction isolation levels. Knowing that might help you avoid using <em>@Transactional</em> where it's not necessarily needed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3184796,
+          "reputation": 2256,
+          "user_id": 2690723,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Gsd2a.jpg?s=256",
+          "display_name": "Sumit Pokhrel",
+          "link": "https://stackoverflow.com/users/2690723/sumit-pokhrel"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1505671624,
+        "last_edit_date": 1505671624,
+        "creation_date": 1505665388,
+        "answer_id": 46266270,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The advantage is <a href=\"https://en.wikipedia.org/wiki/Dependency_injection\" rel=\"noreferrer\">Dependency Injection (DI)</a>. It means outsourcing the task of object creation.Let me explain with an example. </p>\n\n<pre><code>public interface Lunch\n{\n   public void eat();\n}\n\npublic class Buffet implements Lunch\n{\n   public void eat()\n   {\n      // Eat as much as you can \n   }\n}\n\npublic class Plated implements Lunch\n{\n   public void eat()\n   {\n      // Eat a limited portion\n   }\n}\n</code></pre>\n\n<p>Now in my code I have a class LunchDecide as follows: </p>\n\n<pre><code>public class LunchDecide {\n    private Lunch todaysLunch;\n    public LunchDecide(){\n        this.todaysLunch = new Buffet(); // choose Buffet -&gt; eat as much as you want\n        //this.todaysLunch = new Plated(); // choose Plated -&gt; eat a limited portion \n    }\n}\n</code></pre>\n\n<p>In the above class, depending on our mood, we pick Buffet() or Plated(). However this system is tightly coupled. Every time we need a different type of Object, we need to change the code. In this case, commenting out a line ! Imagine there are 50 different classes used by 50 different people. It would be a hell of a mess. In this case, we need to Decouple the system. Let's rewrite the LunchDecide class. </p>\n\n<pre><code>public class LunchDecide {\n    private Lunch todaysLunch;\n    public LunchDecide(Lunch todaysLunch){\n        this.todaysLunch = todaysLunch\n        }\n    }\n</code></pre>\n\n<p>Notice that instead of creating an object using new keyword we passed the reference to an object of Lunch Type as a parameter to our constructor. Here, object creation is outsourced. This code can be wired either using Xml config file (legacy) or Java Annotations (modern). Either way, the decision on which Type of object would be created would be done there during runtime. An object would be injected by Xml into our code - Our Code is dependent on Xml for that job. Hence, Dependency Injection (DI). \nDI not only helps in making our system loosely coupled, it simplifies writing of Unit tests since it allows dependencies to be mocked. Last but not the least, DI streamlines Aspect Oriented Programming (AOP) which leads to further decoupling and increase of modularity. \nAlso note that above DI is Constructor Injection. DI can be done by Setter Injection as well - same plain old setter method from encapsulation. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10353180,
+          "reputation": 1666,
+          "user_id": 7636024,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-KyeThAN_reA/AAAAAAAAAAI/AAAAAAAAABE/sXn4wmenLRQ/s256-rj/photo.jpg",
+          "display_name": "Nabin Kumar Khatiwada",
+          "link": "https://stackoverflow.com/users/7636024/nabin-kumar-khatiwada"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1533200852,
+        "creation_date": 1533200852,
+        "answer_id": 51649745,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's better to keep <strong>@Transactional</strong> in a separate middle layer between DAO and Service Layer.\nSince, rollback is very important, you can place all your DB manipulation in the middle layer and write business logic in Service Layer. Middle layer will interact with your DAO layers. </p>\n\n<p>This will help you in many situations like <strong>ObjectOptimisticLockingFailureException</strong> - This exception occurs only after your Transaction is over. So, you cannot catch it in middle layer but you can catch in your service layer now. This would not be possible if you have @Transactional in Service layer. Although you can catch in Controller but Controller should be as clean as possible.</p>\n\n<p>If you are sending mail or sms in seperate thread after completing all the save,delete and update options, you can do this in service after Transaction is completed in your middle layer. Again, if you mention @Transactional in service layer, you mail will go even if your transaction fails. </p>\n\n<p>So having a middle @Transaction layer will help to make your code better and easy to handle. Otherwise, \n   If you use in DAO layer, you may not be able to Rollback all operations.\n   If you use in Service layer, you may have to use <strong>AOP</strong>(Aspect Oriented Programming) in certain cases. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8497760,
+          "reputation": 358,
+          "user_id": 6371836,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8595890c779d7d70efe7a85400f2476d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Daniel Andres Pelaez Lopez",
+          "link": "https://stackoverflow.com/users/6371836/daniel-andres-pelaez-lopez"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1556394868,
+        "score": 6,
+        "last_activity_date": 1556394868,
+        "creation_date": 1556394868,
+        "answer_id": 55884365,
+        "question_id": 10604298,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>@Bean was created to avoid coupling Spring and your business rules in compile time. It means you can reuse your business rules in other frameworks like PlayFramework or JEE. </p>\n\n<p>Moreover, you have total control on how create beans, where it is not enough the default Spring instantation.</p>\n\n<p>I wrote a post talking about it.</p>\n\n<p><a href=\"https://coderstower.com/2019/04/23/factory-methods-decoupling-ioc-container-abstraction/\" rel=\"noreferrer\">https://coderstower.com/2019/04/23/factory-methods-decoupling-ioc-container-abstraction/</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 163732,
+          "reputation": 1757,
+          "user_id": 386064,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/25aa735b49b995e3d050e8280f4942a1?s=256&d=identicon&r=PG",
+          "display_name": "Ahmed Salem",
+          "link": "https://stackoverflow.com/users/386064/ahmed-salem"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1576927920,
+        "creation_date": 1576927920,
+        "answer_id": 59435799,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can try setting the log level to DEBUG it will show everything while starting the application</p>\n\n<pre><code>logging.level.root=DEBUG\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4647011,
+          "reputation": 45281,
+          "user_id": 3764965,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://i.sstatic.net/7O3Pe.jpg?s=256",
+          "display_name": "Nikolas",
+          "link": "https://stackoverflow.com/users/3764965/nikolas"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1624702008,
+        "last_edit_date": 1624702008,
+        "creation_date": 1505996603,
+        "answer_id": 46343847,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The accepted answer doesn't involve the annotations usage since Spring introduced support for various annotations for configuration.</p>\n<h2>Spring annotations approach (Dependency Injection)</h2>\n<p>There the another way to wire the classes up alongside using a XML file: the annotations. Let's use the example from the accepted answer and register the bean directly on the class using one of the annotations <code>@Component</code>, <code>@Service</code>, <code>@Repository</code> or <code>@Configuration</code>:</p>\n<pre><code>@Component\npublic class UserListerDB implements UserLister {\n    public List&lt;User&gt; getUsers() {\n        // DB access code here\n    }\n}\n</code></pre>\n<blockquote>\n<p>This way when the view is created it magically will have a UserLister ready to work.</p>\n</blockquote>\n<p>The above statement is valid with a little bonus of no need of any XML file usage and wiring with another annotation <code>@Autowired</code> that finds a relevant implementation and inject it in.</p>\n<pre><code>@Autowired\nprivate UserLister userLister;\n</code></pre>\n<p>Use the <code>@Bean</code> annotation on a method used to get the bean implementation to inject.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5369236,
+          "reputation": 314,
+          "user_id": 4278239,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/fpKeO.jpg?s=256",
+          "display_name": "Alin",
+          "link": "https://stackoverflow.com/users/4278239/alin"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1518350755,
+        "creation_date": 1518350755,
+        "answer_id": 48731290,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><a href=\"https://i.sstatic.net/WlLfh.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/WlLfh.png\" alt=\"enter image description here\"></a></p>\n\n<p>The <code>@Transactional</code> should be used on service layer as it contains the business logic. The DAO layer usually has only database CRUD operations. </p>\n\n<pre><code>// the service class that we want to make transactional\n@Transactional\npublic class DefaultFooService implements FooService {\n\n    Foo getFoo(String fooName);\n\n    Foo getFoo(String fooName, String barName);\n\n    void insertFoo(Foo foo);\n\n    void updateFoo(Foo foo);\n}\n</code></pre>\n\n<p>Spring doc : <a href=\"https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/transaction.html\" rel=\"noreferrer\">https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/transaction.html</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2904621,
+          "reputation": 1085,
+          "user_id": 2490336,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/bBbEB.jpg?s=256",
+          "display_name": "Atul Jain",
+          "link": "https://stackoverflow.com/users/2490336/atul-jain"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1561546947,
+        "last_edit_date": 1561546947,
+        "creation_date": 1557126162,
+        "answer_id": 56000238,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is the culprit of giving NullPointerException <code>MileageFeeCalculator calc = new MileageFeeCalculator();</code> We are using Spring - don't need to create object manually. Object creation will be taken care of by IoC container.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5644333,
+          "reputation": 2451,
+          "user_id": 4467001,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-qbIEgbkpxlg/AAAAAAAAAAI/AAAAAAAAAhU/33CBn8QOsH0/s256-rj/photo.jpg",
+          "display_name": "Martin Choraine",
+          "link": "https://stackoverflow.com/users/4467001/martin-choraine"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1563867921,
+        "creation_date": 1563867921,
+        "answer_id": 57159134,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Existing answers are greats. I just want to share with you a new spring boot feature allowing to group logs and set logging level on the whole group.</p>\n\n<p><strong>Exemple from the docs :</strong></p>\n\n<ul>\n<li>Create a logging group</li>\n</ul>\n\n<pre><code>logging.group.tomcat=org.apache.catalina, org.apache.coyote, org.apache.tomcat\n</code></pre>\n\n<ul>\n<li>Set the logging level for group</li>\n</ul>\n\n<pre><code>logging.level.tomcat=TRACE\n</code></pre>\n\n<p>It's nice feature which brings more flexibility.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2370095,
+          "reputation": 562,
+          "user_id": 2074888,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Fmhgh.jpg?s=256",
+          "display_name": "AzarEJ",
+          "link": "https://stackoverflow.com/users/2074888/azarej"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1588151834,
+        "creation_date": 1588151834,
+        "answer_id": 61498279,
+        "question_id": 10604298,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Additional Points from above answers</strong></p>\n\n<p>Let’s say we got a module which is shared in multiple apps and it contains a few services. Not all are needed for each app.</p>\n\n<p>If use @Component on those service classes and the component scan in the application, </p>\n\n<blockquote>\n  <p>we might end up detecting more beans than necessary</p>\n</blockquote>\n\n<p>In this case, you either had to adjust the filtering of the component scan or provide the configuration that even the unused beans can run. Otherwise, the application context won’t start.</p>\n\n<p>In this case, it is better to work with @Bean annotation and only instantiate those beans, </p>\n\n<blockquote>\n  <p>which are required individually in each app</p>\n</blockquote>\n\n<p>So, essentially, use @Bean for adding third-party classes to the context. And @Component if it is just inside your single application.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1533,
+          "reputation": 10212,
+          "user_id": 2050,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/2d1e9a607c47a89730352dd7b9dacaab?s=256&d=identicon&r=PG",
+          "display_name": "Eric Platon",
+          "link": "https://stackoverflow.com/users/2050/eric-platon"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1418776187,
+        "creation_date": 1418776187,
+        "answer_id": 27516457,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For the records: the <a href=\"http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/#howto-logging\" rel=\"nofollow\">official documentation</a>, as for Spring Boot v1.2.0.RELEASE and Spring v4.1.3.RELEASE:</p>\n\n<blockquote>\n  <p>If the only change you need to make to logging is to set the levels of various loggers then you can do that in application.properties using the \"logging.level\" prefix, e.g.</p>\n  \n  <blockquote>\n    <p><code>logging.level.org.springframework.web: DEBUG</code>\n       <code>logging.level.org.hibernate: ERROR</code></p>\n  </blockquote>\n  \n  <p>You can also set the location of a file to log to (in addition to the console) using \"logging.file\".</p>\n  \n  <p>To configure the more fine-grained settings of a logging system you need to use the native configuration format supported by the LoggingSystem in question. By default Spring Boot picks up the native configuration from its default location for the system (e.g. classpath:logback.xml for Logback), but you can set the location of the config file using the \"logging.config\" property.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9352757,
+          "reputation": 497,
+          "user_id": 6941879,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/brPoe.jpg?s=256",
+          "display_name": "AbdusSalam",
+          "link": "https://stackoverflow.com/users/6941879/abdussalam"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1565807794,
+        "last_edit_date": 1565807794,
+        "creation_date": 1504492130,
+        "answer_id": 46029554,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Spring dependency inject help you to remove coupling from your classes.\nInstead of creating object like this:</p>\n\n<pre><code>UserService userService = new UserServiceImpl();\n</code></pre>\n\n<p>You will be using this after introducing DI:</p>\n\n<pre><code>@Autowired\nprivate UserService userService;\n</code></pre>\n\n<p>For achieving this you need to create a bean of your service in your <code>ServiceConfiguration</code> file. After that you need to import that <code>ServiceConfiguration</code> class to your <code>WebApplicationConfiguration</code> class so that you can autowire that bean into your Controller like this:</p>\n\n<pre><code>public class AccController {\n\n    @Autowired\n    private UserService userService;\n} \n</code></pre>\n\n<p>You can find a java configuration based POC here \n<a href=\"https://github.com/abdusSalam1/POCs/tree/master/VaadinExample\" rel=\"nofollow noreferrer\">example</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3047853,
+          "reputation": 1584,
+          "user_id": 2583044,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/e389ae8a908e2c80cca150bcbbf827ed?s=256&d=identicon&r=PG",
+          "display_name": "62mkv",
+          "link": "https://stackoverflow.com/users/2583044/62mkv"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1523529747,
+        "last_edit_date": 1523529747,
+        "creation_date": 1507783428,
+        "answer_id": 46701560,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>UPDATE:</strong> Really smart people were quick to point on <a href=\"https://stackoverflow.com/a/13177782/2583044\">this</a> answer, which explains the weirdness, described below</p>\n\n<p><strong>ORIGINAL ANSWER:</strong></p>\n\n<p>I don't know if it helps anyone, but I was stuck with the same problem even while doing things seemingly right. In my Main method, I have a code like this:</p>\n\n<pre><code>ApplicationContext context =\n    new ClassPathXmlApplicationContext(new String[] {\n        \"common.xml\",\n        \"token.xml\",\n        \"pep-config.xml\" });\n    TokenInitializer ti = context.getBean(TokenInitializer.class);\n</code></pre>\n\n<p>and in a <code>token.xml</code> file I've had a line</p>\n\n<pre><code>&lt;context:component-scan base-package=\"package.path\"/&gt;\n</code></pre>\n\n<p>I noticed that the package.path does no longer exist, so I've just dropped the line for good. </p>\n\n<p>And after that, NPE started coming in. In a <code>pep-config.xml</code> I had just 2 beans: </p>\n\n<pre><code>&lt;bean id=\"someAbac\" class=\"com.pep.SomeAbac\" init-method=\"init\"/&gt;\n&lt;bean id=\"settings\" class=\"com.pep.Settings\"/&gt;\n</code></pre>\n\n<p>and SomeAbac class has a property declared as</p>\n\n<pre><code>@Autowired private Settings settings;\n</code></pre>\n\n<p>for some unknown reason, settings is <em>null</em> in init(), when <code>&lt;context:component-scan/&gt;</code> element is not present at all, but when it's present and has some bs as a basePackage, everything works well. This line now looks like this: </p>\n\n<pre><code>&lt;context:component-scan base-package=\"some.shit\"/&gt;\n</code></pre>\n\n<p>and it works. May be someone can provide an explanation, but for me it's enough right now )</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1875874,
+          "reputation": 75755,
+          "user_id": 1697099,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/gerXo.png?s=256",
+          "display_name": "Premraj",
+          "link": "https://stackoverflow.com/users/1697099/premraj"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1512454107,
+        "last_edit_date": 1512454107,
+        "creation_date": 1512440344,
+        "answer_id": 47645061,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<ul>\n<li>Spring is a lightweight and flexible framework compare to J2EE.</li>\n<li>Spring container act as a inversion of control. </li>\n<li>Spring uses AOP i.e. proxies and Singleton, Factory and Template Method Design patterns.</li>\n<li>Tiered architectures: Separation of concerns and Reusable layers and Easy maintenance.</li>\n</ul>\n\n<p><a href=\"https://i.sstatic.net/UXWKb.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/UXWKb.jpg\" alt=\"enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 101108,
+          "reputation": 14621,
+          "user_id": 272180,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/7d409eae8a004bf255c6199b091c06a9?s=256&d=identicon&r=PG",
+          "display_name": "yglodt",
+          "link": "https://stackoverflow.com/users/272180/yglodt"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1547222110,
+        "creation_date": 1547222110,
+        "answer_id": 54149911,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Also note that if, for whatever reason, you make a method in a <code>@Service</code> as <code>final</code>, the autowired beans you will access from it will always be <code>null</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8031814,
+          "reputation": 1046,
+          "user_id": 8818353,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-GZq0BDpw52c/AAAAAAAAAAI/AAAAAAAAAIY/ZGnh_4Qla2g/s256-rj/photo.jpg",
+          "display_name": "Mak",
+          "link": "https://stackoverflow.com/users/8818353/mak"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1583754552,
+        "last_edit_date": 1583754552,
+        "creation_date": 1560251662,
+        "answer_id": 56542474,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are 3 ways you can create an instance using <code>@Autowired</code>.</p>\n\n<p><strong>1. <code>@Autowired</code> on Properties</strong></p>\n\n<p>The annotation can be used directly on properties, therefore eliminating the need for getters and setters:</p>\n\n<pre><code>    @Component(\"userService\")\n    public class UserService {\n\n        public String getName() {\n            return \"service name\";\n        }\n    }\n\n    @Component\n    public class UserController {\n\n        @Autowired\n        UserService userService\n\n    }\n</code></pre>\n\n<p>In the above example, Spring looks for and injects <code>userService</code> when <code>UserController</code> is created.</p>\n\n<p><strong>2. <code>@Autowired</code> on Setters</strong></p>\n\n<p>The <code>@Autowired</code> annotation can be used on setter methods. In the below example, when the annotation is used on the setter method, the setter method is called with the instance of <code>userService</code> when <code>UserController</code> is created:</p>\n\n<pre><code>public class UserController {\n\n    private UserService userService;\n\n    @Autowired\n    public void setUserService(UserService userService) {\n            this.userService = userService;\n    }\n}\n</code></pre>\n\n<p><strong>3. <code>@Autowired</code> on Constructors</strong></p>\n\n<p>The <code>@Autowired</code> annotation can also be used on constructors. In the below example, when the annotation is used on a constructor, an instance of <code>userService</code> is injected as an argument to the constructor when <code>UserController</code> is created:</p>\n\n<pre><code>public class UserController {\n\n    private UserService userService;\n\n    @Autowired\n    public UserController(UserService userService) {\n        this.userService= userService;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8241995,
+          "reputation": 97,
+          "user_id": 6199391,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2c32f41eb1401a8b79099eb0f8c0b51f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Martin521Wang",
+          "link": "https://stackoverflow.com/users/6199391/martin521wang"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1578127256,
+        "last_edit_date": 1578127256,
+        "creation_date": 1578125498,
+        "answer_id": 59589059,
+        "question_id": 10604298,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>1. About @Component</strong><br>\n@Component functs similarily to @Configuration.<br><br>\nThey both indicate that the annotated class has one or more beans need to be registered to <code>Spring-IOC-Container</code>.<br><br>\nThe class annotated by @Component, we call it <code>Component of Spring</code>. It is a concept that contains several beans.<br><br>\n<code>Component class</code> needs to be auto-scanned by Spring for registering those beans of the <code>component class</code>.</p>\n\n<p><strong>2. About @Bean</strong><br>\n@Bean is used to annotate the method of <code>component-class</code>(as mentioned above). It indicate the instance retured by the annotated method needs to be registered to <code>Spring-IOC-Container</code>.</p>\n\n<p><strong>3. Conclusion</strong><br>\nThe difference between them two is relatively obivious, they are used in <code>different circumstances</code>. \nThe general usage is:</p>\n\n<pre><code>    // @Configuration is implemented by @Component\n    @Configuration\n    public ComponentClass {\n\n      @Bean\n      public FirstBean FirstBeanMethod() {\n        return new FirstBean();\n      }\n\n      @Bean\n      public SecondBean SecondBeanMethod() {\n        return new SecondBean();\n      }\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9608243,
+          "reputation": 97,
+          "user_id": 7133567,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/c9sw1.jpg?s=256",
+          "display_name": "BRAIEK AYEMN",
+          "link": "https://stackoverflow.com/users/7133567/braiek-ayemn"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1655592838,
+        "last_edit_date": 1655592838,
+        "creation_date": 1596459476,
+        "answer_id": 63229899,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use this code in the file <em>application.properties</em>:</p>\n<pre class=\"lang-none prettyprint-override\"><code># Enable logging for configuration troubleshooting\nlogging.level.org.hibernate.SQL=DEBUG\nlogging.level.com.zaxxer.hikari.HikariConfig=DEBUG\nlogging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10749177,
+          "reputation": 650,
+          "user_id": 7909340,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/mUERn.jpg?s=256",
+          "display_name": "shenyu1997",
+          "link": "https://stackoverflow.com/users/7909340/shenyu1997"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1655592511,
+        "last_edit_date": 1655592511,
+        "creation_date": 1630388423,
+        "answer_id": 68993405,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my YAML file:</p>\n<pre><code>logging:\n  level:\n    org.hibernate.SQL: DEBUG\n    org.hibernate.type.descriptor.sql: TRACE\n</code></pre>\n<p>Spring Boot version: 2.3.5.RELEASE</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23595282,
+          "reputation": 161,
+          "user_id": 17632474,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GhrGbmTb4vM17oYn9b4QZdUsLDWS9COF0zMFlXkJw=k-s256",
+          "display_name": "Mohit Kaushal",
+          "link": "https://stackoverflow.com/users/17632474/mohit-kaushal"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1639030569,
+        "last_edit_date": 1639030569,
+        "creation_date": 1639027771,
+        "answer_id": 70285117,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can simply add the below lines in application.properties for stdout SQL queries:</p>\n<pre><code>spring.jpa.properties.hibernate.show_sql=true\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 62111,
+          "reputation": 41341,
+          "user_id": 184730,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/8ec7cdaaf6fd5ee313cb6228f08cd67c?s=256&d=identicon&r=PG",
+          "display_name": "fastcodejava",
+          "link": "https://stackoverflow.com/users/184730/fastcodejava"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1265940045,
+        "creation_date": 1265940045,
+        "answer_id": 2249198,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Spring is a good alternative to <a href=\"http://java.sun.com/products/ejb/\" rel=\"nofollow noreferrer\">Enterprise JavaBeans (EJB)</a> technology. It also has web framework and web services framework component.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1530688,
+          "reputation": 160,
+          "user_id": 1427954,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/QSuAW.jpg?s=256",
+          "display_name": "Sheldon Papa",
+          "link": "https://stackoverflow.com/users/1427954/sheldon-papa"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1494482793,
+        "creation_date": 1494482793,
+        "answer_id": 43907702,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you want to set more detail, please add a log config file name \"logback.xml\" or \"logback-spring.xml\".</p>\n\n<p>in your application.properties file, input like this:</p>\n\n<pre><code>logging.config: classpath:logback-spring.xml\n</code></pre>\n\n<p>in the loback-spring.xml, input like this:</p>\n\n<pre><code>    &lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n    &lt;configuration&gt;\n        &lt;include resource=\"org/springframework/boot/logging/logback/base.xml\"/&gt;\n\n        &lt;appender name=\"ROOT_APPENDER\" class=\"ch.qos.logback.core.rolling.RollingFileAppender\"&gt;\n\n            &lt;filter class=\"ch.qos.logback.classic.filter.LevelFilter\"&gt;\n                &lt;level&gt;INFO&lt;/level&gt;\n                &lt;onMatch&gt;ACCEPT&lt;/onMatch&gt;\n                &lt;onMismatch&gt;DENY&lt;/onMismatch&gt;\n            &lt;/filter&gt;\n\n            &lt;file&gt;sys.log&lt;/file&gt;\n\n            &lt;rollingPolicy class=\"ch.qos.logback.core.rolling.TimeBasedRollingPolicy\"&gt;\n\n\n                &lt;fileNamePattern&gt;${LOG_DIR}/${SYSTEM_NAME}/system.%d{yyyy-MM-dd}.%i.log&lt;/fileNamePattern&gt;\n\n                &lt;timeBasedFileNamingAndTriggeringPolicy class=\"ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP\"&gt;\n                    &lt;maxFileSize&gt;500MB&lt;/maxFileSize&gt;\n                &lt;/timeBasedFileNamingAndTriggeringPolicy&gt;\n            &lt;/rollingPolicy&gt;\n\n            &lt;encoder&gt;\n                &lt;pattern&gt;%-20(%d{yyy-MM-dd HH:mm:ss.SSS} [%X{requestId}]) %-5level - %logger{80} - %msg%n\n                &lt;/pattern&gt;\n            &lt;/encoder&gt;\n        &lt;/appender&gt;\n\n\n        &lt;appender name=\"BUSINESS_APPENDER\" class=\"ch.qos.logback.core.rolling.RollingFileAppender\"&gt;\n            &lt;filter class=\"ch.qos.logback.classic.filter.LevelFilter\"&gt;\n                &lt;level&gt;TRACE&lt;/level&gt;\n                &lt;onMatch&gt;ACCEPT&lt;/onMatch&gt;\n                &lt;onMismatch&gt;DENY&lt;/onMismatch&gt;\n            &lt;/filter&gt;\n\n            &lt;file&gt;business.log&lt;/file&gt;\n\n            &lt;rollingPolicy class=\"ch.qos.logback.core.rolling.TimeBasedRollingPolicy\"&gt;\n\n                &lt;fileNamePattern&gt;${LOG_DIR}/${SYSTEM_NAME}/business.%d{yyyy-MM-dd}.%i.log&lt;/fileNamePattern&gt;\n\n                &lt;timeBasedFileNamingAndTriggeringPolicy class=\"ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP\"&gt;\n                    &lt;maxFileSize&gt;500MB&lt;/maxFileSize&gt;\n                &lt;/timeBasedFileNamingAndTriggeringPolicy&gt;\n            &lt;/rollingPolicy&gt;\n\n            &lt;encoder&gt;\n                &lt;pattern&gt;%-20(%d{yyy-MM-dd HH:mm:ss.SSS} [%X{requestId}]) %-5level - %logger{80} - %msg%n\n                &lt;/pattern&gt;\n            &lt;/encoder&gt;\n        &lt;/appender&gt;\n\n\n        &lt;logger name=\"{project-package-name}\" level=\"TRACE\"&gt;\n            &lt;appender-ref ref=\"BUSINESS_APPENDER\" /&gt;\n        &lt;/logger&gt;\n\n        &lt;root level=\"INFO\"&gt;\n            &lt;appender-ref ref=\"ROOT_APPENDER\" /&gt;\n        &lt;/root&gt;\n\n    &lt;/configuration&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13311094,
+          "reputation": 169,
+          "user_id": 9609300,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/73f587b10229f8d87a7300d350d1356d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "siddartha kamble",
+          "link": "https://stackoverflow.com/users/9609300/siddartha-kamble"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1725513752,
+        "last_edit_date": 1725513752,
+        "creation_date": 1557146173,
+        "answer_id": 56005399,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>in spring boot project we can write <code>logging.level.root=WARN</code> but here problem is, we have to restart again even we added devtools dependency, in property file if we are modified any value will not autodetectable, for this limitation i came to know the solution i,e we can add actuator in pom.xml and pass the logger level as below shown in postman client\nin url bar http://localhost:8080/loggers/ROOT or  http://localhost:8080/loggers/com.mycompany\nand in the body you can pass the json format like below</p>\n<pre><code>{\n  &quot;configuredLevel&quot;: &quot;WARN&quot;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2635164,
+          "reputation": 1241,
+          "user_id": 2280067,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6caf898dcc99460ca25d6d038b0f7ad2?s=256&d=identicon&r=PG",
+          "display_name": "SJX",
+          "link": "https://stackoverflow.com/users/2280067/sjx"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1568642449,
+        "creation_date": 1568642449,
+        "answer_id": 57958501,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Putting <code>spring.jpa.properties.hibernate.show_sql=true</code> in application.properties didn't help always.</p>\n\n<p>You can try to add <code>properties.put(\"hibernate.show_sql\", \"true\");</code> to the properties of the database configuration.</p>\n\n<pre><code>public class DbConfig {\n\n    @Primary\n    @Bean(name = \"entityManagerFactory\")\n    public LocalContainerEntityManagerFactoryBean\n    entityManagerFactory(\n            EntityManagerFactoryBuilder builder,\n            @Qualifier(\"dataSource\") DataSource dataSource\n    ) {\n        Map&lt;String, Object&gt; properties = new HashMap();\n        properties.put(\"hibernate.hbm2ddl.auto\", \"validate\");\n        properties.put(\"hibernate.show_sql\", \"true\");\n\n        return builder\n                .dataSource(dataSource)\n                .packages(\"com.test.dbsource.domain\")\n                .persistenceUnit(\"dbsource\").properties(properties)\n                .build();\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17789506,
+          "reputation": 409,
+          "user_id": 12918869,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ad4dbb55a4d6d3a28f474b83b418f110?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "noob",
+          "link": "https://stackoverflow.com/users/12918869/noob"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1655592286,
+        "last_edit_date": 1655592286,
+        "creation_date": 1592223470,
+        "answer_id": 62388082,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You just need to set <code>spring.jpa.show-sql=true</code> in <em>application.properties</em>.</p>\n<p>For example, you may refer to <em><a href=\"https://github.com/007anwar/ConfigServerRepo/blob/master/application.yaml\" rel=\"nofollow noreferrer\">ConfigServerRepo/application.yaml</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4243075,
+          "reputation": 29,
+          "user_id": 3472473,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/591e2157a6dd578b43588e7467704334?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "user3472473",
+          "link": "https://stackoverflow.com/users/3472473/user3472473"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1405322089,
+        "creation_date": 1405322089,
+        "answer_id": 24731338,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In Spring, those objects that form the backbone of your application and that are managed by the Spring IoC\ncontainer are referred to as beans. A bean is simply an object that is instantiated, assembled and otherwise\nmanaged by a Spring IoC container; </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5319468,
+          "reputation": 2056,
+          "user_id": 4243316,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/bc6c87fa14c6e75cde65651d746329d5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "salsinga",
+          "link": "https://stackoverflow.com/users/4243316/salsinga"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1488770075,
+        "last_edit_date": 1488770075,
+        "creation_date": 1440573476,
+        "answer_id": 32220245,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Ideally, Service layer(Manager) represents your business logic and hence it should be annotated with <code>@Transactional</code>.Service layer may call different DAO to perform DB operations. Lets assume a situations where you have N number of DAO operations in a service method. If your 1st DAO operation failed, others may be still passed and you will end up inconsistent DB state. Annotating Service layer can save you from such situations.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1540148,
+          "reputation": 1638,
+          "user_id": 1435014,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/l8pJw.jpg?s=256",
+          "display_name": "Abhishek",
+          "link": "https://stackoverflow.com/users/1435014/abhishek"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1476384998,
+        "last_edit_date": 1476384998,
+        "creation_date": 1476384073,
+        "answer_id": 40028588,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can also fix this issue using @Service annotation on service class and passing the required bean classA as a parameter to the other beans classB constructor and annotate the constructor of classB with @Autowired. Sample snippet here :</p>\n\n<pre><code>@Service\npublic class ClassB {\n\n    private ClassA classA;\n\n    @Autowired\n    public ClassB(ClassA classA) {\n        this.classA = classA;\n    }\n\n    public void useClassAObjectHere(){\n        classA.callMethodOnObjectA();\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6918621,
+          "reputation": 19,
+          "user_id": 5311978,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-MunsTYYVDCQ/AAAAAAAAAAI/AAAAAAAAAQs/qj_MFdNb7nM/s256-rj/photo.jpg",
+          "display_name": "Sabarish Kumaran.V",
+          "link": "https://stackoverflow.com/users/5311978/sabarish-kumaran-v"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1484129182,
+        "creation_date": 1484129182,
+        "answer_id": 41587877,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In case of eclipse IDE and your project is maven, remember to clean and build the project to reflect the changes.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8438780,
+          "reputation": 2452,
+          "user_id": 6332074,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/RUGS2.png?s=256",
+          "display_name": "Muhammad Waqas Dilawar",
+          "link": "https://stackoverflow.com/users/6332074/muhammad-waqas-dilawar"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1543562232,
+        "creation_date": 1543562232,
+        "answer_id": 53552932,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The XML configuration of Spring is composed of Beans and Beans are basically classes. They're just POJOs that we use inside of our ApplicationContext. Defining Beans can be thought of as replacing the keyword new. So wherever you are using the keyword new in your application something like:</p>\n\n<pre><code>MyRepository myRepository =new MyRepository ();\n</code></pre>\n\n<p>Where you're using that keyword <strong>new</strong> that's somewhere you can look at removing that configuration and placing it into an XML file.\nSo we will code like this:</p>\n\n<pre><code>&lt;bean name=\"myRepository \" \n      class=\"com.demo.repository.MyRepository \" /&gt;\n</code></pre>\n\n<p>Now we can simply use Setter Injection/ Constructor Injection. I'm using Setter Injection.</p>\n\n<pre><code>public class MyServiceImpl implements MyService {\n    private MyRepository myRepository;\n    public void setMyRepository(MyRepository myRepository)\n        {\n    this.myRepository = myRepository ;\n        }\npublic List&lt;Customer&gt; findAll() {\n        return myRepository.findAll();\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 874712,
+          "reputation": 22200,
+          "user_id": 924597,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/V1jPU.jpg?s=256",
+          "display_name": "Shorn",
+          "link": "https://stackoverflow.com/users/924597/shorn"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1567996755,
+        "creation_date": 1567996755,
+        "answer_id": 57847245,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're having trouble with this setting and it seems to work sometimes and not other times - consider if the times where it doesn't work are during unit tests.</p>\n\n<p>Many people declare custom test-time properties via the <code>@TestPropertySources</code> annotation declared somewhere in your test inheritance hierarchy.  This will override whatever you put in your <code>application.properties</code> or other production properties settings so those values you're setting are effectively being ignored at test-time.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 306540,
+          "reputation": 3306,
+          "user_id": 2695990,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EVYyd.jpg?s=256",
+          "display_name": "fascynacja",
+          "link": "https://stackoverflow.com/users/2695990/fascynacja"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1583909942,
+        "last_edit_date": 1583909942,
+        "creation_date": 1575539222,
+        "answer_id": 59192280,
+        "question_id": 20485059,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my current config I have it defined in <strong>application.yaml</strong> like that:</p>\n\n<pre><code>logging:\n  level:\n    ROOT: TRACE\n</code></pre>\n\n<p>I am using spring-boot:2.2.0.RELEASE. You can define any package which should have the TRACE level like that.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7117652,
+          "reputation": 2444,
+          "user_id": 5443319,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/0b9473fc90769616670bc034a135fd5f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ziaullhaq Savanur",
+          "link": "https://stackoverflow.com/users/5443319/ziaullhaq-savanur"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1592468120,
+        "creation_date": 1592468120,
+        "answer_id": 62445419,
+        "question_id": 7142622,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>@Autowired(required=false)\nBy default the dependency injection for @Autowired must be fulfilled because the value of required attribute is true by default. We can change this behavior by using @Autowired(required=false). In this case if bean is not found for dependency injection, it will not through error.</p>\n\n<p>Please have look at \n<a href=\"https://www.concretepage.com/spring/spring-autowired-annotation#required-false\" rel=\"nofollow noreferrer\">https://www.concretepage.com/spring/spring-autowired-annotation#required-false</a></p>\n\n<p>But @Inject doesn’t need (required=false) it will not through error if dependency is not found</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12858978,
+          "reputation": 441,
+          "user_id": 9301392,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/06cf63fe26887e2ed39fbb1f6fcf4e32?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "AnushaSP07",
+          "link": "https://stackoverflow.com/users/9301392/anushasp07"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1632812437,
+        "creation_date": 1632812437,
+        "answer_id": 69357124,
+        "question_id": 14014086,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Crud Repository is the base interface and it acts as a marker interface.</p>\n<p>JPA repository also extends the PagingAndSorting repository.\nIt provides all the method for which are useful for implementing pagination. Crud Repository doesn't provide methods for implementing pagination and sorting</p>\n<p>You can refer - <a href=\"https://www.tutorialspoint.com/difference-between-crudrepository-and-jparepository-in-java#:%7E:text=Crud%20Repository%20is%20the%20base,acts%20as%20a%20marker%20interface.&amp;text=JPA%20repository%20also%20extends%20the,for%20implementing%20pagination%20and%20sorting\" rel=\"nofollow noreferrer\">https://www.tutorialspoint.com/difference-between-crudrepository-and-jparepository-in-java#:~:text=Crud%20Repository%20is%20the%20base,acts%20as%20a%20marker%20interface.&amp;text=JPA%20repository%20also%20extends%20the,for%20implementing%20pagination%20and%20sorting</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17623291,
+          "reputation": 19,
+          "user_id": 12788765,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c5e5757d7bb11cc8ae7eadea986cfb89?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Souradeep Banerjee",
+          "link": "https://stackoverflow.com/users/12788765/souradeep-banerjee"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1655592999,
+        "last_edit_date": 1655592999,
+        "creation_date": 1633678016,
+        "answer_id": 69492066,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The basic way is to add the following lines in your <code>application.properties</code>. This will enable Spring Boot to log all your SQL queries that get executed:</p>\n<pre class=\"lang-none prettyprint-override\"><code>spring.jpa.show-sql=true\nspring.jpa.properties.hibernate.format_sql=true\n</code></pre>\n<p>The second line is used to beautify the SQL statements.</p>\n<p>If you want to use loggers, you can use the following lines:</p>\n<pre><code>logging.level.org.hibernate.SQL=DEBUG\nlogging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE\n</code></pre>\n<p>The second line is used to print all the parameters that get bound with your queries.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3565339,
+          "reputation": 65,
+          "user_id": 2977023,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/601924019/picture?type=large",
+          "display_name": "wellumies",
+          "link": "https://stackoverflow.com/users/2977023/wellumies"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1692952514,
+        "last_edit_date": 1692952514,
+        "creation_date": 1692951244,
+        "answer_id": 76975448,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Spring is a Java framework that facilitates for many needs and links to Spring are already posted in other answers, so I will not repost them here. Good tutorial <a href=\"https://www.marcobehler.com/guides/spring-framework\" rel=\"nofollow noreferrer\">here</a>. Among other things it removes the need for you to take care and create dependencies for everything in your classes, It does this using using IoC (Inversion of Control). You create the rules and the container will then facilitate your needs by taking care of dependencies and creating objects when needed. These container managed objects are called Beans. This removes the need for using 'new' and figuring our where to get the instance of an object in you own class. So DataSource db = new DataSource(&quot;all the parameters you need. What if this is production env?!?&quot;) becomes essentially DataSource db = context.getBean(MySpecializedDataSource.class); and Spring decides according to your configuration and properties what instance to get for you.</p>\n<p>Lets say you are creating a servlet that responds to HTTP requests and gets data from a database. Normally you would do everything by hand and extend HttpServlet and implement your logic in <code>doGet()</code> and <code>doPost()</code>. Then you would create a jdbc connection and get the data you need. Then you print out HTML maybe with something like <code>response.getWriter().println(&quot;&lt;html&gt;Hello &quot;+user.toString()+&quot;&lt;/html&gt;&quot;);</code></p>\n<p>In Spring (and Spring Boot) you can get all this by using Annotations and Beans, without writing it all by yourself. This makes creating software and features a lot faster and without errors and implementation differences in every servlet.</p>\n<p>I will continue the example with Spring Boot, because it makes things even more simple but we are still talking about Spring essentially.</p>\n<p>In Spring Boot you would declare your servlet with Annotation to add functionality to it and also to tell Spring the rules you want to use for configuration. I would use</p>\n<pre><code>@Controller //This means it is also a Bean and I want Spring container to create, manage and destroy these objects. Just create one when I need like when a HTTP request arrives to mysite.com/\npublic class NameController\n{\n    @Autowired //This is a Bean. It's configuration rules are somewhere in ApplicationContext. Spring go find them and get me an/the instance\n    private UserService userService;\n\n    @Autowired // I need access to the HTTP request. Go get it for me. \n    private HttpServletRequest request;\n\n    String fullName = userService.findUserById(reguest.getParameter(&quot;id&quot;)); //fullName is not a Bean\n    \n    @Value(&quot;${myStrings.const1}&quot;) //not a Bean by itself, but a PropertyPlaceHolder bean will go and get this value from somewhere for me\n    private String someString;\n    \n    @GetMapping(&quot;/&quot;) //No need to define HTTP handlers by hand or write doGet(). \n    public String index() {\n        return &quot;&lt;html&gt;Greetings from Spring Boot! &quot;+fullName+&quot; &quot;+someString+&quot; &lt;/html&gt;&quot;;\n    }\n}\n\n//UserService would then define a Datasource and what to query\n\n@Component // This is also a bean. Create and manage when needed\npublic class UserService {\n\n\n    private DataSource dataSource; //no need for initialization like 'new'\n\n    public UserService(@Autowired DataSource dataSource) { // Use the DataSource I defined in my Bean configuration in MyApplicationContextConfiguration (or where ever you find a configuration in the ApplicationContext)\n        this.dataSource = dataSource;\n    }\n    \n    public String findById(Integer id) {\n        try (Connection connection = dataSource.getConnection()) { \n               PreparedStatement selectStatement = connection.prepareStatement(&quot;select * from users where id =  ?&quot;);\n               // TODO execute query. Maybe wrap inside @Transactional to get DB commits if it is an update etc\n        }\n    }\n}\n\n/*\nThen you would define the rules that the container follows when it creates and manages these Beans. You have to declare it somewhere right?\nYou would then create the Bean definitions somewhere like in ApplicationContextConfiguration that you would use to create your ApplicationContext (the container).\nYou could add configurations with XML or by any means that Spring provides. \n/*\n\npackage com.my.examples;\n\n@Configuration //This defines the Beans as a ApplicationContextConfiguration\n@ComponentScan  // please Spring go through all packages under com.my.examples and find anything that looks like a bean and create them if needed\npublic class MyApplicationContextConfiguration {\n\n    @Bean //this is a Bean and it is used inside my Components, Controllers etc. Create and manage it when needed\n    @Scope(&quot;singleton&quot;) //I want to be absolutely sure, that there is only one instance present in the container. Just an example. You might want several of these on a busy server\n    public DataSource dataSource() {\n        MysqlDataSource dataSource = new MysqlDataSource();\n        dataSource.setUser(&quot;root&quot;); //you can move this outside your project to properties files later on, so it stays out of Git and can easily be change per environment\n        dataSource.setPassword(&quot;s3cr3t&quot;);\n        dataSource.setURL(&quot;jdbc:mysql://localhost:3306/myDatabase&quot;);\n        return dataSource;\n    }\n    \n    /* no need for this anymore! It is being created by the @Component annotation\n    @Bean\n    public UserService userService() { \n        return new UserService(dataSource());\n    }\n    */\n}\n\n/*\nThen later on you can change this @Bean configuration so, that it does not contain hard coded values. You could use something like @Resource to define that these values are in someProps.properties file and then you can easily use different properties depending if you are in test or production.\nYou can also access any type of resource you need even outside the project folders. You could even use REST API to ask some other service for the configuration.\nYou add a package in pom.xml and then use the proper Annotation to get the feature you want inside your code.\nJUnit for testing, RabbitMQ for messaging between beans or what ever the need is. You can add REST API support for your application in minutes with @RestController and the Spring Web package. Persistance of Java objects to Hibernate by adding JPA and H2\n*/\n</code></pre>\n<p>The Back Story</p>\n<p>I'll give some backround first and how I explained these Beans to myself. I have done J2EE programming back in the day for banks and such, so I got something like 7 years of Java experience in my pocket. When I was doing stuff there were Annotations in Java, but nobody was using them. There was no enum yet. So now ~20 years later I needed some software to automate a company's business. &quot;I can do it myself with Java!&quot; I thought and Googling around a bit I found out that Spring and Spring Boot is the way to go. Now after a week I finally got the Spring Boot Maven project to compile. I think I understand some of the methodology now. I don't know if the code actually runs, I wrote it as I undertand the Spring concept</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3642347,
+          "reputation": 35,
+          "user_id": 3036172,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e8ecf084d9e2f86babdacb18c7b474e7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "F_V",
+          "link": "https://stackoverflow.com/users/3036172/f-v"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1705511761,
+        "creation_date": 1705511761,
+        "answer_id": 77834332,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>logging.level.org.hibernate.type.descriptor.sql.BasicBinder\n</code></pre>\n<p>has been renamed to:</p>\n<pre><code>logging.level.org.hibernate.orm.jdbc.bind\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 38490,
+          "reputation": 8602,
+          "user_id": 110478,
+          "user_type": "registered",
+          "accept_rate": 63,
+          "profile_image": "https://www.gravatar.com/avatar/3b96766e332e5aa02873241f4084fd69?s=256&d=identicon&r=PG",
+          "display_name": "Pablojim",
+          "link": "https://stackoverflow.com/users/110478/pablojim"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1246376299,
+        "creation_date": 1246376299,
+        "answer_id": 1064408,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Spring started off as a fairly simple dependency injection system. Now it is huge and has everything in it (except for the proverbial kitchen sink).</p>\n\n<p>But fear not, it is quite modular so you can use just the pieces you want.</p>\n\n<p>To see where it all began try:</p>\n\n<p><a href=\"https://rads.stackoverflow.com/amzn/click/com/0764543857\" rel=\"nofollow noreferrer\" rel=\"nofollow noreferrer\">http://www.amazon.com/Expert-One-Design-Development-Programmer/dp/0764543857/ref=sr_1_1?ie=UTF8&amp;s=books&amp;qid=1246374863&amp;sr=1-1</a> </p>\n\n<p>It might be old but it is an excellent book.</p>\n\n<p>For another good book this time exclusively devoted to Spring see:</p>\n\n<p><a href=\"https://rads.stackoverflow.com/amzn/click/com/0764574833\" rel=\"nofollow noreferrer\" rel=\"nofollow noreferrer\">http://www.amazon.com/Professional-Java-Development-Spring-Framework/dp/0764574833/ref=sr_1_2?ie=UTF8&amp;s=books&amp;qid=1246374863&amp;sr=1-2</a></p>\n\n<p>It also references older versions of Spring but is definitely worth looking at.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3136885,
+          "reputation": 1362,
+          "user_id": 2653232,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/564cc228ccad9693ce46ab587ddcded9?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Spark-Beginner",
+          "link": "https://stackoverflow.com/users/2653232/spark-beginner"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1488770086,
+        "last_edit_date": 1488770086,
+        "creation_date": 1380783732,
+        "answer_id": 19152811,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I prefer to use <code>@Transactional</code> on services layer at method level.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 418189,
+          "reputation": 1906,
+          "user_id": 794606,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/9a1d5c337bdddae373bbdcb92fdb7077?s=256&d=identicon&r=PG",
+          "display_name": "Jacek Cz",
+          "link": "https://stackoverflow.com/users/794606/jacek-cz"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1511975299,
+        "last_edit_date": 1511975299,
+        "creation_date": 1442741139,
+        "answer_id": 32677791,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Spring was dependency injection in the begining, then add king of wrappers for almost everything (wrapper over JPA implementations etc).</p>\n\n<p>Long story ... most parts of Spring preffer XML solutions (XML scripting engine ... brrrr), so for DI I use Guice</p>\n\n<p>Good library, but with growing depnedenciec, for example <strong>Spring</strong> JDBC (maybe one Java jdbc solution with real names parameters) take from maven 4-5 next.</p>\n\n<p>Using Spring MVC (part of \"big spring\") for web development ... it is \"request based\" framework, there is holy war \"request vs component\" ... up to You</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7916200,
+          "reputation": 15,
+          "user_id": 5978545,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3c104c71e6fe2220d3991d89ad6608e3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "aihsts",
+          "link": "https://stackoverflow.com/users/5978545/aihsts"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1488770107,
+        "last_edit_date": 1488770107,
+        "creation_date": 1456407696,
+        "answer_id": 35628976,
+        "question_id": 1079114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>@Transactional</code> uses in service layer which is called by using controller layer (<code>@Controller</code>) and service layer call to the DAO layer (<code>@Repository</code>) i.e data base related operation.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2659819,
+          "reputation": 6328,
+          "user_id": 2299789,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/HiHJ5.jpg?s=256",
+          "display_name": "BERGUIGA Mohamed Amine",
+          "link": "https://stackoverflow.com/users/2299789/berguiga-mohamed-amine"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1521060728,
+        "last_edit_date": 1592644375,
+        "creation_date": 1500284138,
+        "answer_id": 45140651,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>For Spring, all objects are beans! The fundamental step in the Spring Framework is to define your objects as beans. Beans are nothing but object instances that would be created by the spring framework by looking at their class definitions. These definitions basically form the configuration metadata. The framework then creates a plan for which objects need to be instantiated, which dependencies need to be set and injected, the scope of the newly created instance, etc., based on this configuration metadata.</p>\n<p>The metadata can be supplied in a simple XML file, just like in the first chapter. Alternatively, one could provide the metadata as Annotation or Java Configuration.</p>\n</blockquote>\n<p><strong>Book: <em>Just Spring</em></strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4802848,
+          "reputation": 2704,
+          "user_id": 3878948,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/PnwCL.jpg?s=256",
+          "display_name": "Rishabh Agarwal",
+          "link": "https://stackoverflow.com/users/3878948/rishabh-agarwal"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1576859637,
+        "creation_date": 1576859637,
+        "answer_id": 59428578,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is only valid in case of Unit test.</p>\n\n<p>My Service class had an annotation of service and it was <code>@autowired</code> another component class. When I tested the component class was coming null. Because for service class I was creating the object using <code>new</code></p>\n\n<p>If you are writing unit test make sure you are not creating object using <code>new object()</code>. Use instead injectMock.</p>\n\n<p>This fixed my issue. Here is a useful <a href=\"https://www.moreofless.co.uk/spring-mvc-java-autowired-component-null-repository-service/\" rel=\"nofollow noreferrer\">link</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7718945,
+          "reputation": 925,
+          "user_id": 5845739,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CZsfW.jpg?s=256",
+          "display_name": "Pratik Gaurav",
+          "link": "https://stackoverflow.com/users/5845739/pratik-gaurav"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1587447635,
+        "creation_date": 1587447635,
+        "answer_id": 61336656,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In simple words Autowiring, wiring links automatically, now comes the question who does this and which kind of wiring.\nAnswer is: Container does this and Secondary type of wiring is supported, primitives need to be done manually.</p>\n\n<p>Question: How container know what type of wiring ?</p>\n\n<p>Answer: We define it as byType,byName,constructor.</p>\n\n<p>Question: Is there are way we do not define type of autowiring ?</p>\n\n<p>Answer: Yes, it's there by doing one annotation, @Autowired.</p>\n\n<p>Question: But how system know, I need to pick this type of secondary data ?</p>\n\n<p>Answer: You will provide that data in you spring.xml file or by using sterotype annotations to your class so that container can themselves create the objects for you.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6383695,
+          "reputation": 5913,
+          "user_id": 4952262,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/e8b911e7b5217f8981c31fc7ee8b7806?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Michu93",
+          "link": "https://stackoverflow.com/users/4952262/michu93"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1588873482,
+        "creation_date": 1588873482,
+        "answer_id": 61664325,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Standard way:</p>\n\n<pre><code>@RestController\npublic class Main {\n    UserService userService;\n\n    public Main(){\n        userService = new UserServiceImpl();\n    }\n\n    @GetMapping(\"/\")\n    public String index(){\n        return userService.print(\"Example test\");\n    }\n}\n</code></pre>\n\n<p>User service interface:</p>\n\n<pre><code>public interface UserService {\n    String print(String text);\n}\n</code></pre>\n\n<p>UserServiceImpl class:</p>\n\n<pre><code>public class UserServiceImpl implements UserService {\n    @Override\n    public String print(String text) {\n        return text + \" UserServiceImpl\";\n    }\n}\n</code></pre>\n\n<p>Output: <code>Example test UserServiceImpl</code></p>\n\n<p>That is a great example of tight coupled classes, bad design example and there will be problem with testing (PowerMockito is also bad).</p>\n\n<p>Now let's take a look at SpringBoot dependency injection, nice example of loose coupling:</p>\n\n<p>Interface remains the same,</p>\n\n<p>Main class:</p>\n\n<pre><code>@RestController\npublic class Main {\n    UserService userService;\n\n    @Autowired\n    public Main(UserService userService){\n        this.userService = userService;\n    }\n\n    @GetMapping(\"/\")\n    public String index(){\n        return userService.print(\"Example test\");\n    }\n}\n</code></pre>\n\n<p>ServiceUserImpl class:</p>\n\n<pre><code>@Component\npublic class UserServiceImpl implements UserService {\n    @Override\n    public String print(String text) {\n        return text + \" UserServiceImpl\";\n    }\n}\n</code></pre>\n\n<p>Output: <code>Example test UserServiceImpl</code></p>\n\n<p>and now it's easy to write test:</p>\n\n<pre><code>@RunWith(MockitoJUnitRunner.class)\npublic class MainTest {\n    @Mock\n    UserService userService;\n\n    @Test\n    public void indexTest() {\n        when(userService.print(\"Example test\")).thenReturn(\"Example test UserServiceImpl\");\n\n        String result = new Main(userService).index();\n\n        assertEquals(result, \"Example test UserServiceImpl\");\n    }\n}\n</code></pre>\n\n<p>I showed <code>@Autowired</code> annotation on constructor but it can also be used on setter or field.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21524129,
+          "reputation": 520,
+          "user_id": 15864740,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/doRPH.jpg?s=256",
+          "display_name": "Abanoub Asaad",
+          "link": "https://stackoverflow.com/users/15864740/abanoub-asaad"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1667153298,
+        "last_edit_date": 1667153298,
+        "creation_date": 1667152523,
+        "answer_id": 74255440,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Beans are <strong>instances of a class</strong> managed by <strong>Spring Container</strong>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 27698107,
+          "reputation": 11,
+          "user_id": 21143320,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AEdFTp7S7hsupMDMbsWDFmUk0KV_G5bQk-WlEsTB4mMyXw=k-s256",
+          "display_name": "Lian Yang",
+          "link": "https://stackoverflow.com/users/21143320/lian-yang"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1675456731,
+        "creation_date": 1675456731,
+        "answer_id": 75340826,
+        "question_id": 10604298,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>@Bean can be scoped and @component cannot\nsuch as\n@Scope(value = WebApplicationContext.SCOPE_REQUEST, proxyMode = ScopedProxyMode.TARGET_CLASS)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9490046,
+          "reputation": 4481,
+          "user_id": 7055206,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://www.gravatar.com/avatar/a5b6821435a888e63aff6070844120a3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "k13i",
+          "link": "https://stackoverflow.com/users/7055206/k13i"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1498558772,
+        "creation_date": 1498558772,
+        "answer_id": 44777791,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The whole concept of inversion of control means you are free from a chore to instantiate objects manually and provide all necessary dependencies.\nWhen you annotate class with appropriate annotation (e.g. <code>@Service</code>) Spring will automatically instantiate object for you. If you are not familiar with annotations you can also use XML file instead. However, it's not a bad idea to instantiate classes manually (with the <code>new</code> keyword) in unit tests when you don't want to load the whole spring context.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8974122,
+          "reputation": 1813,
+          "user_id": 6691610,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/729016aab415d2cfec7f8d1dac3799a3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "David Pham",
+          "link": "https://stackoverflow.com/users/6691610/david-pham"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1565813098,
+        "last_edit_date": 1565813098,
+        "creation_date": 1510020517,
+        "answer_id": 47148890,
+        "question_id": 3153546,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Keep in mind that you must enable the <code>@Autowired</code> annotation by adding element <code>&lt;context:annotation-config/&gt;</code> into the spring configuration file. This will register the <code>AutowiredAnnotationBeanPostProcessor</code> which takes care the processing of annotation.</p>\n\n<p>And then you can autowire your service by using the field injection method.</p>\n\n<pre><code>public class YourController{\n\n @Autowired\n private UserService userService; \n\n}\n</code></pre>\n\n<p>I found this from the post <a href=\"http://javabycode.com/spring-framework-tutorial/spring-core/spring-autowired-annotation.html\" rel=\"nofollow noreferrer\">Spring @autowired annotation</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5047486,
+          "reputation": 3060,
+          "user_id": 4052998,
+          "user_type": "registered",
+          "accept_rate": 43,
+          "profile_image": "https://lh5.googleusercontent.com/-Cp4BGR2K1GM/AAAAAAAAAAI/AAAAAAAAAFc/mj61I_pQhqU/s256-rj/photo.jpg",
+          "display_name": "pratik deshai",
+          "link": "https://stackoverflow.com/users/4052998/pratik-deshai"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1577080224,
+        "last_edit_date": 1577080224,
+        "creation_date": 1518529403,
+        "answer_id": 48768234,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Spring framework is definitely good for web development and to be more specific for restful api services.</p>\n\n<p>It is good for the above because of its <a href=\"https://dzone.com/articles/how-dependency-injection-di-works-in-spring-java-a\" rel=\"nofollow noreferrer\">dependency injection</a>  and integration with other modules like <a href=\"https://www.dineshonjava.com/spring-security-take-baby-step-to-secure/\" rel=\"nofollow noreferrer\">spring security</a>, <a href=\"https://www.dineshonjava.com/spring-aop-tutorial-with-example-aspect-advice-pointcut-joinpoint/\" rel=\"nofollow noreferrer\">spring aop</a>, <a href=\"https://www.dineshonjava.com/spring-web-mvc-framework-chapter-38/\" rel=\"nofollow noreferrer\">mvc framework</a>, <a href=\"https://www.dineshonjava.com/microservices-with-spring-boot/\" rel=\"nofollow noreferrer\">microservices</a>\n<br></p>\n\n<p>With in any application, security is most probably a requirement.\n<br>\nIf you aim to build a product that needs long maintenance, then you will need the utilize the Aop concept.<br>\n<br>\nIf your application has to much traffic thus increasing the load, you need to use the microservices concept.\n<br></p>\n\n<p>Spring is giving all these features in one platform. Support with <a href=\"https://spring.io/projects\" rel=\"nofollow noreferrer\">many modules</a>.\n<br>\nMost importantly, spring is <a href=\"https://projects.spring.io/spring-framework/\" rel=\"nofollow noreferrer\">open source</a> and an extensible framework,have a hook everywhere to integrate custom code in life cycle.\n<br></p>\n\n<p><a href=\"https://projects.spring.io/spring-data/\" rel=\"nofollow noreferrer\">Spring Data</a> is one project which provides integration with your project. </p>\n\n<p><br>\nSo spring can fit into almost every requirement.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9337303,
+          "reputation": 10603,
+          "user_id": 6931119,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://www.gravatar.com/avatar/b7e2f7b738016a6dbb35530e611a178e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Witold Kaczurba",
+          "link": "https://stackoverflow.com/users/6931119/witold-kaczurba"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1522084691,
+        "last_edit_date": 1522084691,
+        "creation_date": 1522083749,
+        "answer_id": 49496854,
+        "question_id": 1061717,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In the past I thought about Spring framework from purely technical standpoint. </p>\n\n<p>Given some experience of team work and developing enterprise Webapps - I would say that Spring is for <strong>faster development of applications</strong> (web applications) by <strong>decoupling</strong> its individual elements (beans). Faster development makes it so popular. Spring allows shifting responsibility of building (wiring up) the application onto the Spring framework. The Spring framework's <strong>dependency injection</strong> is responsible for connecting/ wiring up individual beans into a working application.</p>\n\n<p>This way developers can be focused more on development of individual components (beans) as soon as interfaces between beans are defined.</p>\n\n<p>Testing of such application is easy - the primary focus is given to individual beans. They can be easily decoupled and mocked, so unit-testing is fast and efficient.</p>\n\n<p>Spring framework defines multiple specialized beans such as <strong>@Controller</strong> (<strong>@Restcontroller</strong>), <strong>@Repository</strong>, <strong>@Component</strong> to serve web purposes. Spring together with Maven provide a structure that is intuitive to developers.\nTeam work is easy and fast as there is individual elements are kept apart and can be reused.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13081809,
+          "reputation": 93,
+          "user_id": 9452134,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/226e9c8545e71d8582c5086ae7547be4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Kushani5j",
+          "link": "https://stackoverflow.com/users/9452134/kushani5j"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1523443651,
+        "last_edit_date": 1523443651,
+        "creation_date": 1523440795,
+        "answer_id": 49772089,
+        "question_id": 7142622,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The <code>@Inject</code> annotation is one of the JSR-330 annotations collection. This has Match by Type,Match by Qualifier, Match by Name execution paths.\nThese execution paths are valid for both setter and field injection.The behavior of <code>@Autowired</code> annotation is same as the <code>@Inject</code> annotation. The only difference is the <code>@Autowired</code> annotation is a part of the Spring framework. <code>@Autowired</code> annotation also has the above execution paths. So I recommend the <code>@Autowired</code> for your answer.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3260426,
+          "reputation": 12671,
+          "user_id": 2746110,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://i.sstatic.net/h37DD.jpg?s=256",
+          "display_name": "Arefe",
+          "link": "https://stackoverflow.com/users/2746110/arefe"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1589203897,
+        "creation_date": 1589203897,
+        "answer_id": 61730942,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Not entirely related to the question, but if the field injection is null, the constructor based injection will still work fine. </p>\n\n<pre><code>    private OrderingClient orderingClient;\n    private Sales2Client sales2Client;\n    private Settings2Client settings2Client;\n\n    @Autowired\n    public BrinkWebTool(OrderingClient orderingClient, Sales2Client sales2Client, Settings2Client settings2Client) {\n        this.orderingClient = orderingClient;\n        this.sales2Client = sales2Client;\n        this.settings2Client = settings2Client;\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14973742,
+          "reputation": 1223,
+          "user_id": 10809764,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-vu3fd3nO39U/AAAAAAAAAAI/AAAAAAAAABI/sD2N-JEnD8g/s256-rj/photo.jpg",
+          "display_name": "Sean",
+          "link": "https://stackoverflow.com/users/10809764/sean"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1608695778,
+        "creation_date": 1608695778,
+        "answer_id": 65418818,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In addition, don't inject to a <code>static</code> member, it will be <code>null</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3281258,
+          "reputation": 1,
+          "user_id": 2942841,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d8fec887cfc659d344f20b78a25300a9?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "AnkitSingh2099",
+          "link": "https://stackoverflow.com/users/2942841/ankitsingh2099"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1655592666,
+        "last_edit_date": 1655592666,
+        "creation_date": 1637259182,
+        "answer_id": 70024761,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add these in the properties. Quoting <a href=\"https://springframework.guru/hibernate-show-sql/\" rel=\"nofollow noreferrer\">Hibernate Show SQL</a>:</p>\n<pre><code># Show SQL statement\nlogging.level.org.hibernate.SQL=debug\n\n# Show SQL values\nlogging.level.org.hibernate.type.descriptor.sql=trace\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2714004,
+          "reputation": 1532,
+          "user_id": 2341765,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://www.gravatar.com/avatar/3bb1d3ad3a2cac2790127554401763e1?s=256&d=identicon&r=PG",
+          "display_name": "Shafiul",
+          "link": "https://stackoverflow.com/users/2341765/shafiul"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1655592813,
+        "last_edit_date": 1655592813,
+        "creation_date": 1643393716,
+        "answer_id": 70898399,
+        "question_id": 30118683,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using JdbcTemplate, add the below in <code>application.properties</code> file to log SQL and parameter values.</p>\n<pre><code>logging.level.org.springframework.jdbc.core.JdbcTemplate=DEBUG\nlogging.level.org.springframework.jdbc.core.StatementCreatorUtils=TRACE\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10325694,
+          "reputation": 351,
+          "user_id": 7617228,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8b166105a17d46d2e624fe57084848f7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "rps",
+          "link": "https://stackoverflow.com/users/7617228/rps"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1661605033,
+        "last_edit_date": 1661605033,
+        "creation_date": 1661418507,
+        "answer_id": 73484850,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For a Java class to be usable as a Java bean, its setter- and getter-method names <a href=\"https://docs.oracle.com/javase/tutorial/javabeans/writing/index.html\" rel=\"nofollow noreferrer\">need</a> to be as per the JavaBean guidelines (also called design patterns) for <a href=\"https://docs.oracle.com/javase/tutorial/javabeans/writing/properties.html\" rel=\"nofollow noreferrer\">properties</a>. If such a Java class is instantiable &amp; manageable by the Spring IoC container, it is a Spring bean. To achieve this, the programmer <a href=\"https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-annotation-config\" rel=\"nofollow noreferrer\">wires</a> the class as a bean definition of a suitable <a href=\"https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-factory-scopes\" rel=\"nofollow noreferrer\">scope</a> by using XML config files or annotations or a mix of both. The programmer can create new Spring beans out of existing Spring beans by wiring further by passing the latter to constructor-arguments of the former either as string-names as <code>&lt;idref&gt;</code> elements or by dependency injection (it can be recursive).</p>\n<p>This answer may be read in conjunction with my <a href=\"https://stackoverflow.com/questions/3295496/what-is-a-javabean-exactly/57821307#57821307\">this</a> SO answer to get more background information.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3347768,
+          "reputation": 415,
+          "user_id": 2812560,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AJhTL.jpg?s=256",
+          "display_name": "Okpo",
+          "link": "https://stackoverflow.com/users/2812560/okpo"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1699299992,
+        "creation_date": 1699299992,
+        "answer_id": 77433860,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>According to the Spring Documentation, &quot;...A bean definition is essentially a recipe for creating one or more objects. The container looks at the recipe for a named bean when asked and uses the configuration metadata encapsulated by that bean definition to create (or acquire) an actual object.&quot;</p>\n<p>It, therefore, follows from this explanation that a bean is an object or instance created by the IoC container and not a class as some persons seem to posit.</p>\n<p><a href=\"https://docs.spring.io/spring-framework/reference/core/beans/definition.html#beans-factory-class\" rel=\"nofollow noreferrer\">Reference</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4554063,
+          "reputation": 1757,
+          "user_id": 8450064,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/8Prnv.jpg?s=256",
+          "display_name": "Anil Nivargi",
+          "link": "https://stackoverflow.com/users/8450064/anil-nivargi"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1713102455,
+        "creation_date": 1713102455,
+        "answer_id": 78323991,
+        "question_id": 7142622,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Inject and Autowired both serves the same functionality i.e to inject the bean.</p>\n<p><strong>@Inject</strong> - It's defined in the javax.inject package and it's part of Java.<br />\nIf your application is not spring framework then use Inject annotation as it's part of java.</p>\n<p><strong>@Autowired</strong> – It's defined in the package org.springframework.bean.factory and part of Spring framework.\nIf your application is Spring based application then better use Autowired annotation.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9164585,
+          "reputation": 23,
+          "user_id": 6814738,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2fd07d351a199d566d16cf022f76bf90?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Yovi",
+          "link": "https://stackoverflow.com/users/6814738/yovi"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1714245241,
+        "creation_date": 1714245241,
+        "answer_id": 78396103,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There was also a bug in older versions of Spring Boot - present in Spring Boot 2.2, fixed sometime before 2.7.</p>\n<p>The bug is described in details here: <a href=\"https://github.com/spring-projects/spring-framework/issues/25059\" rel=\"nofollow noreferrer\">https://github.com/spring-projects/spring-framework/issues/25059</a></p>\n<p>The bug summary: cyclic dependency detection didn't work as expected. A cyclic dependency means there are two Spring beans that both depend on each other through autowiring, either directly or transitively.</p>\n<p>The application is supposed to throw an error during the application startup if it detects a cyclic dependency. But with this bug, the application wouldn't fail. Instead it would boot and would use null for the autowired cyclic dependency.</p>\n<p>The solution is to get rid of the cyclic dependency. In my case, I was using IntelliJ Idea IDE which provides a tool that allows Spring cyclic dependency detection, which helped preserving my sanity since after a lot of time spent debugging the issue, I was starting to doubt my years long career with Spring (Boot).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22178568,
+          "reputation": 298,
+          "user_id": 21505152,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6d73ce21936530ef305c610308cad5f1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "theMyth",
+          "link": "https://stackoverflow.com/users/21505152/themyth"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1728683928,
+        "creation_date": 1728683928,
+        "answer_id": 79079810,
+        "question_id": 10604298,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I just want to add a specific edge case where certain components are preferable to be configured as @Bean's rather than @Component, @Service</p>\n<p>One such scenario is when doing @WebMvcTest for testing authentication.\nBecause @WebMvcTest auto configures Spring security if it is found on the classpath, but then because certain custom beans declared as @Service, will not be picked up by component scanning.</p>\n<p>If I declare it as a @Bean in a config file, it can just be imported inside and used around</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15070950,
+          "reputation": 108,
+          "user_id": 10876451,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TndxY.jpg?s=256",
+          "display_name": "mzhehalo",
+          "link": "https://stackoverflow.com/users/10876451/mzhehalo"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1738692016,
+        "creation_date": 1738692016,
+        "answer_id": 79412609,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>package com.tracker.mini_apps_tracker_spring.programs;\n\nimport com.tracker.mini_apps_tracker_spring.user.LocalUserRepository;\nimport com.tracker.mini_apps_tracker_spring.user.LocalUserService;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\n\nimport java.util.List;\n\n@RestController\n@RequestMapping(&quot;/program&quot;)\npublic class ProgramController {\n\n    @Autowired\n    private ProgramService programService;\n\n    @Autowired\n    private LocalUserRepository localUserRepository;\n\n    @Autowired\n    private LocalUserService userService;\n\n//    @PreAuthorize(&quot;hasAuthority('ROLE_USER')&quot;)\n    @GetMapping\n    public List&lt;ProgramEntity&gt; getAllPrograms() {\n        return programService.getAllPrograms();\n    }\n\n    @PostMapping\n    private ResponseEntity&lt;String&gt; saveProgram(@RequestBody ProgramEntity program) {\n        programService.saveProgram(program);\n        return ResponseEntity.ok(&quot;Program Entity successfully saved!&quot;);\n    }\n}\n</code></pre>\n<p>In my case, using <strong>@PreAuthorize(&quot;hasAuthority('ROLE_USER')&quot;)</strong> was the reason why programService was null.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 26604654,
+          "reputation": 195,
+          "user_id": 20225739,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/ALm5wu3h12WX8G184BI10tnL53r4sRK53UJg1R123f0nNUY=k-s256",
+          "display_name": "Theri Muthu Selvam",
+          "link": "https://stackoverflow.com/users/20225739/theri-muthu-selvam"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1693165871,
+        "last_edit_date": 1693165871,
+        "creation_date": 1687173341,
+        "answer_id": 76506094,
+        "question_id": 17193365,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In short, <em><strong>Beans</strong></em> are called <em><strong>Runtime Objects</strong></em>, and if a <em><strong>Runtime Object</strong></em> is managed by the <em><strong>Spring</strong></em> then it is called Spring Bean.</p>\n<p>We can consume these runtime objects without using the new keyword(used to create objects) by using the @Autowired keyword.</p>\n<pre><code>@Component //this annotation is used to create the spring beans\npublic class Component {\n    private String username;\n    private String email;\n\n    public Component(String username, String email){\n       this.username = username;\n       this.email = email;    \n    }\n\n    public void setUsername(String username){\n       this.username = username;\n    }\n\n    public String getUsername(){\n       return username;\n    }\n\n    public void setEmail(String email){\n       this.email = email;\n    }\n\n    public String getEmail(){\n       return email;\n    }\n}\n</code></pre>\n<p>Now below, without instantiating the object we can use the methods of Component because Spring is managing it with the help of @Component annotation.</p>\n<pre><code>public class Service{\n\n    @Autowired\n    private Component component;\n\n    private void callingComponentMethods(){\n        component.setUsername(&quot;TestUser&quot;); //setting the value for username\n        System.out.println(component.getUsername); //printing the above set value\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11601876,
+          "reputation": 53,
+          "user_id": 8498735,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/889355851212479/picture?type=large",
+          "display_name": "Qin Kai",
+          "link": "https://stackoverflow.com/users/8498735/qin-kai"
+        },
+        "is_accepted": false,
+        "score": -6,
+        "last_activity_date": 1603717543,
+        "last_edit_date": 1603717543,
+        "creation_date": 1603707195,
+        "answer_id": 64535116,
+        "question_id": 19896870,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>if you are using a <code>private</code> method, it will be <code>null</code>, try to change <code>private</code> to <code>public</code> in controller.</p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 141
+  }
+}

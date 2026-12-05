@@ -1,0 +1,2022 @@
+{
+  "fetched_at": "2026-11-11T15:05:21.309Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/606191;1436703;17071871;1024847;3437059;6996603;1132941;36901;4906977;3207219/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 385056,
+          "reputation": 38473,
+          "user_id": 741970,
+          "user_type": "registered",
+          "accept_rate": 61,
+          "profile_image": "https://i.sstatic.net/pzwGLjwf.jpg?s=256",
+          "display_name": "Dmitry Minkovsky",
+          "link": "https://stackoverflow.com/users/741970/dmitry-minkovsky"
+        },
+        "is_accepted": false,
+        "score": 26,
+        "last_activity_date": 1598561065,
+        "last_edit_date": 1598561065,
+        "creation_date": 1335296593,
+        "answer_id": 10304917,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This behavior is not surprising if you take the following into consideration:</p>\n<ol>\n<li>The behavior of read-only class attributes upon assignment attempts, and that</li>\n<li>Functions are objects (explained well in the accepted answer).</li>\n</ol>\n<p>The role of <strong>(2)</strong> has been covered extensively in this thread. <strong>(1)</strong> is likely the astonishment causing factor, as this behavior is not &quot;intuitive&quot; when coming from other languages.</p>\n<p><strong>(1)</strong> is described in the Python <a href=\"http://docs.python.org/tutorial/classes.html\" rel=\"noreferrer\">tutorial on classes</a>. In an attempt to assign a value to a read-only class attribute:</p>\n<blockquote>\n<p>...all variables found outside of the innermost scope are\nread-only (<em><strong>an attempt to write to such a variable will simply create a\nnew local variable in the innermost scope, leaving the identically\nnamed outer variable unchanged</strong></em>).</p>\n</blockquote>\n<p>Look back to the original example and consider the above points:</p>\n<pre><code>def foo(a=[]):\n    a.append(5)\n    return a\n</code></pre>\n<p>Here <code>foo</code> is an object and <code>a</code> is an attribute of <code>foo</code> (available at <code>foo.func_defs[0]</code>). Since <code>a</code> is a list, <code>a</code> is mutable and is thus a read-write attribute of <code>foo</code>. It is initialized to the empty list as specified by the signature when the function is instantiated, and is available for reading and writing as long as the function object exists.</p>\n<p>Calling <code>foo</code> without overriding a default uses that default's value from <code>foo.func_defs</code>. In this case, <code>foo.func_defs[0]</code> is used for <code>a</code> within function object's code scope. Changes to <code>a</code> change <code>foo.func_defs[0]</code>, which is part of the <code>foo</code> object and persists between execution of the code in <code>foo</code>.</p>\n<p>Now, compare this to the example from the documentation on <a href=\"http://docs.python.org/tutorial/controlflow.html#default-argument-values\" rel=\"noreferrer\">emulating the default argument behavior of other languages</a>, such that the function signature defaults are used every time the function is executed:</p>\n<pre><code>def foo(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L\n</code></pre>\n<p>Taking <strong>(1)</strong> and <strong>(2)</strong> into account, one can see why this accomplishes the desired behavior:</p>\n<ul>\n<li>When the <code>foo</code> function object is instantiated, <code>foo.func_defs[0]</code> is set to <code>None</code>, an immutable object.</li>\n<li>When the function is executed with defaults (with no parameter specified for <code>L</code> in the function call), <code>foo.func_defs[0]</code> (<code>None</code>) is available in the local scope as <code>L</code>.</li>\n<li>Upon <code>L = []</code>, the assignment cannot succeed at <code>foo.func_defs[0]</code>, because that attribute is read-only.</li>\n<li>Per <strong>(1)</strong>, <em><strong>a new local variable also named <code>L</code> is created in the local scope</strong></em> and used for the remainder of the function call. <code>foo.func_defs[0]</code> thus remains unchanged for future invocations of <code>foo</code>.</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6321039,
+          "reputation": 407715,
+          "user_id": 4909087,
+          "user_type": "registered",
+          "accept_rate": 97,
+          "profile_image": "https://i.sstatic.net/Zcszo.png?s=256",
+          "display_name": "coldspeed95",
+          "link": "https://stackoverflow.com/users/4909087/coldspeed95"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1633122727,
+        "score": 26,
+        "last_activity_date": 1681416904,
+        "last_edit_date": 1681416904,
+        "creation_date": 1633122727,
+        "answer_id": 69412024,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>This question has already been answered ad nauseam, but since my (now deleted)\n<a href=\"https://stackoverflow.com/questions/1024847/how-can-i-add-new-keys-to-a-dictionary?noredirect=1#comment94551424_1024847\">comment</a>\ngained a lot of traction, here it is as an answer:</p>\n</blockquote>\n<h1>Adding new keys without updating the existing dict</h1>\n<p>If you are here trying to figure out how to add a key and return a <em>new</em> dictionary (without modifying the existing one), you can do this using the techniques below</p>\n<h3>Python &gt;= 3.5</h3>\n<pre><code>new_dict = {**mydict, 'new_key': new_val}\n</code></pre>\n<h3>Python &lt; 3.5</h3>\n<pre><code>new_dict = dict(mydict, new_key=new_val)\n</code></pre>\n<p>Note that with this approach, your key will need to follow the <a href=\"https://docs.python.org/3/reference/lexical_analysis.html#identifiers\" rel=\"noreferrer\">rules of valid identifier names</a> in Python.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1887,
+          "reputation": 15563,
+          "user_id": 2600,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/b6b87721c444078a99633d6ed9352cec?s=256&d=identicon&r=PG",
+          "display_name": "Chris Upchurch",
+          "link": "https://stackoverflow.com/users/2600/chris-upchurch"
+        },
+        "is_accepted": false,
+        "score": 24,
+        "last_activity_date": 1220195268,
+        "creation_date": 1220195268,
+        "answer_id": 36902,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>From the Python documentation:</p>\n\n<blockquote>\n  <p>If there are more positional arguments than there are formal parameter slots, a TypeError exception is raised, unless a formal parameter using the syntax \"*identifier\" is present; in this case, that formal parameter receives a tuple containing the excess positional arguments (or an empty tuple if there were no excess positional arguments). </p>\n  \n  <p>If any keyword argument does not correspond to a formal parameter name, a TypeError exception is raised, unless a formal parameter using the syntax \"**identifier\" is present; in this case, that formal parameter receives a dictionary containing the excess keyword arguments (using the keywords as keys and the argument values as corresponding values), or a (new) empty dictionary if there were no excess keyword arguments. </p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 40341,
+          "reputation": 6043,
+          "user_id": 116906,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://www.gravatar.com/avatar/7947663ae0b5333554fd462635418724?s=256&d=identicon&r=PG",
+          "display_name": "Christos Hayward",
+          "link": "https://stackoverflow.com/users/116906/christos-hayward"
+        },
+        "is_accepted": false,
+        "score": 23,
+        "last_activity_date": 1247771879,
+        "creation_date": 1247771879,
+        "answer_id": 1139730,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>It may be true that:</p>\n\n<ol>\n<li>Someone is using every language/library feature, and</li>\n<li>Switching the behavior here would be ill-advised, but</li>\n</ol>\n\n<p>it is entirely consistent to hold to both of the features above and still make another point:</p>\n\n<ol start=\"3\">\n<li>It is a confusing feature and it is unfortunate in Python.</li>\n</ol>\n\n<p>The other answers, or at least some of them either make points 1 and 2 but not 3, or make point 3 and downplay points 1 and 2. <strong>But all three are true.</strong></p>\n\n<p>It may be true that switching horses in midstream here would be asking for significant breakage, and that there could be more problems created by changing Python to intuitively handle Stefano's opening snippet. And it may be true that someone who knew Python internals well could explain a minefield of consequences. <em>However,</em></p>\n\n<p>The existing behavior is not Pythonic, and Python is successful because very little about the language violates the principle of least astonishment anywhere <em>near</em> this badly. It is a real problem, whether or not it would be wise to uproot it. It is a design flaw. If you understand the language much better by trying to trace out the behavior, I can say that C++ does all of this and more; you learn a lot by navigating, for instance, subtle pointer errors. But this is not Pythonic: people who care about Python enough to persevere in the face of this behavior are people who are drawn to the language because Python has far fewer surprises than other language. Dabblers and the curious become Pythonistas when they are astonished at how little time it takes to get something working--not because of a design fl--I mean, hidden logic puzzle--that cuts against the intuitions of programmers who are drawn to Python because it <strong>Just Works</strong>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 91908,
+          "reputation": 1100,
+          "user_id": 252135,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/931a2dd90c239e6bbc42092c65069ba8?s=256&d=identicon&r=PG",
+          "display_name": "hugo24",
+          "link": "https://stackoverflow.com/users/252135/hugo24"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1362049816,
+        "creation_date": 1362049816,
+        "answer_id": 15133978,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A simple workaround using None</p>\n\n<pre><code>&gt;&gt;&gt; def bar(b, data=None):\n...     data = data or []\n...     data.append(b)\n...     return data\n... \n&gt;&gt;&gt; bar(3)\n[3]\n&gt;&gt;&gt; bar(3)\n[3]\n&gt;&gt;&gt; bar(3)\n[3]\n&gt;&gt;&gt; bar(3, [34])\n[34, 3]\n&gt;&gt;&gt; bar(3, [34])\n[34, 3]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2804247,
+          "reputation": 110808,
+          "user_id": 2411802,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/RA92x.jpg?s=256",
+          "display_name": "Alexander",
+          "link": "https://stackoverflow.com/users/2411802/alexander"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1442090513,
+        "last_edit_date": 1442090513,
+        "creation_date": 1442037651,
+        "answer_id": 32535706,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I am going to demonstrate an alternative structure to pass a default list value to a function (it works equally well with dictionaries).  </p>\n\n<p>As others have extensively commented, the list parameter is bound to the function when it is defined as opposed to when it is executed.  Because lists and dictionaries are mutable, any alteration to this parameter will affect other calls to this function.  As a result, subsequent calls to the function will receive this shared list which may have been altered by any other calls to the function.  Worse yet, two parameters are using this function's shared parameter at the same time oblivious to the changes made by the other.</p>\n\n<p><strong>Wrong Method (probably...)</strong>:</p>\n\n<pre><code>def foo(list_arg=[5]):\n    return list_arg\n\na = foo()\na.append(6)\n&gt;&gt;&gt; a\n[5, 6]\n\nb = foo()\nb.append(7)\n# The value of 6 appended to variable 'a' is now part of the list held by 'b'.\n&gt;&gt;&gt; b\n[5, 6, 7]  \n\n# Although 'a' is expecting to receive 6 (the last element it appended to the list),\n# it actually receives the last element appended to the shared list.\n# It thus receives the value 7 previously appended by 'b'.\n&gt;&gt;&gt; a.pop()             \n7\n</code></pre>\n\n<p>You can verify that they are one and the same object by using <code>id</code>:</p>\n\n<pre><code>&gt;&gt;&gt; id(a)\n5347866528\n\n&gt;&gt;&gt; id(b)\n5347866528\n</code></pre>\n\n<p>Per Brett Slatkin's \"Effective Python: 59 Specific Ways to Write Better Python\", <em>Item 20: Use <code>None</code> and Docstrings to specify dynamic default arguments</em> (p. 48)</p>\n\n<blockquote>\n  <p>The convention for achieving the desired result in Python is to\n  provide a default value of <code>None</code> and to document the actual behaviour\n  in the docstring.</p>\n</blockquote>\n\n<p>This implementation ensures that each call to the function either receives the default list or else the list passed to the function.</p>\n\n<p><strong>Preferred Method</strong>:</p>\n\n<pre><code>def foo(list_arg=None):\n   \"\"\"\n   :param list_arg:  A list of input values. \n                     If none provided, used a list with a default value of 5.\n   \"\"\"\n   if not list_arg:\n       list_arg = [5]\n   return list_arg\n\na = foo()\na.append(6)\n&gt;&gt;&gt; a\n[5, 6]\n\nb = foo()\nb.append(7)\n&gt;&gt;&gt; b\n[5, 7]\n\nc = foo([10])\nc.append(11)\n&gt;&gt;&gt; c\n[10, 11]\n</code></pre>\n\n<p>There may be legitimate use cases for the 'Wrong Method' whereby the programmer intended the default list parameter to be shared, but this is more likely the exception than the rule.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9329598,
+          "reputation": 702,
+          "user_id": 6925762,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-reRSuS2O2oY/AAAAAAAAAAI/AAAAAAAAAgc/--8oRSbucMQ/s256-rj/photo.jpg",
+          "display_name": "Yasser M",
+          "link": "https://stackoverflow.com/users/6925762/yasser-m"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1663604899,
+        "last_edit_date": 1663604899,
+        "creation_date": 1634798204,
+        "answer_id": 69656994,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you have had this error:</p>\n<blockquote>\n<p>utf-8 codec can't decode byte 0x8a,</p>\n</blockquote>\n<p>then it is better to use the following code to convert bytes to a string:</p>\n<pre class=\"lang-py prettyprint-override\"><code>bytes = b&quot;abcdefg&quot;\nstring = bytes.decode(&quot;utf-8&quot;, &quot;ignore&quot;) \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4575343,
+          "reputation": 1687,
+          "user_id": 3713927,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://i.sstatic.net/Vy5vM.jpg?s=256",
+          "display_name": "TuanDT",
+          "link": "https://stackoverflow.com/users/3713927/tuandt"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1663365824,
+        "last_edit_date": 1663365824,
+        "creation_date": 1479471042,
+        "answer_id": 40676816,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To add: You can also do <code>df.groupby('column_name').get_group('column_desired_value').reset_index()</code> to make a new data frame with specified column having a particular value. E.g.,</p>\n<pre><code>import pandas as pd\ndf = pd.DataFrame({'A': 'foo bar foo bar foo bar foo foo'.split(),\n                   'B': 'one one two three two two one three'.split()})\nprint(&quot;Original dataframe:&quot;)\nprint(df)\n\nb_is_two_dataframe = pd.DataFrame(df.groupby('B').get_group('two').reset_index()).drop('index', axis = 1) \n#NOTE: the final drop is to remove the extra index column returned by groupby object\nprint('Sub dataframe where B is two:')\nprint(b_is_two_dataframe)\n</code></pre>\n<p>Running this gives:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Original dataframe:\n     A      B\n0  foo    one\n1  bar    one\n2  foo    two\n3  bar  three\n4  foo    two\n5  bar    two\n6  foo    one\n7  foo  three\nSub dataframe where B is two:\n     A    B\n0  foo  two\n1  foo  two\n2  bar  two\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10830169,
+          "reputation": 2318,
+          "user_id": 8162429,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-GmP4bpqNlgY/AAAAAAAAAAI/AAAAAAAABdQ/7DKkghjhQjg/s256-rj/photo.jpg",
+          "display_name": "Broper",
+          "link": "https://stackoverflow.com/users/8162429/broper"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1560182590,
+        "last_edit_date": 1560182590,
+        "creation_date": 1511324455,
+        "answer_id": 47426743,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you should get the following by trying <code>decode()</code>:</p>\n\n<blockquote>\n  <p>AttributeError: 'str' object has no attribute 'decode'</p>\n</blockquote>\n\n<p>You can also specify the encoding type straight in a cast:</p>\n\n<pre><code>&gt;&gt;&gt; my_byte_str\nb'Hello World'\n\n&gt;&gt;&gt; str(my_byte_str, 'utf-8')\n'Hello World'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 462742,
+          "reputation": 18440,
+          "user_id": 865220,
+          "user_type": "registered",
+          "accept_rate": 23,
+          "profile_image": "https://www.gravatar.com/avatar/7d3b1b447b8ec429be00d231c2360e9e?s=256&d=identicon&r=PG",
+          "display_name": "ishandutta2007",
+          "link": "https://stackoverflow.com/users/865220/ishandutta2007"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1571800562,
+        "last_edit_date": 1571800562,
+        "creation_date": 1533666529,
+        "answer_id": 51733267,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>*</code> means receive variable arguments as tuple</p>\n\n<p><code>**</code> means receive variable arguments as dictionary</p>\n\n<p>Used like the following:</p>\n\n<p><strong>1) single *</strong></p>\n\n<pre><code>def foo(*args):\n    for arg in args:\n        print(arg)\n\nfoo(\"two\", 3)\n</code></pre>\n\n<p><strong>Output:</strong></p>\n\n<pre><code>two\n3\n</code></pre>\n\n<p><strong>2) Now <code>**</code></strong></p>\n\n<pre><code>def bar(**kwargs):\n    for key in kwargs:\n        print(key, kwargs[key])\n\nbar(dic1=\"two\", dic2=3)\n</code></pre>\n\n<p><strong>Output:</strong></p>\n\n<pre><code>dic1 two\ndic2 3\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 89879,
+          "reputation": 155606,
+          "user_id": 247696,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/936383b387d6cc6d51279e429e5d7cd9?s=256&d=identicon&r=PG",
+          "display_name": "Flimm",
+          "link": "https://stackoverflow.com/users/247696/flimm"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1734575946,
+        "last_edit_date": 1734575946,
+        "creation_date": 1648631286,
+        "answer_id": 71674471,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Yes, this is  a design flaw in Python.</h2>\n<p>I've read all the other answers and I'm not convinced. This design does violate the <a href=\"https://en.wikipedia.org/wiki/Principle_of_least_astonishment\" rel=\"nofollow noreferrer\"><em>&quot;Principle of least astonishment&quot;</em></a>.</p>\n<p>The defaults could have been designed to be evaluated when the function is called, rather than when the function is defined. This is how JavaScript does it:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function foo(a=[]) {\n  a.push(5);\n  return a;\n}\nconsole.log(foo()); // [5]\nconsole.log(foo()); // [5]\nconsole.log(foo()); // [5]</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>As further evidence that this is a design flaw, Python core developers are currently discussing introducing new syntax to fix this problem. See this article: <a href=\"https://lwn.net/Articles/875441/\" rel=\"nofollow noreferrer\">Late-bound argument defaults for Python</a>.</p>\n<p>For even more evidence that this a design flaw, if you Google &quot;Python gotchas&quot;, this design is mentioned as a gotcha, usually the first gotcha in the list, in the first 9 Google results (<a href=\"https://docs.python-guide.org/writing/gotchas/\" rel=\"nofollow noreferrer\">1</a>, <a href=\"https://inventwithpython.com/beyond/chapter8.html\" rel=\"nofollow noreferrer\">2</a>, <a href=\"https://towardsdatascience.com/five-python-gotchas-3073145fe083\" rel=\"nofollow noreferrer\">3</a>, <a href=\"https://www.geeksforgeeks.org/gotchas-in-python/\" rel=\"nofollow noreferrer\">4</a>, <a href=\"https://8thlight.com/blog/shibani-mookerjee/2019/05/07/some-common-gotchas-in-python.html\" rel=\"nofollow noreferrer\">5</a>, <a href=\"https://miguendes.me/python-gotchas\" rel=\"nofollow noreferrer\">6</a>, <a href=\"https://medium.com/codex/python-beginner-gotchas-af16f26325dd\" rel=\"nofollow noreferrer\">7</a>, <a href=\"https://www.reddit.com/r/learnpython/comments/2xwc6s/python_gotchas/\" rel=\"nofollow noreferrer\">8</a>, <a href=\"https://www.toptal.com/python/top-10-mistakes-that-python-programmers-make\" rel=\"nofollow noreferrer\">9</a>). In contrast, if you Google &quot;JavaScript gotchas&quot;, the behaviour of default arguments in JavaScript is not mentioned as a gotcha even once.</p>\n<p>Gotchas, by definition, violate the principle of least astonishment. They astonish. Given there are superiour designs for the behaviour of default argument values, the inescapable conclusion is that Python's behaviour here represents a design flaw.</p>\n<p>I say this as someone who loves Python. We can be fans of Python, and still admit that everyone who is unpleasantly surprised by this aspect of Python is unpleasantly surprised because it <em>is</em> a genuine &quot;gotcha&quot;.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19848828,
+          "reputation": 446,
+          "user_id": 14539774,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/55117903fa4b32aff10d443892385fb9?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Supergamer",
+          "link": "https://stackoverflow.com/users/14539774/supergamer"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1663492563,
+        "last_edit_date": 1663492563,
+        "creation_date": 1655817508,
+        "answer_id": 72701513,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Bytes</h2>\n<pre><code>m=b'This is bytes'\n</code></pre>\n<h2><em><strong>Converting to string</strong></em></h2>\n<h2>Method 1</h2>\n<pre><code>m.decode(&quot;utf-8&quot;)\n</code></pre>\n<p>or</p>\n<pre><code>m.decode()\n</code></pre>\n<h2>Method 2</h2>\n<pre><code>import codecs\ncodecs.decode(m,encoding=&quot;utf-8&quot;)\n</code></pre>\n<p>or</p>\n<pre><code>import codecs\ncodecs.decode(m)\n</code></pre>\n<h2>Method 3</h2>\n<pre><code>str(m,encoding=&quot;utf-8&quot;)\n</code></pre>\n<p>or</p>\n<pre><code>str(m)[2:-1]\n</code></pre>\n<h2>Result</h2>\n<pre><code>'This is bytes'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4374509,
+          "reputation": 1022,
+          "user_id": 3567877,
+          "user_type": "registered",
+          "accept_rate": 63,
+          "profile_image": "https://www.gravatar.com/avatar/e6cdb8e7973103f205bcdd39d9f759db?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Zer0",
+          "link": "https://stackoverflow.com/users/3567877/zer0"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1469678912,
+        "last_edit_date": 1469678912,
+        "creation_date": 1452567229,
+        "answer_id": 34734815,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>To put it simply:</p>\n\n<p><code>__str__</code> is used in to show a string representation of your object <strong>to be read easily</strong> by others.</p>\n\n<p><code>__repr__</code> is used to show a string representation of <strong>the</strong> object.</p>\n\n<p>Let's say I want to create a <code>Fraction</code> class where the string representation of a fraction is '(1/2)' and the object (Fraction class) is to be represented as 'Fraction (1,2)'</p>\n\n<p>So we can create a simple Fraction class:</p>\n\n<pre><code>class Fraction:\n    def __init__(self, num, den):\n        self.__num = num\n        self.__den = den\n\n    def __str__(self):\n        return '(' + str(self.__num) + '/' + str(self.__den) + ')'\n\n    def __repr__(self):\n        return 'Fraction (' + str(self.__num) + ',' + str(self.__den) + ')'\n\n\n\nf = Fraction(1,2)\nprint('I want to represent the Fraction STRING as ' + str(f)) # (1/2)\nprint('I want to represent the Fraction OBJECT as ', repr(f)) # Fraction (1,2)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6405505,
+          "reputation": 303,
+          "user_id": 4966872,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-IXKy7khSioA/AAAAAAAAAAI/AAAAAAAAKkc/M4HsE0gFtjs/s256-rj/photo.jpg",
+          "display_name": "Peter Konneker",
+          "link": "https://stackoverflow.com/users/4966872/peter-konneker"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1627247061,
+        "last_edit_date": 1627247061,
+        "creation_date": 1545235250,
+        "answer_id": 53854947,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are also a number of great libraries. <a href=\"https://pypi.org/project/envs/\" rel=\"noreferrer\">Envs</a>, for example, will allow you to parse objects out of your environment variables, which is rad. For example:</p>\n<pre><code>from envs import env\nenv('SECRET_KEY') # 'your_secret_key_here'\nenv('SERVER_NAMES',var_type='list') #['your', 'list', 'here']\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8834917,
+          "reputation": 61303,
+          "user_id": 6599590,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://i.sstatic.net/oaoEL4A4.jpg?s=256",
+          "display_name": "d&#224;h&#243;ngp&#225;o",
+          "link": "https://stackoverflow.com/users/6599590/d%c3%a0h%c3%b3ngp%c3%a1o"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1558084984,
+        "last_edit_date": 1558084984,
+        "creation_date": 1547028717,
+        "answer_id": 54107684,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For greater results, you can use <code>listdir()</code> method of the <code>os</code> module along with a generator (a generator is a powerful iterator that keeps its state, remember?). The following code works fine with both versions: Python 2 and Python 3.</p>\n\n<p>Here's a code:</p>\n\n<pre><code>import os\n\ndef files(path):  \n    for file in os.listdir(path):\n        if os.path.isfile(os.path.join(path, file)):\n            yield file\n\nfor file in files(\".\"):  \n    print (file)\n</code></pre>\n\n<p>The <code>listdir()</code> method returns the list of entries for the given directory. The method <code>os.path.isfile()</code> returns <code>True</code> if the given entry is a file. And the <code>yield</code> operator quits the func but keeps its current state, and it returns only the name of the entry detected as a file. All the above allows us to loop over the generator function.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25298386,
+          "reputation": 26824,
+          "user_id": 19123103,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nkoKw.png?s=256",
+          "display_name": "cottontail",
+          "link": "https://stackoverflow.com/users/19123103/cottontail"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1670706084,
+        "last_edit_date": 1670706084,
+        "creation_date": 1663497378,
+        "answer_id": 73762002,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>1. Use f-strings inside <code>query()</code> calls</h2>\n<p>If the column name used to filter your dataframe comes from a local variable, f-strings may be useful. For example,</p>\n<pre class=\"lang-py prettyprint-override\"><code>col = 'A'\ndf.query(f&quot;{col} == 'foo'&quot;)\n</code></pre>\n<p>In fact, f-strings can be used for the query variable as well (except for datetime):</p>\n<pre class=\"lang-py prettyprint-override\"><code>col = 'A'\nmy_var = 'foo'\ndf.query(f&quot;{col} == '{my_var}'&quot;) # if my_var is a string\n\nmy_num = 1\ndf.query(f&quot;{col} == {my_num}&quot;) # if my_var is a number\n\nmy_date = '2022-12-10'\ndf.query(f&quot;{col} == @my_date&quot;) # must use @ for datetime though\n</code></pre>\n<h2>2. Install <code>numexpr</code> to speed up <code>query()</code> calls</h2>\n<p>The pandas documentation <a href=\"https://pandas.pydata.org/docs/getting_started/install.html#install-recommended-dependencies\" rel=\"noreferrer\">recommends installing numexpr</a> to speed up numeric calculation when using <code>query()</code>. Use <code>pip install numexpr</code> (or <code>conda</code>, <code>sudo</code> etc. depending on your environment) to install it.</p>\n<p>For larger dataframes (where performance actually matters), <code>df.query()</code> with <code>numexpr</code> engine performs much faster than <code>df[mask]</code>. In particular, it performs better for the following cases.</p>\n<p><strong>Logical and/or comparison operators on columns of strings</strong></p>\n<p>If a column of strings are compared to some other string(s) and matching rows are to be selected, even for a single comparison operation, <code>query()</code> performs faster than <code>df[mask]</code>. For example, for a dataframe with 80k rows, it's 30% faster<sup>1</sup> and for a dataframe with 800k rows, it's 60% faster.<sup>2</sup></p>\n<pre class=\"lang-py prettyprint-override\"><code>df[df.A == 'foo']\ndf.query(&quot;A == 'foo'&quot;)  # &lt;--- performs 30%-60% faster\n</code></pre>\n<p>This gap increases as the number of operations increases (if 4 comparisons are chained <code>df.query()</code> is 2-2.3 times faster than <code>df[mask]</code>)<sup>1,2</sup> and/or the dataframe length increases.<sup>2</sup></p>\n<p><strong>Multiple operations on numeric columns</strong></p>\n<p>If multiple arithmetic, logical or comparison operations need to be computed to create a boolean mask to filter <code>df</code>, <code>query()</code> performs faster. For example, for a frame with 80k rows, it's 20% faster<sup>1</sup> and for a frame with 800k rows, it's 2 times faster.<sup>2</sup></p>\n<pre class=\"lang-py prettyprint-override\"><code>df[(df.B % 5) **2 &lt; 0.1]\ndf.query(&quot;(B % 5) **2 &lt; 0.1&quot;)  # &lt;--- performs 20%-100% faster.\n</code></pre>\n<p>This gap in performance increases as the number of operations increases and/or the dataframe length increases.<sup>2</sup></p>\n<p>The following plot shows how the methods perform as the dataframe length increases.<sup>3</sup></p>\n<p><a href=\"https://i.sstatic.net/AgEhg.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/AgEhg.png\" alt=\"perfplot\" /></a></p>\n<h2>3. Call pandas methods inside <code>query()</code></h2>\n<p><code>Numexpr</code> <a href=\"https://numexpr.readthedocs.io/projects/NumExpr3/en/latest/user_guide.html#supported-operators\" rel=\"noreferrer\">currently supports</a> only logical (<code>&amp;</code>, <code>|</code>, <code>~</code>), comparison (<code>==</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>!=</code>) and basic arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>**</code>, <code>%</code>).</p>\n<p>For example, it doesn't support integer division (<code>//</code>). However, calling the equivalent pandas method (<code>floordiv()</code>) works.</p>\n<pre class=\"lang-py prettyprint-override\"><code>df.query('B.floordiv(2) &lt;= 3')  # or \ndf.query('B.floordiv(2).le(3)')\n\n# for pandas &lt; 1.4, need `.values`\ndf.query('B.floordiv(2).values &lt;= 3')\n</code></pre>\n<br>\n<hr />\n<p><sup>1</sup> Benchmark code using a frame with 80k rows</p>\n<pre class=\"lang-py prettyprint-override\"><code>import numpy as np\ndf = pd.DataFrame({'A': 'foo bar foo baz foo bar foo foo'.split()*10000, \n                   'B': np.random.rand(80000)})\n\n%timeit df[df.A == 'foo']\n# 8.5 ms ± 104.5 µs per loop (mean ± std. dev. of 7 runs, 100 loops each)\n%timeit df.query(&quot;A == 'foo'&quot;)\n# 6.36 ms ± 95.7 µs per loop (mean ± std. dev. of 7 runs, 100 loops each)\n\n%timeit df[((df.A == 'foo') &amp; (df.A != 'bar')) | ((df.A != 'baz') &amp; (df.A != 'buz'))]\n# 29 ms ± 554 µs per loop (mean ± std. dev. of 10 runs, 100 loops each)\n%timeit df.query(&quot;A == 'foo' &amp; A != 'bar' | A != 'baz' &amp; A != 'buz'&quot;)\n# 16 ms ± 339 µs per loop (mean ± std. dev. of 10 runs, 100 loops each)\n\n%timeit df[(df.B % 5) **2 &lt; 0.1]\n# 5.35 ms ± 37.6 µs per loop (mean ± std. dev. of 7 runs, 100 loops each)\n%timeit df.query(&quot;(B % 5) **2 &lt; 0.1&quot;)\n# 4.37 ms ± 46.3 µs per loop (mean ± std. dev. of 7 runs, 100 loops each)\n</code></pre>\n<p><sup>2</sup> Benchmark code using a frame with 800k rows</p>\n<pre class=\"lang-py prettyprint-override\"><code>df = pd.DataFrame({'A': 'foo bar foo baz foo bar foo foo'.split()*100000, \n                   'B': np.random.rand(800000)})\n\n%timeit df[df.A == 'foo']\n# 87.9 ms ± 873 µs per loop (mean ± std. dev. of 10 runs, 100 loops each)\n%timeit df.query(&quot;A == 'foo'&quot;)\n# 54.4 ms ± 726 µs per loop (mean ± std. dev. of 10 runs, 100 loops each)\n\n%timeit df[((df.A == 'foo') &amp; (df.A != 'bar')) | ((df.A != 'baz') &amp; (df.A != 'buz'))]\n# 310 ms ± 3.4 ms per loop (mean ± std. dev. of 10 runs, 100 loops each)\n%timeit df.query(&quot;A == 'foo' &amp; A != 'bar' | A != 'baz' &amp; A != 'buz'&quot;)\n# 132 ms ± 2.43 ms per loop (mean ± std. dev. of 10 runs, 100 loops each)\n\n%timeit df[(df.B % 5) **2 &lt; 0.1]\n# 54 ms ± 488 µs per loop (mean ± std. dev. of 10 runs, 100 loops each)\n%timeit df.query(&quot;(B % 5) **2 &lt; 0.1&quot;)\n# 26.3 ms ± 320 µs per loop (mean ± std. dev. of 10 runs, 100 loops each)\n</code></pre>\n<p><sup>3</sup>: Code used to produce the performance graphs of the two methods for strings and numbers.</p>\n<pre class=\"lang-py prettyprint-override\"><code>from perfplot import plot\nconstructor = lambda n: pd.DataFrame({'A': 'foo bar foo baz foo bar foo foo'.split()*n, 'B': np.random.rand(8*n)})\nplot(\n    setup=constructor,\n    kernels=[lambda df: df[(df.B%5)**2&lt;0.1], lambda df: df.query(&quot;(B%5)**2&lt;0.1&quot;)],\n    labels= ['df[(df.B % 5) **2 &lt; 0.1]', 'df.query(&quot;(B % 5) **2 &lt; 0.1&quot;)'],\n    n_range=[2**k for k in range(4, 24)],\n    xlabel='Rows in DataFrame',\n    title='Multiple mathematical operations on numbers',\n    equality_check=pd.DataFrame.equals);\nplot(\n    setup=constructor,\n    kernels=[lambda df: df[df.A == 'foo'], lambda df: df.query(&quot;A == 'foo'&quot;)],\n    labels= [&quot;df[df.A == 'foo']&quot;, &quot;&quot;&quot;df.query(&quot;A == 'foo'&quot;)&quot;&quot;&quot;],\n    n_range=[2**k for k in range(4, 24)],\n    xlabel='Rows in DataFrame',\n    title='Comparison operation on strings',\n    equality_check=pd.DataFrame.equals);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 55284,
+          "reputation": 120331,
+          "user_id": 165495,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://graph.facebook.com/219001761/picture?type=large",
+          "display_name": "Casebash",
+          "link": "https://stackoverflow.com/users/165495/casebash"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1559134285,
+        "last_edit_date": 1559134285,
+        "creation_date": 1253161732,
+        "answer_id": 1436706,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From <a href=\"https://web.archive.org/web/20071127054034/http://pyref.infogami.com/__str__\" rel=\"noreferrer\">an (An Unofficial) Python Reference Wiki (archive copy)</a> by effbot:</p>\n\n<p><code>__str__</code> \"<em>computes the \"informal\" string representation of an object. This differs from <code>__repr__</code> in that it does not have to be a valid Python expression: a more convenient or concise representation may be used instead.</em>\"</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11261,
+          "reputation": 50168,
+          "user_id": 21640,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://www.gravatar.com/avatar/492a3c5c13fb44d27229364e0993fa11?s=256&d=identicon&r=PG",
+          "display_name": "Marcin",
+          "link": "https://stackoverflow.com/users/21640/marcin"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1372609235,
+        "last_edit_date": 1372609235,
+        "creation_date": 1332264131,
+        "answer_id": 9791799,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The solutions here are:</p>\n\n<ol>\n<li>Use <code>None</code> as your default value (or a nonce <code>object</code>), and switch on that to create your values at runtime; or</li>\n<li>Use a <code>lambda</code> as your default parameter, and call it within a try block to get the default value (this is the sort of thing that lambda abstraction is for).</li>\n</ol>\n\n<p>The second option is nice because users of the function can pass in a callable, which may be already existing (such as a <code>type</code>)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12605672,
+          "reputation": 865,
+          "user_id": 9166673,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/tK3RR.png?s=256",
+          "display_name": "Shubhank Gupta",
+          "link": "https://stackoverflow.com/users/9166673/shubhank-gupta"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1663605203,
+        "last_edit_date": 1663605203,
+        "creation_date": 1645620723,
+        "answer_id": 71237288,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can decode the bytes object to produce a string using <code>bytes.decode(encoding='utf-8', errors='strict')</code>.\nFor documentation see <em><a href=\"https://docs.python.org/3/library/stdtypes.html#bytes.decode\" rel=\"noreferrer\">bytes.decode</a></em>.</p>\n<p>Python 3 example:</p>\n<pre><code>byte_value = b&quot;abcde&quot;\nprint(&quot;Initial value = {}&quot;.format(byte_value))\nprint(&quot;Initial value type = {}&quot;.format(type(byte_value)))\nstring_value = byte_value.decode(&quot;utf-8&quot;)\n# utf-8 is used here because it is a very common encoding, but you need to use the encoding your data is actually in.\nprint(&quot;------------&quot;)\nprint(&quot;Converted value = {}&quot;.format(string_value))\nprint(&quot;Converted value type = {}&quot;.format(type(string_value)))\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Initial value = b'abcde'\nInitial value type = &lt;class 'bytes'&gt;\n------------\nConverted value = abcde\nConverted value type = &lt;class 'str'&gt;\n</code></pre>\n<p>Note: In Python 3, by default the encoding type is UTF-8. So, <code>&lt;byte_string&gt;.decode(&quot;utf-8&quot;)</code> can be also written as <code>&lt;byte_string&gt;.decode()</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 54090,
+          "reputation": 93580,
+          "user_id": 161801,
+          "user_type": "registered",
+          "accept_rate": 69,
+          "profile_image": "https://www.gravatar.com/avatar/0383e4cae325f65a1bbd906be4be2276?s=256&d=identicon&r=PG",
+          "display_name": "asmeurer",
+          "link": "https://stackoverflow.com/users/161801/asmeurer"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1640240002,
+        "last_edit_date": 1640240002,
+        "creation_date": 1352975962,
+        "answer_id": 13395755,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In all honesty, <code>eval(repr(obj))</code> is never used. If you find yourself using it, you should stop, because <code>eval</code> is dangerous, and strings are a very inefficient way to serialize your objects (use <code>pickle</code> instead).</p>\n<p>Therefore, I would recommend setting <code>__repr__ = __str__</code>. The reason is that <code>str(list)</code> calls <code>repr</code> on the elements (I consider this to be one of the biggest design flaws of Python that was not addressed by Python 3). An actual <code>repr</code> will probably not be very helpful as the output of <code>print([your, objects])</code>.</p>\n<p>To qualify this, in my experience, the most useful use case of the <code>repr</code> function is to put a string inside another string (using string formatting). This way, you don't have to worry about escaping quotes or anything. But note that there is no <code>eval</code> happening here.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 380455,
+          "reputation": 18521,
+          "user_id": 734463,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://i.sstatic.net/efw4Z.jpg?s=256",
+          "display_name": "joedborg",
+          "link": "https://stackoverflow.com/users/734463/joedborg"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1358247723,
+        "creation_date": 1358247723,
+        "answer_id": 14336301,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can get round this by replacing the object (and therefore the tie with the scope):</p>\n\n<pre><code>def foo(a=[]):\n    a = list(a)\n    a.append(5)\n    return a\n</code></pre>\n\n<p>Ugly, but it works.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 208354,
+          "reputation": 531,
+          "user_id": 1639436,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/149b8273c1ce04dc016c8c8fcfab5ee9?s=256&d=identicon&r=PG",
+          "display_name": "Saish",
+          "link": "https://stackoverflow.com/users/1639436/saish"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1410473143,
+        "creation_date": 1410473143,
+        "answer_id": 25797695,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>When we do this:</p>\n\n<pre><code>def foo(a=[]):\n    ...\n</code></pre>\n\n<p>... we assign the argument <code>a</code> to an <em>unnamed</em> list, if the caller does not pass the value of a.</p>\n\n<p>To make things simpler for this discussion, let's temporarily give the unnamed list a name. How about <code>pavlo</code> ?</p>\n\n<pre><code>def foo(a=pavlo):\n   ...\n</code></pre>\n\n<p>At any time, if the caller doesn't tell us what <code>a</code> is, we reuse <code>pavlo</code>.</p>\n\n<p>If <code>pavlo</code> is mutable (modifiable), and <code>foo</code> ends up modifying it, an effect we notice the next time <code>foo</code> is called without specifying <code>a</code>.</p>\n\n<p>So this is what you see (Remember, <code>pavlo</code> is initialized to []):</p>\n\n<pre><code> &gt;&gt;&gt; foo()\n [5]\n</code></pre>\n\n<p>Now, <code>pavlo</code> is [5].</p>\n\n<p>Calling <code>foo()</code> again modifies <code>pavlo</code> again:</p>\n\n<pre><code>&gt;&gt;&gt; foo()\n[5, 5]\n</code></pre>\n\n<p>Specifying <code>a</code> when calling <code>foo()</code> ensures <code>pavlo</code> is not touched.</p>\n\n<pre><code>&gt;&gt;&gt; ivan = [1, 2, 3, 4]\n&gt;&gt;&gt; foo(a=ivan)\n[1, 2, 3, 4, 5]\n&gt;&gt;&gt; ivan\n[1, 2, 3, 4, 5]\n</code></pre>\n\n<p>So, <code>pavlo</code> is still <code>[5, 5]</code>.</p>\n\n<pre><code>&gt;&gt;&gt; foo()\n[5, 5, 5]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5711515,
+          "reputation": 464,
+          "user_id": 4513367,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-vNqG-Ipj4GU/AAAAAAAAAAI/AAAAAAAACOM/fjP50sgejjI/s256-rj/photo.jpg",
+          "display_name": "bgreen-litl",
+          "link": "https://stackoverflow.com/users/4513367/bgreen-litl"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1423227413,
+        "last_edit_date": 1423227413,
+        "creation_date": 1423172691,
+        "answer_id": 28354667,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I sometimes exploit this behavior as an alternative to the following pattern:</p>\n\n<pre><code>singleton = None\n\ndef use_singleton():\n    global singleton\n\n    if singleton is None:\n        singleton = _make_singleton()\n\n    return singleton.use_me()\n</code></pre>\n\n<p>If <code>singleton</code> is only used by <code>use_singleton</code>, I like the following pattern as a replacement:</p>\n\n<pre><code># _make_singleton() is called only once when the def is executed\ndef use_singleton(singleton=_make_singleton()):\n    return singleton.use_me()\n</code></pre>\n\n<p>I've used this for instantiating client classes that access external resources, and also for creating dicts or lists for memoization.</p>\n\n<p>Since I don't think this pattern is well known, I do put a short comment in to guard against future misunderstandings.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3548532,
+          "reputation": 3376,
+          "user_id": 2963903,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://www.gravatar.com/avatar/51de1d03e5882f7611a3ad223a262804?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "leewz",
+          "link": "https://stackoverflow.com/users/2963903/leewz"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1449613746,
+        "last_edit_date": 1449613746,
+        "creation_date": 1449610693,
+        "answer_id": 34166505,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In Python 3.5, you can also use this syntax in <code>list</code>, <code>dict</code>, <code>tuple</code>, and <code>set</code> displays (also sometimes called literals). See <a href=\"http://legacy.python.org/dev/peps/pep-0448/\" rel=\"noreferrer\">PEP 488: Additional Unpacking Generalizations</a>.</p>\n\n<pre><code>&gt;&gt;&gt; (0, *range(1, 4), 5, *range(6, 8))\n(0, 1, 2, 3, 5, 6, 7)\n&gt;&gt;&gt; [0, *range(1, 4), 5, *range(6, 8)]\n[0, 1, 2, 3, 5, 6, 7]\n&gt;&gt;&gt; {0, *range(1, 4), 5, *range(6, 8)}\n{0, 1, 2, 3, 5, 6, 7}\n&gt;&gt;&gt; d = {'one': 1, 'two': 2, 'three': 3}\n&gt;&gt;&gt; e = {'six': 6, 'seven': 7}\n&gt;&gt;&gt; {'zero': 0, **d, 'five': 5, **e}\n{'five': 5, 'seven': 7, 'two': 2, 'one': 1, 'three': 3, 'six': 6, 'zero': 0}\n</code></pre>\n\n<p>It also allows multiple iterables to be unpacked in a single function call.</p>\n\n<pre><code>&gt;&gt;&gt; range(*[1, 10], *[2])\nrange(1, 10, 2)\n</code></pre>\n\n<p>(Thanks to mgilson for the PEP link.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9265266,
+          "reputation": 682,
+          "user_id": 6919631,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KWqnt.png?s=256",
+          "display_name": "Przemek D",
+          "link": "https://stackoverflow.com/users/6919631/przemek-d"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1648721387,
+        "last_edit_date": 1648721387,
+        "creation_date": 1546501130,
+        "answer_id": 54018161,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Every other answer explains why this is actually a nice and desired behavior, or why you shouldn't be needing this anyway. Mine is for those stubborn ones who want to exercise their right to bend the language to their will, not the other way around.</p>\n<p>We will &quot;fix&quot; this behavior with a decorator that will copy the default value instead of reusing the same instance for each positional argument left at its default value.</p>\n\n<pre class=\"lang-py prettyprint-override\"><code>import inspect\nfrom copy import deepcopy  # copy would fail on deep arguments like nested dicts\n\ndef sanify(function):\n    def wrapper(*a, **kw):\n        # store the default values\n        defaults = inspect.getargspec(function).defaults # for python2\n        # construct a new argument list\n        new_args = []\n        for i, arg in enumerate(defaults):\n            # allow passing positional arguments\n            if i in range(len(a)):\n                new_args.append(a[i])\n            else:\n                # copy the value\n                new_args.append(deepcopy(arg))\n        return function(*new_args, **kw)\n    return wrapper\n</code></pre>\n<p>Now let's redefine our function using this decorator:</p>\n<pre class=\"lang-py prettyprint-override\"><code>@sanify\ndef foo(a=[]):\n    a.append(5)\n    return a\n\nfoo() # '[5]'\nfoo() # '[5]' -- as desired\n</code></pre>\n<p>This is particularly neat for functions that take multiple arguments. Compare:</p>\n<pre class=\"lang-py prettyprint-override\"><code># the 'correct' approach\ndef bar(a=None, b=None, c=None):\n    if a is None:\n        a = []\n    if b is None:\n        b = []\n    if c is None:\n        c = []\n    # finally do the actual work\n</code></pre>\n<p>with</p>\n<pre class=\"lang-py prettyprint-override\"><code># the nasty decorator hack\n@sanify\ndef bar(a=[], b=[], c=[]):\n    # wow, works right out of the box!\n</code></pre>\n<p>It's important to note that the above solution breaks if you try to use keyword args, like so:</p>\n<pre class=\"lang-py prettyprint-override\"><code>foo(a=[4])\n</code></pre>\n<p>The decorator could be adjusted to allow for that, but we leave this as an exercise for the reader ;)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6877894,
+          "reputation": 3372,
+          "user_id": 5285732,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WFo9e.jpg?s=256",
+          "display_name": "Meir Gabay",
+          "link": "https://stackoverflow.com/users/5285732/meir-gabay"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1633104642,
+        "last_edit_date": 1633104642,
+        "creation_date": 1610671161,
+        "answer_id": 65728905,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Edited - October 2021</strong></p>\n<p>Following @Peter's comment, here's how you can test it:</p>\n<p><code>main.py</code></p>\n<pre class=\"lang-py prettyprint-override\"><code>#!/usr/bin/env python\n\n\nfrom os import environ\n\n# Initialize variables\nnum_of_vars = 50\nfor i in range(1, num_of_vars):\n    environ[f&quot;_BENCHMARK_{i}&quot;] = f&quot;BENCHMARK VALUE {i}&quot;  \n\ndef stopwatch(repeat=1, autorun=True):\n    &quot;&quot;&quot;\n    Source: https://stackoverflow.com/a/68660080/5285732\n    stopwatch decorator to calculate the total time of a function\n    &quot;&quot;&quot;\n    import timeit\n    import functools\n    \n    def outer_func(func):\n        @functools.wraps(func)\n        def time_func(*args, **kwargs):\n            t1 = timeit.default_timer()\n            for _ in range(repeat):\n                r = func(*args, **kwargs)\n            t2 = timeit.default_timer()\n            print(f&quot;Function={func.__name__}, Time={t2 - t1}&quot;)\n            return r\n        \n        if autorun:\n            try:\n                time_func()\n            except TypeError:\n                raise Exception(f&quot;{time_func.__name__}: autorun only works with no parameters, you may want to use @stopwatch(autorun=False)&quot;) from None\n        \n        return time_func\n    \n    if callable(repeat):\n        func = repeat\n        repeat = 1\n        return outer_func(func)\n    \n    return outer_func\n\n@stopwatch(repeat=10000)\ndef using_environ():\n    for item in environ:\n        pass\n\n@stopwatch\ndef using_dict(repeat=10000):\n    env_vars_dict = dict(environ)\n    for item in env_vars_dict:\n        pass\n</code></pre>\n<pre class=\"lang-sh prettyprint-override\"><code>python &quot;main.py&quot;\n\n# Output\nFunction=using_environ, Time=0.216224731\nFunction=using_dict, Time=0.00014206099999999888\n</code></pre>\n<p>If this is true ... It's 1500x faster to use a <code>dict()</code> instead of accessing <code>environ</code> directly.</p>\n<hr />\n<p>A performance-driven approach - calling <code>environ</code> is expensive, so it's better to call it once and save it to a dictionary. Full example:</p>\n<pre class=\"lang-py prettyprint-override\"><code>from os import environ\n\n\n# Slower\nprint(environ[&quot;USER&quot;], environ[&quot;NAME&quot;])\n\n# Faster\nenv_dict = dict(environ)\nprint(env_dict[&quot;USER&quot;], env_dict[&quot;NAME&quot;])\n</code></pre>\n<p>P.S- if you worry about exposing private environment variables, then sanitize <code>env_dict</code> after the assignment.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1351927,
+          "reputation": 634,
+          "user_id": 1291302,
+          "user_type": "registered",
+          "accept_rate": 36,
+          "profile_image": "https://www.gravatar.com/avatar/4e42502e0787ba4af6ecb5270408c4cc?s=256&d=identicon&r=PG",
+          "display_name": "JonnyRobbie",
+          "link": "https://stackoverflow.com/users/1291302/jonnyrobbie"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1697351749,
+        "last_edit_date": 1697351749,
+        "creation_date": 1628163387,
+        "answer_id": 68665826,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can get some insight from this code:</p>\n<pre><code>class Foo:\n    def __repr__(self):\n        return &quot;repr&quot;\n\n    def __str__(self):\n        return &quot;str&quot;\n\nfoo = Foo()\nfoo  # repr\nprint(foo)  # str\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4609988,
+          "reputation": 327,
+          "user_id": 3738390,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/60Ji1.gif?s=256",
+          "display_name": "The2ndSon",
+          "link": "https://stackoverflow.com/users/3738390/the2ndson"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1419737269,
+        "last_edit_date": 1419737269,
+        "creation_date": 1402676761,
+        "answer_id": 24209884,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Returning a list of absolute filepaths, does not recurse into subdirectories</strong></p>\n\n<pre><code>L = [os.path.join(os.getcwd(),f) for f in os.listdir('.') if os.path.isfile(os.path.join(os.getcwd(),f))]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5448310,
+          "reputation": 4009,
+          "user_id": 4334041,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/723293c3113cd0fe77c6442c479879a6?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "fralau",
+          "link": "https://stackoverflow.com/users/4334041/fralau"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1553411836,
+        "last_edit_date": 1553411836,
+        "creation_date": 1553411240,
+        "answer_id": 55321475,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A wise teacher told me once that:</p>\n\n<blockquote>\n  <p>When there are several established ways to do something, none of them is good for all cases.</p>\n</blockquote>\n\n<p>I will thus add a solution for a <strong>subset</strong> of the problem: quite often, we only want to check whether a file matches a start string and an end string, without going into subdirectories. We would thus like a function that returns a list of filenames, like:</p>\n\n<pre><code>filenames = dir_filter('foo/baz', radical='radical', extension='.txt')\n</code></pre>\n\n<p>If you care to first declare two functions, this can be done:</p>\n\n<pre><code>def file_filter(filename, radical='', extension=''):\n    \"Check if a filename matches a radical and extension\"\n    if not filename:\n        return False\n    filename = filename.strip()\n    return(filename.startswith(radical) and filename.endswith(extension))\n\ndef dir_filter(dirname='', radical='', extension=''):\n    \"Filter filenames in directory according to radical and extension\"\n    if not dirname:\n        dirname = '.'\n    return [filename for filename in os.listdir(dirname)\n                if file_filter(filename, radical, extension)]\n</code></pre>\n\n<p>This solution could be easily generalized with regular expressions (and you might want to add a <code>pattern</code> argument, if you do not want your patterns to always stick to the start or end of the filename).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7053405,
+          "reputation": 5777,
+          "user_id": 5401681,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://graph.facebook.com/852873768142712/picture?type=large",
+          "display_name": "Taufiq Rahman",
+          "link": "https://stackoverflow.com/users/5401681/taufiq-rahman"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1480868328,
+        "creation_date": 1480868328,
+        "answer_id": 40960730,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>str</code> - Creates a new string object from the given object.</p>\n\n<p><code>repr</code> - Returns the canonical string representation of the object.</p>\n\n<p>The differences:</p>\n\n<p><strong>str():</strong></p>\n\n<ul>\n<li>makes object readable</li>\n<li>generates output for end-user</li>\n</ul>\n\n<p><strong>repr():</strong></p>\n\n<ul>\n<li>needs code that reproduces object</li>\n<li>generates output for developer</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12953194,
+          "reputation": 877,
+          "user_id": 9364854,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/adbdc5848764fc9147f44ca6748dd319?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "pah8J",
+          "link": "https://stackoverflow.com/users/9364854/pah8j"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1531921493,
+        "last_edit_date": 1531921493,
+        "creation_date": 1529409794,
+        "answer_id": 50927977,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import os\nimport os.path\n\n\ndef get_files(target_dir):\n    item_list = os.listdir(target_dir)\n\n    file_list = list()\n    for item in item_list:\n        item_dir = os.path.join(target_dir,item)\n        if os.path.isdir(item_dir):\n            file_list += get_files(item_dir)\n        else:\n            file_list.append(item_dir)\n    return file_list\n</code></pre>\n\n<p>Here I use a recursive structure.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9429443,
+          "reputation": 490,
+          "user_id": 7013460,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fa61b79783b212a7fbdc0234e71ad23c?s=256&d=identicon&r=PG",
+          "display_name": "Muskovets",
+          "link": "https://stackoverflow.com/users/7013460/muskovets"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1558069666,
+        "last_edit_date": 1558069666,
+        "creation_date": 1542957314,
+        "answer_id": 53442148,
+        "question_id": 3437059,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use regular expressions to get the occurrences:</p>\n\n<pre><code>&gt;&gt;&gt; import re\n&gt;&gt;&gt; print(re.findall(r'( |t)', to_search_in)) # searches for t or space\n['t', ' ', 't', ' ', ' ']\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2711654,
+          "reputation": 2571,
+          "user_id": 3311728,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/e229ecc53beaceae66e629a88e84ad01?s=256&d=identicon&r=PG",
+          "display_name": "RBF06",
+          "link": "https://stackoverflow.com/users/3311728/rbf06"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1598560825,
+        "last_edit_date": 1598560825,
+        "creation_date": 1554209031,
+        "answer_id": 55475113,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>TL;DR</h2>\n<p>It packs arguments passed to the function into <code>list</code> and <code>dict</code> respectively inside the function body. When you define a function signature like this:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def func(*args, **kwds):\n    # do stuff\n</code></pre>\n<p>it can be called with any number of arguments and keyword arguments. The non-keyword arguments get packed into a list called <code>args</code> inside the function body and the keyword arguments get packed into a dict called <code>kwds</code> inside the function body.</p>\n<pre class=\"lang-py prettyprint-override\"><code>func(&quot;this&quot;, &quot;is a list of&quot;, &quot;non-keyowrd&quot;, &quot;arguments&quot;, keyword=&quot;ligma&quot;, options=[1,2,3])\n</code></pre>\n<p>now inside the function body, when the function is called, there are two local variables, <code>args</code> which is a list having value <code>[&quot;this&quot;, &quot;is a list of&quot;, &quot;non-keyword&quot;, &quot;arguments&quot;]</code> and <code>kwds</code> which is a <code>dict</code> having value <code>{&quot;keyword&quot; : &quot;ligma&quot;, &quot;options&quot; : [1,2,3]}</code></p>\n<hr />\n<p>This also works in reverse, i.e. from the caller side. for example if you have a function defined as:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def f(a, b, c, d=1, e=10):\n    # do stuff\n</code></pre>\n<p>you can call it with by unpacking iterables or mappings you have in the calling scope:</p>\n<pre class=\"lang-py prettyprint-override\"><code>iterable = [1, 20, 500]\nmapping = {&quot;d&quot; : 100, &quot;e&quot;: 3}\nf(*iterable, **mapping)\n# That call is equivalent to\nf(1, 20, 500, d=100, e=3)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9606607,
+          "reputation": 121,
+          "user_id": 7132449,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-1qQ2UW_g3HA/AAAAAAAAAAI/AAAAAAAAAP4/7rLsWa7shy8/s256-rj/photo.jpg",
+          "display_name": "Lochu&#39;an Chang",
+          "link": "https://stackoverflow.com/users/7132449/lochuan-chang"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1666888380,
+        "last_edit_date": 1666888380,
+        "creation_date": 1478623820,
+        "answer_id": 40492308,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I want to give an example which others haven't  mentioned</p>\n<p>* can also unpack a <strong>generator</strong></p>\n<p>An example from Python3 Document</p>\n<pre><code>x = [1, 2, 3]\ny = [4, 5, 6]\n\nunzip_x, unzip_y = zip(*zip(x, y))\n</code></pre>\n<p>unzip_x will be (1, 2, 3), unzip_y will be (4, 5, 6)</p>\n<p>The zip() receives multiple iretable args, and return a generator.</p>\n<pre><code>zip(*zip(x,y)) -&gt; zip((1, 4), (2, 5), (3, 6))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16499162,
+          "reputation": 153,
+          "user_id": 11920901,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-eYQvbuznPsA/AAAAAAAAAAI/AAAAAAAAAAQ/fo3ieAyW2ek/s256-rj/photo.jpg",
+          "display_name": "Steve Mitto",
+          "link": "https://stackoverflow.com/users/11920901/steve-mitto"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1627247752,
+        "last_edit_date": 1627247752,
+        "creation_date": 1586359214,
+        "answer_id": 61104187,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also try this:</p>\n<p>First, install <code>python-decouple</code></p>\n<pre><code>pip install python-decouple\n</code></pre>\n<p>Import it in your file</p>\n<pre><code>from decouple import config\n</code></pre>\n<p>Then get the environment variable</p>\n<pre><code>SECRET_KEY=config('SECRET_KEY')\n</code></pre>\n<p>Read more about the Python library <a href=\"https://pypi.org/project/python-decouple/\" rel=\"noreferrer\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11040603,
+          "reputation": 7149,
+          "user_id": 8108684,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/QpHXt.png?s=256",
+          "display_name": "Ericgit",
+          "link": "https://stackoverflow.com/users/8108684/ericgit"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1689691242,
+        "last_edit_date": 1689691242,
+        "creation_date": 1675916287,
+        "answer_id": 75394156,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use <code>python-dotenv</code> module to access environment variables</p>\n<p>Install the module using:</p>\n<pre><code>pip install python-dotenv\n</code></pre>\n<p>After that, create a <code>.env</code> file that has the following entry:</p>\n<pre><code>BASE_URL = &quot;my_base_url&quot;\n</code></pre>\n<p>Then import the module into your Python file</p>\n<pre><code>import os\nfrom dotenv import load_dotenv\n\n# Load the environment variables\nload_dotenv()\n\n# Access the environment variable\nprint(os.getenv(&quot;BASE_URL&quot;))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5764855,
+          "reputation": 12286,
+          "user_id": 4550110,
+          "user_type": "registered",
+          "accept_rate": 46,
+          "profile_image": "https://www.gravatar.com/avatar/31894f35f3c0822e32dfc76634ebb3c5?s=256&d=identicon&r=PG",
+          "display_name": "Ijaz Ahmad",
+          "link": "https://stackoverflow.com/users/4550110/ijaz-ahmad"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1697351615,
+        "last_edit_date": 1697351615,
+        "creation_date": 1491309308,
+        "answer_id": 43207419,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From the book <em>Fluent Python</em>:</p>\n<blockquote>\n<p>A basic requirement for a Python object is to provide usable\nstring   representations of itself, one used for debugging and\nlogging, another for presentation to end users. That is why the\nspecial methods <code>__repr__</code> and <code>__str__</code> exist in the data model.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3559332,
+          "reputation": 560,
+          "user_id": 2972179,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://i.sstatic.net/06ELx.png?s=256",
+          "display_name": "Burak &#214;zdemir",
+          "link": "https://stackoverflow.com/users/2972179/burak-%c3%96zdemir"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1539248612,
+        "last_edit_date": 1539248612,
+        "creation_date": 1539248254,
+        "answer_id": 52756111,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're not joining two dictionaries, but adding new key-value pairs to a dictionary, then using the subscript notation seems like the best way.</p>\n\n<pre><code>import timeit\n\ntimeit.timeit('dictionary = {\"karga\": 1, \"darga\": 2}; dictionary.update({\"aaa\": 123123, \"asd\": 233})')\n&gt;&gt; 0.49582505226135254\n\ntimeit.timeit('dictionary = {\"karga\": 1, \"darga\": 2}; dictionary[\"aaa\"] = 123123; dictionary[\"asd\"] = 233;')\n&gt;&gt; 0.20782899856567383\n</code></pre>\n\n<p>However, if you'd like to add, for example, thousands of new key-value pairs, you should consider using the <code>update()</code> method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4854318,
+          "reputation": 315,
+          "user_id": 4979951,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9d5bd2da6e718f0017e80049848f19dc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "vahid",
+          "link": "https://stackoverflow.com/users/4979951/vahid"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1544204338,
+        "creation_date": 1544204338,
+        "answer_id": 53674430,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also use .apply:</p>\n\n<pre><code>df.apply(lambda row: row[df['B'].isin(['one','three'])])\n</code></pre>\n\n<p>It actually works row-wise (i.e., applies the function to each row).</p>\n\n<p>The output is </p>\n\n<pre><code>   A      B  C   D\n0  foo    one  0   0\n1  bar    one  1   2\n3  bar  three  3   6\n6  foo    one  6  12\n7  foo  three  7  14\n</code></pre>\n\n<p>The results is the same as using as mentioned by @unutbu</p>\n\n<pre><code>df[[df['B'].isin(['one','three'])]]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 219731,
+          "reputation": 47121,
+          "user_id": 5884955,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://i.sstatic.net/J55wI.jpg?s=256",
+          "display_name": "prosti",
+          "link": "https://stackoverflow.com/users/5884955/prosti"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1559840023,
+        "creation_date": 1559840023,
+        "answer_id": 56481986,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>__str__</code> can be invoked on an object by calling <code>str(obj)</code> and should return a human readable string. </p>\n\n<p><code>__repr__</code> can be invoked on an object by calling <code>repr(obj)</code> and should return internal object (object fields/attributes)</p>\n\n<p>This example may help:</p>\n\n<pre><code>class C1:pass\n\nclass C2:        \n    def __str__(self):\n        return str(f\"{self.__class__.__name__} class str \")\n\nclass C3:        \n    def __repr__(self):        \n         return str(f\"{self.__class__.__name__} class repr\")\n\nclass C4:        \n    def __str__(self):\n        return str(f\"{self.__class__.__name__} class str \")\n    def __repr__(self):        \n         return str(f\"{self.__class__.__name__} class repr\")\n\n\nci1 = C1()    \nci2 = C2()  \nci3 = C3()  \nci4 = C4()\n\nprint(ci1)       #&lt;__main__.C1 object at 0x0000024C44A80C18&gt;\nprint(str(ci1))  #&lt;__main__.C1 object at 0x0000024C44A80C18&gt;\nprint(repr(ci1)) #&lt;__main__.C1 object at 0x0000024C44A80C18&gt;\nprint(ci2)       #C2 class str\nprint(str(ci2))  #C2 class str\nprint(repr(ci2)) #&lt;__main__.C2 object at 0x0000024C44AE12E8&gt;\nprint(ci3)       #C3 class repr\nprint(str(ci3))  #C3 class repr\nprint(repr(ci3)) #C3 class repr\nprint(ci4)       #C4 class str \nprint(str(ci4))  #C4 class str \nprint(repr(ci4)) #C4 class repr\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19830215,
+          "reputation": 176,
+          "user_id": 14524978,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6e2edba04d4542c92611d5bbf7501cab?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Daring_T",
+          "link": "https://stackoverflow.com/users/14524978/daring-t"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1640225629,
+        "creation_date": 1640225629,
+        "answer_id": 70457032,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is my function for deleting dirs. The &quot;path&quot; requires the full pathname.</p>\n<pre><code>import os\n\ndef rm_dir(path):\n    cwd = os.getcwd()\n    if not os.path.exists(os.path.join(cwd, path)):\n        return False\n    os.chdir(os.path.join(cwd, path))\n\n    for file in os.listdir():\n        print(&quot;file = &quot; + file)\n        os.remove(file)\n    print(cwd)\n    os.chdir(cwd)\n    os.rmdir(os.path.join(cwd, path))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2017134,
+          "reputation": 27586,
+          "user_id": 1804173,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://www.gravatar.com/avatar/53f721a451a1c68caf8316cefcde3083?s=256&d=identicon&r=PG",
+          "display_name": "bluenote10",
+          "link": "https://stackoverflow.com/users/1804173/bluenote10"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1495802031,
+        "creation_date": 1495802031,
+        "answer_id": 44201752,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>One aspect that is missing in other answers. It's true that in general the pattern is:</p>\n\n<ul>\n<li>Goal of <code>__str__</code>: human-readable</li>\n<li>Goal of <code>__repr__</code>: unambiguous, possibly machine-readable via <code>eval</code></li>\n</ul>\n\n<p>Unfortunately, this differentiation is flawed, because the Python REPL and also IPython use <code>__repr__</code> for printing objects in a REPL console (see related questions for <a href=\"https://stackoverflow.com/questions/28304092/when-i-am-in-the-python-or-ipython-console-what-is-called-when-i-am-returned-an\">Python</a> and <a href=\"https://stackoverflow.com/questions/41453624/tell-ipython-to-use-an-objects-str-instead-of-repr-for-output\">IPython</a>). Thus, projects which are targeted for interactive console work (e.g., Numpy or Pandas) have started to ignore above rules and provide a human-readable <code>__repr__</code> implementation instead.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 87706,
+          "reputation": 1245,
+          "user_id": 243072,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://www.gravatar.com/avatar/d012f7715d7a8ea1cde18d6761c30ab5?s=256&d=identicon&r=PG",
+          "display_name": "m0z4rt",
+          "link": "https://stackoverflow.com/users/243072/m0z4rt"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1521824891,
+        "creation_date": 1521824891,
+        "answer_id": 49455049,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>shutil.rmtree is the asynchronous function, \nso if you want to check when it complete, you can use while...loop</p>\n\n<pre><code>import os\nimport shutil\n\nshutil.rmtree(path)\n\nwhile os.path.exists(path):\n  pass\n\nprint('done')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10183910,
+          "reputation": 4187,
+          "user_id": 8588359,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/c6a9de15e13c0bc3e0af5cf3d1a99517?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Raj",
+          "link": "https://stackoverflow.com/users/8588359/raj"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1581585801,
+        "last_edit_date": 1581585801,
+        "creation_date": 1562727571,
+        "answer_id": 56962836,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Building on nickd's <a href=\"https://stackoverflow.com/a/36911/8588359\">answer</a>...</p>\n\n<pre><code>def foo(param1, *param2):\n    print(param1)\n    print(param2)\n\n\ndef bar(param1, **param2):\n    print(param1)\n    print(param2)\n\n\ndef three_params(param1, *param2, **param3):\n    print(param1)\n    print(param2)\n    print(param3)\n\n\nfoo(1, 2, 3, 4, 5)\nprint(\"\\n\")\nbar(1, a=2, b=3)\nprint(\"\\n\")\nthree_params(1, 2, 3, 4, s=5)\n</code></pre>\n\n<p>Output:</p>\n\n<pre><code>1\n(2, 3, 4, 5)\n\n1\n{'a': 2, 'b': 3}\n\n1\n(2, 3, 4)\n{'s': 5}\n</code></pre>\n\n<p>Basically, any number of <strong>positional arguments</strong> can use *args and any <strong>named arguments</strong> (or kwargs aka keyword arguments) can use **kwargs.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 127944,
+          "reputation": 14109,
+          "user_id": 325452,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/60ff43e8632a20984515ac2e2c8c2c24?s=256&d=identicon&r=PG",
+          "display_name": "ingyhere",
+          "link": "https://stackoverflow.com/users/325452/ingyhere"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1574143615,
+        "last_edit_date": 1574143615,
+        "creation_date": 1574139440,
+        "answer_id": 58926921,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's another way that I didn't see here: </p>\n\n<pre><code>&gt;&gt;&gt; foo = dict(a=1,b=2)\n&gt;&gt;&gt; foo\n{'a': 1, 'b': 2}\n&gt;&gt;&gt; goo = dict(c=3,**foo)\n&gt;&gt;&gt; goo\n{'c': 3, 'a': 1, 'b': 2}\n</code></pre>\n\n<p>You can use the dictionary constructor and implicit expansion to reconstruct a dictionary. Moreover, interestingly, this method can be used to control the positional order during dictionary construction (<a href=\"https://stackoverflow.com/q/39980323/325452\">post Python 3.6</a>). <a href=\"https://mail.python.org/pipermail/python-dev/2017-December/151283.html\" rel=\"noreferrer\">In fact, insertion order is guaranteed for Python 3.7 and above!</a></p>\n\n<pre><code>&gt;&gt;&gt; foo = dict(a=1,b=2,c=3,d=4)\n&gt;&gt;&gt; new_dict = {k: v for k, v in list(foo.items())[:2]}\n&gt;&gt;&gt; new_dict\n{'a': 1, 'b': 2}\n&gt;&gt;&gt; new_dict.update(newvalue=99)\n&gt;&gt;&gt; new_dict\n{'a': 1, 'b': 2, 'newvalue': 99}\n&gt;&gt;&gt; new_dict.update({k: v for k, v in list(foo.items())[2:]})\n&gt;&gt;&gt; new_dict\n{'a': 1, 'b': 2, 'newvalue': 99, 'c': 3, 'd': 4}\n&gt;&gt;&gt; \n</code></pre>\n\n<p>The above is using dictionary comprehension.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1877929,
+          "reputation": 9417,
+          "user_id": 1698736,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://www.gravatar.com/avatar/d4a0d13ad1606bcbd222a01471aee065?s=256&d=identicon&r=PG",
+          "display_name": "cowlinator",
+          "link": "https://stackoverflow.com/users/1698736/cowlinator"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1693948484,
+        "creation_date": 1693948484,
+        "answer_id": 77047783,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The asterisk '*' in a function <strong>definition</strong> <em>combines</em> multiple positional arguments into a single <em>tuple</em> argument.</p>\n<pre><code>&gt;&gt;&gt; def A(*tpl):\n...     print(tpl)\n...\n&gt;&gt;&gt; A(6, 7, 8, 9, 0)\n(6, 7, 8, 9, 0)\n</code></pre>\n<p>The asterisk '*' in a function <strong>call</strong> <em>splits</em> a <em>sequence</em> into individual positional arguments.</p>\n<pre><code>&gt;&gt;&gt; def B(a, b, c, d, e):\n...     print(f&quot;{a} {b} {c} {d} {e}&quot;)\n...\n&gt;&gt;&gt; lst = [1,2,3,4,5]\n&gt;&gt;&gt;\n&gt;&gt;&gt; B(*lst)\n1 2 3 4 5 \n</code></pre>\n<p>The <strong>double</strong> asterisk '**' in a function <strong>definition</strong> <em>combines</em> multiple keyword arguments into a single <em>dictionary</em> argument.</p>\n<pre><code>&gt;&gt;&gt; def C(**dic):\n...     print(dic)\n...\n&gt;&gt;&gt; C(a=9, b=8, c=7, d=6, e=5)\n{'a': 9, 'b': 8, 'c': 7, 'd': 6, 'e': 5}\n</code></pre>\n<p>The <strong>double</strong> asterisk '**' in a function <strong>call</strong> <em>splits</em> a <em>dictionary</em>-like object into individual keyword arguments.</p>\n<pre><code>&gt;&gt;&gt; def D(v,w,x,y,z):\n...     print(f&quot;{v} {w} {x} {y} {z}&quot;)\n...\n&gt;&gt;&gt; dct = {'z':1, 'y':2, 'x':3, 'w':4, 'v':5}\n&gt;&gt;&gt;\n&gt;&gt;&gt; D(**dct)\n5 4 3 2 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2679033,
+          "reputation": 29825,
+          "user_id": 2314737,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://i.sstatic.net/RF6KX.jpg?s=256",
+          "display_name": "user2314737",
+          "link": "https://stackoverflow.com/users/2314737/user2314737"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1707754685,
+        "last_edit_date": 1707754685,
+        "creation_date": 1707737526,
+        "answer_id": 77981153,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With <code>os</code>:</p>\n<pre><code>import os\n\n# get the value of the environment variable HOME\nos.getenv('HOME')\nos.environ['HOME']\n\n# show all environment variables (like `set` in bash)\nos.environ\n\n# set environment variable MYVAR (note: it has to be a string)\nos.environ[&quot;MYVAR&quot;] = &quot;x&quot;\n\n# unset variable MYVAR\ndel os.environ[&quot;MYVAR&quot;]\n</code></pre>\n<p>For interactive work with IPython/Jupyter notebooks the magic <a href=\"https://ipython.readthedocs.io/en/stable/interactive/magics.html#magic-env\" rel=\"noreferrer\"><code>%env</code></a> is also practical:</p>\n<pre><code>%env\n%env HOME\n%env MYVAR = &quot;x&quot;\n# numbers are also allowed \n%env MYVAR = 3\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 307026,
+          "reputation": 9952,
+          "user_id": 618099,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://i.sstatic.net/A3bOH.png?s=256",
+          "display_name": "Norfeldt",
+          "link": "https://stackoverflow.com/users/618099/norfeldt"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1374574078,
+        "last_edit_date": 1374574078,
+        "creation_date": 1374478528,
+        "answer_id": 17782210,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This \"bug\" gave me a lot of overtime work hours! But I'm beginning to see a potential use of it (but I would have liked it to be at the execution time, still)</p>\n\n<p>I'm gonna give you what I see as a useful example.</p>\n\n<pre><code>def example(errors=[]):\n    # statements\n    # Something went wrong\n    mistake = True\n    if mistake:\n        tryToFixIt(errors)\n        # Didn't work.. let's try again\n        tryToFixItAnotherway(errors)\n        # This time it worked\n    return errors\n\ndef tryToFixIt(err):\n    err.append('Attempt to fix it')\n\ndef tryToFixItAnotherway(err):\n    err.append('Attempt to fix it by another way')\n\ndef main():\n    for item in range(2):\n        errors = example()\n    print '\\n'.join(errors)\n\nmain()\n</code></pre>\n\n<p>prints the following</p>\n\n<pre><code>Attempt to fix it\nAttempt to fix it by another way\nAttempt to fix it\nAttempt to fix it by another way\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1091611,
+          "reputation": 850,
+          "user_id": 1086143,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f3da0bd93f78c5fbe7fb942ec5e615dd?s=256&d=identicon&r=PG",
+          "display_name": "quiet_penguin",
+          "link": "https://stackoverflow.com/users/1086143/quiet-penguin"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1519203769,
+        "last_edit_date": 1519203769,
+        "creation_date": 1439699037,
+        "answer_id": 32031804,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In addition to function calls, *args and **kwargs are useful in class hierarchies and also avoid having to write <code>__init__</code> method in Python. Similar usage can seen in frameworks like Django code.</p>\n\n<p>For example,</p>\n\n<pre><code>def __init__(self, *args, **kwargs):\n    for attribute_name, value in zip(self._expected_attributes, args):\n        setattr(self, attribute_name, value)\n        if kwargs.has_key(attribute_name):\n            kwargs.pop(attribute_name)\n\n    for attribute_name in kwargs.viewkeys():\n        setattr(self, attribute_name, kwargs[attribute_name])\n</code></pre>\n\n<p>A subclass can then be</p>\n\n<pre><code>class RetailItem(Item):\n    _expected_attributes = Item._expected_attributes + ['name', 'price', 'category', 'country_of_origin']\n\nclass FoodItem(RetailItem):\n    _expected_attributes = RetailItem._expected_attributes +  ['expiry_date']\n</code></pre>\n\n<p>The subclass then be instantiated as </p>\n\n<pre><code>food_item = FoodItem(name = 'Jam', \n                     price = 12.0, \n                     category = 'Foods', \n                     country_of_origin = 'US', \n                     expiry_date = datetime.datetime.now())\n</code></pre>\n\n<p>Also, a subclass with a new attribute which makes sense only to that subclass instance can call the Base class <code>__init__</code> to offload the attributes setting.\nThis is done through *args and **kwargs. kwargs mainly used so that code is readable using named arguments. For example,</p>\n\n<pre><code>class ElectronicAccessories(RetailItem):\n    _expected_attributes = RetailItem._expected_attributes +  ['specifications']\n    # Depend on args and kwargs to populate the data as needed.\n    def __init__(self, specifications = None, *args, **kwargs):\n        self.specifications = specifications  # Rest of attributes will make sense to parent class.\n        super(ElectronicAccessories, self).__init__(*args, **kwargs)\n</code></pre>\n\n<p>which can be instatiated as</p>\n\n<pre><code>usb_key = ElectronicAccessories(name = 'Sandisk', \n                                price = '$6.00', \n                                category = 'Electronics',\n                                country_of_origin = 'CN',\n                                specifications = '4GB USB 2.0/USB 3.0')\n</code></pre>\n\n<p>The complete code is <a href=\"http://harisankar-krishnaswamy.blogspot.sg/2015/08/using-args-and-kwargs-python-code-post.html\" rel=\"noreferrer\">here</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 32267,
+          "reputation": 3742,
+          "user_id": 89346,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/231e87907eb1ef96e4197751d45d56f7?s=256&d=identicon&r=PG",
+          "display_name": "shantanoo",
+          "link": "https://stackoverflow.com/users/89346/shantanoo"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1495035349,
+        "last_edit_date": 1495035349,
+        "creation_date": 1480662076,
+        "answer_id": 40926538,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Using generators</p>\n\n<pre><code>import os\ndef get_files(search_path):\n     for (dirpath, _, filenames) in os.walk(search_path):\n         for filename in filenames:\n             yield os.path.join(dirpath, filename)\nlist_files = get_files('.')\nfor filename in list_files:\n    print(filename)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4060,
+          "reputation": 310687,
+          "user_id": 5987,
+          "user_type": "registered",
+          "accept_rate": 55,
+          "profile_image": "https://www.gravatar.com/avatar/2a1f9f4986b58015691eb2014e78869f?s=256&d=identicon&r=PG",
+          "display_name": "Mark Ransom",
+          "link": "https://stackoverflow.com/users/5987/mark-ransom"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1508263499,
+        "last_edit_date": 1508263499,
+        "creation_date": 1508261904,
+        "answer_id": 46796007,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><em>This is not a design flaw</em>. Anyone who trips over this is doing something wrong.</p>\n\n<p>There are 3 cases I see where you might run into this problem:</p>\n\n<ol>\n<li>You intend to modify the argument as a side effect of the function. In this case it <em>never makes sense</em> to have a default argument. The only exception is when you're abusing the argument list to have function attributes, e.g. <code>cache={}</code>, and you wouldn't be expected to call the function with an actual argument at all.</li>\n<li>You intend to leave the argument unmodified, but you accidentally <em>did</em> modify it. That's a bug, fix it.</li>\n<li>You intend to modify the argument for use inside the function, but didn't expect the modification to be viewable outside of the function. In that case you need to make a <em>copy</em> of the argument, whether it was the default or not! Python is not a call-by-value language so it doesn't make the copy for you, you need to be explicit about it.</li>\n</ol>\n\n<p>The example in the question could fall into category 1 or 3. It's odd that it both modifies the passed list and returns it; you should pick one or the other.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6265648,
+          "reputation": 3634,
+          "user_id": 4871483,
+          "user_type": "registered",
+          "accept_rate": 45,
+          "profile_image": "https://lh5.googleusercontent.com/-HMwbAOtRjY4/AAAAAAAAAAI/AAAAAAAABQk/jXK1QQ0bfqw/s256-rj/photo.jpg",
+          "display_name": "rassa45",
+          "link": "https://stackoverflow.com/users/4871483/rassa45"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1536269348,
+        "last_edit_date": 1536269348,
+        "creation_date": 1432595084,
+        "answer_id": 30447095,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just change the function to be:</p>\n\n<pre><code>def notastonishinganymore(a = []): \n    '''The name is just a joke :)'''\n    a = a[:]\n    a.append(5)\n    return a\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6629285,
+          "reputation": 828,
+          "user_id": 5118436,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://i.sstatic.net/GGa0c.jpg?s=256",
+          "display_name": "BattleDrum",
+          "link": "https://stackoverflow.com/users/5118436/battledrum"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1559134730,
+        "last_edit_date": 1559134730,
+        "creation_date": 1436956235,
+        "answer_id": 31427937,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>&gt;&gt;&gt; print(decimal.Decimal(23) / decimal.Decimal(\"1.05\"))\n21.90476190476190476190476190\n&gt;&gt;&gt; decimal.Decimal(23) / decimal.Decimal(\"1.05\")\nDecimal('21.90476190476190476190476190')\n</code></pre>\n\n<p>When <code>print()</code> is called on the result of <code>decimal.Decimal(23) / decimal.Decimal(\"1.05\")</code> the raw number is printed; this output is in <strong>string form</strong> which can be achieved with <code>__str__()</code>. If we simply enter the expression we get a <code>decimal.Decimal</code> output — this output is in <strong>representational form</strong> which can be achieved with <code>__repr__()</code>. All Python objects have two output forms. String form is designed to be human-readable. The representational form is designed to produce output that if fed to a Python interpreter would (when possible) reproduce the represented object.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 331923,
+          "reputation": 49416,
+          "user_id": 656912,
+          "user_type": "registered",
+          "accept_rate": 66,
+          "profile_image": "https://www.gravatar.com/avatar/ce95c01cbd4f90f014d988ae5c8a422d?s=256&d=identicon&r=PG",
+          "display_name": "orome",
+          "link": "https://stackoverflow.com/users/656912/orome"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1697351041,
+        "last_edit_date": 1697351041,
+        "creation_date": 1446140808,
+        "answer_id": 33421226,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The difference between <code>__str__</code> and <code>__repr__</code> for me boils down to the former being readable even by an end user, and the latter being as useful as possible to developers. Given that, I find that the default implementation of <code>__repr__</code> often fails to achieve this goal because it <em>omits</em> information useful to developers.</p>\n<p>For this reason, if I have a simple enough <code>__str__</code>, I generally just try to get the best of both worlds with something like:</p>\n<pre><code>def __repr__(self):\n    return '{0} ({1})'.format(object.__repr__(self), str(self))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7053405,
+          "reputation": 5777,
+          "user_id": 5401681,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://graph.facebook.com/852873768142712/picture?type=large",
+          "display_name": "Taufiq Rahman",
+          "link": "https://stackoverflow.com/users/5401681/taufiq-rahman"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1569669118,
+        "last_edit_date": 1569669118,
+        "creation_date": 1484724069,
+        "answer_id": 41713500,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Python 3, this is a much safer and <em>Pythonic</em> approach to convert from <code>byte</code> to <code>string</code>:</p>\n\n<pre><code>def byte_to_str(bytes_or_str):\n    if isinstance(bytes_or_str, bytes): # Check if it's in bytes\n        print(bytes_or_str.decode('utf-8'))\n    else:\n        print(\"Object not of byte type\")\n\nbyte_to_str(b'total 0\\n-rw-rw-r-- 1 thomas thomas 0 Mar  3 07:03 file1\\n-rw-rw-r-- 1 thomas thomas 0 Mar  3 07:03 file2\\n')\n</code></pre>\n\n<p>Output:</p>\n\n<pre><code>total 0\n-rw-rw-r-- 1 thomas thomas 0 Mar  3 07:03 file1\n-rw-rw-r-- 1 thomas thomas 0 Mar  3 07:03 file2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2860484,
+          "reputation": 184,
+          "user_id": 2455855,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9889b3b699a9f5dd5b4bab557aa530ac?s=256&d=identicon&r=PG",
+          "display_name": "Lalithesh",
+          "link": "https://stackoverflow.com/users/2455855/lalithesh"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1508935777,
+        "creation_date": 1508935777,
+        "answer_id": 46932928,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>import os\n\nfolder = '/Path/to/yourDir/'\nfileList = os.listdir(folder)\n\nfor f in fileList:\n    filePath = folder + '/'+f\n\n    if os.path.isfile(filePath):\n        os.remove(filePath)\n\n    elif os.path.isdir(filePath):\n        newFileList = os.listdir(filePath)\n        for f1 in newFileList:\n            insideFilePath = filePath + '/' + f1\n\n            if os.path.isfile(insideFilePath):\n                os.remove(insideFilePath)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3038765,
+          "reputation": 771,
+          "user_id": 2629879,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/d10b71eae92de0800897966a5650e943?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "fhchl",
+          "link": "https://stackoverflow.com/users/2629879/fhchl"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1527103559,
+        "last_edit_date": 1527103559,
+        "creation_date": 1522239613,
+        "answer_id": 49534391,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another very readable variant for Python 3.4+ is using pathlib.Path.glob:</p>\n\n<pre><code>from pathlib import Path\nfolder = '/foo'\n[f for f in Path(folder).glob('*') if f.is_file()]\n</code></pre>\n\n<p>It is simple to make more specific, e.g. only look for Python source files which are not symbolic links, also in all subdirectories:</p>\n\n<pre><code>[f for f in Path(folder).glob('**/*.py') if not f.is_symlink()]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user5349916"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1565249983,
+        "last_edit_date": 1565249983,
+        "creation_date": 1544875741,
+        "answer_id": 53792207,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>TLDR: Define-time defaults are consistent and strictly more expressive.</p>\n\n<hr>\n\n<p>Defining a function affects two scopes: the defining scope <em>containing</em> the function, and the execution  scope <em>contained by</em> the function. While it is pretty clear how blocks map to scopes, the question is where <code>def &lt;name&gt;(&lt;args=defaults&gt;):</code> belongs to:</p>\n\n<pre><code>...                           # defining scope\ndef name(parameter=default):  # ???\n    ...                       # execution scope\n</code></pre>\n\n<p>The <code>def name</code> part <strong>must</strong> evaluate in the defining scope - we want <code>name</code> to be available there, after all. Evaluating the function only inside itself would make it inaccessible.</p>\n\n<p>Since <code>parameter</code> is a constant name, we can \"evaluate\" it at the same time as <code>def name</code>. This also has the advantage it produces the function with a known signature as <code>name(parameter=...):</code>, instead of a bare <code>name(...):</code>.</p>\n\n<p>Now, when to evaluate <code>default</code>?</p>\n\n<p>Consistency already says \"at definition\": everything else of <code>def &lt;name&gt;(&lt;args=defaults&gt;):</code> is best evaluated at definition as well. Delaying parts of it would be the astonishing choice.</p>\n\n<p>The two choices are not equivalent, either: If <code>default</code> is evaluated at definition time, it <em>can still</em> affect execution time. If <code>default</code> is evaluated at execution time, it <em>cannot</em> affect definition time. Choosing \"at definition\" allows expressing both cases, while choosing \"at execution\" can express only one:</p>\n\n<pre><code>def name(parameter=defined):  # set default at definition time\n    ...\n\ndef name(parameter=default):     # delay default until execution time\n    parameter = default if parameter is None else parameter\n    ...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13605192,
+          "reputation": 971,
+          "user_id": 9814608,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-WyUvxxFg0UY/AAAAAAAAAAI/AAAAAAAAAFI/ZvOpkISR6AE/s256-rj/photo.jpg",
+          "display_name": "Agus Mathew",
+          "link": "https://stackoverflow.com/users/9814608/agus-mathew"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1627754481,
+        "last_edit_date": 1627754481,
+        "creation_date": 1553518885,
+        "answer_id": 55338408,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>First to check whether the key already exists:</p>\n<pre><code>a={1:2,3:4}\na.get(1)\n2\na.get(5)\nNone\n</code></pre>\n<p>Then you can add the new key and value.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12455167,
+          "reputation": 236,
+          "user_id": 9068615,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ec21163c12c287b119ef4e3a445712ab?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Leonardo",
+          "link": "https://stackoverflow.com/users/9068615/leonardo"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1627247283,
+        "last_edit_date": 1627247283,
+        "creation_date": 1574264206,
+        "answer_id": 58958098,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Django, see <a href=\"https://github.com/joke2k/django-environ\" rel=\"noreferrer\">Django-environ</a>.</p>\n<pre><code>$ pip install django-environ\n\nimport environ\n\nenv = environ.Env(\n    # set casting, default value\n    DEBUG=(bool, False)\n)\n# reading .env file\nenviron.Env.read_env()\n\n# False if not in os.environ\nDEBUG = env('DEBUG')\n\n# Raises Django's ImproperlyConfigured exception if SECRET_KEY not in os.environ\nSECRET_KEY = env('SECRET_KEY')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3610250,
+          "reputation": 49334,
+          "user_id": 3011380,
+          "user_type": "registered",
+          "accept_rate": 48,
+          "profile_image": "https://i.sstatic.net/JpMBddh2.jpg?s=256",
+          "display_name": "zangw",
+          "link": "https://stackoverflow.com/users/3011380/zangw"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1447642941,
+        "creation_date": 1447642941,
+        "answer_id": 33727876,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<blockquote>\n  <p>One important thing to keep in mind is that container's <code>__str__</code> uses contained objects' <code>__repr__</code>.</p>\n</blockquote>\n\n<pre><code>&gt;&gt;&gt; from datetime import datetime\n&gt;&gt;&gt; from decimal import Decimal\n&gt;&gt;&gt; print (Decimal('52'), datetime.now())\n(Decimal('52'), datetime.datetime(2015, 11, 16, 10, 51, 26, 185000))\n&gt;&gt;&gt; str((Decimal('52'), datetime.now()))\n\"(Decimal('52'), datetime.datetime(2015, 11, 16, 10, 52, 22, 176000))\"\n</code></pre>\n\n<p><em>Python favors unambiguity over readability</em>, the <code>__str__</code> call of a <code>tuple</code> calls the contained objects' <code>__repr__</code>, the <em>\"formal\"</em> representation of an object. Although the formal representation is harder to read than an informal one, it is unambiguous and more robust against bugs.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 472347,
+          "reputation": 6411,
+          "user_id": 880783,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://www.gravatar.com/avatar/a54c9dd0e5321a64fb06b61c83ac2f1f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "bers",
+          "link": "https://stackoverflow.com/users/880783/bers"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1521206905,
+        "creation_date": 1521206905,
+        "answer_id": 49321964,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>When working with data from Windows systems (with <code>\\r\\n</code> line endings), my answer is</p>\n\n<pre><code>String = Bytes.decode(\"utf-8\").replace(\"\\r\\n\", \"\\n\")\n</code></pre>\n\n<p>Why? Try this with a multiline Input.txt:</p>\n\n<pre><code>Bytes = open(\"Input.txt\", \"rb\").read()\nString = Bytes.decode(\"utf-8\")\nopen(\"Output.txt\", \"w\").write(String)\n</code></pre>\n\n<p>All your line endings will be doubled (to <code>\\r\\r\\n</code>), leading to extra empty lines. Python's text-read functions usually normalize line endings so that strings use only <code>\\n</code>. If you receive binary data from a Windows system, Python does not have a chance to do that. Thus,</p>\n\n<pre><code>Bytes = open(\"Input.txt\", \"rb\").read()\nString = Bytes.decode(\"utf-8\").replace(\"\\r\\n\", \"\\n\")\nopen(\"Output.txt\", \"w\").write(String)\n</code></pre>\n\n<p>will replicate your original file.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1365968,
+          "reputation": 113,
+          "user_id": 1302380,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/168028b7b551deb09a8d38c5b7bcf356?s=256&d=identicon&r=PG",
+          "display_name": "ShadowWalker",
+          "link": "https://stackoverflow.com/users/1302380/shadowwalker"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1523870918,
+        "last_edit_date": 1523870918,
+        "creation_date": 1521801038,
+        "answer_id": 49447574,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In a nutshell:</p>\n\n<pre class=\"lang-py prettyprint-override\"><code>class Demo:\n  def __repr__(self):\n    return 'repr'\n  def __str__(self):\n    return 'str'\n\ndemo = Demo()\nprint(demo) # use __str__, output 'str' to stdout\n\ns = str(demo) # __str__ is used, return 'str'\nr = repr(demo) # __repr__ is used, return 'repr'\n\nimport logging\nlogger = logging.getLogger(logging.INFO)\nlogger.info(demo) # use __str__, output 'str' to stdout\n\nfrom pprint import pprint, pformat\npprint(demo) # use __repr__, output 'repr' to stdout\nresult = pformat(demo) # use __repr__, result is string which value is 'str'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1038955,
+          "reputation": 58469,
+          "user_id": 1045444,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/7fTfG.jpg?s=256",
+          "display_name": "Somnath Muluk",
+          "link": "https://stackoverflow.com/users/1045444/somnath-muluk"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1564636215,
+        "creation_date": 1564636215,
+        "answer_id": 57302158,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>For deleting files:</h2>\n\n<pre><code>os.unlink(path, *, dir_fd=None)\n</code></pre>\n\n<p>or </p>\n\n<pre><code>os.remove(path, *, dir_fd=None)\n</code></pre>\n\n<p>Both functions are semantically same. This functions removes (deletes) the file path. If path is not a file and it is directory, then exception is raised.</p>\n\n<h2>For deleting folders:</h2>\n\n<pre><code>shutil.rmtree(path, ignore_errors=False, onerror=None)\n</code></pre>\n\n<p>or</p>\n\n<pre><code>os.rmdir(path, *, dir_fd=None)\n</code></pre>\n\n<p>In order to remove whole directory trees, <code>shutil.rmtree()</code> can be used. <code>os.rmdir</code> only works when the directory is empty and exists.</p>\n\n<h2>For deleting folders recursively towards parent:</h2>\n\n<pre><code>os.removedirs(name)\n</code></pre>\n\n<p>It remove every empty parent directory with self until parent which has some content</p>\n\n<blockquote>\n  <p>ex. os.removedirs('abc/xyz/pqr') will remove the directories by order 'abc/xyz/pqr', 'abc/xyz' and 'abc' if they are empty. </p>\n</blockquote>\n\n<p>For more info check official doc: <a href=\"https://docs.python.org/library/os.html#os.unlink\" rel=\"noreferrer\"><code>os.unlink</code></a> , <a href=\"https://docs.python.org/library/os.html#os.remove\" rel=\"noreferrer\"><code>os.remove</code></a>, <a href=\"https://docs.python.org/library/os.html#os.rmdir\" rel=\"noreferrer\"><code>os.rmdir</code></a> , <a href=\"https://docs.python.org/library/shutil.html#shutil.rmtree\" rel=\"noreferrer\"><code>shutil.rmtree</code></a>, <a href=\"https://docs.python.org/3/library/os.html#os.removedirs\" rel=\"noreferrer\"><code>os.removedirs</code></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9674375,
+          "reputation": 258,
+          "user_id": 7178336,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VPXcC.png?s=256",
+          "display_name": "Susan",
+          "link": "https://stackoverflow.com/users/7178336/susan"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1627754551,
+        "last_edit_date": 1627754551,
+        "creation_date": 1580780870,
+        "answer_id": 60049491,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add a dictionary <em>(key,value)</em> class.</p>\n<pre><code>class myDict(dict):\n\n    def __init__(self):\n        self = dict()\n\n    def add(self, key, value):\n        #self[key] = value # add new key and value overwriting any exiting same key\n        if self.get(key)!=None:\n            print('key', key, 'already used') # report if key already used\n        self.setdefault(key, value) # if key exit do nothing\n\n\n## example\n\nmyd = myDict()\nname = &quot;fred&quot;\n\nmyd.add('apples',6)\nprint('\\n', myd)\nmyd.add('bananas',3)\nprint('\\n', myd)\nmyd.add('jack', 7)\nprint('\\n', myd)\nmyd.add(name, myd)\nprint('\\n', myd)\nmyd.add('apples', 23)\nprint('\\n', myd)\nmyd.add(name, 2)\nprint(myd)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12298896,
+          "reputation": 18310,
+          "user_id": 8973620,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JpL5NVs2.png?s=256",
+          "display_name": "Mykola Zotko",
+          "link": "https://stackoverflow.com/users/8973620/mykola-zotko"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1677495867,
+        "last_edit_date": 1677495867,
+        "creation_date": 1659472970,
+        "answer_id": 73213567,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use <code>loc</code> (square brackets) with a function:</p>\n<pre><code># Series\ns = pd.Series([1, 2, 3, 4]) \ns.loc[lambda x: x &gt; 1]\n# s[lambda x: x &gt; 1]\n</code></pre>\n<p>Output:</p>\n<pre><code>1    2\n2    3\n3    4\ndtype: int64\n</code></pre>\n<p>or</p>\n<pre><code># DataFrame\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [10, 20, 30]})\ndf[lambda x: (x['A'] != 1) &amp; (x['B'] != 30)]\n</code></pre>\n<p>Output:</p>\n<pre><code>   A   B\n1  2  20\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9857812,
+          "reputation": 18779,
+          "user_id": 7301792,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://i.sstatic.net/K6k1M.png?s=256",
+          "display_name": "Wizard",
+          "link": "https://stackoverflow.com/users/7301792/wizard"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1514889392,
+        "last_edit_date": 1514889392,
+        "creation_date": 1512633837,
+        "answer_id": 47690304,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Understand <code>__str__</code> and <code>__repr__</code> intuitively and permanently distinguish them at all.</p>\n\n<p><code>__str__</code> return the string disguised body of a given object for readable of eyes<br>\n<code>__repr__</code> return the real flesh body of a given object (return itself) for unambiguity to identify.</p>\n\n<p>See it in an example</p>\n\n<pre><code>In [30]: str(datetime.datetime.now())\nOut[30]: '2017-12-07 15:41:14.002752'\nDisguised in string form\n</code></pre>\n\n<p>As to <code>__repr__</code></p>\n\n<pre><code>In [32]: datetime.datetime.now()\nOut[32]: datetime.datetime(2017, 12, 7, 15, 43, 27, 297769)\nPresence in real body which allows to be manipulated directly.\n</code></pre>\n\n<p>We can do arithmetic operation on <code>__repr__</code> results conveniently.</p>\n\n<pre><code>In [33]: datetime.datetime.now()\nOut[33]: datetime.datetime(2017, 12, 7, 15, 47, 9, 741521)\nIn [34]: datetime.datetime(2017, 12, 7, 15, 47, 9, 741521) - datetime.datetime(2\n    ...: 017, 12, 7, 15, 43, 27, 297769)\nOut[34]: datetime.timedelta(0, 222, 443752)\n</code></pre>\n\n<p>if apply the operation on <code>__str__</code></p>\n\n<pre><code>In [35]: '2017-12-07 15:43:14.002752' - '2017-12-07 15:41:14.002752'\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n</code></pre>\n\n<p>Returns nothing but error.</p>\n\n<p>Another example.</p>\n\n<pre><code>In [36]: str('string_body')\nOut[36]: 'string_body' # in string form\n\nIn [37]: repr('real_body')\nOut[37]: \"'real_body'\" #its real body hide inside\n</code></pre>\n\n<p>Hope this help you build concrete grounds to explore more answers.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4459195,
+          "reputation": 1601,
+          "user_id": 3628578,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/51c58a9f46b257cc032582651318b1a5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "m_____z",
+          "link": "https://stackoverflow.com/users/3628578/m-z"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1566940862,
+        "creation_date": 1566940862,
+        "answer_id": 57682416,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I think it would also be useful to point out Python's <strong><a href=\"https://docs.python.org/3/library/collections.html\" rel=\"noreferrer\"><code>collections</code></a></strong> module that consists of many useful dictionary subclasses and wrappers that simplify the <strong>addition and modification of data types in a dictionary</strong>, specifically <a href=\"https://docs.python.org/3/library/collections.html#collections.defaultdict\" rel=\"noreferrer\"><strong><code>defaultdict</code></strong></a>:</p>\n\n<blockquote>\n  <p>dict subclass that calls a factory function to supply missing values</p>\n</blockquote>\n\n<p>This is particularly useful if you are working with dictionaries that always consist of the same data types or structures, for example a dictionary of lists. </p>\n\n<pre><code>&gt;&gt;&gt; from collections import defaultdict\n&gt;&gt;&gt; example = defaultdict(int)\n&gt;&gt;&gt; example['key'] += 1\n&gt;&gt;&gt; example['key']\ndefaultdict(&lt;class 'int'&gt;, {'key': 1})\n</code></pre>\n\n<p>If the key does not yet exist, <code>defaultdict</code> assigns the value given (in our case <code>10</code>) as the initial value to the dictionary (often used inside loops). This operation therefore does two things: it <strong>adds a new key to a dictionary (as per question), <em>and</em> assigns the value if the key doesn't yet exist.</strong> With the standard dictionary, this would have raised an error as the <code>+=</code> operation is trying to access a value that doesn't yet exist:</p>\n\n<pre><code>&gt;&gt;&gt; example = dict()\n&gt;&gt;&gt; example['key'] += 1\nTraceback (most recent call last):\n  File \"&lt;stdin&gt;\", line 1, in &lt;module&gt;\nKeyError: 'key'\n</code></pre>\n\n<p>Without the use of <code>defaultdict</code>, the amount of code to add a new element would be much greater and perhaps looks something like: </p>\n\n<pre><code># This type of code would often be inside a loop\nif 'key' not in example:\n    example['key'] = 0  # add key and initial value to dict; could also be a list\nexample['key'] += 1  # this is implementing a counter\n</code></pre>\n\n<p><code>defaultdict</code> can also be used with complex data types such as <code>list</code> and <code>set</code>:</p>\n\n<pre><code>&gt;&gt;&gt; example = defaultdict(list)\n&gt;&gt;&gt; example['key'].append(1)\n&gt;&gt;&gt; example\ndefaultdict(&lt;class 'list'&gt;, {'key': [1]})\n</code></pre>\n\n<p>Adding an element automatically initialises the list.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5995184,
+          "reputation": 699,
+          "user_id": 4710031,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1d05b61a372dfe23090797f2cfcd6046?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "etoricky",
+          "link": "https://stackoverflow.com/users/4710031/etoricky"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1592456614,
+        "last_edit_date": 1592456614,
+        "creation_date": 1592453138,
+        "answer_id": 62442187,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Given a function that has 3 items as argument</p>\n\n<pre><code>sum = lambda x, y, z: x + y + z\nsum(1,2,3) # sum 3 items\n\nsum([1,2,3]) # error, needs 3 items, not 1 list\n\nx = [1,2,3][0]\ny = [1,2,3][1]\nz = [1,2,3][2]\nsum(x,y,z) # ok\n\nsum(*[1,2,3]) # ok, 1 list becomes 3 items\n</code></pre>\n\n<p>Imagine this toy with a bag of a triangle, a circle and a rectangle item. That bag does not directly fit. You need to unpack the bag to take those 3 items and now they fit. The Python * operator does this unpack process.</p>\n\n<p><a href=\"https://i.sstatic.net/9gf2j.jpg\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/9gf2j.jpg\" alt=\"enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19976974,
+          "reputation": 93,
+          "user_id": 14641016,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f622a2540b5818921689506a0901fe12?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "BinaryThinker",
+          "link": "https://stackoverflow.com/users/14641016/binarythinker"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1638032963,
+        "last_edit_date": 1638032963,
+        "creation_date": 1637908882,
+        "answer_id": 70120429,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to make query to your dataframe repeatedly and speed is important to you, the best thing is to convert your dataframe to dictionary and then by doing this you can make query thousands of times faster.</p>\n<pre><code>my_df = df.set_index(column_name)\nmy_dict = my_df.to_dict('index')\n</code></pre>\n<p>After make my_dict dictionary you can go through:</p>\n<pre><code>if some_value in my_dict.keys():\n   my_result = my_dict[some_value]\n</code></pre>\n<p>If you have duplicated values in column_name you can't make a dictionary. but you can use:</p>\n<pre><code>my_result = my_df.loc[some_value]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12474338,
+          "reputation": 43546,
+          "user_id": 9081267,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/UDzOl.jpg?s=256",
+          "display_name": "Erfan",
+          "link": "https://stackoverflow.com/users/9081267/erfan"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1663365759,
+        "last_edit_date": 1663365759,
+        "creation_date": 1650534160,
+        "answer_id": 71952267,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>SQL statements on DataFrames to select rows using DuckDB</h3>\n<p>With <a href=\"https://duckdb.org/docs/guides/python/sql_on_pandas\" rel=\"nofollow noreferrer\">DuckDB</a> we can query pandas DataFrames with SQL statements, in a <a href=\"https://duckdb.org/2021/05/14/sql-on-pandas.html\" rel=\"nofollow noreferrer\">highly performant way</a>.</p>\n<p>Since the question is <em>How do I select rows from a DataFrame based on column values?</em>, and the example in the question is a SQL query, this answer looks logical in this topic.</p>\n<p><strong>Example</strong>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>In [1]: import duckdb\n\nIn [2]: import pandas as pd\n\nIn [3]: con = duckdb.connect()\n\nIn [4]: df = pd.DataFrame({&quot;A&quot;: range(11), &quot;B&quot;: range(11, 22)})\n\nIn [5]: df\nOut[5]:\n     A   B\n0    0  11\n1    1  12\n2    2  13\n3    3  14\n4    4  15\n5    5  16\n6    6  17\n7    7  18\n8    8  19\n9    9  20\n10  10  21\n\nIn [6]: results = con.execute(&quot;SELECT * FROM df where A &gt; 2&quot;).df()\n\nIn [7]: results\nOut[7]:\n    A   B\n0   3  14\n1   4  15\n2   5  16\n3   6  17\n4   7  18\n5   8  19\n6   9  20\n7  10  21\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14552,
+          "reputation": 91113,
+          "user_id": 30038,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://i.sstatic.net/mPvRH.jpg?s=256",
+          "display_name": "Vlad Bezden",
+          "link": "https://stackoverflow.com/users/30038/vlad-bezden"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1651058374,
+        "creation_date": 1651058374,
+        "answer_id": 72027825,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>Programmers with prior experience in languages with a <code>toString</code> method tend to implement <code>__str__</code> and not <code>__repr__</code>.\nIf you only implement one of these special methods in Python, choose <code>__repr__</code>.</p>\n</blockquote>\n<p>From <a href=\"https://rads.stackoverflow.com/amzn/click/com/B09WZJMMJP\" rel=\"noreferrer\" rel=\"nofollow noreferrer\">Fluent Python</a> book, by Ramalho, Luciano.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23305239,
+          "reputation": 1419,
+          "user_id": 17385292,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/jvanX.png?s=256",
+          "display_name": "dataninsight",
+          "link": "https://stackoverflow.com/users/17385292/dataninsight"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1654843288,
+        "creation_date": 1654843288,
+        "answer_id": 72570068,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Adding keys to dictionary without using add</h1>\n<pre><code>        # Inserting/Updating single value\n        # subscript notation method\n        d['mynewkey'] = 'mynewvalue' # Updates if 'a' exists, else adds 'a'\n        # OR\n        d.update({'mynewkey': 'mynewvalue'})\n        # OR\n        d.update(dict('mynewkey'='mynewvalue'))\n        # OR\n        d.update('mynewkey'='mynewvalue')\n        print(d)  # {'key': 'value', 'mynewkey': 'mynewvalue'}\n        # To add/update multiple keys simultaneously, use d.update():\n        x = {3:4, 5:6, 7:8}\n        d.update(x)\n        print(d) # {'key': 'value', 'mynewkey': 'mynewvalue', 3: 4, 5: 6, 7: 8}\n        # update operator |= now works for dictionaries:\n        d |= {'c':3,'d':4}\n        # Assigning new key value pair using dictionary unpacking.\n        data1 = {4:6, 9:10, 17:20}\n        data2 = {20:30, 32:48, 90:100}\n        data3 = { 38:&quot;value&quot;, 99:&quot;notvalid&quot;}\n        d = {**data1, **data2, **data3}\n        # The merge operator | now works for dictionaries:\n        data = data1 | {'c':3,'d':4}\n        # Create a dictionary from two lists\n        data = dict(zip(list_with_keys, list_with_values))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3669776,
+          "reputation": 4374,
+          "user_id": 3057246,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nfS5s.gif?s=256",
+          "display_name": "Vinod Srivastav",
+          "link": "https://stackoverflow.com/users/3057246/vinod-srivastav"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1780461663,
+        "last_edit_date": 1780461663,
+        "creation_date": 1680532589,
+        "answer_id": 75920670,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Both <code>*args</code> &amp; <code>**kwargs</code> allows us to pass multiple arguments/parameters to a python method but there are few differences explained below:</p>\n<h2><code>*args</code></h2>\n<p>Is used to pass n-numbers of arguments in order much like a Array every element will follow and index.</p>\n<pre class=\"lang-py prettyprint-override\"><code>def foo(x, y, *args):\n    return args\n</code></pre>\n<p>As we know, <code>*args</code> is an array of arguments separated by comma <code>,</code> so if you wanted to use <code>foo</code> above it will look like</p>\n<pre class=\"lang-py prettyprint-override\"><code>outputs = foo(&quot;x&quot;,&quot;y&quot;,1,2,3,4,5)\n</code></pre>\n<p>And if you run</p>\n<pre class=\"lang-py prettyprint-override\"><code>for a in outputs:\n    print(a)  \n</code></pre>\n<p>It will print arguments in order of placement as <code>1</code>,<code>2</code>,<code>3</code>...</p>\n<blockquote>\n<p>Although this is very easy to implement and use <strong>the order of arguments matters a lot here</strong>. So if the first argument is supposed to be a string and second and integer, if the caller messed with the order the function fails.</p>\n</blockquote>\n<hr />\n<h2><code>**kwargs</code></h2>\n<p>These are called keyword arguments here also you can pass variable numbers of arguments but the arguments are much like a dictionary k/v pair.</p>\n<pre class=\"lang-py prettyprint-override\"><code>def bar(x, y, **kwargs):\n    pass\n</code></pre>\n<p>These are <code>keyword</code> arguments which are set of named arguments which are passed as <code>key/value pair</code> or <code>dictionary</code> separated by <code>,</code> if multiple. So for <code>bar</code> you can send</p>\n<pre class=\"lang-py prettyprint-override\"><code>bar(&quot;x&quot;, &quot;y&quot;, name=&quot;vinod&quot;,address=&quot;bangalore&quot;,country=&quot;india&quot;)\n</code></pre>\n<p>and can read it in the function individually as</p>\n<pre><code>def bar(x, y, **kwargs):\n    Name = kwargs['name']\n    Address = kwargs['address'] \n\n    print(Name) \n    print(Address)\n</code></pre>\n<p>Prints <code>vinod</code> &amp; <code>bangalore</code> for you.</p>\n<blockquote>\n<p>Reading <code>kwargs</code> doesn't required to enumerate over a loop and <strong>order of arguments don't matter</strong>.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2770255,
+          "reputation": 1827,
+          "user_id": 2384994,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/8ce2eb687766d8db40126dd8c4735d3b?s=256&d=identicon&r=PG",
+          "display_name": "user2384994",
+          "link": "https://stackoverflow.com/users/2384994/user2384994"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1377151121,
+        "creation_date": 1377151121,
+        "answer_id": 18372696,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I think the answer to this question lies in how python pass data to parameter (pass by value or by reference), not mutability or how python handle the \"def\" statement.</p>\n\n<p>A brief introduction. First, there are two type of data types in python, one is simple elementary data type, like numbers, and another data type is objects. Second, when passing data to parameters, python pass elementary data type by value, i.e., make a local copy of the value to a local variable, but pass object by reference, i.e., pointers to the object.</p>\n\n<p>Admitting the above two points, let's explain what happened to the python code. It's only because of passing by reference for objects, but has nothing to do with mutable/immutable, or arguably the fact that \"def\" statement is executed only once when it is defined.</p>\n\n<p>[] is an object, so python pass the reference of [] to <code>a</code>, i.e., <code>a</code> is only a pointer to [] which lies in memory as an object. There is only one copy of [] with, however, many references to it. For the first foo(), the list [] is changed to <a href=\"http://effbot.org/zone/default-values.htm\" rel=\"noreferrer\">1</a> by append method. But Note that there is only one copy of the list object and this object now becomes <a href=\"http://effbot.org/zone/default-values.htm\" rel=\"noreferrer\">1</a>. When running the second foo(), what effbot webpage says (items is not evaluated any more) is wrong. <code>a</code> is evaluated to be the list object, although now the content of the object is <a href=\"http://effbot.org/zone/default-values.htm\" rel=\"noreferrer\">1</a>. This is the effect of passing by reference! The result of foo(3) can be easily derived in the same way.</p>\n\n<p>To further validate my answer, let's take a look at two additional codes.</p>\n\n<p>====== No. 2 ========</p>\n\n<pre><code>def foo(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n\nfoo(1)  #return [1]\nfoo(2)  #return [2]\nfoo(3)  #return [3]\n</code></pre>\n\n<p><code>[]</code> is an object, so is <code>None</code> (the former is mutable while the latter is immutable. But the mutability has nothing to do with the question). None is somewhere in the space but we know it's there and there is only one copy of None there. So every time foo is invoked, items is evaluated (as opposed to some answer that it is only evaluated once) to be None, to be clear, the reference (or the address) of None. Then in the foo, item is changed to [], i.e., points to another object which has a different address. </p>\n\n<p>====== No. 3 =======</p>\n\n<pre><code>def foo(x, items=[]):\n    items.append(x)\n    return items\n\nfoo(1)    # returns [1]\nfoo(2,[]) # returns [2]\nfoo(3)    # returns [1,3]\n</code></pre>\n\n<p>The invocation of foo(1) make items point to a list object [] with an address, say, 11111111. the content of the list is changed to <a href=\"http://effbot.org/zone/default-values.htm\" rel=\"noreferrer\">1</a> in the foo function in the sequel, but the address is not changed, still 11111111. Then foo(2,[]) is coming. Although the [] in foo(2,[]) has the same content as the default parameter [] when calling foo(1), their address are different! Since we provide the parameter explicitly, <code>items</code> has to take the address of this new <code>[]</code>, say 2222222, and return it after making some change. Now foo(3) is executed. since only <code>x</code> is provided, items has to take its default value again. What's the default value? It is set when defining the foo function: the list object located in 11111111. So the items is evaluated to be the address 11111111 having an element 1. The list located at 2222222 also contains one element 2, but it is not pointed by items any more. Consequently, An append of 3 will make <code>items</code> [1,3]. </p>\n\n<p>From the above explanations, we can see that the <a href=\"http://effbot.org/zone/default-values.htm\" rel=\"noreferrer\">effbot</a> webpage recommended in the accepted answer failed to give a relevant answer to this question. What is more, I think a point in the effbot webpage is wrong. I think the code regarding the UI.Button is correct:</p>\n\n<pre><code>for i in range(10):\n    def callback():\n        print \"clicked button\", i\n    UI.Button(\"button %s\" % i, callback)\n</code></pre>\n\n<p>Each button can hold a distinct callback function which will display different value of <code>i</code>. I can provide an example to show this:</p>\n\n<pre><code>x=[]\nfor i in range(10):\n    def callback():\n        print(i)\n    x.append(callback) \n</code></pre>\n\n<p>If we execute <code>x[7]()</code> we'll get 7 as expected, and <code>x[9]()</code> will gives 9, another value of <code>i</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2428490,
+          "reputation": 15480,
+          "user_id": 2119941,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4wUhx.jpg?s=256",
+          "display_name": "Hrvoje",
+          "link": "https://stackoverflow.com/users/2119941/hrvoje"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1558359397,
+        "last_edit_date": 1558359397,
+        "creation_date": 1525179270,
+        "answer_id": 50116852,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>*args</code> and <code>**kwargs</code>: allow you to pass a variable number of arguments to a function. </p>\n\n<p><code>*args</code>: is used to send a non-keyworded variable length argument list to the function:</p>\n\n<pre><code>def args(normal_arg, *argv):\n    print(\"normal argument:\", normal_arg)\n\n    for arg in argv:\n        print(\"Argument in list of arguments from *argv:\", arg)\n\nargs('animals', 'fish', 'duck', 'bird')\n</code></pre>\n\n<p>Will produce:</p>\n\n<pre class=\"lang-none prettyprint-override\"><code>normal argument: animals\nArgument in list of arguments from *argv: fish\nArgument in list of arguments from *argv: duck\nArgument in list of arguments from *argv: bird\n</code></pre>\n\n<p><code>**kwargs*</code></p>\n\n<p><code>**kwargs</code> allows you to pass keyworded variable length of arguments to a function. You should use <code>**kwargs</code> if you want to handle named arguments in a function. </p>\n\n<pre><code>def who(**kwargs):\n    if kwargs is not None:\n        for key, value in kwargs.items():\n            print(\"Your %s is %s.\" % (key, value))\n\nwho(name=\"Nikola\", last_name=\"Tesla\", birthday=\"7.10.1856\", birthplace=\"Croatia\")  \n</code></pre>\n\n<p>Will produce:</p>\n\n<pre class=\"lang-none prettyprint-override\"><code>Your name is Nikola.\nYour last_name is Tesla.\nYour birthday is 7.10.1856.\nYour birthplace is Croatia.\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9599886,
+          "reputation": 4051,
+          "user_id": 7127824,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/127ffbeed9bff63c717368d45d0d55a4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "techkuz",
+          "link": "https://stackoverflow.com/users/7127824/techkuz"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1555228240,
+        "last_edit_date": 1555228240,
+        "creation_date": 1525769350,
+        "answer_id": 50229578,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>__repr__</code> is used everywhere, except by <code>print</code> and <code>str</code> methods (when a <code>__str__</code>is defined !)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 465707,
+          "reputation": 1136,
+          "user_id": 869978,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/21617978bf103b475b7a3b21c68f56b9?s=256&d=identicon&r=PG",
+          "display_name": "chris-piekarski",
+          "link": "https://stackoverflow.com/users/869978/chris-piekarski"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1612800017,
+        "last_edit_date": 1612800017,
+        "creation_date": 1539916455,
+        "answer_id": 52885096,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Python 2:</p>\n<pre><code>pip install rglob\n</code></pre>\n<p>Then do</p>\n<pre><code>import rglob\nfile_list = rglob.rglob(&quot;/home/base/dir/&quot;, &quot;*&quot;)\nprint file_list\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 428974,
+          "reputation": 1232,
+          "user_id": 811625,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/ca49102520b530cda2a70e98027dd69d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sampath",
+          "link": "https://stackoverflow.com/users/811625/sampath"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1555586428,
+        "creation_date": 1555586428,
+        "answer_id": 55744921,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ol>\n<li><code>__str__</code> must return string object whereas <code>__repr__</code> can return any python expression.</li>\n<li>If <code>__str__</code> implementation is missing then <code>__repr__</code> function is used as fallback. There is no fallback if <code>__repr__</code> function implementation is missing.</li>\n<li>If <code>__repr__</code> function is returning String representation of the object, we can skip implementation of <code>__str__</code> function.</li>\n</ol>\n\n<p>Source: <a href=\"https://www.journaldev.com/22460/python-str-repr-functions\" rel=\"noreferrer\">https://www.journaldev.com/22460/python-str-repr-functions</a></p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user3064538"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1565207493,
+        "last_edit_date": 1565207493,
+        "creation_date": 1565187331,
+        "answer_id": 57396484,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For your <em>specific</em> case of \"run a shell command and get its output as text instead of bytes\", on Python 3.7, you should use <a href=\"https://docs.python.org/3/library/subprocess.html#subprocess.run\" rel=\"noreferrer\"><code>subprocess.run</code></a> and pass in <code>text=True</code> (as well as <code>capture_output=True</code> to capture the output)</p>\n\n<pre><code>command_result = subprocess.run([\"ls\", \"-l\"], capture_output=True, text=True)\ncommand_result.stdout  # is a `str` containing your program's stdout\n</code></pre>\n\n<p><code>text</code> used to be called <code>universal_newlines</code>, and was changed (well, aliased) in Python 3.7. If you want to support Python versions before 3.7, pass in <code>universal_newlines=True</code> instead of <code>text=True</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14206439,
+          "reputation": 51441,
+          "user_id": 10262805,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zQvN3.jpg?s=256",
+          "display_name": "Yilmaz",
+          "link": "https://stackoverflow.com/users/10262805/yilmaz"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1607225519,
+        "creation_date": 1607225519,
+        "answer_id": 65164408,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Every object inherits <code>__repr__</code>  from the base class that all objects created.</p>\n<pre><code>class Person:\n     pass\n\np=Person()\n</code></pre>\n<p>if you call <code>repr(p)</code> you will get this as default:</p>\n<pre><code> &lt;__main__.Person object at 0x7fb2604f03a0&gt;\n</code></pre>\n<p>But if you call <code>str(p)</code> you will get the same output. it is because when <code>__str__</code> does not exist, Python calls <code>__repr__</code></p>\n<p>Let's implement our own <code>__str__</code></p>\n<pre><code>class Person:\n    def __init__(self,name,age):\n        self.name=name\n        self.age=age\n    def __repr__(self):\n        print(&quot;__repr__ called&quot;)\n        return f&quot;Person(name='{self.name}',age={self.age})&quot;\n\np=Person(&quot;ali&quot;,20)\n</code></pre>\n<p><code>print(p)</code> and <code>str(p)</code>will return</p>\n<pre><code> __repr__ called\n     Person(name='ali',age=20)\n</code></pre>\n<p>let's add <code>__str__()</code></p>\n<pre><code>class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n        \n    def __repr__(self):\n        print('__repr__ called')\n        return f&quot;Person(name='{self.name}, age=self.age')&quot;\n    \n    def __str__(self):\n        print('__str__ called')\n        return self.name\n\np=Person(&quot;ali&quot;,20)\n</code></pre>\n<p>if we call <code>print(p)</code> and str(p), it will call <code>__str__()</code> so it will return</p>\n<pre><code>__str__ called\nali\n</code></pre>\n<p><code>repr(p)</code> will return</p>\n<p><strong>repr</strong> called\n&quot;Person(name='ali, age=self.age')&quot;</p>\n<p>Let's omit <code>__repr__</code> and just implement <code>__str__</code>.</p>\n<pre><code>class Person:\ndef __init__(self, name, age):\n    self.name = name\n    self.age = age\n\ndef __str__(self):\n    print('__str__ called')\n    return self.name\n\np=Person('ali',20)\n</code></pre>\n<p><code>print(p)</code> will look for the <code>__str__</code> and will return:</p>\n<pre><code>__str__ called\nali\n</code></pre>\n<p>NOTE= if we had <code>__repr__</code> and <code>__str__</code> defined, <code>f'name is {p}'</code> would call <code>__str__</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25298386,
+          "reputation": 26824,
+          "user_id": 19123103,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nkoKw.png?s=256",
+          "display_name": "cottontail",
+          "link": "https://stackoverflow.com/users/19123103/cottontail"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1688113806,
+        "creation_date": 1688113806,
+        "answer_id": 76587283,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h4><code>update()</code> and inplace merge operator (<code>|=</code>)</h4>\n<p>A dictionary can be updated in-place via  <code>|=</code> and <code>update()</code> by a list of tuples as well.</p>\n<pre class=\"lang-py prettyprint-override\"><code>d = {'a': 1} \nd |= [('b', 2), ('c', 3)]\n# or \nd.update([('b', 2), ('c', 3)])\nprint(d)                    # {'a': 1, 'b': 2, 'c': 3}\n</code></pre>\n<p>Not only is <code>|=</code> more concise than <code>update</code>, it is also faster. For example, if a dictionary is updated by a dict of length 5, <code>|=</code> is almost 30% faster than <code>update()</code> (which in turn is also faster than a loop) (tested on Python 3.9.12).</p>\n<pre class=\"lang-py prettyprint-override\"><code>import timeit\nsetup = &quot;pairs = list(zip(range(5), range(5)))&quot;\nt1 = min(timeit.repeat(&quot;d={}\\nd.update(pairs)&quot;, setup))              # 0.41770019999239594\nt2 = min(timeit.repeat(&quot;d={}\\nfor k,v in pairs: d[k] = v&quot;, setup))   # 0.5213192999945022\nt3 = min(timeit.repeat(&quot;d={}\\nd |= pairs&quot;, setup))                   # 0.3178639999969164\n</code></pre>\n<h4>Add new keys to a nested dictionary</h4>\n<p>If a key has to be added to a dictionary that is nested inside a dictionary, <code>dict.setdefault</code> (or <code>collections.defaultdict</code>) is really useful. For example, let's try to add a new key-value pair to <code>mydict</code> only nested inside another key: <code>'address'</code>.</p>\n<pre class=\"lang-py prettyprint-override\"><code>mydict = {'id': {'id_num': 'xxxx', 'url': 'www.example.com'}}\nmydict['address']['work'] = '123 A St'                  # &lt;---- KeyError: 'address'\n</code></pre>\n<p>Then the desired output can be obtained in two lines (by first initializing an empty dictionary under <code>'address'</code>):</p>\n<pre class=\"lang-py prettyprint-override\"><code>mydict['address'] = {}\nmydict['address']['work'] = '123 A St'                  # &lt;---- OK\n</code></pre>\n<p>or it can be done in one step via <code>dict.setdefault()</code>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>mydict.setdefault('address', {})['work'] = '123 A St'   # &lt;---- OK\n</code></pre>\n<p>The reason it works is that a default value of empty dict (<code>{}</code>) was passed to <code>.setdefault</code>, so when it is time to add the key-value pair to it, it is already initialized.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3681757,
+          "reputation": 264,
+          "user_id": 3066559,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/L3csx.png?s=256",
+          "display_name": "amir jj",
+          "link": "https://stackoverflow.com/users/3066559/amir-jj"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1477486085,
+        "creation_date": 1477486085,
+        "answer_id": 40262722,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A good example of using both in a function is:</p>\n\n<pre><code>&gt;&gt;&gt; def foo(*arg,**kwargs):\n...     print arg\n...     print kwargs\n&gt;&gt;&gt;\n&gt;&gt;&gt; a = (1, 2, 3)\n&gt;&gt;&gt; b = {'aa': 11, 'bb': 22}\n&gt;&gt;&gt;\n&gt;&gt;&gt;\n&gt;&gt;&gt; foo(*a,**b)\n(1, 2, 3)\n{'aa': 11, 'bb': 22}\n&gt;&gt;&gt;\n&gt;&gt;&gt;\n&gt;&gt;&gt; foo(a,**b) \n((1, 2, 3),)\n{'aa': 11, 'bb': 22}\n&gt;&gt;&gt;\n&gt;&gt;&gt;\n&gt;&gt;&gt; foo(a,b) \n((1, 2, 3), {'aa': 11, 'bb': 22})\n{}\n&gt;&gt;&gt;\n&gt;&gt;&gt;\n&gt;&gt;&gt; foo(a,*b)\n((1, 2, 3), 'aa', 'bb')\n{}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4948984,
+          "reputation": 896,
+          "user_id": 5098762,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://www.gravatar.com/avatar/6c2cda219c2d07ee45db8b2a5221a13a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "ttt",
+          "link": "https://stackoverflow.com/users/5098762/ttt"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1480194583,
+        "creation_date": 1480194583,
+        "answer_id": 40823181,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This example would help you remember <code>*args</code>, <code>**kwargs</code> and even <code>super</code> and inheritance in Python at once.</p>\n\n<pre><code>class base(object):\n    def __init__(self, base_param):\n        self.base_param = base_param\n\n\nclass child1(base): # inherited from base class\n    def __init__(self, child_param, *args) # *args for non-keyword args\n        self.child_param = child_param\n        super(child1, self).__init__(*args) # call __init__ of the base class and initialize it with a NON-KEYWORD arg\n\nclass child2(base):\n    def __init__(self, child_param, **kwargs):\n        self.child_param = child_param\n        super(child2, self).__init__(**kwargs) # call __init__ of the base class and initialize it with a KEYWORD arg\n\nc1 = child1(1,0)\nc2 = child2(1,base_param=0)\nprint c1.base_param # 0\nprint c1.child_param # 1\nprint c2.base_param # 0\nprint c2.child_param # 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7060552,
+          "reputation": 21433,
+          "user_id": 5405967,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/b464064be975b5cd11a74fe78377c0a1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "MarredCheese",
+          "link": "https://stackoverflow.com/users/5405967/marredcheese"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1512677458,
+        "creation_date": 1512677458,
+        "answer_id": 47703002,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here's my general-purpose function for this.  It returns a list of file paths rather than filenames since I found that to be more useful.  It has a few optional arguments that make it versatile.  For instance, I often use it with arguments like <code>pattern='*.txt'</code> or <code>subfolders=True</code>.</p>\n\n<pre><code>import os\nimport fnmatch\n\ndef list_paths(folder='.', pattern='*', case_sensitive=False, subfolders=False):\n    \"\"\"Return a list of the file paths matching the pattern in the specified \n    folder, optionally including files inside subfolders.\n    \"\"\"\n    match = fnmatch.fnmatchcase if case_sensitive else fnmatch.fnmatch\n    walked = os.walk(folder) if subfolders else [next(os.walk(folder))]\n    return [os.path.join(root, f)\n            for root, dirnames, filenames in walked\n            for f in filenames if match(f, pattern)]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3505246,
+          "reputation": 157,
+          "user_id": 2930912,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/35bf1eb737048b41b4dfacf5ce776c07?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Vinodh Krishnaraju",
+          "link": "https://stackoverflow.com/users/2930912/vinodh-krishnaraju"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1513056653,
+        "last_edit_date": 1513056653,
+        "creation_date": 1513014671,
+        "answer_id": 47758562,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I will provide a sample one liner where sourcepath and file type can be provided as input. The code returns a list of filenames with csv extension. Use <em>.</em> in case all files needs to be returned. This will also recursively scans the subdirectories. </p>\n\n<p><code>[y for x in os.walk(sourcePath) for y in glob(os.path.join(x[0], '*.csv'))]</code></p>\n\n<p>Modify file extensions and source path as needed. </p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user14879187"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1615704091,
+        "creation_date": 1615704091,
+        "answer_id": 66621790,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You should first import os using</p>\n<pre class=\"lang-py prettyprint-override\"><code>import os\n</code></pre>\n<p>and then actually print the environment variable value</p>\n<pre class=\"lang-py prettyprint-override\"><code>print(os.environ['yourvariable'])\n</code></pre>\n<p>of course, replace yourvariable as the variable you want to access.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user15049586"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1618845562,
+        "last_edit_date": 1618845562,
+        "creation_date": 1616146159,
+        "answer_id": 66705594,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>*args ( or *any ) means every parameters</p>\n<pre class=\"lang-py prettyprint-override\"><code>def any_param(*param):\n    pass\n\nany_param(1)\nany_param(1,1)\nany_param(1,1,1)\nany_param(1,...)\n</code></pre>\n<p><em>NOTICE</em> : you can don't pass parameters to *args</p>\n<pre class=\"lang-py prettyprint-override\"><code>def any_param(*param):\n    pass\n\nany_param() # will work correct\n</code></pre>\n<p>The *args is in type tuple</p>\n<pre><code>def any_param(*param):\n    return type(param)\n\nany_param(1) #tuple\nany_param() # tuple\n</code></pre>\n<p>for access to elements don't use of *</p>\n<pre><code>def any(*param):\n    param[0] # correct\n\ndef any(*param):\n    *param[0] # incorrect\n</code></pre>\n<p>The **kwd</p>\n<p>**kwd or **any\nThis is a dict type</p>\n<pre><code>def func(**any):\n    return type(any) # dict\n\ndef func(**any):\n    return any\n\nfunc(width=&quot;10&quot;,height=&quot;20&quot;) # {width=&quot;10&quot;,height=&quot;20&quot;)\n\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1170362,
+          "reputation": 18187,
+          "user_id": 1147688,
+          "user_type": "registered",
+          "accept_rate": 53,
+          "profile_image": "https://www.gravatar.com/avatar/c76a3f29c105a73c4060b3d1934ccd9a?s=256&d=identicon&r=PG",
+          "display_name": "not2qubit",
+          "link": "https://stackoverflow.com/users/1147688/not2qubit"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1640811252,
+        "creation_date": 1640811252,
+        "answer_id": 70524904,
+        "question_id": 4906977,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The tricky part of using nested <em>for-loops</em> in one-liners is that you <strong>have</strong> to use list comprehension. So in order to print <strong>all</strong> your environment variables, without having to import a foreign library, you can use:</p>\n<pre class=\"lang-sh prettyprint-override\"><code>python -c &quot;import os;L=[f'{k}={v}' for k,v in os.environ.items()]; print('\\n'.join(L))&quot;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 26197349,
+          "reputation": 464,
+          "user_id": 19878952,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AFdZucq-gGkYquTLxKQ2dLSqjvXPlNldqQMQtYBPcnOO=k-s256",
+          "display_name": "Shaiful Islam",
+          "link": "https://stackoverflow.com/users/19878952/shaiful-islam"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1664691227,
+        "creation_date": 1664691227,
+        "answer_id": 73923738,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>repr() used when we debug or log.It is used for developers to understand code.\none the other hand str() user for non developer like(QA) or user.<br></p>\n<pre><code>class Customer:\n    def __init__(self,name):\n        self.name = name\n    def __repr__(self):\n        return &quot;Customer('{}')&quot;.format(self.name)\n    def __str__(self):\n        return f&quot;cunstomer name is {self.name}&quot;\n\ncus_1 = Customer(&quot;Thusi&quot;)\nprint(repr(cus_1)) #print(cus_1.__repr__()) \nprint(str(cus_1)) #print(cus_1.__str__())\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3926947,
+          "reputation": 43828,
+          "user_id": 3247006,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XWktDtSc.jpg?s=256",
+          "display_name": "Super Kai - Kazuya Ito",
+          "link": "https://stackoverflow.com/users/3247006/super-kai-kazuya-ito"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1668197988,
+        "last_edit_date": 1668197988,
+        "creation_date": 1668187264,
+        "answer_id": 74406075,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><p><strong><code>*args</code></strong> is the special parameter which can take 0 or more (positional) arguments as a tuple.</p>\n</li>\n<li><p><strong><code>**kwargs</code></strong> is the special parameter which can take 0 or more (keyword) arguments as a dictionary.</p>\n</li>\n</ul>\n<p>*In Python, there are 2 kinds of arguments <a href=\"https://docs.python.org/3/glossary.html#term-argument\" rel=\"nofollow noreferrer\"><strong>positional argument and keyword argument</strong></a>:</p>\n<h2><code>*args</code>:</h2>\n<p>For example, <code>*args</code> can take 0 or more arguments as a tuple as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>           ↓\ndef test(*args):\n    print(args)\n\ntest() # Here\ntest(1, 2, 3, 4) # Here\ntest((1, 2, 3, 4)) # Here\ntest(*(1, 2, 3, 4)) # Here\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>()\n(1, 2, 3, 4)\n((1, 2, 3, 4),)\n(1, 2, 3, 4)\n</code></pre>\n<p>And, when printing <code>*args</code>, 4 numbers are printed without parentheses and commas:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def test(*args):\n    print(*args) # Here\n \ntest(1, 2, 3, 4)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>1 2 3 4\n</code></pre>\n<p>And, <code>args</code> has <strong>tuple</strong> type:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def test(*args):\n    print(type(args)) # Here\n \ntest(1, 2, 3, 4)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>&lt;class 'tuple'&gt;\n</code></pre>\n<p>But, <code>*args</code> has no type:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def test(*args):\n    print(type(*args)) # Here\n \ntest(1, 2, 3, 4)\n</code></pre>\n<p>Output(Error):</p>\n<blockquote>\n<p>TypeError: type() takes 1 or 3 arguments</p>\n</blockquote>\n<p>And, normal parameters can be put before <code>*args</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>          ↓     ↓\ndef test(num1, num2, *args):\n    print(num1, num2, args)\n    \ntest(1, 2, 3, 4)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>1 2 (3, 4)\n</code></pre>\n<p>But, <code>**kwargs</code> cannot be put before <code>*args</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>             ↓     \ndef test(**kwargs, *args):\n    print(kwargs, args)\n    \ntest(num1=1, num2=2, 3, 4)\n</code></pre>\n<p>Output(Error):</p>\n<blockquote>\n<p>SyntaxError: invalid syntax</p>\n</blockquote>\n<p>And, normal parameters cannot be put after <code>*args</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>                 ↓     ↓\ndef test(*args, num1, num2):\n    print(args, num1, num2)\n    \ntest(1, 2, 3, 4)\n</code></pre>\n<p>Output(Error):</p>\n<blockquote>\n<p>TypeError: test() missing 2 required keyword-only arguments: 'num1' and 'num2'</p>\n</blockquote>\n<p>But, if normal parameters have default values, they can be put after <code>*args</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>                      ↓         ↓\ndef test(*args, num1=100, num2=None):\n    print(args, num1, num2)\n    \ntest(1, 2, num1=3, num2=4)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>(1, 2) 3 4\n</code></pre>\n<p>And also, <code>**kwargs</code> can be put after <code>*args</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>                    ↓\ndef test(*args, **kwargs):\n    print(args, kwargs)\n    \ntest(1, 2, num1=3, num2=4)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>(1, 2) {'num1': 3, 'num2': 4}\n</code></pre>\n<h2><code>**kwargs</code>:</h2>\n<p>For example, <code>**kwargs</code> can take 0 or more arguments as a dictionary as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>             ↓\ndef test(**kwargs):\n    print(kwargs)\n\ntest() # Here\ntest(name=&quot;John&quot;, age=27) # Here\ntest(**{&quot;name&quot;: &quot;John&quot;, &quot;age&quot;: 27}) # Here\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>{}\n{'name': 'John', 'age': 27}\n{'name': 'John', 'age': 27}\n</code></pre>\n<p>And, when printing <code>*kwargs</code>, 2 keys are printed:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def test(**kwargs):\n    print(*kwargs) # Here\n \ntest(name=&quot;John&quot;, age=27)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>name age\n</code></pre>\n<p>And, <code>kwargs</code> has <strong>dict</strong> type:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def test(**kwargs):\n    print(type(kwargs)) # Here\n \ntest(name=&quot;John&quot;, age=27)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>&lt;class 'dict'&gt;\n</code></pre>\n<p>But, <code>*kwargs</code> and <code>**kwargs</code> have no type:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def test(**kwargs):\n    print(type(*kwargs)) # Here\n \ntest(name=&quot;John&quot;, age=27)\n</code></pre>\n<pre class=\"lang-py prettyprint-override\"><code>def test(**kwargs):\n    print(type(**kwargs)) # Here\n \ntest(name=&quot;John&quot;, age=27)\n</code></pre>\n<p>Output(Error):</p>\n<blockquote>\n<p>TypeError: type() takes 1 or 3 arguments</p>\n</blockquote>\n<p>And, normal parameters can be put before <code>**kwargs</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>          ↓     ↓\ndef test(num1, num2, **kwargs):\n    print(num1, num2, kwargs)\n\ntest(1, 2, name=&quot;John&quot;, age=27)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>1 2 {'name': 'John', 'age': 27}\n</code></pre>\n<p>And also, <code>*args</code> can be put before <code>**kwargs</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>           ↓\ndef test(*args, **kwargs):\n    print(args, kwargs)\n\ntest(1, 2, name=&quot;John&quot;, age=27)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>(1, 2) {'name': 'John', 'age': 27}\n</code></pre>\n<p>And, normal parameters and <code>*args</code> cannot be put after <code>**kwargs</code> as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>                    ↓     ↓\ndef test(**kwargs, num1, num2):\n    print(kwargs, num1, num2)\n\ntest(name=&quot;John&quot;, age=27, 1, 2)\n</code></pre>\n<pre class=\"lang-py prettyprint-override\"><code>                     ↓\ndef test(**kwargs, *args):\n    print(kwargs, args)\n\ntest(name=&quot;John&quot;, age=27, 1, 2)\n</code></pre>\n<p>Output(Error):</p>\n<blockquote>\n<p>SyntaxError: invalid syntax</p>\n</blockquote>\n<h2>For both <code>*args</code> and <code>**kwargs</code>:</h2>\n<p>Actually, you can use other names for <code>*args</code> and <code>**kwargs</code> as shown below. <code>*args</code> and <code>**kwargs</code> are used conventionally:</p>\n<pre class=\"lang-py prettyprint-override\"><code>            ↓        ↓\ndef test(*banana, **orange):\n    print(banana, orange)\n    \ntest(1, 2, num1=3, num2=4)\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>(1, 2) {'num1': 3, 'num2': 4}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1608742,
+          "reputation": 147,
+          "user_id": 1488270,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/639e305efb0dde2e650b1714372fd8ec?s=256&d=identicon&r=PG",
+          "display_name": "shaji",
+          "link": "https://stackoverflow.com/users/1488270/shaji"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1558125011,
+        "last_edit_date": 1558125011,
+        "creation_date": 1343211954,
+        "answer_id": 11647676,
+        "question_id": 3207219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em><a href=\"http://docs.python.org/release/2.6.7/library/dircache.html\" rel=\"nofollow noreferrer\">dircache</a> is  \"Deprecated since version 2.6: The dircache module has been removed in Python 3.0.\"</em></p>\n\n<pre><code>import dircache\nlist = dircache.listdir(pathname)\ni = 0\ncheck = len(list[0])\ntemp = []\ncount = len(list)\nwhile count != 0:\n  if len(list[i]) != check:\n     temp.append(list[i-1])\n     check = len(list[i])\n  else:\n    i = i + 1\n    count = count - 1\n\nprint temp\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 124685,
+          "reputation": 399,
+          "user_id": 319936,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/528357c6091034e97862d0cfb5815a5d?s=256&d=identicon&r=PG",
+          "display_name": "Zhichang Yu",
+          "link": "https://stackoverflow.com/users/319936/zhichang-yu"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1569668096,
+        "last_edit_date": 1569668096,
+        "creation_date": 1389424518,
+        "answer_id": 21059713,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From <em><a href=\"http://docs.python.org/3/library/sys.html\" rel=\"nofollow noreferrer\">sys — System-specific parameters and functions</a></em>:</p>\n\n<p>To write or read binary data from/to the standard streams, use the underlying binary buffer. For example, to write bytes to stdout, use <code>sys.stdout.buffer.write(b'abc')</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18437,
+          "reputation": 32786,
+          "user_id": 42223,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/d73fc2c7bd494149d303a2b87aa5a6d5?s=256&d=identicon&r=PG",
+          "display_name": "dreftymac",
+          "link": "https://stackoverflow.com/users/42223/dreftymac"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1575650173,
+        "creation_date": 1575650173,
+        "answer_id": 59217020,
+        "question_id": 36901,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Context</h2>\n\n<ul>\n<li>python 3.x</li>\n<li>unpacking with <code>**</code></li>\n<li>use with string formatting</li>\n</ul>\n\n<h2>Use with string formatting</h2>\n\n<p>In addition to the answers in this thread, here is another detail that was not mentioned elsewhere. This expands on the <a href=\"https://stackoverflow.com/a/47580283/42223\">answer by Brad Solomon</a></p>\n\n<p>Unpacking with <code>**</code> is also useful when using python <code>str.format</code>.  </p>\n\n<p>This is somewhat similar to what you can do with python <code>f-strings</code> <a href=\"https://stackoverflow.com/questions/tagged/f-string\">f-string</a> but with the added overhead of declaring a dict to hold the variables (f-string does not require a dict).</p>\n\n<h2>Quick Example</h2>\n\n<pre class=\"lang-py prettyprint-override\"><code>  ## init vars\n  ddvars = dict()\n  ddcalc = dict()\n  pass\n  ddvars['fname']     = 'Huomer'\n  ddvars['lname']     = 'Huimpson'\n  ddvars['motto']     = 'I love donuts!'\n  ddvars['age']       = 33\n  pass\n  ddcalc['ydiff']     = 5\n  ddcalc['ycalc']     = ddvars['age'] + ddcalc['ydiff']\n  pass\n  vdemo = []\n\n  ## ********************\n  ## single unpack supported in py 2.7\n  vdemo.append('''\n  Hello {fname} {lname}!\n\n  Today you are {age} years old!\n\n  We love your motto \"{motto}\" and we agree with you!\n  '''.format(**ddvars)) \n  pass\n\n  ## ********************\n  ## multiple unpack supported in py 3.x\n  vdemo.append('''\n  Hello {fname} {lname}!\n\n  In {ydiff} years you will be {ycalc} years old!\n  '''.format(**ddvars,**ddcalc)) \n  pass\n\n  ## ********************\n  print(vdemo[-1])\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4643327,
+          "reputation": 4306,
+          "user_id": 3762471,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/a72c6567909df87c24c7a47327e7187b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Victor Choy",
+          "link": "https://stackoverflow.com/users/3762471/victor-choy"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1663605156,
+        "last_edit_date": 1663605156,
+        "creation_date": 1579421942,
+        "answer_id": 59808347,
+        "question_id": 606191,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this:</p>\n<pre><code>bytes.fromhex('c3a9').decode('utf-8') \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 190878,
+          "reputation": 2981,
+          "user_id": 431087,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/N5MGz.jpg?s=256",
+          "display_name": "Isaac Turner",
+          "link": "https://stackoverflow.com/users/431087/isaac-turner"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1581167430,
+        "creation_date": 1581167430,
+        "answer_id": 60127089,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To avoid the <a href=\"http://en.wikipedia.org/wiki/Time_of_check_to_time_of_use\" rel=\"nofollow noreferrer\">TOCTOU</a> issue highlighted by <a href=\"https://stackoverflow.com/questions/6996603/how-to-delete-a-file-or-folder#comment99147016_42641792\">Éric Araujo's comment</a>, you can catch an exception to call the correct method:</p>\n\n<pre><code>def remove_file_or_dir(path: str) -&gt; None:\n    \"\"\" Remove a file or directory \"\"\"\n    try:\n        shutil.rmtree(path)\n    except NotADirectoryError:\n        os.remove(path)\n</code></pre>\n\n<p>Since <code>shutil.rmtree()</code> will only remove directories and <code>os.remove()</code> or <code>os.unlink()</code> will only remove files.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12228283,
+          "reputation": 2277,
+          "user_id": 8925191,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/J5qsm.jpg?s=256",
+          "display_name": "bitranox",
+          "link": "https://stackoverflow.com/users/8925191/bitranox"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1593960222,
+        "last_edit_date": 1593960222,
+        "creation_date": 1593957464,
+        "answer_id": 62741631,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My personal preference is to work with pathlib objects - it offers a more pythonic and less error-prone way to interact with the filesystem, especially if You develop cross-platform code.</p>\n<p>In that case, You might use pathlib3x - it offers a backport of the latest (at the date of writing this answer Python 3.10.a0) Python pathlib for Python 3.6 or newer, and a few additional functions like &quot;copy&quot;, &quot;copy2&quot;, &quot;copytree&quot;, &quot;rmtree&quot; etc ...</p>\n<p>It also wraps <code>shutil.rmtree</code>:</p>\n<pre><code>$&gt; python -m pip install pathlib3x\n$&gt; python\n&gt;&gt;&gt; import pathlib3x as pathlib\n\n# delete a directory tree\n&gt;&gt;&gt; my_dir_to_delete=pathlib.Path('c:/temp/some_dir')\n&gt;&gt;&gt; my_dir_to_delete.rmtree(ignore_errors=True)\n\n# delete a file\n&gt;&gt;&gt; my_file_to_delete=pathlib.Path('c:/temp/some_file.txt')\n&gt;&gt;&gt; my_file_to_delete.unlink(missing_ok=True)\n\n</code></pre>\n<p>you can find it on <a href=\"https://github.com/bitranox/pathlib3x\" rel=\"nofollow noreferrer\">github</a> or <a href=\"https://pypi.org/project/pathlib3x\" rel=\"nofollow noreferrer\">PyPi</a></p>\n<hr />\n<p><sup>Disclaimer: I'm the author of the pathlib3x library.</sup></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3813919,
+          "reputation": 3314,
+          "user_id": 3163824,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/oJPsrSSA.png?s=256",
+          "display_name": "Panagiotis Drakatos",
+          "link": "https://stackoverflow.com/users/3163824/panagiotis-drakatos"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1682517892,
+        "last_edit_date": 1682517892,
+        "creation_date": 1680886657,
+        "answer_id": 75960482,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here are options using pandas built-in functions, similar to <code>isin</code>.</p>\n<pre><code> df = pd.DataFrame({'cost': [250, 150, 100], 'revenue': [100, 250, 300]},index=['A', 'B', 'C'])\n\n   cost  revenue\nA   250      100\nB   150      250\nC   100      300\n</code></pre>\n<p>Compare DataFrames for equality elementwise</p>\n<pre><code> df[df[&quot;cost&quot;].eq(250)]\n\n   cost  revenue\nA   250      100\n</code></pre>\n<p>Compare DataFrames for greater than inequality or equality elementwise.</p>\n<pre><code>df[df[&quot;cost&quot;].ge(100)]\n\n   cost  revenue\nA   250      100\nB   150      250\nC   100      300\n</code></pre>\n<p>Compare DataFrames for strictly less than inequality elementwise.</p>\n<pre><code>df[df[&quot;cost&quot;].lt(200)]\n\n   cost  revenue\nB   150      250\nC   100      300\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10325578,
+          "reputation": 79,
+          "user_id": 7617171,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-KBeIvuWp4Ks/AAAAAAAAAAI/AAAAAAAABps/cwj6GGiXzx8/s256-rj/photo.jpg",
+          "display_name": "Sarender Reddy",
+          "link": "https://stackoverflow.com/users/7617171/sarender-reddy"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1576153930,
+        "creation_date": 1576153930,
+        "answer_id": 59304670,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To remove all files in folder</p>\n\n<pre><code>import os\nimport glob\n\nfiles = glob.glob(os.path.join('path/to/folder/*'))\nfiles = glob.glob(os.path.join('path/to/folder/*.csv')) // It will give all csv files in folder\nfor file in files:\n    os.remove(file)\n</code></pre>\n\n<p>To remove all folders in a directory</p>\n\n<pre><code>from shutil import rmtree\nimport os\n\n// os.path.join()  # current working directory.\n\nfor dirct in os.listdir(os.path.join('path/to/folder')):\n    rmtree(os.path.join('path/to/folder',dirct))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 248321,
+          "reputation": 61876,
+          "user_id": 523612,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/4ae512dd708a619496d36b1f681f95e0?s=256&d=identicon&r=PG",
+          "display_name": "Karl Knechtel",
+          "link": "https://stackoverflow.com/users/523612/karl-knechtel"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1679907054,
+        "creation_date": 1679907054,
+        "answer_id": 75853780,
+        "question_id": 1132941,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Argument from command-query separation</h2>\n<p>Python strongly respects the principle of <a href=\"https://en.wikipedia.org/wiki/Command%E2%80%93query_separation\" rel=\"nofollow noreferrer\">command-query separation</a>. For example, ordinary assignment is considered a statement, not an expression, and thus cannot be used as a sub-expression; and <a href=\"/q/75851273\">many built-in and standard library methods return <code>None</code></a>, rather than the object, when they work primarily by modifying the object.</p>\n<p>We can make a simple argument against using mutable default values for parameters, as follows:</p>\n<ol>\n<li><p>There are <a href=\"https://stackoverflow.com/questions/3052793/\">two ways to get information out of the function</a>: by <code>return</code>ing it, or by modifying some variable in an enclosing scope.</p>\n</li>\n<li><p>However, the only sane, reusable way to &quot;modify a variable in an enclosing scope&quot; is to modify one of the parameters. Modifying the function itself makes the interface much more awkward (and could cause problems for recursive code). Modifying anything else requires the function and the caller to share that context; this means polluting a global namespace and, again, creating an awkward and highly non-standard interface.</p>\n</li>\n<li><p>The point of default parameter values is to be able to call the function without the corresponding argument; therefore, we must design for the case where that happens.</p>\n</li>\n<li><p>Suppose we call the function without the corresponding argument, so that that the default is used. How will we signal the change? The object for the default value is not in scope for the caller, and it is not an attribute of the function; therefore, it is not readily accessible to the caller. Therefore, we can't readily get the information back via the now-mutated default.</p>\n</li>\n<li><p>Therefore, in order to communicate a result, we would have to <code>return</code> some information instead.</p>\n</li>\n<li><p>In order for the interface to be consistent, and avoid complicated special cases for using it, the function should therefore <em>consistently</em> return a calculated result.</p>\n</li>\n<li><p>But <em>because of command-query separation</em>, this therefore means that the function should <em>not</em> modify the parameter. We cannot do both, because then &quot;asking the question could change the answer&quot;.</p>\n</li>\n<li><p>Since the function will not modify the parameter, it will not modify the default-value object.</p>\n</li>\n<li><p>But if the object will not be modified, <strong>there is no reason for it to be mutable</strong>. Using a mutable type misleadingly implies an intent to mutate the value.</p>\n</li>\n</ol>\n<p>In practice, people sometimes write default arguments like <code>{}</code> even when the code will not mutate them. It's easy enough to replace <code>[]</code> with <code>()</code>, but it's not trivial to express &quot;an empty, immutable mapping&quot;. Of course, using <code>None</code> (which is immutable) as a sentinel and then explicitly checking for that value, neatly sidesteps the problem.</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 174
+  }
+}

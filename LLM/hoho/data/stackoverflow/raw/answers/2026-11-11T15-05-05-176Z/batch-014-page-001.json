@@ -1,0 +1,2029 @@
+{
+  "fetched_at": "2026-11-11T15:05:39.396Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/7625783;1099025;25486583;16232833;27405713;5673260;12505141;4093504;25242321;13715811/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 1,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 5187150,
+          "reputation": 12438,
+          "user_id": 4151201,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://i.sstatic.net/19F80Vt3.jpg?s=256",
+          "display_name": "Krystian Sikora",
+          "link": "https://stackoverflow.com/users/4151201/krystian-sikora"
+        },
+        "is_accepted": true,
+        "score": 1017,
+        "last_activity_date": 1513354026,
+        "last_edit_date": 1513354026,
+        "creation_date": 1418314213,
+        "answer_id": 27427359,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>public interface StudentDAO extends JpaRepository&lt;StudentEntity, Integer&gt; {\n    public List&lt;StudentEntity&gt; findAllByOrderByIdAsc();\n}\n</code></pre>\n\n<p>The code above should work. I'm using something similar:</p>\n\n<pre><code>public List&lt;Pilot&gt; findTop10ByOrderByLevelDesc();\n</code></pre>\n\n<p>It returns 10 rows with the highest level.</p>\n\n<p><strong>IMPORTANT:</strong>\nSince I've been told that it's easy to miss the key point of this answer, here's a little clarification:</p>\n\n<pre><code>findAllByOrderByIdAsc(); // don't miss \"by\"\n       ^\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2228996,
+          "reputation": 16986,
+          "user_id": 1967100,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/725d2f6c9f49fe534ef04d5b1bd8f0fd?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "cahen",
+          "link": "https://stackoverflow.com/users/1967100/cahen"
+        },
+        "is_accepted": false,
+        "score": 743,
+        "last_activity_date": 1752095600,
+        "last_edit_date": 1752095600,
+        "creation_date": 1499249882,
+        "answer_id": 44923402,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is as simple as this:</p>\n<pre><code>@EventListener(ApplicationReadyEvent.class)\npublic void doSomethingAfterStartup() {\n    System.out.println(&quot;hello world, I have just started up&quot;);\n}\n</code></pre>\n<p>Tested on version <code>1.5.1.RELEASE</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 936721,
+          "reputation": 12980,
+          "user_id": 965535,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/t89tD.jpg?s=256",
+          "display_name": "Bassem Reda Zohdy",
+          "link": "https://stackoverflow.com/users/965535/bassem-reda-zohdy"
+        },
+        "is_accepted": true,
+        "score": 724,
+        "last_activity_date": 1655640501,
+        "last_edit_date": 1655640501,
+        "creation_date": 1367056883,
+        "answer_id": 16250729,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Change your return type to <code>ResponseEntity&lt;&gt;</code>, and then you can use the below for 400:</p>\n<pre class=\"lang-java prettyprint-override\"><code>return new ResponseEntity&lt;&gt;(HttpStatus.BAD_REQUEST);\n</code></pre>\n<p>And for a correct request:</p>\n<pre><code>return new ResponseEntity&lt;&gt;(json,HttpStatus.OK);\n</code></pre>\n<p>After Spring 4.1 there are helper methods in ResponseEntity which could be used as:</p>\n<pre><code>return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);\n</code></pre>\n<p>and</p>\n<pre><code>return ResponseEntity.ok(json);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 102718,
+          "reputation": 60065,
+          "user_id": 275567,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d0257ee6d5213d2d1064cf7f8fc083e9?s=256&d=identicon&r=PG",
+          "display_name": "pb2q",
+          "link": "https://stackoverflow.com/users/275567/pb2q"
+        },
+        "is_accepted": true,
+        "score": 687,
+        "last_activity_date": 1630995419,
+        "last_edit_date": 1630995419,
+        "creation_date": 1348106027,
+        "answer_id": 12505165,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Exactly how to do this depends on the version of Jackson that you're using. This changed around version <em>1.9</em>, before that, you could do this by adding <code>@JsonIgnore</code> to the getter.</p>\n<p>Which you've tried:</p>\n<blockquote>\n<p>Add @JsonIgnore on the getter method only</p>\n</blockquote>\n<p>Do this, <em>and also</em> add a specific <code>@JsonProperty</code> annotation for your JSON &quot;password&quot; field name to the setter method for the password on your object.</p>\n<p>More recent versions of Jackson have added <code>READ_ONLY</code> and <code>WRITE_ONLY</code> annotation arguments for <code>JsonProperty</code>. So you could also do something like:</p>\n<pre><code>@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)\nprivate String password;\n</code></pre>\n<p>Docs can be found <a href=\"http://fasterxml.github.io/jackson-annotations/javadoc/2.6/com/fasterxml/jackson/annotation/JsonProperty.Access.html\" rel=\"noreferrer\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 305962,
+          "reputation": 12822,
+          "user_id": 616412,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/f7f39859688de6dc4504e1d1eb69d509?s=256&d=identicon&r=PG",
+          "display_name": "Lucky Murari",
+          "link": "https://stackoverflow.com/users/616412/lucky-murari"
+        },
+        "is_accepted": true,
+        "score": 613,
+        "last_activity_date": 1390402578,
+        "last_edit_date": 1390402578,
+        "creation_date": 1317564936,
+        "answer_id": 7626872,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>So, finally I realized what the problem is. It is not a Jackson configuration issue as I doubted.</p>\n\n<p>Actually the problem was in <strong>ApplesDO</strong> Class:</p>\n\n<pre><code>public class ApplesDO {\n\n    private String apple;\n\n    public String getApple() {\n        return apple;\n    }\n\n    public void setApple(String apple) {\n        this.apple = apple;\n    }\n\n    public ApplesDO(CustomType custom) {\n        //constructor Code\n    }\n}\n</code></pre>\n\n<p>There was a custom constructor defined for the class making it the default constructor. Introducing a dummy constructor has made the error to go away:</p>\n\n<pre><code>public class ApplesDO {\n\n    private String apple;\n\n    public String getApple() {\n        return apple;\n    }\n\n    public void setApple(String apple) {\n        this.apple = apple;\n    }\n\n    public ApplesDO(CustomType custom) {\n        //constructor Code\n    }\n\n    //Introducing the dummy constructor\n    public ApplesDO() {\n    }\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 199455,
+          "reputation": 8519,
+          "user_id": 444796,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/Yk0maIx7.png?s=256",
+          "display_name": "Ichthyo",
+          "link": "https://stackoverflow.com/users/444796/ichthyo"
+        },
+        "is_accepted": false,
+        "score": 601,
+        "last_activity_date": 1676742881,
+        "last_edit_date": 1676742881,
+        "creation_date": 1338994478,
+        "answer_id": 10916767,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Both <code>@Autowired</code> (or <code>@Inject</code>) and <code>@Resource</code> work equally well. But there is a conceptual difference or a difference in the meaning</p>\n<ul>\n<li><code>@Resource</code> means get me a <strong>known resource by name</strong>. The name is extracted from the name of the annotated setter or field, or it is taken from the name-Parameter.</li>\n<li><code>@Inject</code> or <code>@Autowired</code> try to wire in a <strong>suitable other component by type</strong>.</li>\n</ul>\n<p>These are two quite distinct concepts. Unfortunately, the Spring-Implementation of <code>@Resource</code> has a built-in fallback, which kicks in when resolution-by-name fails. In this case, it falls back to the <code>@Autowired</code>-kind resolution-by-type. While this fallback is convenient, it causes a lot of confusion, because people are unaware of the conceptual difference and tend to use <code>@Resource</code> for type-based autowiring.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 104911,
+          "reputation": 121421,
+          "user_id": 280244,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://i.sstatic.net/oTmxxFgA.jpg?s=256",
+          "display_name": "Ralph",
+          "link": "https://stackoverflow.com/users/280244/ralph"
+        },
+        "is_accepted": false,
+        "score": 567,
+        "last_activity_date": 1568800529,
+        "last_edit_date": 1568800529,
+        "creation_date": 1354693636,
+        "answer_id": 13718502,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><code>@PathVariable</code> is to obtain some placeholder from the URI (Spring call it an URI Template)\n— see <a href=\"http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/htmlsingle/spring-framework-reference.html#mvc-ann-requestmapping-uri-templates\" rel=\"noreferrer\">Spring Reference Chapter 16.3.2.2 URI Template Patterns</a></li>\n<li><code>@RequestParam</code> is to obtain a parameter from the URI as well — see <a href=\"http://static.springsource.org/spring/docs/3.1.x/spring-framework-reference/htmlsingle/spring-framework-reference.html#mvc-ann-requestparam\" rel=\"noreferrer\">Spring Reference Chapter 16.3.3.3 Binding request parameters to method parameters with @RequestParam</a></li>\n</ul>\n\n<p>If the URL <code>http://localhost:8080/MyApp/user/1234/invoices?date=12-05-2013</code> gets the invoices for user 1234 on December 5th, 2013, the controller method would look like:</p>\n\n<pre><code>@RequestMapping(value=\"/user/{userId}/invoices\", method = RequestMethod.GET)\npublic List&lt;Invoice&gt; listUsersInvoices(\n            @PathVariable(\"userId\") int user,\n            @RequestParam(value = \"date\", required = false) Date dateOrNull) {\n  ...\n}\n</code></pre>\n\n<p>Also, request parameters can be optional, and as of Spring 4.3.3 path variables <a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/PathVariable.html#required--\" rel=\"noreferrer\">can be optional as well</a>. Beware though, this might change the URL path hierarchy and introduce request mapping conflicts. For example, would <code>/user/invoices</code> provide the invoices for user <code>null</code> or details about a user with ID \"invoices\"?</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1129042,
+          "reputation": 49882,
+          "user_id": 1115554,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/SwKRE.png?s=256",
+          "display_name": "micha",
+          "link": "https://stackoverflow.com/users/1115554/micha"
+        },
+        "is_accepted": true,
+        "score": 566,
+        "last_activity_date": 1407770331,
+        "last_edit_date": 1407770331,
+        "creation_date": 1407757298,
+        "answer_id": 25242458,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<ul>\n<li><code>@Controller</code> is used to mark classes as Spring MVC Controller.</li>\n<li><code>@RestController</code> is a convenience annotation that does nothing more than adding the <code>@Controller</code> and <code>@ResponseBody</code> annotations (see: <a href=\"http://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RestController.html\" rel=\"noreferrer\">Javadoc</a>)</li>\n</ul>\n\n<p>So the following two controller definitions should do the same</p>\n\n<pre><code>@Controller\n@ResponseBody\npublic class MyController { }\n\n@RestController\npublic class MyRestController { }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 218893,
+          "reputation": 11863,
+          "user_id": 475456,
+          "user_type": "registered",
+          "accept_rate": 69,
+          "profile_image": "https://www.gravatar.com/avatar/e2cf5968a8ef0c94a7f0d98ee8eaa3a7?s=256&d=identicon&r=PG",
+          "display_name": "Infeligo",
+          "link": "https://stackoverflow.com/users/475456/infeligo"
+        },
+        "is_accepted": true,
+        "score": 438,
+        "last_activity_date": 1408822540,
+        "last_edit_date": 1408822540,
+        "creation_date": 1302850791,
+        "answer_id": 5673356,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>@RequestMapping(value = \"/files/{file_name}\", method = RequestMethod.GET)\npublic void getFile(\n    @PathVariable(\"file_name\") String fileName, \n    HttpServletResponse response) {\n    try {\n      // get your file as InputStream\n      InputStream is = ...;\n      // copy it to response's OutputStream\n      org.apache.commons.io.IOUtils.copy(is, response.getOutputStream());\n      response.flushBuffer();\n    } catch (IOException ex) {\n      log.info(\"Error writing file to output stream. Filename was '{}'\", fileName, ex);\n      throw new RuntimeException(\"IOError writing file to output stream\");\n    }\n\n}\n</code></pre>\n\n<p>Generally speaking, when you have <code>response.getOutputStream()</code>, you can write anything there. You can pass this output stream as a place to put generated PDF to your generator. Also, if you know what file type you are sending, you can set </p>\n\n<pre><code>response.setContentType(\"application/pdf\");\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3809070,
+          "reputation": 18703,
+          "user_id": 3160597,
+          "user_type": "registered",
+          "accept_rate": 47,
+          "profile_image": "https://i.sstatic.net/EicHh.jpg?s=256",
+          "display_name": "azerafati",
+          "link": "https://stackoverflow.com/users/3160597/azerafati"
+        },
+        "is_accepted": false,
+        "score": 394,
+        "last_activity_date": 1524321718,
+        "last_edit_date": 1524321718,
+        "creation_date": 1410686413,
+        "answer_id": 25831823,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This happens for these reasons:</p>\n\n<ol>\n<li><p>your inner class should be defined as <strong>static</strong></p>\n\n<pre><code>private static class Condition {  //jackson specific    \n}\n</code></pre></li>\n<li><p>It might be that you got no default constructor in your class (<strong>UPDATE:</strong> This seems not to be the case)</p>\n\n<pre><code>private static class Condition {\n    private Long id;\n\n    public Condition() {\n    }\n\n    // Setters and Getters\n}\n</code></pre></li>\n<li><p>It could be your Setters are not defined properly or are not visible (e.g. private setter)</p></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 34019,
+          "reputation": 15218,
+          "user_id": 95699,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://www.gravatar.com/avatar/1fd0beb291d8afeaae6c062f95925da9?s=256&d=identicon&r=PG",
+          "display_name": "Rob H",
+          "link": "https://stackoverflow.com/users/95699/rob-h"
+        },
+        "is_accepted": true,
+        "score": 338,
+        "last_activity_date": 1618556479,
+        "last_edit_date": 1618556479,
+        "creation_date": 1247071834,
+        "answer_id": 1099284,
+        "question_id": 1099025,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is a big topic. The Spring reference doc devotes multiple chapters to it. I recommend reading the ones on <a href=\"https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#aop-api\" rel=\"noreferrer\">Aspect-Oriented Programming</a> and <a href=\"https://docs.spring.io/spring-framework/docs/current/reference/html/data-access.html#transaction\" rel=\"noreferrer\">Transactions</a>, as Spring's declarative transaction support uses AOP at its foundation.</p>\n<p>But at a very high level, Spring creates proxies for classes that declare <code>@Transactional</code> on the class itself or on members. The proxy is mostly invisible at runtime. It provides a way for Spring to inject behaviors before, after, or around method calls into the object being proxied. Transaction management is just one example of the behaviors that can be hooked in. Security checks are another. And you can provide your own, too, for things like logging. So when you annotate a method with <code>@Transactional</code>, Spring dynamically creates a proxy that implements the same interface(s) as the class you're annotating. And when clients make calls into your object, the calls are intercepted and the behaviors injected via the proxy mechanism.</p>\n<p>Transactions in EJB work similarly, by the way.</p>\n<p>As you observed, through, the proxy mechanism only works when calls come in from some external object. When you make an internal call within the object, you're really making a call through the <code>this</code> reference, which bypasses the proxy. There are ways of working around that problem, however. I explain one approach in <a href=\"http://forum.springsource.org/showthread.php?t=11656\" rel=\"noreferrer\">this forum post</a> in which I use a <code>BeanFactoryPostProcessor</code> to inject an instance of the proxy into &quot;self-referencing&quot; classes at runtime. I save this reference to a member variable called <code>me</code>. Then if I need to make internal calls that require a change in the transaction status of the thread, I direct the call through the proxy (e.g. <code>me.someMethod()</code>.) The forum post explains in more detail.</p>\n<p>Note that the <code>BeanFactoryPostProcessor</code> code would be a little different now, as it was written back in the Spring 1.x timeframe. But hopefully it gives you an idea. I have an updated version that I could probably make available.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1531824,
+          "reputation": 3834,
+          "user_id": 1428862,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cd5706ab57644f0e19a9a8cd798333e1?s=256&d=identicon&r=PG",
+          "display_name": "Scott Carlson",
+          "link": "https://stackoverflow.com/users/1428862/scott-carlson"
+        },
+        "is_accepted": false,
+        "score": 309,
+        "last_activity_date": 1338479628,
+        "creation_date": 1338479628,
+        "answer_id": 10837053,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I was able to stream line this by using the built in support in Spring with it's ResourceHttpMessageConverter.  This will set the content-length and content-type if it can determine the mime-type</p>\n\n<pre><code>@RequestMapping(value = \"/files/{file_name}\", method = RequestMethod.GET)\n@ResponseBody\npublic FileSystemResource getFile(@PathVariable(\"file_name\") String fileName) {\n    return new FileSystemResource(myService.getFileFor(fileName)); \n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11089,
+          "reputation": 404833,
+          "user_id": 21234,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://www.gravatar.com/avatar/d5f91983a9d9cfb69981b6108a63b412?s=256&d=identicon&r=PG",
+          "display_name": "skaffman",
+          "link": "https://stackoverflow.com/users/21234/skaffman"
+        },
+        "is_accepted": false,
+        "score": 248,
+        "last_activity_date": 1573659613,
+        "last_edit_date": 1573659613,
+        "creation_date": 1247072349,
+        "answer_id": 1099323,
+        "question_id": 1099025,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When Spring loads your bean definitions, and has been configured to look for <code>@Transactional</code> annotations, it will create these <strong>proxy objects</strong> around your actual <strong>bean</strong>. These proxy objects are instances of classes that are auto-generated at runtime. The default behaviour of these proxy objects when a method is invoked is just to invoke the same method on the \"target\" bean (i.e. your bean). </p>\n\n<p>However, the proxies can also be supplied with interceptors, and when present these interceptors will be invoked by the proxy before it invokes your target bean's method. For target beans annotated with <code>@Transactional</code>, Spring will create a <code>TransactionInterceptor</code>, and pass it to the generated proxy object. So when you call the method from client code, you're calling the method on the proxy object, which first invokes the <code>TransactionInterceptor</code> (which begins a transaction), which in turn invokes the method on your target bean. When the invocation finishes, the <code>TransactionInterceptor</code> commits/rolls back the transaction. It's transparent to the client code.</p>\n\n<p>As for the \"external method\" thing, if your bean invokes one of its own methods, then it will not be doing so via the proxy. Remember, Spring wraps your bean in the proxy, your bean has no knowledge of it. Only calls from \"outside\" your bean go through the proxy.</p>\n\n<p>Does that help?</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 70258,
+          "reputation": 599452,
+          "user_id": 203907,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://i.sstatic.net/07ej2.jpg?s=256",
+          "display_name": "Bozho",
+          "link": "https://stackoverflow.com/users/203907/bozho"
+        },
+        "is_accepted": true,
+        "score": 213,
+        "last_activity_date": 1346492757,
+        "last_edit_date": 1346492757,
+        "creation_date": 1288862476,
+        "answer_id": 4095239,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In spring pre-3.0 it doesn't matter which one.</p>\n\n<p>In spring 3.0 there's support for the standard (<a href=\"http://www.jcp.org/en/jsr/detail?id=330\">JSR-330</a>) annotation <code>@javax.inject.Inject</code> - use it, with a combination of <code>@Qualifier</code>. Note that spring now also supports the <code>@javax.inject.Qualifier</code> meta-annotation:</p>\n\n<pre><code>@Qualifier\n@Retention(RUNTIME)\npublic @interface YourQualifier {}\n</code></pre>\n\n<p>So you can have</p>\n\n<pre><code>&lt;bean class=\"com.pkg.SomeBean\"&gt;\n   &lt;qualifier type=\"YourQualifier\"/&gt;\n&lt;/bean&gt;\n</code></pre>\n\n<p>or</p>\n\n<pre><code>@YourQualifier\n@Component\npublic class SomeBean implements Foo { .. }\n</code></pre>\n\n<p>And then:</p>\n\n<pre><code>@Inject @YourQualifier private Foo foo;\n</code></pre>\n\n<p>This makes less use of String-names, which can be misspelled and are harder to maintain.</p>\n\n<hr>\n\n<p>As for the original question: both, without specifying any attributes of the annotation, perform injection by type. The difference is:</p>\n\n<ul>\n<li><code>@Resource</code> allows you to specify a name of the injected bean</li>\n<li><code>@Autowired</code> allows you to mark it as non-mandatory.</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2900414,
+          "reputation": 5357,
+          "user_id": 2487263,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://i.sstatic.net/xromj.png?s=256",
+          "display_name": "raspacorp",
+          "link": "https://stackoverflow.com/users/2487263/raspacorp"
+        },
+        "is_accepted": false,
+        "score": 161,
+        "last_activity_date": 1718306164,
+        "last_edit_date": 1718306164,
+        "creation_date": 1469829998,
+        "answer_id": 38668148,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Have you tried ApplicationReadyEvent?</p>\n<pre><code>@Component\npublic class ApplicationStartup \nimplements ApplicationListener&lt;ApplicationReadyEvent&gt; {\n\n  /**\n   * This event is executed as late as conceivably possible to indicate that \n   * the application is ready to service requests.\n   */\n  @Override\n  public void onApplicationEvent(final ApplicationReadyEvent event) {\n\n    // here your code ...\n\n    return;\n  }\n}\n</code></pre>\n<p>Code from: <a href=\"http://blog.netgloo.com/2014/11/13/run-code-at-spring-boot-startup/\" rel=\"noreferrer\">http://blog.netgloo.com/2014/11/13/run-code-at-spring-boot-startup/</a></p>\n<p>This is what the <a href=\"https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.application-events-and-listeners\" rel=\"noreferrer\">documentation</a> mentions about the startup events:</p>\n<blockquote>\n<p>...</p>\n<p>Application events are sent in the following order, as your application runs:</p>\n<p>An ApplicationStartedEvent is sent at the start of a run, but before\nany processing except the registration of listeners and initializers.</p>\n<p>An ApplicationEnvironmentPreparedEvent is sent when the Environment to be used in the context is known, but before the context\nis created.</p>\n<p>An ApplicationPreparedEvent is sent just before the refresh is started, but after bean definitions have been loaded.</p>\n<p>An ApplicationReadyEvent is sent after the refresh and any related callbacks have been processed to indicate the application is ready to\nservice requests.</p>\n<p>An ApplicationFailedEvent is sent if there is an exception on startup.</p>\n<p>...</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 887546,
+          "reputation": 9963,
+          "user_id": 926620,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/05d497029d9b9fede545b892230aee49?s=256&d=identicon&r=PG",
+          "display_name": "Anton Bessonov",
+          "link": "https://stackoverflow.com/users/926620/anton-bessonov"
+        },
+        "is_accepted": true,
+        "score": 157,
+        "last_activity_date": 1418228074,
+        "creation_date": 1418228074,
+        "answer_id": 27405775,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Try:</p>\n\n<pre><code>@Configuration\n@EnableAutoConfiguration\n@ComponentScan\npublic class Application extends SpringBootServletInitializer {\n\n    @SuppressWarnings(\"resource\")\n    public static void main(final String[] args) {\n        ConfigurableApplicationContext context = SpringApplication.run(Application.class, args);\n\n        context.getBean(Table.class).fillWithTestdata(); // &lt;-- here\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1921531,
+          "reputation": 17398,
+          "user_id": 1732936,
+          "user_type": "registered",
+          "accept_rate": 66,
+          "profile_image": "https://www.gravatar.com/avatar/f107992a766854d72c417ca7d27456aa?s=256&d=identicon&r=PG",
+          "display_name": "Xelian",
+          "link": "https://stackoverflow.com/users/1732936/xelian"
+        },
+        "is_accepted": false,
+        "score": 136,
+        "last_activity_date": 1483422535,
+        "last_edit_date": 1483422535,
+        "creation_date": 1476439259,
+        "answer_id": 40040384,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>@RequestParam</strong> annotation used for accessing the query parameter values from the request. Look at the following request URL:</p>\n\n<pre><code>http://localhost:8080/springmvc/hello/101?param1=10&amp;param2=20\n</code></pre>\n\n<p>In the above URL request, the values for param1 and param2 can be accessed as below:</p>\n\n<pre><code>public String getDetails(\n    @RequestParam(value=\"param1\", required=true) String param1,\n        @RequestParam(value=\"param2\", required=false) String param2){\n...\n}\n</code></pre>\n\n<p>The following are the list of parameters supported by the @RequestParam annotation:</p>\n\n<ul>\n<li><strong>defaultValue</strong> – This is the default value as a fallback mechanism if request is not having the value or it is empty.</li>\n<li><strong>name</strong> – Name of the parameter to bind</li>\n<li><strong>required</strong> – Whether the parameter is mandatory or not. If it is true, failing to send that parameter will fail.</li>\n<li><strong>value</strong> – This is an alias for the name attribute</li>\n</ul>\n\n<p><strong>@PathVariable</strong></p>\n\n<p>@<em>PathVariable</em> identifies the pattern that is used in the URI for the incoming request. Let’s look at the below request URL:</p>\n\n<blockquote>\n  <p><a href=\"http://localhost:8080/springmvc/hello/101?param1=10&amp;param2=20\" rel=\"noreferrer\">http://localhost:8080/springmvc/hello/101?param1=10&amp;param2=20</a></p>\n</blockquote>\n\n<p>The above URL request can be written in your Spring MVC as below:</p>\n\n<pre><code>@RequestMapping(\"/hello/{id}\")    public String getDetails(@PathVariable(value=\"id\") String id,\n    @RequestParam(value=\"param1\", required=true) String param1,\n    @RequestParam(value=\"param2\", required=false) String param2){\n.......\n}\n</code></pre>\n\n<p>The @<strong>PathVariable</strong> annotation has only one attribute value for binding the request URI template. It is allowed to use the multiple @<strong>PathVariable</strong> annotation in the single method. But, ensure that no more than one method has the same pattern.</p>\n\n<p>Also there is one more interesting annotation:\n<strong>@MatrixVariable</strong></p>\n\n<blockquote>\n  <p><a href=\"http://localhost:8080/spring_3_2/matrixvars/stocks;BT.A=276.70,+10.40,+3.91;AZN=236.00,+103.00,+3.29;SBRY=375.50,+7.60,+2.07\" rel=\"noreferrer\">http://localhost:8080/spring_3_2/matrixvars/stocks;BT.A=276.70,+10.40,+3.91;AZN=236.00,+103.00,+3.29;SBRY=375.50,+7.60,+2.07</a></p>\n</blockquote>\n\n<p>And the Controller method for it</p>\n\n<pre><code> @RequestMapping(value = \"/{stocks}\", method = RequestMethod.GET)\n  public String showPortfolioValues(@MatrixVariable Map&lt;String, List&lt;String&gt;&gt; matrixVars, Model model) {\n\n    logger.info(\"Storing {} Values which are: {}\", new Object[] { matrixVars.size(), matrixVars });\n\n    List&lt;List&lt;String&gt;&gt; outlist = map2List(matrixVars);\n    model.addAttribute(\"stocks\", outlist);\n\n    return \"stocks\";\n  }\n</code></pre>\n\n<p>But you must enable:</p>\n\n<pre><code>&lt;mvc:annotation-driven enableMatrixVariables=\"true\" &gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 87016,
+          "reputation": 69218,
+          "user_id": 241590,
+          "user_type": "registered",
+          "accept_rate": 99,
+          "profile_image": "https://www.gravatar.com/avatar/4854e06b7e4c6b4941443c0cf2da7dfe?s=256&d=identicon&r=PG",
+          "display_name": "stacker",
+          "link": "https://stackoverflow.com/users/241590/stacker"
+        },
+        "is_accepted": false,
+        "score": 120,
+        "last_activity_date": 1655640426,
+        "last_edit_date": 1655640426,
+        "creation_date": 1366968933,
+        "answer_id": 16233227,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Something like this should work, but I'm not sure whether or not there is a simpler way:</p>\n<pre><code>@RequestMapping(value = &quot;/matches/{matchId}&quot;, produces = &quot;application/json&quot;)\n@ResponseBody\npublic String match(@PathVariable String matchId, @RequestBody String body,\n            HttpServletRequest request, HttpServletResponse response) {\n    String json = matchService.getMatchJson(matchId);\n    if (json == null) {\n        response.setStatus( HttpServletResponse.SC_BAD_REQUEST  );\n    }\n    return json;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2404390,
+          "reputation": 8346,
+          "user_id": 2101290,
+          "user_type": "registered",
+          "accept_rate": 8,
+          "profile_image": "https://i.sstatic.net/0zaN0.jpg?s=256",
+          "display_name": "Balaji Boggaram Ramanarayan",
+          "link": "https://stackoverflow.com/users/2101290/balaji-boggaram-ramanarayan"
+        },
+        "is_accepted": false,
+        "score": 118,
+        "last_activity_date": 1573115041,
+        "last_edit_date": 1573115041,
+        "creation_date": 1418150222,
+        "answer_id": 27386343,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In order to accomplish this, all that we need is two annotations:</p>\n\n<ol>\n<li><code>@JsonIgnore</code></li>\n<li><code>@JsonProperty</code></li>\n</ol>\n\n<p>Use <code>@JsonIgnore</code> on the class member and its getter, and <code>@JsonProperty</code> on its setter. A sample illustration would help to do this:</p>\n\n<pre><code>class User {\n\n    // More fields here\n    @JsonIgnore\n    private String password;\n\n    @JsonIgnore\n    public String getPassword() {\n        return password;\n    }\n\n    @JsonProperty\n    public void setPassword(final String password) {\n        this.password = password;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1557713,
+          "reputation": 1869,
+          "user_id": 1448306,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d2d9be1ab19f2a5f25ce5e55a5bf13a6?s=256&d=identicon&r=PG",
+          "display_name": "Daniel Beer",
+          "link": "https://stackoverflow.com/users/1448306/daniel-beer"
+        },
+        "is_accepted": false,
+        "score": 114,
+        "last_activity_date": 1452285168,
+        "last_edit_date": 1452285168,
+        "creation_date": 1449584554,
+        "answer_id": 34158302,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Since version 2.6: a more intuitive way is to use the <code>com.fasterxml.jackson.annotation.JsonProperty</code> annotation on the field:</p>\n\n<pre><code>@JsonProperty(access = Access.WRITE_ONLY)\nprivate String myField;\n</code></pre>\n\n<p>Even if a getter exists, the field value is excluded from serialization.</p>\n\n<p>JavaDoc says:</p>\n\n<pre><code>/**\n * Access setting that means that the property may only be written (set)\n * for deserialization,\n * but will not be read (get) on serialization, that is, the value of the property\n * is not included in serialization.\n */\nWRITE_ONLY\n</code></pre>\n\n<p>In case you need it the other way around, just use <code>Access.READ_ONLY</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 45842,
+          "reputation": 14084,
+          "user_id": 135294,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/n0HtP.jpg?s=256",
+          "display_name": "cjstehno",
+          "link": "https://stackoverflow.com/users/135294/cjstehno"
+        },
+        "is_accepted": false,
+        "score": 108,
+        "last_activity_date": 1418230180,
+        "creation_date": 1418230180,
+        "answer_id": 27406476,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Why not just create a bean that starts your monitor on initialization, something like:</p>\n\n<pre><code>@Component\npublic class Monitor {\n    @Autowired private SomeService service\n\n    @PostConstruct\n    public void init(){\n        // start your monitoring in here\n    }\n}\n</code></pre>\n\n<p>the <code>init</code> method will not be called until any autowiring is done for the bean.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 97762,
+          "reputation": 7789,
+          "user_id": 265022,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e8f47659b837cbb21016022fc581a0b5?s=256&d=identicon&r=PG",
+          "display_name": "lobster1234",
+          "link": "https://stackoverflow.com/users/265022/lobster1234"
+        },
+        "is_accepted": false,
+        "score": 89,
+        "last_activity_date": 1483732106,
+        "last_edit_date": 1483732106,
+        "creation_date": 1302850918,
+        "answer_id": 5673375,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You should be able to write the file on the response directly. Something like </p>\n\n<pre><code>response.setContentType(\"application/pdf\");      \nresponse.setHeader(\"Content-Disposition\", \"attachment; filename=\\\"somefile.pdf\\\"\"); \n</code></pre>\n\n<p>and then write the file as a binary stream on <code>response.getOutputStream()</code>. Remember to do <code>response.flush()</code> at the end and that should do it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2659819,
+          "reputation": 6328,
+          "user_id": 2299789,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/HiHJ5.jpg?s=256",
+          "display_name": "BERGUIGA Mohamed Amine",
+          "link": "https://stackoverflow.com/users/2299789/berguiga-mohamed-amine"
+        },
+        "is_accepted": false,
+        "score": 89,
+        "last_activity_date": 1664568185,
+        "last_edit_date": 1664568185,
+        "creation_date": 1450778096,
+        "answer_id": 34412958,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In the code below I'll show you the difference\nbetween  <code>@controller</code><br/></p>\n<pre><code>@Controller\npublic class RestClassName{\n\n  @RequestMapping(value={&quot;/uri&quot;})\n  @ResponseBody\n  public ObjectResponse functionRestName(){\n      //...\n      return instance;\n   }\n}\n</code></pre>\n<p>and <code>@RestController</code> <br/></p>\n<pre><code>@RestController\npublic class RestClassName{\n\n  @RequestMapping(value={&quot;/uri&quot;})\n  public ObjectResponse functionRestName(){\n      //...\n      return instance;\n   }\n}\n</code></pre>\n<p>the  <code>@ResponseBody</code> is activated by default. You don't need to add it above the function signature.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18600,
+          "reputation": 39958,
+          "user_id": 42769,
+          "user_type": "registered",
+          "accept_rate": 95,
+          "profile_image": "https://i.sstatic.net/J5ujJ.jpg?s=256",
+          "display_name": "Adeel Ansari",
+          "link": "https://stackoverflow.com/users/42769/adeel-ansari"
+        },
+        "is_accepted": false,
+        "score": 87,
+        "last_activity_date": 1288841991,
+        "creation_date": 1288841991,
+        "answer_id": 4093719,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>The primary difference is, <code>@Autowired</code> is a spring annotation. Whereas <code>@Resource</code> is specified by the JSR-250, as you pointed out yourself. So the latter is part of Java whereas the former is Spring specific.</p>\n\n<p>Hence, you are right in suggesting that, in a sense. I found folks use <code>@Autowired</code> with <code>@Qualifier</code> because it is more powerful. Moving from some framework to some other is considered very unlikely, if not myth, especially in the case of Spring.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 104911,
+          "reputation": 121421,
+          "user_id": 280244,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://i.sstatic.net/oTmxxFgA.jpg?s=256",
+          "display_name": "Ralph",
+          "link": "https://stackoverflow.com/users/280244/ralph"
+        },
+        "is_accepted": false,
+        "score": 83,
+        "last_activity_date": 1481130343,
+        "last_edit_date": 1481130343,
+        "creation_date": 1351507577,
+        "answer_id": 13120104,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>With Spring 3.0 you can use the <code>HttpEntity</code> return object. If you use this, then your controller does not need a <code>HttpServletResponse</code> object, and therefore it is easier to test. \n<em>Except this, this answer is relative equals to the one of Infeligo</em>.</p>\n\n<p>If the return value of your pdf framework is an byte array <em>(read the second part of my answer for other return values)</em> :</p>\n\n<pre><code>@RequestMapping(value = \"/files/{fileName}\", method = RequestMethod.GET)\npublic HttpEntity&lt;byte[]&gt; createPdf(\n                 @PathVariable(\"fileName\") String fileName) throws IOException {\n\n    byte[] documentBody = this.pdfFramework.createPdf(filename);\n\n    HttpHeaders header = new HttpHeaders();\n    header.setContentType(MediaType.APPLICATION_PDF);\n    header.set(HttpHeaders.CONTENT_DISPOSITION,\n                   \"attachment; filename=\" + fileName.replace(\" \", \"_\"));\n    header.setContentLength(documentBody.length);\n\n    return new HttpEntity&lt;byte[]&gt;(documentBody, header);\n}\n</code></pre>\n\n<hr>\n\n<p><strong>If the return type of your PDF Framework (<code>documentBbody</code>) is not already a byte array</strong> (and also no <code>ByteArrayInputStream</code>) then it would been wise <strong>NOT</strong> to make it a byte array first. Instead it is better to use:</p>\n\n<ul>\n<li><a href=\"http://docs.spring.io/spring-framework/docs/4.1.6.RELEASE/javadoc-api/org/springframework/core/io/InputStreamResource.html\" rel=\"noreferrer\"><code>InputStreamResource</code></a>,</li>\n<li><a href=\"http://docs.spring.io/spring-framework/docs/4.1.6.RELEASE/javadoc-api/org/springframework/core/io/PathResource.html\" rel=\"noreferrer\"><code>PathResource</code></a> (since Spring 4.0) or</li>\n<li><a href=\"http://docs.spring.io/spring-framework/docs/4.1.6.RELEASE/javadoc-api/org/springframework/core/io/FileSystemResource.html\" rel=\"noreferrer\"><code>FileSystemResource</code></a>, </li>\n</ul>\n\n<p>example with <code>FileSystemResource</code>:</p>\n\n<pre><code>@RequestMapping(value = \"/files/{fileName}\", method = RequestMethod.GET)\npublic HttpEntity&lt;byte[]&gt; createPdf(\n                 @PathVariable(\"fileName\") String fileName) throws IOException {\n\n    File document = this.pdfFramework.createPdf(filename);\n\n    HttpHeaders header = new HttpHeaders();\n    header.setContentType(MediaType.APPLICATION_PDF);\n    header.set(HttpHeaders.CONTENT_DISPOSITION,\n                   \"attachment; filename=\" + fileName.replace(\" \", \"_\"));\n    header.setContentLength(document.length());\n\n    return new HttpEntity&lt;byte[]&gt;(new FileSystemResource(document),\n                                  header);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2077773,
+          "reputation": 136324,
+          "user_id": 1850609,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/kR2FsMb8.jpg?s=256",
+          "display_name": "acdcjunior",
+          "link": "https://stackoverflow.com/users/1850609/acdcjunior"
+        },
+        "is_accepted": false,
+        "score": 81,
+        "last_activity_date": 1629938105,
+        "last_edit_date": 1629938105,
+        "creation_date": 1414098555,
+        "answer_id": 26537519,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you:</p>\n<ul>\n<li>Don't want to load the whole file into a <code>byte[]</code> before sending to the response;</li>\n<li>Want/need to send/download it via <code>InputStream</code>;</li>\n<li>Want to have full control of the Mime Type and file name sent;</li>\n<li>Have other <code>@ControllerAdvice</code> picking up exceptions for you (or not).</li>\n</ul>\n<p>The code below is what you need:</p>\n<pre><code>@RequestMapping(value = &quot;/stuff/{stuffId}&quot;, method = RequestMethod.GET)\npublic ResponseEntity&lt;FileSystemResource&gt; downloadStuff(@PathVariable int stuffId)\n                                                                      throws IOException {\n    String fullPath = stuffService.figureOutFileNameFor(stuffId);\n    File file = new File(fullPath);\n    long fileLength = file.length(); // this is ok, but see note below\n\n    HttpHeaders respHeaders = new HttpHeaders();\n    respHeaders.setContentType(&quot;application/pdf&quot;);\n    respHeaders.setContentLength(fileLength);\n    respHeaders.setContentDispositionFormData(&quot;attachment&quot;, &quot;fileNameIwant.pdf&quot;);\n\n    return new ResponseEntity&lt;FileSystemResource&gt;(\n        new FileSystemResource(file), respHeaders, HttpStatus.OK\n    );\n}\n</code></pre>\n<p><strong>More on <code>setContentLength()</code>:</strong> First of all, the <a href=\"https://stackoverflow.com/a/27228549/1850609\"><code>content-length</code> header is optional per the HTTP 1.1 RFC</a>. Still, if you can provide a value, it is better. To obtain such value, know that <code>File#length()</code> should be good enough in the general case, so it is a safe default choice.<br>\nIn very specific scenarios, though, it <a href=\"http://stackoverflow.com/questions/116574/\">can be slow</a>, in which case you should have it stored previously (e.g. in the DB), not calculated on the fly. Slow scenarios include: if the file is <em>very</em> large, specially if it is on a remote system or something more elaborated like that - a database, maybe.</p>\n<hr />\n<br>\n<h3><code>InputStreamResource</code></h3>\n<p>If your resource is not a file, e.g. you pick the data up from the DB, you should use <a href=\"http://docs.spring.io/spring/docs/4.1.1.RELEASE/javadoc-api/org/springframework/core/io/InputStreamResource.html\" rel=\"noreferrer\"><code>InputStreamResource</code></a>. Example:</p>\n<pre><code>InputStreamResource isr = new InputStreamResource(...);\nreturn new ResponseEntity&lt;InputStreamResource&gt;(isr, respHeaders, HttpStatus.OK);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5558645,
+          "reputation": 993,
+          "user_id": 4409017,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-KaJ1IDr_2UM/AAAAAAAAAAI/AAAAAAAAAB8/DZk3Bnaai8Q/s256-rj/photo.jpg",
+          "display_name": "TizonDife Villiard",
+          "link": "https://stackoverflow.com/users/4409017/tizondife-villiard"
+        },
+        "is_accepted": false,
+        "score": 81,
+        "last_activity_date": 1731335189,
+        "last_edit_date": 1731335189,
+        "creation_date": 1574450393,
+        "answer_id": 59000486,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple way:</p>\n<pre><code>repository.findAll(Sort.by(Sort.Direction.DESC, &quot;entityFieldName&quot;));\n</code></pre>\n<p>Source: <a href=\"https://www.baeldung.com/spring-data-sorting\" rel=\"noreferrer\">https://www.baeldung.com/spring-data-sorting</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6225104,
+          "reputation": 4006,
+          "user_id": 4843624,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/c20aa1ce486bde9b6e51957845034e78?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "progonkpa",
+          "link": "https://stackoverflow.com/users/4843624/progonkpa"
+        },
+        "is_accepted": false,
+        "score": 80,
+        "last_activity_date": 1621328945,
+        "last_edit_date": 1621328945,
+        "creation_date": 1477042848,
+        "answer_id": 40173262,
+        "question_id": 1099025,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As a visual person, I like to weigh in with a sequence diagram of the proxy pattern. If you don't know how to read the arrows, I read the first one like this: <code>Client</code> executes <code>Proxy.method()</code>.</p>\n<ol>\n<li>The client calls a method on the target from his perspective, and is silently intercepted by the proxy</li>\n<li>If a before aspect is defined, the proxy will execute it</li>\n<li>Then, the actual method (target) is executed</li>\n<li>After-returning and after-throwing are optional aspects that are\nexecuted after the method returns and/or if the method throws an\nexception</li>\n<li>After that, the proxy executes the after aspect (if defined)</li>\n<li>Finally the proxy returns to the calling client</li>\n</ol>\n<p><img src=\"https://i.sstatic.net/JBKug.jpg\" alt=\"Proxy Pattern Sequence Diagram\" />\n(I was allowed to post the photo on condition that I mentioned its origins. Author: Noel Vaes, website: <a href=\"https://www.noelvaes.eu\" rel=\"noreferrer\">https://www.noelvaes.eu</a>)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 150404,
+          "reputation": 43343,
+          "user_id": 363573,
+          "user_type": "registered",
+          "accept_rate": 97,
+          "profile_image": "https://www.gravatar.com/avatar/153c7b0e7cb36d77d396038217565011?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Stephan",
+          "link": "https://stackoverflow.com/users/363573/stephan"
+        },
+        "is_accepted": false,
+        "score": 79,
+        "last_activity_date": 1401188203,
+        "last_edit_date": 1592644375,
+        "creation_date": 1401188203,
+        "answer_id": 23887596,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I would like to emphasize one comment from <a href=\"https://stackoverflow.com/users/441899/jules\">@Jules</a> on <a href=\"https://stackoverflow.com/a/10916767/363573\">this answer</a> to this question. The comment brings a useful link: <a href=\"http://blogs.sourceallies.com/2011/08/spring-injection-with-resource-and-autowired/\" rel=\"noreferrer\">Spring Injection with @Resource, @Autowired and @Inject</a>. I encourage you to read it entirely, however here is a quick summary of its usefulness:</p>\n<h3>How annotations select the right implementation?</h3>\n<p><code>@Autowired</code> and <code>@Inject</code></p>\n<ol>\n<li>Matches by Type</li>\n<li>Restricts by Qualifiers</li>\n<li>Matches by Name</li>\n</ol>\n<p><code>@Resource</code></p>\n<ol>\n<li>Matches by Name</li>\n<li>Matches by Type</li>\n<li>Restricts by Qualifiers (ignored if match is found by name)</li>\n</ol>\n<h3>Which annotations (or combination of) should I use for injecting my beans?</h3>\n<ol>\n<li><p>Explicitly name your component [@Component(&quot;beanName&quot;)]</p>\n</li>\n<li><p>Use <code>@Resource</code> with the <code>name</code> attribute [@Resource(name=&quot;beanName&quot;)]</p>\n</li>\n</ol>\n<h3>Why should I not use <code>@Qualifier</code>?</h3>\n<p>Avoid <code>@Qualifier</code> annotations unless you want to create a list of similar beans. For example you may want to mark a set of rules with a specific <code>@Qualifier</code> annotation. This approach makes it simple to inject a group of rule classes into a list that can be used for processing data.</p>\n<h3>Does bean injection slow my program?</h3>\n<p>Scan specific packages for components <code>[context:component-scan base-package=&quot;com.sourceallies.person&quot;]</code>. While this will result in more <code>component-scan</code> configurations it reduces the chance that you’ll add unnecessary components to your Spring context.</p>\n<hr />\n<p><em><strong>Reference:</strong></em> <a href=\"http://blogs.sourceallies.com/2011/08/spring-injection-with-resource-and-autowired/\" rel=\"noreferrer\">Spring Injection with @Resource, @Autowired and @Inject</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1311122,
+          "reputation": 58384,
+          "user_id": 1259109,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/y7ARX.jpg?s=256",
+          "display_name": "Dave Syer",
+          "link": "https://stackoverflow.com/users/1259109/dave-syer"
+        },
+        "is_accepted": false,
+        "score": 76,
+        "last_activity_date": 1418240583,
+        "creation_date": 1418240583,
+        "answer_id": 27409513,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The \"Spring Boot\" way is to use a <code>CommandLineRunner</code>. Just add beans of that type and you are good to go. In Spring 4.1 (Boot 1.2) there is also a <code>SmartInitializingBean</code> which gets a callback after everything has initialized. And there is <code>SmartLifecycle</code> (from Spring 3).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3013228,
+          "reputation": 209808,
+          "user_id": 2587435,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://i.sstatic.net/w9jTN.jpg?s=256",
+          "display_name": "Paul Samsotha",
+          "link": "https://stackoverflow.com/users/2587435/paul-samsotha"
+        },
+        "is_accepted": false,
+        "score": 75,
+        "last_activity_date": 1408974435,
+        "creation_date": 1408974435,
+        "answer_id": 25487377,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>AFAIK, I don't think this is possible with a direct method naming query. You can however use the built in sorting mechanism, using the <a href=\"http://docs.spring.io/spring-data/data-commons/docs/current/api/org/springframework/data/domain/Sort.html?is-external=true\"><code>Sort</code></a> class. The repository has a <a href=\"http://docs.spring.io/spring-data/jpa/docs/current/api/org/springframework/data/jpa/repository/JpaRepository.html#findAll%28org.springframework.data.domain.Sort%29\"><code>findAll(Sort)</code></a> method that you can pass an instance of <code>Sort</code> to. For example:</p>\n\n<pre><code>import org.springframework.data.domain.Sort;\n\n@Repository\npublic class StudentServiceImpl implements StudentService {\n    @Autowired\n    private StudentDAO studentDao;\n\n    @Override\n    public List&lt;Student&gt; findAll() {\n        return studentDao.findAll(sortByIdAsc());\n    }\n\n    private Sort sortByIdAsc() {\n        return new Sort(Sort.Direction.ASC, \"id\");\n    }\n} \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7253324,
+          "reputation": 2485,
+          "user_id": 5532829,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ua3MI.jpg?s=256",
+          "display_name": "RoshanKumar Mutha",
+          "link": "https://stackoverflow.com/users/5532829/roshankumar-mutha"
+        },
+        "is_accepted": false,
+        "score": 71,
+        "last_activity_date": 1573651393,
+        "last_edit_date": 1573651393,
+        "creation_date": 1517303684,
+        "answer_id": 48517700,
+        "question_id": 1099025,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>The simplest answer is:</strong> </p>\n\n<p>On whichever method you declare <code>@Transactional</code> the boundary of transaction starts and boundary ends when method completes. </p>\n\n<p>If you are using JPA call then <strong>all commits are with in this transaction boundary</strong>. </p>\n\n<p>Lets say you are saving entity1, entity2 and entity3. Now while saving entity3 an <strong>exception occur</strong>, then as enitiy1 and entity2 comes in same transaction so entity1 and entity2 will be <strong>rollback</strong> with entity3.</p>\n\n<p><strong>Transaction :</strong></p>\n\n<blockquote>\n  <ol>\n  <li>entity1.save</li>\n  <li>entity2.save</li>\n  <li>entity3.save</li>\n  </ol>\n</blockquote>\n\n<p>Any exception will result in rollback of all JPA transactions with DB.Internally JPA transaction are used by Spring. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8666186,
+          "reputation": 8417,
+          "user_id": 6486622,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/dd818daa34685a9be777abbadd91e4a1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Denis Zavedeev",
+          "link": "https://stackoverflow.com/users/6486622/denis-zavedeev"
+        },
+        "is_accepted": false,
+        "score": 71,
+        "last_activity_date": 1660329340,
+        "last_edit_date": 1660329340,
+        "creation_date": 1594562528,
+        "answer_id": 62862021,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>Do</h3>\n<ol>\n<li>Return <code>ResponseEntity&lt;Resource&gt;</code> from a handler method</li>\n<li>Specify <code>Content-Type</code></li>\n<li>Set <code>Content-Disposition</code> if necessary:\n<ol>\n<li>filename</li>\n<li>type\n<ol>\n<li><a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/ContentDisposition.html#inline--\" rel=\"noreferrer\"><code>inline</code></a> to force preview in a browser</li>\n<li><a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/ContentDisposition.html#attachment--\" rel=\"noreferrer\"><code>attachment</code></a> to force a download</li>\n</ol>\n</li>\n</ol>\n</li>\n</ol>\n<h3>Example</h3>\n<pre class=\"lang-java prettyprint-override\"><code>@Controller\npublic class DownloadController {\n    @GetMapping(&quot;/downloadPdf.pdf&quot;)\n    // 1.\n    public ResponseEntity&lt;Resource&gt; downloadPdf() {\n        FileSystemResource resource = new FileSystemResource(&quot;/home/caco3/Downloads/JMC_Tutorial.pdf&quot;);\n        // 2.\n        MediaType mediaType = MediaTypeFactory\n                .getMediaType(resource)\n                .orElse(MediaType.APPLICATION_OCTET_STREAM);\n        HttpHeaders headers = new HttpHeaders();\n        headers.setContentType(mediaType);\n        // 3\n        ContentDisposition disposition = ContentDisposition\n                // 3.2\n                .inline() // or .attachment()\n                // 3.1\n                .filename(resource.getFilename())\n                .build();\n        headers.setContentDisposition(disposition);\n        return new ResponseEntity&lt;&gt;(resource, headers, HttpStatus.OK);\n    }\n}\n</code></pre>\n<h3>Explanation</h3>\n<p><strong>Return <code>ResponseEntity&lt;Resource&gt;</code></strong></p>\n<p>When you return a <a href=\"https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/http/ResponseEntity.html\" rel=\"noreferrer\"><code>ResponseEntity&lt;Resource&gt;</code></a>, the <a href=\"https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/http/converter/ResourceHttpMessageConverter.html\" rel=\"noreferrer\"><code>ResourceHttpMessageConverter</code></a> writes file contents</p>\n<p>Examples of <code>Resource</code> implementations:</p>\n<ul>\n<li><a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/io/ByteArrayResource.html\" rel=\"noreferrer\"><code>ByteArrayResource</code></a> - based in <code>byte[]</code></li>\n<li><a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/io/FileSystemResource.html\" rel=\"noreferrer\"><code>FileSystemResource</code></a> - for a <code>File</code> or a <code>Path</code></li>\n<li><a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/io/UrlResource.html\" rel=\"noreferrer\"><code>UrlResource</code></a> - retrieved from <code>java.net.URL</code></li>\n<li><a href=\"https://docs.spring.io/spring-data/mongodb/docs/current/api/org/springframework/data/mongodb/gridfs/GridFsResource.html\" rel=\"noreferrer\"><code>GridFsResource</code></a> - a blob stored in MongoDB</li>\n<li><a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/core/io/ClassPathResource.html\" rel=\"noreferrer\"><code>ClassPathResource</code></a> - for files in classpath, for example files from <code>resources</code> directory. <a href=\"https://stackoverflow.com/a/68913967/6486622\">My answer to question &quot;Read file from resources folder in Spring Boot&quot;</a> explains how to locate the resource in classpath in details</li>\n</ul>\n<p><strong>Specify <code>Content-Type</code> explicitly</strong>:</p>\n<p><em>Reason: see &quot;<a href=\"https://stackoverflow.com/questions/28193999/filesystemresource-is-returned-with-content-type-json\">FileSystemResource is returned with content type json</a>&quot; question</em></p>\n<p>Options:</p>\n<ul>\n<li>Hardcode the header</li>\n<li>Use the <a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/MediaTypeFactory.html\" rel=\"noreferrer\"><code>MediaTypeFactory</code></a> from Spring. The <code>MediaTypeFactory</code> maps <code>Resource</code> to <code>MediaType</code> using the <code>/org/springframework/http/mime.types</code> file</li>\n<li>Use a third party library like <a href=\"https://tika.apache.org/\" rel=\"noreferrer\">Apache Tika</a></li>\n</ul>\n<p><strong>Set <code>Content-Disposition</code> if necessary</strong>:</p>\n<p>About <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Disposition\" rel=\"noreferrer\"><code>Content-Disposition</code></a> header:</p>\n<blockquote>\n<p>The first parameter in the HTTP context is either <code>inline</code> (default value, indicating it can be displayed inside the Web page, or as the Web page) or <code>attachment</code> (indicating it should be downloaded; most browsers presenting a 'Save as' dialog, prefilled with the value of the filename parameters if present).</p>\n</blockquote>\n<p>Use <a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/ContentDisposition.html\" rel=\"noreferrer\"><code>ContentDisposition</code></a> in application:</p>\n<ul>\n<li><p>To <em>preview</em> a file in a browser:</p>\n<pre class=\"lang-java prettyprint-override\"><code>ContentDisposition disposition = ContentDisposition\n        .inline()\n        .filename(resource.getFilename())\n        .build();\n</code></pre>\n</li>\n<li><p>To force a <em>download</em>:</p>\n<pre class=\"lang-java prettyprint-override\"><code>ContentDisposition disposition = ContentDisposition\n        .attachment()\n        .filename(resource.getFilename())\n        .build();\n</code></pre>\n</li>\n</ul>\n<p><strong>Use <code>InputStreamResource</code> carefully</strong>:</p>\n<p>Specify <code>Content-Length</code> using the <a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/HttpHeaders.html#setContentLength-long-\" rel=\"noreferrer\"><code>HttpHeaders#setContentLength</code></a> method if:</p>\n<ol>\n<li>The length is known</li>\n<li>You use <code>InputStreamResource</code></li>\n</ol>\n<p><em>Reason: Spring won't write <code>Content-Length</code> for <code>InputStreamResource</code> because Spring can't determine the length of the resource. Here is a snippet of code from <code>ResourceHttpMessageConverter</code></em>:</p>\n<pre class=\"lang-java prettyprint-override\"><code>@Override\nprotected Long getContentLength(Resource resource, @Nullable MediaType contentType) throws IOException {\n    // Don't try to determine contentLength on InputStreamResource - cannot be read afterwards...\n    // Note: custom InputStreamResource subclasses could provide a pre-calculated content length!\n    if (InputStreamResource.class == resource.getClass()) {\n        return null;\n    }\n    long contentLength = resource.contentLength();\n    return (contentLength &lt; 0 ? null : contentLength);\n}\n</code></pre>\n<p>In other cases Spring sets the <code>Content-Length</code>:</p>\n<pre class=\"lang-bash prettyprint-override\"><code>~ $ curl -I localhost:8080/downloadPdf.pdf  | grep &quot;Content-Length&quot;\nContent-Length: 7554270\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 154432,
+          "reputation": 5263,
+          "user_id": 370364,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://www.gravatar.com/avatar/58cb3fbbdbcc34cda410ff6f366ae83a?s=256&d=identicon&r=PG",
+          "display_name": "PiersyP",
+          "link": "https://stackoverflow.com/users/370364/piersyp"
+        },
+        "is_accepted": false,
+        "score": 60,
+        "last_activity_date": 1417004114,
+        "creation_date": 1417004114,
+        "answer_id": 27148958,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I would like to add another solution to this that does not require a dummy constructor. Since dummy constructors are a bit messy and subsequently confusing. We can provide a safe constructor and by annotating the constructor arguments we allow jackson to determine the mapping between constructor parameter and field.</p>\n\n<p>so the following will also work. Note the string inside the annotation must match the field name.</p>\n\n<pre><code>import com.fasterxml.jackson.annotation.JsonProperty;\npublic class ApplesDO {\n\n        private String apple;\n\n        public String getApple() {\n            return apple;\n        }\n\n        public void setApple(String apple) {\n            this.apple = apple;\n        }\n\n        public ApplesDO(CustomType custom){\n            //constructor Code\n        }\n\n        public ApplesDO(@JsonProperty(\"apple\")String apple) {\n        }\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5144206,
+          "reputation": 11186,
+          "user_id": 4120631,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/6edd36213a81d5c0cce398a05da00b04?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Joby Wilson Mathews",
+          "link": "https://stackoverflow.com/users/4120631/joby-wilson-mathews"
+        },
+        "is_accepted": false,
+        "score": 58,
+        "last_activity_date": 1606152739,
+        "creation_date": 1606152739,
+        "answer_id": 64973364,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>@RestController</code> is the combination of <code>@Controller</code> and <code>@ResponseBody</code>.</p>\n<p>Flow of request in a <code>@Controller</code> class without using a <code>@ResponseBody</code> annotation:</p>\n<p><a href=\"https://i.sstatic.net/xm7KW.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/xm7KW.png\" alt=\"enter image description here\" /></a></p>\n<p><code>@RestController</code> returns an object as response instead of view.</p>\n<p><a href=\"https://i.sstatic.net/wCZrD.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/wCZrD.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1941613,
+          "reputation": 5377,
+          "user_id": 1747706,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/0f907323cfddabbf17aebbe0f61ffc96?s=256&d=identicon&r=PG",
+          "display_name": "Zutty",
+          "link": "https://stackoverflow.com/users/1747706/zutty"
+        },
+        "is_accepted": false,
+        "score": 57,
+        "last_activity_date": 1655640287,
+        "last_edit_date": 1655640287,
+        "creation_date": 1366967976,
+        "answer_id": 16232897,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is not necessarily the most compact way of doing this, but quite clean in my opinion:</p>\n<pre><code>if(json == null) {\n    throw new BadThingException();\n}\n...\n\n@ExceptionHandler(BadThingException.class)\n@ResponseStatus(value = HttpStatus.BAD_REQUEST)\npublic @ResponseBody MyError handleException(BadThingException e) {\n    return new MyError(&quot;That doesn’t work&quot;);\n}\n</code></pre>\n<p>You can use @ResponseBody in the exception handler method if using Spring 3.1+, otherwise use a <code>ModelAndView</code> or something.</p>\n<p><em><a href=\"https://github.com/spring-projects/spring-framework/issues/11567\" rel=\"nofollow noreferrer\">@ResponseBody does not work with @ExceptionHandler [SPR-6902] #11567</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1961640,
+          "reputation": 13532,
+          "user_id": 1763035,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://i.sstatic.net/wpk6X.jpg?s=256",
+          "display_name": "Andy Brown",
+          "link": "https://stackoverflow.com/users/1763035/andy-brown"
+        },
+        "is_accepted": false,
+        "score": 55,
+        "last_activity_date": 1518541050,
+        "creation_date": 1518541050,
+        "answer_id": 48771885,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>ApplicationReadyEvent</code> is really only useful if the task you want to perform is not a requirement for correct server operation. Starting an async task to monitor something for changes is a good example.</p>\n\n<p>If, however your server is in a 'not ready' state until the task is completed then it's better to implement <code>SmartInitializingSingleton</code> because you'll get the callback <em>before</em> your REST port has been opened and your server is open for business.</p>\n\n<p>Don't be tempted to use <code>@PostConstruct</code> for tasks that should only happen once ever. You'll get a rude surprise when you notice it being called multiple times...</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 115659,
+          "reputation": 34125,
+          "user_id": 303598,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://www.gravatar.com/avatar/409678a88624be6466e650f389ee8eaa?s=256&d=identicon&r=PG",
+          "display_name": "matsev",
+          "link": "https://stackoverflow.com/users/303598/matsev"
+        },
+        "is_accepted": false,
+        "score": 53,
+        "last_activity_date": 1655640707,
+        "last_edit_date": 1655640707,
+        "creation_date": 1367057436,
+        "answer_id": 16250817,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I would change the implementation slightly:</p>\n<p>First, I create a <code>UnknownMatchException</code>:</p>\n<pre><code>@ResponseStatus(HttpStatus.NOT_FOUND)\npublic class UnknownMatchException extends RuntimeException {\n    public UnknownMatchException(String matchId) {\n        super(&quot;Unknown match: &quot; + matchId);\n    }\n}\n</code></pre>\n<p>Note the use of <a href=\"http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html/mvc.html#mvc-ann-annotated-exceptions\" rel=\"nofollow noreferrer\">@ResponseStatus</a>, which will be recognized by Spring's <code>ResponseStatusExceptionResolver</code>. If the exception is thrown, it will create a response with the corresponding response status. (I also took the liberty of changing the status code to <code>404 - Not Found</code> which I find more appropriate for this use case, but you can stick to <code>HttpStatus.BAD_REQUEST</code> if you like.)</p>\n<hr />\n<p>Next, I would change the <code>MatchService</code> to have the following signature:</p>\n<pre><code>interface MatchService {\n    public Match findMatch(String matchId);\n}\n</code></pre>\n<hr />\n<p>Finally, I would update the controller and delegate to Spring's <code>MappingJackson2HttpMessageConverter</code> to handle the JSON serialization automatically (it is added by default if you add Jackson to the classpath and add either <code>@EnableWebMvc</code> or <code>&lt;mvc:annotation-driven /&gt;</code> to your config. See the <a href=\"http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html/mvc.html#mvc-config-enable\" rel=\"nofollow noreferrer\">reference documentation</a>):</p>\n<pre><code>@RequestMapping(value = &quot;/matches/{matchId}&quot;, produces = MediaType.APPLICATION_JSON_VALUE)\n@ResponseBody\npublic Match match(@PathVariable String matchId) {\n    // Throws an UnknownMatchException if the matchId is not known\n    return matchService.findMatch(matchId);\n}\n</code></pre>\n<hr />\n<p>Note, it is very common to separate the domain objects from the view objects or <a href=\"https://en.wikipedia.org/wiki/Data_transfer_object\" rel=\"nofollow noreferrer\">DTO</a> objects. This can easily be achieved by adding a small DTO factory that returns the serializable JSON object:</p>\n<pre><code>@RequestMapping(value = &quot;/matches/{matchId}&quot;, produces = MediaType.APPLICATION_JSON_VALUE)\n@ResponseBody\npublic MatchDTO match(@PathVariable String matchId) {\n    Match match = matchService.findMatch(matchId);\n    return MatchDtoFactory.createDTO(match);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6232328,
+          "reputation": 1405,
+          "user_id": 4848659,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5ada4dc110af2c56bc2c3e3470b1f6a2?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Gimhani",
+          "link": "https://stackoverflow.com/users/4848659/gimhani"
+        },
+        "is_accepted": false,
+        "score": 44,
+        "last_activity_date": 1529380909,
+        "last_edit_date": 1529380909,
+        "creation_date": 1478149884,
+        "answer_id": 40394259,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can extend a class using <a href=\"http://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/ApplicationRunner.html\" rel=\"noreferrer\"><code>ApplicationRunner</code></a> , override the <code>run()</code> method and add the code there. </p>\n\n<pre><code>import org.springframework.boot.ApplicationRunner;\n\n@Component\npublic class ServerInitializer implements ApplicationRunner {\n\n    @Override\n    public void run(ApplicationArguments applicationArguments) throws Exception {\n\n        //code goes here\n\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5916763,
+          "reputation": 3518,
+          "user_id": 4655324,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/7mGUJ.jpg?s=256",
+          "display_name": "Mevl&#252;t&#214;zdemir",
+          "link": "https://stackoverflow.com/users/4655324/mevl%c3%bct%c3%96zdemir"
+        },
+        "is_accepted": false,
+        "score": 44,
+        "last_activity_date": 1655642323,
+        "last_edit_date": 1655642323,
+        "creation_date": 1579093085,
+        "answer_id": 59751944,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The easiest way is to throw a <code>ResponseStatusException</code>:</p>\n<pre><code>@RequestMapping(value = &quot;/matches/{matchId}&quot;, produces = &quot;application/json&quot;)\n@ResponseBody\npublic String match(@PathVariable String matchId, @RequestBody String body) {\n    String json = matchService.getMatchJson(matchId);\n    if (json == null) {\n        throw new ResponseStatusException(HttpStatus.NOT_FOUND);\n    }\n    return json;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3345106,
+          "reputation": 431,
+          "user_id": 2810415,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3d2e0b3357e3b30f82565b687d53f162?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Kartik",
+          "link": "https://stackoverflow.com/users/2810415/kartik"
+        },
+        "is_accepted": false,
+        "score": 41,
+        "last_activity_date": 1413542312,
+        "last_edit_date": 1413542312,
+        "creation_date": 1380014809,
+        "answer_id": 18977688,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This is what I got from the <a href=\"http://docs.spring.io/spring/docs/3.0.0.M4/spring-framework-reference/html/ch03s09.html\">Spring 3.0.x Reference Manual</a> :-</p>\n\n<blockquote>\n  <p>Tip </p>\n  \n  <p>If you intend to express annotation-driven injection by name, do\n  not primarily use @Autowired, even if is technically capable of\n  referring to a bean name through @Qualifier values. Instead, use the\n  JSR-250 @Resource annotation, which is semantically defined to\n  identify a specific target component by its unique name, with the\n  declared type being irrelevant for the matching process.</p>\n  \n  <p>As a specific consequence of this semantic difference, beans that are\n  themselves defined as a collection or map type cannot be injected\n  through @Autowired, because type matching is not properly applicable\n  to them. Use @Resource for such beans, referring to the specific\n  collection or map bean by unique name.</p>\n  \n  <p>@Autowired applies to fields, constructors, and multi-argument\n  methods, allowing for narrowing through qualifier annotations at the\n  parameter level. By contrast, @Resource is supported only for fields\n  and bean property setter methods with a single argument. As a\n  consequence, stick with qualifiers if your injection target is a\n  constructor or a multi-argument method.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1161070,
+          "reputation": 4806,
+          "user_id": 1631510,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/4230c5d1c2c2446b9a19e0b2bcc32909?s=256&d=identicon&r=PG",
+          "display_name": "danidemi",
+          "link": "https://stackoverflow.com/users/1631510/danidemi"
+        },
+        "is_accepted": false,
+        "score": 41,
+        "last_activity_date": 1657120958,
+        "last_edit_date": 1657120958,
+        "creation_date": 1470414039,
+        "answer_id": 38793791,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a different approach. Create a custom <code>Exception</code> annotated with <code>@ResponseStatus</code>, like the following one.</p>\n<pre><code>@ResponseStatus(code = HttpStatus.NOT_FOUND, reason = &quot;Not Found&quot;)\npublic class NotFoundException extends Exception {\n\n    public NotFoundException() {\n    }\n}\n</code></pre>\n<p>And throw it when needed.</p>\n<pre><code>@RequestMapping(value = &quot;/matches/{matchId}&quot;, produces = &quot;application/json&quot;)\n@ResponseBody\npublic String match(@PathVariable String matchId) {\n    String json = matchService.getMatchJson(matchId);\n    if (json == null) {\n        throw new NotFoundException();\n    }\n    return json;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3140590,
+          "reputation": 1235,
+          "user_id": 2656117,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6d8b24926c7b2cec1c1da6b48a69cdb2?s=256&d=identicon&r=PG",
+          "display_name": "Ravi Wadje",
+          "link": "https://stackoverflow.com/users/2656117/ravi-wadje"
+        },
+        "is_accepted": false,
+        "score": 40,
+        "last_activity_date": 1555308410,
+        "last_edit_date": 1555308410,
+        "creation_date": 1498564445,
+        "answer_id": 44779650,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you use <code>@RestController</code> you cannot return a view (By using <code>Viewresolver</code> in Spring/springboot) and yes <code>@ResponseBody</code> is not needed in this case.</p>\n\n<p>If you use <code>@Controller</code> you can return a view in Spring web MVC.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9366242,
+          "reputation": 2161,
+          "user_id": 6951063,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/J303Cr2C.jpg?s=256",
+          "display_name": "Andriy",
+          "link": "https://stackoverflow.com/users/6951063/andriy"
+        },
+        "is_accepted": false,
+        "score": 38,
+        "last_activity_date": 1706385630,
+        "last_edit_date": 1706385630,
+        "creation_date": 1574942347,
+        "answer_id": 59088405,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ol>\n<li><p><code>@RequestParam</code> is used to extract <em>query parameters</em> from URL:</p>\n<pre><code>http://localhost:3000/api/group/test?id=4\n\n @GetMapping(&quot;/group/test&quot;)\n public ResponseEntity&lt;?&gt; test(@RequestParam Long id) {\n     System.out.println(&quot;This is test&quot;);\n     return ResponseEntity.ok().body(id);\n }\n</code></pre>\n<p>while <code>@PathVariable</code> is used for mapping dynamic values from the URL to a method parameter:</p>\n<pre><code>http://localhost:3000/api/group/test/4\n\n @GetMapping(&quot;/group/test/{id}&quot;)\n public ResponseEntity&lt;?&gt; test(@PathVariable Long id) {\n     System.out.println(&quot;This is test&quot;);\n     return ResponseEntity.ok().body(id);\n }\n</code></pre>\n</li>\n<li><p><code>@RequestParam</code> could also be used in Spring MVC to bind form parameter names to method parameters in a controller. Here's an example of a simple Spring MVC controller that accepts form data submitted using the POST method.</p>\n</li>\n</ol>\n<blockquote>\n<pre><code>&lt;form action=&quot;/submit-form&quot; method=&quot;post&quot;&gt;\n  &lt;label for=&quot;name&quot;&gt;Name:&lt;/label&gt;\n  &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot;&gt;&lt;br&gt;&lt;br&gt;\n  \n  &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;\n  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;&lt;br&gt;&lt;br&gt;\n  \n  &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;\n&lt;/form&gt;\n</code></pre>\n</blockquote>\n<pre><code>   @Controller\n   public class FormController {\n\n       @PostMapping(&quot;/submit-form&quot;)\n       public String handleSubmitForm(\n          @RequestParam(name = &quot;name&quot;) String name,\n          @RequestParam(name = &quot;email&quot;) String email) {\n             ....\n             ....\n             // return a view based on processing\n             return &quot;formSuccess&quot;;\n       }\n   }\n</code></pre>\n<ol start=\"3\">\n<li><p>By default, a <code>@PathVariable</code> is always considered required. If a corresponding path segment is missing, Spring will result in a 404 Not Found error.\n<code>@RequestParam</code> annotation can specify <em>default values</em> if a query parameter is not present or empty by using a <code>defaultValue</code> attribute, provided the required attribute is <code>false</code>:</p>\n<pre><code>@RestController\n @RequestMapping(&quot;/home&quot;)\n public class IndexController {\n @RequestMapping(value = &quot;/name&quot;)\n String getName(@RequestParam(value = &quot;person&quot;, defaultValue = &quot;John&quot;) String personName) {\n     return &quot;Required element of request param&quot;;\n }    \n</code></pre>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5145207,
+          "reputation": 2756,
+          "user_id": 4121405,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/JzCvq.jpg?s=256",
+          "display_name": "alok",
+          "link": "https://stackoverflow.com/users/4121405/alok"
+        },
+        "is_accepted": false,
+        "score": 37,
+        "last_activity_date": 1536200661,
+        "last_edit_date": 1536200661,
+        "creation_date": 1536200280,
+        "answer_id": 52195595,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>@RequestParam is use for query parameter(static values) like: <a href=\"http://localhost:8080/calculation/pow?base=2&amp;ext=4\" rel=\"noreferrer\">http://localhost:8080/calculation/pow?base=2&amp;ext=4</a></p>\n\n<p>@PathVariable is use for dynamic values like : <a href=\"http://localhost:8080/calculation/sqrt/8\" rel=\"noreferrer\">http://localhost:8080/calculation/sqrt/8</a></p>\n\n<pre><code>@RequestMapping(value=\"/pow\", method=RequestMethod.GET)\npublic int pow(@RequestParam(value=\"base\") int base1, @RequestParam(value=\"ext\") int ext1){\n    int pow = (int) Math.pow(base1, ext1);\n    return pow;\n}\n\n@RequestMapping(\"/sqrt/{num}\")\npublic double sqrt(@PathVariable(value=\"num\") int num1){\n    double sqrtnum=Math.sqrt(num1);\n    return sqrtnum;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4138835,
+          "reputation": 665,
+          "user_id": 3394778,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d3502afba31cbe9f426fa75656a4626e?s=256&d=identicon&r=PG",
+          "display_name": "jmarks",
+          "link": "https://stackoverflow.com/users/3394778/jmarks"
+        },
+        "is_accepted": false,
+        "score": 31,
+        "last_activity_date": 1442451677,
+        "creation_date": 1442451677,
+        "answer_id": 32621049,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>When I ran into this problem, it was a result of trying to use an inner class to serve as the DO. Construction of the inner class (silently) required an instance of the enclosing class -- which wasn't available to Jackson.</p>\n\n<p>In this case, moving the inner class to its own .java file fixed the problem.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 388617,
+          "reputation": 1610,
+          "user_id": 747661,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://i.sstatic.net/bgEJ3.jpg?s=256",
+          "display_name": "Ali",
+          "link": "https://stackoverflow.com/users/747661/ali"
+        },
+        "is_accepted": false,
+        "score": 30,
+        "last_activity_date": 1427342922,
+        "last_edit_date": 1427342922,
+        "creation_date": 1427342119,
+        "answer_id": 29270848,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>@Autowired + @Qualifier will work only with spring DI, if you want to use some other DI in future @Resource is good option.</p>\n\n<p>other difference which I found very significant is @Qualifier does not support dynamic bean wiring, as @Qualifier does not support placeholder, while @Resource does it very well.</p>\n\n<p>For example:\nif you have an interface with multiple implementations like this</p>\n\n<pre><code>interface parent {\n\n}\n@Service(\"actualService\")\nclass ActualService implements parent{\n\n}\n@Service(\"stubbedService\")\nclass SubbedService implements parent{\n\n}\n</code></pre>\n\n<p>with @Autowired &amp; @Qualifier you need to set specific child implementation \nlike </p>\n\n<pre><code>@Autowired\n@Qualifier(\"actualService\") or \n@Qualifier(\"stubbedService\") \nParent object;\n</code></pre>\n\n<p>which does not provide placeholder while with @Resource you can put placeholder and use property file to inject specific child implementation like</p>\n\n<pre><code>@Resource(name=\"${service.name}\")\nParent object;  \n</code></pre>\n\n<p>where service.name is set in property file as  </p>\n\n<pre><code>#service.name=actualService\n service.name=stubbedService\n</code></pre>\n\n<p>Hope that helps someone :)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1285498,
+          "reputation": 665,
+          "user_id": 1238676,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/afda491b0b569386928305779a2d7a69?s=256&d=identicon&r=PG",
+          "display_name": "Norris",
+          "link": "https://stackoverflow.com/users/1238676/norris"
+        },
+        "is_accepted": false,
+        "score": 26,
+        "last_activity_date": 1478738286,
+        "creation_date": 1478738286,
+        "answer_id": 40518283,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As mentioned in some answers, there is the ability to create an exception class for each HTTP status that you want to return.  I don't like the idea of having to create a class per status for each project.  Here is what I came up with instead.</p>\n\n<ul>\n<li>Create a generic exception that accepts an HTTP status</li>\n<li>Create an Controller Advice exception handler</li>\n</ul>\n\n<p>Let's get to the code</p>\n\n<pre><code>package com.javaninja.cam.exception;\n\nimport org.springframework.http.HttpStatus;\n\n\n/**\n * The exception used to return a status and a message to the calling system.\n * @author norrisshelton\n */\n@SuppressWarnings(\"ClassWithoutNoArgConstructor\")\npublic class ResourceException extends RuntimeException {\n\n    private HttpStatus httpStatus = HttpStatus.INTERNAL_SERVER_ERROR;\n\n    /**\n     * Gets the HTTP status code to be returned to the calling system.\n     * @return http status code.  Defaults to HttpStatus.INTERNAL_SERVER_ERROR (500).\n     * @see HttpStatus\n     */\n    public HttpStatus getHttpStatus() {\n        return httpStatus;\n    }\n\n    /**\n     * Constructs a new runtime exception with the specified HttpStatus code and detail message.\n     * The cause is not initialized, and may subsequently be initialized by a call to {@link #initCause}.\n     * @param httpStatus the http status.  The detail message is saved for later retrieval by the {@link\n     *                   #getHttpStatus()} method.\n     * @param message    the detail message. The detail message is saved for later retrieval by the {@link\n     *                   #getMessage()} method.\n     * @see HttpStatus\n     */\n    public ResourceException(HttpStatus httpStatus, String message) {\n        super(message);\n        this.httpStatus = httpStatus;\n    }\n}\n</code></pre>\n\n<p>Then I create a controller advice class</p>\n\n<pre><code>package com.javaninja.cam.spring;\n\n\nimport com.javaninja.cam.exception.ResourceException;\n\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\n\n\n/**\n * Exception handler advice class for all SpringMVC controllers.\n * @author norrisshelton\n * @see org.springframework.web.bind.annotation.ControllerAdvice\n */\n@org.springframework.web.bind.annotation.ControllerAdvice\npublic class ControllerAdvice {\n\n    /**\n     * Handles ResourceExceptions for the SpringMVC controllers.\n     * @param e SpringMVC controller exception.\n     * @return http response entity\n     * @see ExceptionHandler\n     */\n    @ExceptionHandler(ResourceException.class)\n    public ResponseEntity handleException(ResourceException e) {\n        return ResponseEntity.status(e.getHttpStatus()).body(e.getMessage());\n    }\n}\n</code></pre>\n\n<p>To use it</p>\n\n<pre><code>throw new ResourceException(HttpStatus.BAD_REQUEST, \"My message\");\n</code></pre>\n\n<p><a href=\"http://javaninja.net/2016/06/throwing-exceptions-messages-spring-mvc-controller/\" rel=\"noreferrer\">http://javaninja.net/2016/06/throwing-exceptions-messages-spring-mvc-controller/</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2466460,
+          "reputation": 17439,
+          "user_id": 2149440,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://www.gravatar.com/avatar/b6fe66dc4ea918bb9b8e567bfc6f3d39?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Bart",
+          "link": "https://stackoverflow.com/users/2149440/bart"
+        },
+        "is_accepted": false,
+        "score": 25,
+        "last_activity_date": 1407757273,
+        "creation_date": 1407757273,
+        "answer_id": 25242450,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>@RestController</code> annotated classes are the same as <code>@Controller</code> but the <code>@ResponseBody</code> on the handler methods are implied.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5145207,
+          "reputation": 2756,
+          "user_id": 4121405,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/JzCvq.jpg?s=256",
+          "display_name": "alok",
+          "link": "https://stackoverflow.com/users/4121405/alok"
+        },
+        "is_accepted": false,
+        "score": 25,
+        "last_activity_date": 1597149309,
+        "last_edit_date": 1597149309,
+        "creation_date": 1539001504,
+        "answer_id": 52702252,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Generally, this error comes because we <strong>don’t make default constructor</strong>.<br />\nBut in my case:<br />\nThe issue was coming only due to I have made <strong>used object class inside parent class</strong>.<br />\nThis has wasted my whole day.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2981494,
+          "reputation": 492,
+          "user_id": 2531361,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/db7626d49acabc388e8d16bfcebf9378?s=256&d=identicon&r=PG",
+          "display_name": "Sunil",
+          "link": "https://stackoverflow.com/users/2531361/sunil"
+        },
+        "is_accepted": false,
+        "score": 24,
+        "last_activity_date": 1422294488,
+        "last_edit_date": 1422294488,
+        "creation_date": 1385623478,
+        "answer_id": 20260077,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This code is working fine to download a file automatically from spring controller on clicking a link on jsp.     </p>\n\n<pre><code>@RequestMapping(value=\"/downloadLogFile\")\npublic void getLogFile(HttpSession session,HttpServletResponse response) throws Exception {\n    try {\n        String filePathToBeServed = //complete file name with path;\n        File fileToDownload = new File(filePathToBeServed);\n        InputStream inputStream = new FileInputStream(fileToDownload);\n        response.setContentType(\"application/force-download\");\n        response.setHeader(\"Content-Disposition\", \"attachment; filename=\"+fileName+\".txt\"); \n        IOUtils.copy(inputStream, response.getOutputStream());\n        response.flushBuffer();\n        inputStream.close();\n    } catch (Exception e){\n        LOGGER.debug(\"Request could not be completed at this moment. Please try again.\");\n        e.printStackTrace();\n    }\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8196165,
+          "reputation": 453,
+          "user_id": 6628739,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/nMIkB.png?s=256",
+          "display_name": "Naresh Bhadke",
+          "link": "https://stackoverflow.com/users/6628739/naresh-bhadke"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1566392208,
+        "creation_date": 1566392208,
+        "answer_id": 57592172,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Best way to execute block of code after Spring Boot application started is using PostConstruct annotation.Or also you can use command line runner for the same.</p>\n\n<p><strong>1. Using PostConstruct annotation</strong></p>\n\n<pre><code>@Configuration\npublic class InitialDataConfiguration {\n\n    @PostConstruct\n    public void postConstruct() {\n        System.out.println(\"Started after Spring boot application !\");\n    }\n\n}\n</code></pre>\n\n<p><strong>2. Using command line runner bean</strong></p>\n\n<pre><code>@Configuration\npublic class InitialDataConfiguration {\n\n    @Bean\n    CommandLineRunner runner() {\n        return args -&gt; {\n            System.out.println(\"CommandLineRunner running in the UnsplashApplication class...\");\n        };\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3233258,
+          "reputation": 560,
+          "user_id": 2728007,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/scpBy.jpg?s=256",
+          "display_name": "Siva Kumar",
+          "link": "https://stackoverflow.com/users/2728007/siva-kumar"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1451382744,
+        "creation_date": 1451382744,
+        "answer_id": 34508533,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Below code worked for me to generate and download a text file.</p>\n\n<pre><code>@RequestMapping(value = \"/download\", method = RequestMethod.GET)\npublic ResponseEntity&lt;byte[]&gt; getDownloadData() throws Exception {\n\n    String regData = \"Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\";\n    byte[] output = regData.getBytes();\n\n    HttpHeaders responseHeaders = new HttpHeaders();\n    responseHeaders.set(\"charset\", \"utf-8\");\n    responseHeaders.setContentType(MediaType.valueOf(\"text/html\"));\n    responseHeaders.setContentLength(output.length);\n    responseHeaders.set(\"Content-disposition\", \"attachment; filename=filename.txt\");\n\n    return new ResponseEntity&lt;byte[]&gt;(output, responseHeaders, HttpStatus.OK);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 38973,
+          "reputation": 17482,
+          "user_id": 112222,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://www.gravatar.com/avatar/5d555c04f1b80fbe575c122979fd25e3?s=256&d=identicon&r=PG",
+          "display_name": "Teja Kantamneni",
+          "link": "https://stackoverflow.com/users/112222/teja-kantamneni"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1288839567,
+        "creation_date": 1288839567,
+        "answer_id": 4093536,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Both of them are equally good. The advantage of using Resource is in future if you want to another DI framework other than spring, your code changes will be much simpler. Using Autowired your code is tightly coupled with springs DI.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7405841,
+          "reputation": 957,
+          "user_id": 5634808,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-Q7Suao__I-U/AAAAAAAAAAI/AAAAAAAAAFQ/NdaBThMQAt8/s256-rj/photo.jpg",
+          "display_name": "Amos Kosgei",
+          "link": "https://stackoverflow.com/users/5634808/amos-kosgei"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1538738617,
+        "creation_date": 1538738617,
+        "answer_id": 52664556,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When you analyze critically from the base classes of these two annotations.You will realize the following differences.</p>\n\n<p><code>@Autowired</code> uses <code>AutowiredAnnotationBeanPostProcessor</code>  to inject dependencies.<br>\n<code>@Resource</code> uses <code>CommonAnnotationBeanPostProcessor</code> to inject dependencies.</p>\n\n<p>Even though they use different post processor classes they all behave nearly identically.\nThe differences critically lie in their execution paths, which I have highlighted below.</p>\n\n<pre><code>@Autowired / @Inject\n</code></pre>\n\n<p>1.Matches by Type<br>\n2.Restricts by Qualifiers<br>\n3.Matches by Name<br></p>\n\n<pre><code>@Resource\n</code></pre>\n\n<p>1.Matches by Name<br>\n2.Matches by Type<br>\n3.Restricts by Qualifiers (ignored if match is found by name)<br></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2762423,
+          "reputation": 1853,
+          "user_id": 2379046,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/nXd7b.jpg?s=256",
+          "display_name": "Narayan Yerrabachu",
+          "link": "https://stackoverflow.com/users/2379046/narayan-yerrabachu"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1533902978,
+        "last_edit_date": 1533902978,
+        "creation_date": 1533902637,
+        "answer_id": 51786120,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Yes you can sort using query method in Spring Data.</p>\n\n<p>Ex:ascending order or descending order by using the value of the id field.</p>\n\n<p>Code:</p>\n\n<pre><code>  public interface StudentDAO extends JpaRepository&lt;StudentEntity, Integer&gt; {\n    public findAllByOrderByIdAsc();   \n}\n</code></pre>\n\n<p>alternative solution:</p>\n\n<pre><code>    @Repository\npublic class StudentServiceImpl implements StudentService {\n    @Autowired\n    private StudentDAO studentDao;\n\n    @Override\n    public List&lt;Student&gt; findAll() {\n        return studentDao.findAll(orderByIdAsc());\n    }\nprivate Sort orderByIdAsc() {\n    return new Sort(Sort.Direction.ASC, \"id\")\n                .and(new Sort(Sort.Direction.ASC, \"name\"));\n}\n}\n</code></pre>\n\n<p>Spring Data Sorting: <a href=\"https://www.petrikainulainen.net/programming/spring-framework/spring-data-jpa-tutorial-part-six-sorting/\" rel=\"noreferrer\">Sorting</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4196978,
+          "reputation": 1578,
+          "user_id": 3438166,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7250c9cf5e010019a250dd763a68fa72?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "shlomi33",
+          "link": "https://stackoverflow.com/users/3438166/shlomi33"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1556889425,
+        "last_edit_date": 1556889425,
+        "creation_date": 1408972624,
+        "answer_id": 25486815,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Please have a look at the <a href=\"https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#jpa.query-methods\" rel=\"noreferrer\">Spring Data JPA - Reference Documentation, section 5.3. Query Methods</a>, especially at section <a href=\"https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#jpa.query-methods.query-creation\" rel=\"noreferrer\">5.3.2. Query Creation</a>, in \"<em>Table 3. Supported keywords inside method names</em>\" (links as of 2019-05-03).</p>\n\n<p>I think it has exactly what you need and same query as you stated should work...</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7944,
+          "reputation": 21253,
+          "user_id": 14007,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://i.sstatic.net/oJZ0p.png?s=256",
+          "display_name": "Alex Beardsley",
+          "link": "https://stackoverflow.com/users/14007/alex-beardsley"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1573115749,
+        "last_edit_date": 1573115749,
+        "creation_date": 1434987953,
+        "answer_id": 30984303,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case, I have Jackson automatically (de)serializing objects that I return from a Spring MVC controller (I am using @RestController with Spring 4.1.6). I had to use <code>com.fasterxml.jackson.annotation.JsonIgnore</code> instead of <code>org.codehaus.jackson.annotate.JsonIgnore</code>, as otherwise, it simply did nothing.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 308422,
+          "reputation": 1956,
+          "user_id": 620288,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/bff5678734047cd83812e75a29da98a0?s=256&d=identicon&r=PG",
+          "display_name": "Jeff",
+          "link": "https://stackoverflow.com/users/620288/jeff"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1496050970,
+        "last_edit_date": 1496050970,
+        "creation_date": 1496050368,
+        "answer_id": 44239113,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use a <code>SmartInitializingSingleton</code> bean in spring > 4.1</p>\n\n<pre><code>@Bean\npublic SmartInitializingSingleton importProcessor() {\n    return () -&gt; {\n        doStuff();\n    };\n\n}\n</code></pre>\n\n<p>As alternative a <code>CommandLineRunner</code> bean can be implemented or annotating a bean method with <code>@PostConstruct</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5586942,
+          "reputation": 660,
+          "user_id": 4427310,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-vqsPIg1cme8/AAAAAAAAAAI/AAAAAAAABWs/P9sloQPpfdE/s256-rj/photo.jpg",
+          "display_name": "bertybro",
+          "link": "https://stackoverflow.com/users/4427310/bertybro"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1423024942,
+        "creation_date": 1423024942,
+        "answer_id": 28313647,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Actually, be careful - they are not exactly the same.</p>\n\n<p>If you define any interceptors within your application, they will not apply to Controllers annotated as <code>@RestController</code>, however they do work with <code>@Controller</code> annotated controllers.</p>\n\n<p>ie. configuration for the interceptor:</p>\n\n<pre><code>@Configuration\npublic class WebMvcConfiguration extends WebMvcConfigurerAdapter {\n\n\n    @Override\n    public void addInterceptors(InterceptorRegistry registry) {\n        registry.addInterceptor(new TemplateMappingInterceptor()).addPathPatterns(\"/**\", \"/admin-functions**\").excludePathPatterns(\"/login**\");\n    }\n\n}\n</code></pre>\n\n<p>and in the declaration of a Spring controller:</p>\n\n<pre><code>@Controller\npublic class AdminServiceController {...\n</code></pre>\n\n<p>Will work, however</p>\n\n<pre><code>@RestController\npublic class AdminServiceController {...\n</code></pre>\n\n<p>does not end up having the interceptor being associated with it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1591602,
+          "reputation": 3755,
+          "user_id": 1474815,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/e18a3def2bb15d6fde35d657bc0737ae?s=256&d=identicon&r=PG",
+          "display_name": "Paulo Pedroso",
+          "link": "https://stackoverflow.com/users/1474815/paulo-pedroso"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1494771500,
+        "creation_date": 1494771500,
+        "answer_id": 43964942,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Providing an example for Dave Syer answer, which worked like a charm:</p>\n\n<pre><code>@Component\npublic class CommandLineAppStartupRunner implements CommandLineRunner {\n    private static final Logger logger = LoggerFactory.getLogger(CommandLineAppStartupRunner.class);\n\n    @Override\n    public void run(String...args) throws Exception {\n        logger.info(\"Application started with command-line arguments: {} . \\n To kill this application, press Ctrl + C.\", Arrays.toString(args));\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15380059,
+          "reputation": 399,
+          "user_id": 11095718,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f28bb5921248304506c5709583f5ecb2?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "G.Brown",
+          "link": "https://stackoverflow.com/users/11095718/g-brown"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1563270840,
+        "last_edit_date": 1563270840,
+        "creation_date": 1563265174,
+        "answer_id": 57052938,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>@Controller</code> returns <code>View</code>. <code>@RestController</code> returns <code>ResponseBody</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 157982,
+          "reputation": 4238,
+          "user_id": 376287,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/2UtSt.jpg?s=256",
+          "display_name": "Badal",
+          "link": "https://stackoverflow.com/users/376287/badal"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1421650345,
+        "last_edit_date": 1421650345,
+        "creation_date": 1419834932,
+        "answer_id": 27684439,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Thumb Rule</strong>: Add a default constructor for each class you used as a mapping class. You missed this and issue arise!<br>\nSimply add default constructor and it should work.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3051784,
+          "reputation": 333,
+          "user_id": 2586174,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0da2b9a8bf70a8c3fbdb6d9cbea6ab13?s=256&d=identicon&r=PG",
+          "display_name": "Aamir Faried",
+          "link": "https://stackoverflow.com/users/2586174/aamir-faried"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1655641350,
+        "last_edit_date": 1655641350,
+        "creation_date": 1444740348,
+        "answer_id": 33103086,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I’m using this in my Spring Boot application:</p>\n<pre><code>@RequestMapping(value = &quot;/matches/{matchId}&quot;, produces = &quot;application/json&quot;)\n@ResponseBody\npublic ResponseEntity&lt;?&gt; match(@PathVariable String matchId, @RequestBody String body,\n            HttpServletRequest request, HttpServletResponse response) {\n\n    Product p;\n    try {\n      p = service.getProduct(request.getProductId());\n    } catch(Exception ex) {\n       return new ResponseEntity&lt;String&gt;(HttpStatus.BAD_REQUEST);\n    }\n\n    return new ResponseEntity(p, HttpStatus.OK);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12535990,
+          "reputation": 1919,
+          "user_id": 9122660,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/11d5c3a113daa27804b484b1e5beb633?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ostecke",
+          "link": "https://stackoverflow.com/users/9122660/ostecke"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1557170583,
+        "creation_date": 1557170583,
+        "answer_id": 56011179,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I really like the suggestion for usage of the <code>EventListener</code> annotation by @cahen (<a href=\"https://stackoverflow.com/a/44923402/9122660\">https://stackoverflow.com/a/44923402/9122660</a>) since it is very clean. Unfortunately I could not get this to work in a Spring + Kotlin setup. What does work for Kotlin is adding the class as a method parameter: </p>\n\n<pre><code>@EventListener \nfun doSomethingAfterStartup(event: ApplicationReadyEvent) {\n    System.out.println(\"hello world, I have just started up\");\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1622108,
+          "reputation": 254,
+          "user_id": 1498442,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/87fe0fa7b889a01c274c003f5b59b575?s=256&d=identicon&r=PG",
+          "display_name": "Albert Casanovas",
+          "link": "https://stackoverflow.com/users/1498442/albert-casanovas"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1593637294,
+        "last_edit_date": 1593637294,
+        "creation_date": 1407757316,
+        "answer_id": 25242462,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As you can see in Spring documentation (<a href=\"http://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RestController.html\" rel=\"nofollow noreferrer\">Spring RestController Documentation</a>) Rest Controller annotation is the same as Controller annotation, but assuming that <code>@ResponseBody</code> is active by default, so all the Java objects are serialized to JSON representation in the response body.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 79514,
+          "reputation": 18639,
+          "user_id": 225396,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://www.gravatar.com/avatar/34c5092dcf71c1819e3f90dcd01ce08b?s=256&d=identicon&r=PG",
+          "display_name": "danny.lesnik",
+          "link": "https://stackoverflow.com/users/225396/danny-lesnik"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1317552019,
+        "creation_date": 1317552019,
+        "answer_id": 7625885,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Can you please test this structure. If I remember correct you can use it this way:</p>\n\n<pre><code>{\n    \"applesRequest\": {\n        \"applesDO\": [\n            {\n                \"apple\": \"Green Apple\"\n            },\n            {\n                \"apple\": \"Red Apple\"\n            }\n        ]\n    }\n}\n</code></pre>\n\n<p>Second, please add default constructor to each class it also might help.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1274782,
+          "reputation": 12359,
+          "user_id": 1230257,
+          "user_type": "registered",
+          "accept_rate": 35,
+          "profile_image": "https://i.sstatic.net/Gcmi0.jpg?s=256",
+          "display_name": "Danyal Sandeelo",
+          "link": "https://stackoverflow.com/users/1230257/danyal-sandeelo"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1676966657,
+        "last_edit_date": 1676966657,
+        "creation_date": 1576680133,
+        "answer_id": 59394397,
+        "question_id": 1099025,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It may be late but I came across something which explains your concern related to proxy (only 'external' method calls coming in through the proxy will be intercepted) nicely.</p>\n<p>For example, you have a class that looks like this</p>\n<pre><code>@Component(&quot;mySubordinate&quot;)\npublic class CoreBusinessSubordinate {\n    \n    public void doSomethingBig() {\n        System.out.println(&quot;I did something small&quot;);\n    }\n    \n    public void doSomethingSmall(int x){\n        System.out.println(&quot;I also do something small but with an int&quot;);    \n  }\n}\n</code></pre>\n<p>and you have an aspect, that looks like this:</p>\n<pre><code>@Component\n@Aspect\npublic class CrossCuttingConcern {\n    \n    @Before(&quot;execution(* com.intertech.CoreBusinessSubordinate.*(..))&quot;)\n    public void doCrossCutStuff(){\n        System.out.println(&quot;Doing the cross cutting concern now&quot;);\n    }\n}\n</code></pre>\n<p>When you execute it like this:</p>\n<pre><code> @Service\npublic class CoreBusinessKickOff {\n    \n    @Autowired\n    CoreBusinessSubordinate subordinate;\n \n    // getter/setters\n    \n    public void kickOff() {\n       System.out.println(&quot;I do something big&quot;);\n       subordinate.doSomethingBig();\n       subordinate.doSomethingSmall(4);\n   }\n</code></pre>\n<p>}</p>\n<p><strong>Results of calling kickOff above given code above.</strong></p>\n<pre><code>I do something big\nDoing the cross cutting concern now\nI did something small\nDoing the cross cutting concern now\nI also do something small but with an int\n</code></pre>\n<p>but when you change your code to</p>\n<pre><code>@Component(&quot;mySubordinate&quot;)\npublic class CoreBusinessSubordinate {\n    \n    public void doSomethingBig() {\n        System.out.println(&quot;I did something small&quot;);\n        doSomethingSmall(4);\n    }\n    \n    public void doSomethingSmall(int x){\n       System.out.println(&quot;I also do something small but with an int&quot;);    \n   }\n}\n\n\npublic void kickOff() {\n  System.out.println(&quot;I do something big&quot;);\n   subordinate.doSomethingBig();\n   //subordinate.doSomethingSmall(4);\n}\n</code></pre>\n<p>You see, the method internally calls another method so it won't be intercepted and the output would look like this:</p>\n<pre><code>I do something big\nDoing the cross cutting concern now\nI did something small\nI also do something small but with an int\n</code></pre>\n<p>You can by-pass this by doing that</p>\n<pre><code>public void doSomethingBig() {\n    System.out.println(&quot;I did something small&quot;);\n    //doSomethingSmall(4);\n    ((CoreBusinessSubordinate) AopContext.currentProxy()).doSomethingSmall(4);\n}\n</code></pre>\n<p>Code snippets taken from:\n<a href=\"https://www.intertech.com/Blog/secrets-of-the-spring-aop-proxy/\" rel=\"nofollow noreferrer\">https://www.intertech.com/Blog/secrets-of-the-spring-aop-proxy/</a>\nThe page doesn't exist anymore.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2339515,
+          "reputation": 3754,
+          "user_id": 2051126,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://i.sstatic.net/W3bmE.jpg?s=256",
+          "display_name": "Somnath Musib",
+          "link": "https://stackoverflow.com/users/2051126/somnath-musib"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1620989363,
+        "creation_date": 1620989363,
+        "answer_id": 67533089,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You have several choices:</p>\n<p><strong>Using <code>CommandLineRunner</code> or <code>ApplicationRunner</code> as a Bean definition:</strong></p>\n<p>Spring Boot executes these towards the end of the application startup process. In most circumstances, the <code>CommandLineRunner</code> will do the job. Following is an example of a CommandLineRunner implementation with Java 8:</p>\n<pre><code>@Bean\npublic CommandLineRunner commandLineRunner() {\n   return (args) -&gt; System.out.println(&quot;Hello World&quot;);\n}\n</code></pre>\n<p>Note that the <code>args</code> is the String array of arguments. You can also provide an implementation of this interface and define it as a Spring Component:</p>\n<pre><code>@Component\npublic class MyCommandLineRunner implements CommandLineRunner {\n\n    @Override\n    public void run(String... args) throws Exception {\n        System.out.println(&quot;Hello World&quot;);\n    }\n}\n</code></pre>\n<p>You can use the <code>ApplicationRunner</code> if you need better argument management. ApplicationRunner takes an <code>ApplicationArguments</code> instance that has enhanced argument management options.</p>\n<p>You can also order the  <code>CommandLineRunner</code> and <code>ApplicationRunner</code> beans using Spring's <code>@Order</code> annotation:</p>\n<pre><code> @Bean\n @Order(1)\n public CommandLineRunner commandLineRunner() {\n    return (args) -&gt; System.out.println(&quot;Hello World, Order 1&quot;);\n }\n\n @Bean\n @Order(2)\n public CommandLineRunner commandLineRunner() {\n    return (args) -&gt; System.out.println(&quot;Hello World, Order 2&quot;);\n }\n</code></pre>\n<p><strong>Using Spring Boot's ContextRefreshedEvent:</strong></p>\n<p>Spring Boot publishes several events at startup. These events indicate the completion of a phase in the application startup process. You can listen to the <code>ContextRefreshedEvent</code> and execute custom code:</p>\n<pre><code>@EventListener(ContextRefreshedEvent.class)\npublic void execute() {\n    if(alreadyDone) {\n      return;\n    }\n    System.out.println(&quot;hello world&quot;);\n} \n</code></pre>\n<p><code>ContextRefreshedEvent</code> is published several times. Thus, ensure to put a check whether the code execution is already finished.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17281156,
+          "reputation": 91,
+          "user_id": 12514662,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-Oe_PE1IC2jo/AAAAAAAAAAI/AAAAAAAAAAA/ACHi3rfmz_yvW0O9BqBtt4Wn1wKyJAdidA/s256-rj/photo.jpg",
+          "display_name": "Dhandley",
+          "link": "https://stackoverflow.com/users/12514662/dhandley"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1688728626,
+        "last_edit_date": 1688728626,
+        "creation_date": 1576019493,
+        "answer_id": 59276674,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another easy way to handle this is to use the argument <code>allowSetters = true</code> in the annotation. This will allow the password to be deserialized into your dto but it will not serialize it into a response body that uses contains object.</p>\n<p>example:</p>\n<pre><code>@JsonIgnoreProperties(allowSetters = true, value = {&quot;bar&quot;})\nclass Pojo{\n    String foo;\n    String bar;\n}\n</code></pre>\n<p>Both <code>foo</code> and <code>bar</code> are populated in the object, but only foo is written into a response body.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10561634,
+          "reputation": 121,
+          "user_id": 7781240,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/DLh1y.jpg?s=256",
+          "display_name": "Suresh Patil",
+          "link": "https://stackoverflow.com/users/7781240/suresh-patil"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1493813489,
+        "creation_date": 1493813489,
+        "answer_id": 43759703,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You have to create dummy empty constructor in our model class.So while mapping json, it set by setter method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11819659,
+          "reputation": 1082,
+          "user_id": 8752733,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-50pbB_4Hwzk/AAAAAAAAAAI/AAAAAAAAAGI/dNF3hr1riqo/s256-rj/photo.jpg",
+          "display_name": "Kalifornium",
+          "link": "https://stackoverflow.com/users/8752733/kalifornium"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1540820369,
+        "creation_date": 1540820369,
+        "answer_id": 53046750,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this one and it will run your code when the application context has fully started.</p>\n\n<pre><code> @Component\npublic class OnStartServer implements ApplicationListener&lt;ContextRefreshedEvent&gt; {\n\n    @Override\n    public void onApplicationEvent(ContextRefreshedEvent arg0) {\n                // EXECUTE YOUR CODE HERE \n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user11116209"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1671824978,
+        "last_edit_date": 1671824978,
+        "creation_date": 1633020202,
+        "answer_id": 69396011,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Spring boot provides an ApplicationRunner interface with a run() method to be invoked at application startup.\nHowever, instead of raw String arguments passed to the callback method, we have an instance of the ApplicationArguments class.</p>\n<pre><code>@Component\npublic class AppStartupRunner implements ApplicationRunner {\n\n    @Override\n    public void run(ApplicationArguments args) throws Exception {\n        //some logic here\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7707127,
+          "reputation": 101,
+          "user_id": 5837742,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-kzPBXc83_Ng/AAAAAAAAAAI/AAAAAAAAAKM/uy1rBzqv7v0/s256-rj/photo.jpg",
+          "display_name": "Fraj Saber",
+          "link": "https://stackoverflow.com/users/5837742/fraj-saber"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1680474835,
+        "last_edit_date": 1680474835,
+        "creation_date": 1539428845,
+        "answer_id": 52792270,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I try in this example to show you a complete example to personalize your OrderBy sorts</p>\n<pre><code> import java.util.List;\n import org.springframework.data.domain.Page;\n\n import org.springframework.stereotype.Repository;\n import org.springframework.data.domain.Sort;\n /**\n * Spring Data  repository for the User entity.\n */\n @SuppressWarnings(&quot;unused&quot;)\n @Repository\n public interface UserRepository extends JpaRepository&lt;User, Long&gt; {\n List &lt;User&gt; findAllWithCustomOrderBy(Sort sort);\n }\n</code></pre>\n<p>you will use this example :\nA method for build dynamically a object that instance of Sort :</p>\n<pre><code>import org.springframework.data.domain.Sort;\npublic class SampleOrderBySpring{\n Sort dynamicOrderBySort = createSort();\n     public static void main( String[] args )\n     {\n       System.out.println(&quot;default sort \\&quot;firstName\\&quot;,\\&quot;name\\&quot;,\\&quot;age\\&quot;,\\&quot;size\\&quot; &quot;);\n       Sort defaultSort = createStaticSort();\n       System.out.println(userRepository.findAllWithCustomOrderBy(defaultSort ));\n        \n\n       String[] orderBySortedArray = {&quot;name&quot;, &quot;firstName&quot;};\n       System.out.println(&quot;default sort ,\\&quot;name\\&quot;,\\&quot;firstName\\&quot; &quot;);\n       Sort dynamicSort = createDynamicSort(orderBySortedArray );\n       System.out.println(userRepository.findAllWithCustomOrderBy(dynamicSort ));\n      }\n      public Sort createDynamicSort(String[] arrayOrdre) {\n        return  Sort.by(arrayOrdre);\n        }\n\n   public Sort createStaticSort() {\n        String[] arrayOrdre  ={&quot;firstName&quot;,&quot;name&quot;,&quot;age&quot;,&quot;size&quot;);\n        return  Sort.by(arrayOrdre);\n        }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2414657,
+          "reputation": 165,
+          "user_id": 2108982,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/28ead881b7275546a545207262db9c75?s=256&d=identicon&r=PG",
+          "display_name": "khocef",
+          "link": "https://stackoverflow.com/users/2108982/khocef"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1713766848,
+        "last_edit_date": 1713766848,
+        "creation_date": 1681239406,
+        "answer_id": 75989260,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Spring Boot 3, your Repository should implement JpaRepository, and you should define the sorting as follows:</p>\n<pre class=\"lang-java prettyprint-override\"><code>Sort sortBy = Sort.by(Sort.Direction.DESC, &quot;id&quot;);\n</code></pre>\n<p>To use it:</p>\n<pre class=\"lang-java prettyprint-override\"><code>repository.findAll(sortBy);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 96964,
+          "reputation": 3116,
+          "user_id": 263285,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/d55afc397524e2bd3dd322f86cad7a8c?s=256&d=identicon&r=PG",
+          "display_name": "kalyan",
+          "link": "https://stackoverflow.com/users/263285/kalyan"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1302851183,
+        "last_edit_date": 1302851183,
+        "creation_date": 1302850569,
+        "answer_id": 5673326,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>What I can quickly think of is, generate the pdf and store it in webapp/downloads/&lt; RANDOM-FILENAME>.pdf from the code and send a forward to this file using HttpServletRequest</p>\n\n<pre><code>request.getRequestDispatcher(\"/downloads/&lt;RANDOM-FILENAME&gt;.pdf\").forward(request, response);\n</code></pre>\n\n<p>or if you can configure your view resolver something like, </p>\n\n<pre><code>  &lt;bean id=\"pdfViewResolver\"\n        class=\"org.springframework.web.servlet.view.InternalResourceViewResolver\"&gt;\n    &lt;property name=\"viewClass\"\n              value=\"org.springframework.web.servlet.view.JstlView\" /&gt;\n    &lt;property name=\"order\" value=”2″/&gt;\n    &lt;property name=\"prefix\" value=\"/downloads/\" /&gt;\n    &lt;property name=\"suffix\" value=\".pdf\" /&gt;\n  &lt;/bean&gt;\n</code></pre>\n\n<p>then just return </p>\n\n<pre><code>return \"RANDOM-FILENAME\";\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5230492,
+          "reputation": 3591,
+          "user_id": 4181015,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-_Nh-dfIk33Y/AAAAAAAAAAI/AAAAAAAAAOk/Z5eFybxqqDk/photo.jpg=k-s256",
+          "display_name": "Bohdan Levchenko",
+          "link": "https://stackoverflow.com/users/4181015/bohdan-levchenko"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1497990351,
+        "creation_date": 1497990351,
+        "answer_id": 44662399,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>With <code>@Resource</code> you can do bean self-injection, it might be needed in order to run all extra logic added by bean post processors like transactional or security related stuff.</p>\n\n<p>With Spring 4.3+ <code>@Autowired</code> is also capable of doing this.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11643977,
+          "reputation": 61,
+          "user_id": 9054165,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-3jxW3uE7shQ/AAAAAAAAAAI/AAAAAAAABRo/w5sSz3emctA/s256-rj/photo.jpg",
+          "display_name": "Felipe Ceballos",
+          "link": "https://stackoverflow.com/users/9054165/felipe-ceballos"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1556131631,
+        "creation_date": 1556131631,
+        "answer_id": 55836691,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Regarding the last publication I had the same problem where using Lombok 1.18.* generated the problem.</p>\n\n<p>My solution was to add @NoArgsConstructor (constructor without parameters), since @Data includes by default @RequiredArgsConstructor (Constructor with parameters).</p>\n\n<p>lombok Documentation\n<a href=\"https://projectlombok.org/features/all\" rel=\"noreferrer\">https://projectlombok.org/features/all</a></p>\n\n<p>That would solve the problem:</p>\n\n<pre><code>package example.counter;\n\nimport javax.validation.constraints.NotNull;\n\nimport lombok.Data;\n\n@Data\n@NoArgsConstructor\npublic class CounterRequest {\n    @NotNull\n    private final Integer int1;\n\n    @NotNull\n    private final Integer int2;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2243116,
+          "reputation": 5580,
+          "user_id": 1977151,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/afb5648c274c70edab85608a6e9ffff7?s=256&d=identicon&r=PG",
+          "display_name": "Vlasec",
+          "link": "https://stackoverflow.com/users/1977151/vlasec"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1533834439,
+        "last_edit_date": 1533834439,
+        "creation_date": 1470737723,
+        "answer_id": 38848014,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You must realize what options Jackson has available for deserialization. In Java, method argument names are not present in the compiled code. That's why Jackson can't generally use constructors to create a well-defined object with everything already set.</p>\n\n<p>So, if there is an empty constructor and there are also setters, it uses the empty constructor and setters. If there are no setters, some dark magic (reflections) is used to do it.</p>\n\n<p>If you want to use a constructor with Jackson, you must use the annotations as mentioned by @PiersyP in his answer. You can also use a builder pattern. If you encounter some exceptions, good luck. Error handling in Jackson sucks big time, it's hard to understand that gibberish in error messages.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3017633,
+          "reputation": 799,
+          "user_id": 2559317,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/17cb0dd23ea90c6622775af46f4b9d13?s=256&d=identicon&r=PG",
+          "display_name": "Vortex",
+          "link": "https://stackoverflow.com/users/2559317/vortex"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1473488186,
+        "creation_date": 1473488186,
+        "answer_id": 39423183,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you start annotating constructor, you must annotate all fields.</p>\n\n<p>Notice, my Staff.name field is mapped to \"ANOTHER_NAME\" in JSON string.</p>\n\n<pre><code>     String jsonInString=\"{\\\"ANOTHER_NAME\\\":\\\"John\\\",\\\"age\\\":\\\"17\\\"}\";\n     ObjectMapper mapper = new ObjectMapper();\n     Staff obj = mapper.readValue(jsonInString, Staff.class);\n     // print to screen\n\n     public static class Staff {\n       public String name;\n       public Integer age;\n       public Staff() {         \n       }        \n\n       //@JsonCreator - don't need this\n       public Staff(@JsonProperty(\"ANOTHER_NAME\") String   n,@JsonProperty(\"age\") Integer a) {\n        name=n;age=a;\n       }        \n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8854910,
+          "reputation": 59,
+          "user_id": 6612969,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/FaLba.jpg?s=256",
+          "display_name": "yancy",
+          "link": "https://stackoverflow.com/users/6612969/yancy"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1484729946,
+        "creation_date": 1484729946,
+        "answer_id": 41715029,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>THE new @RestController annotation in Spring4+, which marks the class as a controller where every method returns a domain object instead of a view. It’s shorthand for @Controller and @ResponseBody rolled together.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10872990,
+          "reputation": 1793,
+          "user_id": 7994269,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Twv9x.png?s=256",
+          "display_name": "Jorge Santos Neill",
+          "link": "https://stackoverflow.com/users/7994269/jorge-santos-neill"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1535643516,
+        "creation_date": 1535643516,
+        "answer_id": 52100829,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The following solution work for me</p>\n\n<pre><code>    @RequestMapping(value=\"/download\")\n    public void getLogFile(HttpSession session,HttpServletResponse response) throws Exception {\n        try {\n\n            String fileName=\"archivo demo.pdf\";\n            String filePathToBeServed = \"C:\\\\software\\\\Tomcat 7.0\\\\tmpFiles\\\\\";\n            File fileToDownload = new File(filePathToBeServed+fileName);\n\n            InputStream inputStream = new FileInputStream(fileToDownload);\n            response.setContentType(\"application/force-download\");\n            response.setHeader(\"Content-Disposition\", \"attachment; filename=\"+fileName); \n            IOUtils.copy(inputStream, response.getOutputStream());\n            response.flushBuffer();\n            inputStream.close();\n        } catch (Exception exception){\n            System.out.println(exception.getMessage());\n        }\n\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9608243,
+          "reputation": 97,
+          "user_id": 7133567,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/c9sw1.jpg?s=256",
+          "display_name": "BRAIEK AYEMN",
+          "link": "https://stackoverflow.com/users/7133567/braiek-ayemn"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1596459198,
+        "creation_date": 1596459198,
+        "answer_id": 63229828,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>you can use @Component</p>\n<pre><code>@RequiredArgsConstructor\n@Component\n@Slf4j\npublic class BeerLoader implements CommandLineRunner {\n    //declare \n\n    @Override\n    public void run(String... args) throws Exception {\n        //some code here \n\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6010232,
+          "reputation": 2662,
+          "user_id": 4720910,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/DHew5.jpg?s=256",
+          "display_name": "Musa",
+          "link": "https://stackoverflow.com/users/4720910/musa"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1688729079,
+        "last_edit_date": 1688729079,
+        "creation_date": 1462101200,
+        "answer_id": 36965995,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre class=\"lang-json prettyprint-override\"><code>    &quot;user&quot;: {\n        &quot;firstName&quot;: &quot;Musa&quot;,\n        &quot;lastName&quot;: &quot;Aliyev&quot;,\n        &quot;email&quot;: &quot;klaudi2012@gmail.com&quot;,\n        &quot;passwordIn&quot;: &quot;98989898&quot;, (or encoded version in front if we not using https)\n        &quot;country&quot;: &quot;Azeribaijan&quot;,\n        &quot;phone&quot;: &quot;+994707702747&quot;\n    }\n</code></pre>\n<blockquote>\n<hr />\n</blockquote>\n<pre class=\"lang-java prettyprint-override\"><code>    @CrossOrigin(methods = RequestMethod.POST)\n    @RequestMapping(&quot;/public/register&quot;)\n    public @ResponseBody MsgKit registerNewUsert(@RequestBody User u) {\n    \n        root.registerUser(u);\n    \n        return new MsgKit(&quot;registered&quot;);\n    }\n</code></pre>\n<blockquote>\n<hr />\n</blockquote>\n<pre class=\"lang-java prettyprint-override\"><code>    @Service\n    @Transactional\n    public class RootBsn {\n    \n        @Autowired UserRepository userRepo;\n        \n        public void registerUser(User u) throws Exception {\n    \n            u.setPassword(u.getPasswordIn());\n            // Generate some salt and setPassword (encoded - salt + password)\n            User u = userRepo.save(u);\n    \n            System.out.println(&quot;Registration information saved&quot;);\n        }       \n    }\n</code></pre>\n<blockquote>\n<hr />\n</blockquote>\n<pre class=\"lang-java prettyprint-override\"><code>    @Entity\n    @JsonIgnoreProperties({&quot;recordDate&quot;, &quot;modificationDate&quot;, &quot;status&quot;, &quot;createdBy&quot;, &quot;modifiedBy&quot;, &quot;salt&quot;, &quot;password&quot;})\n    public class User implements Serializable {\n        private static final long serialVersionUID = 1L;\n                        \n        @Id\n        @GeneratedValue(strategy=GenerationType.AUTO)\n        private Long id;\n                        \n        private String country;\n                        \n        @Column(name = &quot;CREATED_BY&quot;)\n        private String createdBy;\n                        \n        private String email;\n                        \n        @Column(name = &quot;FIRST_NAME&quot;)\n        private String firstName;\n                        \n        @Column(name = &quot;LAST_LOGIN_DATE&quot;)\n        private Timestamp lastLoginDate;\n                        \n        @Column(name = &quot;LAST_NAME&quot;)\n        private String lastName;\n                        \n        @Column(name = &quot;MODIFICATION_DATE&quot;)\n        private Timestamp modificationDate;\n                        \n        @Column(name = &quot;MODIFIED_BY&quot;)\n        private String modifiedBy;\n                        \n        private String password;\n                            \n        @Transient\n        private String passwordIn;\n                        \n        private String phone;\n                        \n        @Column(name = &quot;RECORD_DATE&quot;)\n        private Timestamp recordDate;\n                                \n        private String salt;\n                        \n        private String status;\n                        \n        @Column(name = &quot;USER_STATUS&quot;)\n        private String userStatus;\n                        \n        public User() {\n        }\n\n        // getters and setters\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2780715,
+          "reputation": 1094,
+          "user_id": 2393364,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SOa5l.jpg?s=256",
+          "display_name": "xxy",
+          "link": "https://stackoverflow.com/users/2393364/xxy"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1465981432,
+        "creation_date": 1465981432,
+        "answer_id": 37830837,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>something like below</p>\n\n<pre><code>@RequestMapping(value = \"/download\", method = RequestMethod.GET)\npublic void getFile(HttpServletResponse response) {\n    try {\n        DefaultResourceLoader loader = new DefaultResourceLoader();\n        InputStream is = loader.getResource(\"classpath:META-INF/resources/Accepted.pdf\").getInputStream();\n        IOUtils.copy(is, response.getOutputStream());\n        response.setHeader(\"Content-Disposition\", \"attachment; filename=Accepted.pdf\");\n        response.flushBuffer();\n    } catch (IOException ex) {\n        throw new RuntimeException(\"IOError writing file to output stream\");\n    }\n}\n</code></pre>\n\n<p>You can display PDF or download it examples <a href=\"http://www.henryxi.com/display-pdf-in-spring-example\" rel=\"nofollow\">here</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2806090,
+          "reputation": 81824,
+          "user_id": 2413303,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/kE9kRf4b.jpg?s=256",
+          "display_name": "EpicPandaForce",
+          "link": "https://stackoverflow.com/users/2413303/epicpandaforce"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1480606865,
+        "creation_date": 1480606865,
+        "answer_id": 40914768,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>With Spring Boot, I'm not entirely sure why this was necessary (I got the <code>/error</code> fallback even though <code>@ResponseBody</code> was defined on an <code>@ExceptionHandler</code>), but the following in itself did not work:</p>\n\n<pre><code>@ResponseBody\n@ResponseStatus(HttpStatus.BAD_REQUEST)\n@ExceptionHandler(IllegalArgumentException.class)\npublic ErrorMessage handleIllegalArguments(HttpServletRequest httpServletRequest, IllegalArgumentException e) {\n    log.error(\"Illegal arguments received.\", e);\n    ErrorMessage errorMessage = new ErrorMessage();\n    errorMessage.code = 400;\n    errorMessage.message = e.getMessage();\n    return errorMessage;\n}\n</code></pre>\n\n<p>It still threw an exception, apparently because no producible media types were defined as a request attribute:</p>\n\n<pre><code>// AbstractMessageConverterMethodProcessor\n@SuppressWarnings(\"unchecked\")\nprotected &lt;T&gt; void writeWithMessageConverters(T value, MethodParameter returnType,\n        ServletServerHttpRequest inputMessage, ServletServerHttpResponse outputMessage)\n        throws IOException, HttpMediaTypeNotAcceptableException, HttpMessageNotWritableException {\n\n    Class&lt;?&gt; valueType = getReturnValueType(value, returnType);\n    Type declaredType = getGenericType(returnType);\n    HttpServletRequest request = inputMessage.getServletRequest();\n    List&lt;MediaType&gt; requestedMediaTypes = getAcceptableMediaTypes(request);\n    List&lt;MediaType&gt; producibleMediaTypes = getProducibleMediaTypes(request, valueType, declaredType);\nif (value != null &amp;&amp; producibleMediaTypes.isEmpty()) {\n        throw new IllegalArgumentException(\"No converter found for return value of type: \" + valueType);   // &lt;-- throws\n    }\n\n// ....\n\n@SuppressWarnings(\"unchecked\")\nprotected List&lt;MediaType&gt; getProducibleMediaTypes(HttpServletRequest request, Class&lt;?&gt; valueClass, Type declaredType) {\n    Set&lt;MediaType&gt; mediaTypes = (Set&lt;MediaType&gt;) request.getAttribute(HandlerMapping.PRODUCIBLE_MEDIA_TYPES_ATTRIBUTE);\n    if (!CollectionUtils.isEmpty(mediaTypes)) {\n        return new ArrayList&lt;MediaType&gt;(mediaTypes);\n</code></pre>\n\n<p>So I added them.</p>\n\n<pre><code>@ResponseBody\n@ResponseStatus(HttpStatus.BAD_REQUEST)\n@ExceptionHandler(IllegalArgumentException.class)\npublic ErrorMessage handleIllegalArguments(HttpServletRequest httpServletRequest, IllegalArgumentException e) {\n    Set&lt;MediaType&gt; mediaTypes = new HashSet&lt;&gt;();\n    mediaTypes.add(MediaType.APPLICATION_JSON_UTF8);\n    httpServletRequest.setAttribute(HandlerMapping.PRODUCIBLE_MEDIA_TYPES_ATTRIBUTE, mediaTypes);\n    log.error(\"Illegal arguments received.\", e);\n    ErrorMessage errorMessage = new ErrorMessage();\n    errorMessage.code = 400;\n    errorMessage.message = e.getMessage();\n    return errorMessage;\n}\n</code></pre>\n\n<p>And this got me through to have a \"supported compatible media type\", but then it still didn't work, because my <code>ErrorMessage</code> was faulty:</p>\n\n<pre><code>public class ErrorMessage {\n    int code;\n\n    String message;\n}\n</code></pre>\n\n<p>JacksonMapper did not handle it as \"convertable\", so I had to add getters/setters, and I also added <code>@JsonProperty</code> annotation</p>\n\n<pre><code>public class ErrorMessage {\n    @JsonProperty(\"code\")\n    private int code;\n\n    @JsonProperty(\"message\")\n    private String message;\n\n    public int getCode() {\n        return code;\n    }\n\n    public void setCode(int code) {\n        this.code = code;\n    }\n\n    public String getMessage() {\n        return message;\n    }\n\n    public void setMessage(String message) {\n        this.message = message;\n    }\n}\n</code></pre>\n\n<p>Then I received my message as intended</p>\n\n<pre><code>{\"code\":400,\"message\":\"An \\\"url\\\" parameter must be defined.\"}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5569186,
+          "reputation": 851,
+          "user_id": 4415231,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://lh6.googleusercontent.com/-kXwrSXDWkqg/AAAAAAAAAAI/AAAAAAAAACI/7MVHVlhQr5Q/s256-rj/photo.jpg",
+          "display_name": "prasad kp",
+          "link": "https://stackoverflow.com/users/4415231/prasad-kp"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1540790630,
+        "creation_date": 1540790630,
+        "answer_id": 53039193,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>just implement CommandLineRunner for spring boot application.\nYou need to implement run method,</p>\n\n<pre><code>public classs SpringBootApplication implements CommandLineRunner{\n\n    @Override\n        public void run(String... arg0) throws Exception {\n        // write your logic here \n\n        }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12425902,
+          "reputation": 167,
+          "user_id": 9050585,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ec9f33c5e8b27f26e24090011cb464f7?s=256&d=identicon&r=PG",
+          "display_name": "Tharindu Eranga",
+          "link": "https://stackoverflow.com/users/9050585/tharindu-eranga"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1608375497,
+        "last_edit_date": 1608375497,
+        "creation_date": 1576483059,
+        "answer_id": 59352488,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>@Controller</code> is used in legacy systems which use JSPs. it can return views.\n<code>@RestController</code> is to mark the controller is providing REST services with JSON response type. so it wraps <code>@Controller</code> and <code>@ResponseBody</code> annotations together.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19351494,
+          "reputation": 39,
+          "user_id": 14148808,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7e7606096f33f4194362813e19e9b50c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Swapnil Ingawale",
+          "link": "https://stackoverflow.com/users/14148808/swapnil-ingawale"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1598113738,
+        "creation_date": 1598113738,
+        "answer_id": 63538529,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also do like:</p>\n<pre><code>@JsonIgnore\n@JsonProperty(access = Access.WRITE_ONLY)\nprivate String password;\n</code></pre>\n<p>It's worked for me</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 26380097,
+          "reputation": 352,
+          "user_id": 20033482,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/t1XXI.png?s=256",
+          "display_name": "Elbashir Saror",
+          "link": "https://stackoverflow.com/users/20033482/elbashir-saror"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1667016116,
+        "creation_date": 1667016116,
+        "answer_id": 74242736,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you mean running peace of code once after the application started, you can use the CommandLineRunner as below:</p>\n<pre><code>@SpringBootApplication\npublic class SpringBootApplication \n  implements CommandLineRunner {\n\nprivate static Logger LOG = LoggerFactory\n  .getLogger(SpringBootConsoleApplication.class);\n\npublic static void main(String[] args) {\n    LOG.info(&quot;STARTING THE APPLICATION&quot;);\n    SpringApplication.run(SpringBootConsoleApplication.class, args);\n    LOG.info(&quot;APPLICATION FINISHED&quot;);\n}\n\n@Override\npublic void run(String... args) {\n    // enter code you want to run after app loaded here\n    LOG.info(&quot;EXECUTING : command line runner&quot;);\n\n    for (int i = 0; i &lt; args.length; ++i) {\n        LOG.info(&quot;args[{}]: {}&quot;, i, args[i]);\n    }\n}\n</code></pre>\n<p>}</p>\n<p>Otherwise, you can use the DevTools dependency, which help you to run new codes without manually restarting the application.</p>\n<pre><code>&lt;dependencies&gt;\n    &lt;dependency&gt;\n        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;\n        &lt;artifactId&gt;spring-boot-devtools&lt;/artifactId&gt;\n    &lt;/dependency&gt;\n&lt;/dependencies&gt;\n</code></pre>\n<p>don't forget to add these codes to your pom.xml to avoid version warnings:</p>\n<pre><code>   &lt;properties&gt;\n        &lt;java.version&gt;17&lt;/java.version&gt;\n        &lt;spring-cloud.version&gt;2021.0.3&lt;/spring-cloud.version&gt;\n    &lt;/properties&gt;\n\n &lt;dependencies&gt;\n      &lt;dependency&gt;\n        &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;\n        &lt;artifactId&gt;spring-cloud-dependencies&lt;/artifactId&gt;\n        &lt;version&gt;${spring-cloud.version}&lt;/version&gt;\n        &lt;type&gt;pom&lt;/type&gt;\n        &lt;scope&gt;import&lt;/scope&gt;\n      &lt;/dependency&gt;\n    &lt;/dependencies&gt;\n</code></pre>\n<p>give it a thump up if this was helpful to you!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 184786,
+          "reputation": 22516,
+          "user_id": 421049,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/4b9b843fe8e233b2f70e0f2a8e7db4e8?s=256&d=identicon&r=PG",
+          "display_name": "Garret Wilson",
+          "link": "https://stackoverflow.com/users/421049/garret-wilson"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1680198026,
+        "creation_date": 1680198026,
+        "answer_id": 75891373,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I found Andy Brown's answer useful, indicating that <code>SmartInitializingSingleton</code> was better for doing some non-asynchronous task that is required before a successful start.</p>\n<p>To give a concrete example, the great book <a href=\"https://www.manning.com/books/cloud-native-spring-in-action\" rel=\"nofollow noreferrer\"><em>Cloud Native Spring in Action</em></a> (Manning, 2022) by Thomas Vitale gives the following example on page 122 for loading test data based upon a <code>testdata</code> profile by listening for <code>ApplicationReadyEvent</code>:</p>\n<pre class=\"lang-java prettyprint-override\"><code>@Component\n@Profile(&quot;testdata&quot;)\npublic class BookDataLoader {\n  private final BookRepository bookRepository;\n\n  public BookDataLoader(BookRepository bookRepository) {\n    this.bookRepository = bookRepository;\n  }\n\n  @EventListener(ApplicationReadyEvent.class)\n  public void loadBookTestData() {\n    var book1 = new Book(&quot;1234567891&quot;, &quot;Northern Lights&quot;,\n        &quot;Lyra Silverstar&quot;, 9.90);\n    var book2 = new Book(&quot;1234567892&quot;, &quot;Polar Journey&quot;,\n        &quot;Iorek Polarson&quot;, 12.90);\n    bookRepository.save(book1);\n    bookRepository.save(book2);\n  }\n}\n</code></pre>\n<p>Taking Andy Brown's advice, the same functionality could be implemented using <code>SmartInitializingSingleton</code> like this:</p>\n<pre class=\"lang-java prettyprint-override\"><code>@Component\n@Profile(&quot;testdata&quot;)\npublic class BookDataLoader implements SmartInitializingSingleton {\n  private final BookRepository bookRepository;\n\n  public BookDataLoader(BookRepository bookRepository) {\n    this.bookRepository = bookRepository;\n  }\n\n  @Override\n  public void afterSingletonsInstantiated() {\n    var book1 = new Book(&quot;1234567891&quot;, &quot;Northern Lights&quot;,\n        &quot;Lyra Silverstar&quot;, 9.90);\n    var book2 = new Book(&quot;1234567892&quot;, &quot;Polar Journey&quot;,\n        &quot;Iorek Polarson&quot;, 12.90);\n    bookRepository.save(book1);\n    bookRepository.save(book2);\n  }\n}\n</code></pre>\n<p>Note that the only differences are 1) implementing <code>SmartInitializingSingleton</code> and 2) overriding <code>afterSingletonsInstantiated()</code> instead of annotating an arbitrary method with <code>@EventListener(ApplicationReadyEvent.class)</code>.</p>\n<p>This approach is working in my application, and the semantics of <code>SmartInitializingSingleton</code> do seem to be a better fit for data initialization, based upon the Spring documentation and comments in the other answers here.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 940893,
+          "reputation": 7088,
+          "user_id": 968988,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/fRutg.jpg?s=256",
+          "display_name": "Nicolas Zozol",
+          "link": "https://stackoverflow.com/users/968988/nicolas-zozol"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1394215565,
+        "creation_date": 1394215565,
+        "answer_id": 22257498,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>@Resource</code> is often used by high-level objects, defined via JNDI. <code>@Autowired</code> or <code>@Inject</code> will be used by more common beans.</p>\n\n<p>As far as I know, it's not a specification, nor even a convention. It's more the logical way standard code will use these annotations.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3836319,
+          "reputation": 3072,
+          "user_id": 5620851,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/2rQr4.jpg?s=256",
+          "display_name": "hi.nitish",
+          "link": "https://stackoverflow.com/users/5620851/hi-nitish"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1497612068,
+        "creation_date": 1497612068,
+        "answer_id": 44588022,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>@RestController</code> was provided since Spring 4.0.1. <a href=\"http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/bind/annotation/RestController.html\" rel=\"nofollow noreferrer\">These controllers</a> indicate that here @RequestMapping methods assume @ResponseBody semantics by default.</p>\n\n<p>In earlier versions the similar functionality could be achieved by using below:</p>\n\n<ol>\n<li><p><code>@RequestMapping</code> coupled with <code>@ResponseBody</code> like <code>@RequestMapping(value = \"/abc\", method = RequestMethod.GET, produces =\"application/xml\")\n    public @ResponseBody MyBean fetch(){\n return new MyBean(\"hi\")\n }</code></p></li>\n<li><p><code>&lt;mvc:annotation-driven/&gt;</code> may be used as one of the ways for using JSON with  Jackson or xml.</p></li>\n<li>MyBean can be defined like </li>\n</ol>\n\n<p><code>@XmlRootElement(name = \"MyBean\")\n @XmlType(propOrder = {\"field2\", \"field1\"})\n    public class MyBean{\n     field1\n     field2 ..\n    //getter, setter\n    }\n</code></p>\n\n<ol start=\"4\">\n<li><code>@ResponseBody</code> is treated as the view here among MVC and it is dispatched directly instead being dispatched from Dispatcher Servlet and the respective converters convert the response in the related format like text/html, application/xml, application/json .</li>\n</ol>\n\n<p>However, the Restcontroller is already coupled with ResponseBody and the respective converters. Secondly, here, since instead of converting the responsebody, it is automatically converted to http response.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11913708,
+          "reputation": 107,
+          "user_id": 8718158,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://graph.facebook.com/1768631439822560/picture?type=large",
+          "display_name": "Sagar Nair",
+          "link": "https://stackoverflow.com/users/8718158/sagar-nair"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1556737673,
+        "creation_date": 1556737673,
+        "answer_id": 55941344,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If it helps anyone. You can do what the accepted answer by Infeligo has suggested but just put this extra bit in the code for a forced download.</p>\n\n<pre><code>response.setContentType(\"application/force-download\");\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2747028,
+          "reputation": 1916,
+          "user_id": 2367237,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://www.gravatar.com/avatar/02b9edd3c34d613b496f11148dded6f8?s=256&d=identicon&r=PG",
+          "display_name": "Gonzalo",
+          "link": "https://stackoverflow.com/users/2367237/gonzalo"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1655642398,
+        "last_edit_date": 1655642398,
+        "creation_date": 1579188087,
+        "answer_id": 59772787,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another approach is to use <code>@ExceptionHandler</code> with <code>@ControllerAdvice</code> to centralize all your handlers in the same class. If not, you must put the handler methods in every controller you want to manage an exception for.</p>\n<p>Your handler class:</p>\n<pre><code>@ControllerAdvice\npublic class MyExceptionHandler extends ResponseEntityExceptionHandler {\n\n  @ExceptionHandler(MyBadRequestException.class)\n  public ResponseEntity&lt;MyError&gt; handleException(MyBadRequestException e) {\n    return ResponseEntity\n        .badRequest()\n        .body(new MyError(HttpStatus.BAD_REQUEST, e.getDescription()));\n  }\n}\n</code></pre>\n<p>Your custom exception:</p>\n<pre><code>public class MyBadRequestException extends RuntimeException {\n\n  private String description;\n\n  public MyBadRequestException(String description) {\n    this.description = description;\n  }\n\n  public String getDescription() {\n    return this.description;\n  }\n}\n</code></pre>\n<p>Now you can throw exceptions from any of your controllers, and you can define other handlers inside you advice class.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14431133,
+          "reputation": 31,
+          "user_id": 10424471,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-9Uj4wpzZpLA/AAAAAAAAAAI/AAAAAAAAABs/0lRmV2-qg3Q/s256-rj/photo.jpg",
+          "display_name": "Kedar Gokhale",
+          "link": "https://stackoverflow.com/users/10424471/kedar-gokhale"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1688729145,
+        "last_edit_date": 1688729145,
+        "creation_date": 1594025677,
+        "answer_id": 62752493,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use <code>@JsonIgnoreProperties</code> at the class level and put variables you want to ignore in JSON in the <code>value</code> parameter. Worked fine for me.</p>\n<pre class=\"lang-java prettyprint-override\"><code>    @JsonIgnoreProperties(value = { &quot;myVariable1&quot;, &quot;myVariable2&quot; })\n    public class MyClass {\n          private int myVariable1;,\n          private int myVariable2;\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2127643,
+          "reputation": 4379,
+          "user_id": 1889327,
+          "user_type": "registered",
+          "accept_rate": 48,
+          "profile_image": "https://i.sstatic.net/lFDYA.jpg?s=256",
+          "display_name": "andy",
+          "link": "https://stackoverflow.com/users/1889327/andy"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1411697580,
+        "creation_date": 1411697580,
+        "answer_id": 26051012,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>it may be that the application/x-www-form-urlencoded midia type convert space to <strong>+</strong>, and the reciever will decode the data by converting the <strong>+</strong> to space.check the url for more info.<a href=\"http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1\" rel=\"nofollow\">http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5279235,
+          "reputation": 31,
+          "user_id": 4215156,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/wJ6nY.jpg?s=256",
+          "display_name": "Mathew Menalish",
+          "link": "https://stackoverflow.com/users/4215156/mathew-menalish"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1482254064,
+        "creation_date": 1482254064,
+        "answer_id": 41247816,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>@PathVariable - must be placed in the endpoint uri and access the query parameter value from the request\n@RequestParam - must be passed as method parameter (optional based on the required property)\n http://localhost:8080/employee/call/7865467\n\n @RequestMapping(value=“/call/{callId}\", method = RequestMethod.GET)\n public List&lt;Calls&gt; getAgentCallById(\n            @PathVariable(“callId\") int callId,\n            @RequestParam(value = “status\", required = false) String callStatus) {\n\n    }\n\nhttp://localhost:8080/app/call/7865467?status=Cancelled\n\n@RequestMapping(value=“/call/{callId}\", method = RequestMethod.GET)\npublic List&lt;Calls&gt; getAgentCallById(\n            @PathVariable(“callId\") int callId,\n            @RequestParam(value = “status\", required = true) String callStatus) {\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17378163,
+          "reputation": 95,
+          "user_id": 12590959,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mCncGX-zZrBWoUIEYxdplciTdtrhDinfrX9Na8t=k-s256",
+          "display_name": "Shubham Srivastava",
+          "link": "https://stackoverflow.com/users/12590959/shubham-srivastava"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1577460349,
+        "last_edit_date": 1577460349,
+        "creation_date": 1577459904,
+        "answer_id": 59502695,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Both the annotations behave exactly in same manner.</p>\n\n<p>Only 2 special characters '!' and '@' are accepted by the annotations @PathVariable and @RequestParam.</p>\n\n<p>To check and confirm the behavior I have created a spring boot application that contains only 1 controller.</p>\n\n<pre><code> @RestController \npublic class Controller \n{\n    @GetMapping(\"/pvar/{pdata}\")\n    public @ResponseBody String testPathVariable(@PathVariable(name=\"pdata\") String pathdata)\n    {\n        return pathdata;\n    }\n\n    @GetMapping(\"/rpvar\")\n    public @ResponseBody String testRequestParam(@RequestParam(\"param\") String paramdata)\n    {\n        return paramdata;\n    }\n}\n</code></pre>\n\n<p>Hitting following Requests I got the same response:</p>\n\n<ol>\n<li>localhost:7000/pvar/!@#$%^&amp;*()_+-=[]{}|;':\",./&lt;>?</li>\n<li>localhost:7000/rpvar?param=!@#$%^&amp;*()_+-=[]{}|;':\",./&lt;>?</li>\n</ol>\n\n<p>!@ was received as response in both the requests</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1854035,
+          "reputation": 3917,
+          "user_id": 1679995,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://www.gravatar.com/avatar/68cd514f433205f921488995713f43fc?s=256&d=identicon&r=PG",
+          "display_name": "Tomasz Dzięcielewski",
+          "link": "https://stackoverflow.com/users/1679995/tomasz-dzi%c4%99cielewski"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1582626212,
+        "creation_date": 1582626212,
+        "answer_id": 60392347,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case I'm generating some file on demand, so also url has to be generated.</p>\n\n<p>For me works something like that:</p>\n\n<pre><code>@RequestMapping(value = \"/files/{filename:.+}\", method = RequestMethod.GET, produces = \"text/csv\")\n@ResponseBody\npublic FileSystemResource getFile(@PathVariable String filename) {\n    String path = dataProvider.getFullPath(filename);\n    return new FileSystemResource(new File(path));\n}\n</code></pre>\n\n<p>Very important is mime type in <code>produces</code> and also that, that name of the file is a part of the link so you has to use <code>@PathVariable</code>.</p>\n\n<p>HTML code looks like that:</p>\n\n<pre><code>&lt;a th:href=\"@{|/dbreport/files/${file_name}|}\"&gt;Download&lt;/a&gt;\n</code></pre>\n\n<p>Where <code>${file_name}</code> is generated by Thymeleaf in controller and is i.e.: result_20200225.csv, so that whole url behing link is: <code>example.com/aplication/dbreport/files/result_20200225.csv</code>.</p>\n\n<p>After clicking on link browser asks me what to do with file - save or open.</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 138
+  }
+}
