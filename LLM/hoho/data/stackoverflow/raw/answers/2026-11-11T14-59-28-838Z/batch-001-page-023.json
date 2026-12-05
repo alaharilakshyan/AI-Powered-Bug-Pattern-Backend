@@ -1,0 +1,2046 @@
+{
+  "fetched_at": "2026-11-11T14:59:46.642Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/11227809;40480;6841333;309424;271526;40471;157944;363681;13375357;46898;8881291;8710619;1066589;6470651;215497;322715;5585779;285793;1005073;34571;21947452;574594;1128723;6343166;65035;285177;6827752;37628;1200621;409784;231767;419163;394809;100003;82831;38987;89228;273192;522563;952914;136097;509211;176918;3294889;16476924;423379;415511;123198;6470428;448271;606191;1436703;17071871;1024847;3437059;6996603;1132941;36901;4906977;3207219;5767325;178325;1335851;503093;336859;111102;208105;1789945;14220321;762011;950087;9329446;359494;1144783;105034;46155;1026069;901712;122102;237104;221294;426258;2669690;14994391;134845;586182;400212;11832914;1129216;784929;69692842;31079081;22876978;31048953;32370994;27928372;30626030;32461229;50605219;31163693/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 23,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 2439364,
+          "reputation": 5978,
+          "user_id": 2128327,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fdb32ecba89326d1528dbf8673e68b20?s=256&d=identicon&r=PG",
+          "display_name": "Khaled.K",
+          "link": "https://stackoverflow.com/users/2128327/khaled-k"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1444339373,
+        "last_edit_date": 1444339373,
+        "creation_date": 1438756107,
+        "answer_id": 31824912,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>import os.path\n\ndef isReadableFile(file_path, file_name):\n    full_path = file_path + \"/\" + file_name\n    try:\n        if not os.path.exists(file_path):\n            print \"File path is invalid.\"\n            return False\n        elif not os.path.isfile(full_path):\n            print \"File does not exist.\"\n            return False\n        elif not os.access(full_path, os.R_OK):\n            print \"File cannot be read.\"\n            return False\n        else:\n            print \"File can be read.\"\n            return True\n    except IOError as ex:\n        print \"I/O error({0}): {1}\".format(ex.errno, ex.strerror)\n    except Error as ex:\n        print \"Error({0}): {1}\".format(ex.errno, ex.strerror)\n    return False\n#------------------------------------------------------\n\npath = \"/usr/khaled/documents/puzzles\"\nfileName = \"puzzle_1.txt\"\n\nisReadableFile(path, fileName)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3314513,
+          "reputation": 3921,
+          "user_id": 2787184,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/414fb89c49e0a8461a722e650c6e3b97?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "2787184",
+          "link": "https://stackoverflow.com/users/2787184/2787184"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1723468902,
+        "last_edit_date": 1723468902,
+        "creation_date": 1444990730,
+        "answer_id": 33168030,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Declaring an array of object references:</p>\n<pre><code>class Animal {}\n\nclass Horse extends Animal {\n    public static void main(String[] args) {\n\n        /*\n         * Array of Animal can hold Animal and Horse (all subtypes of Animal allowed)\n         */\n        Animal[] a1 = new Animal[10];\n        a1[0] = new Animal();\n        a1[1] = new Horse();\n\n        /*\n         * Array of Animal can hold Animal and Horse and all subtype of Horse\n         */\n        Animal[] a2 = new Horse[10];\n        a2[0] = new Animal(); //Throws ArrayStoreException at runtime. no compilation error.\n        a2[1] = new Horse();\n\n        /*\n         * Array of Horse can hold only Horse and its subtype (if any) and not\n           allowed supertype of Horse nor other subtype of Animal.\n         */\n        Horse[] h1 = new Horse[10];\n        h1[0] = new Animal(); // Not allowed\n        h1[1] = new Horse();\n\n        /*\n         * This can not be declared.\n         */\n        Horse[] h2 = new Animal[10]; // Not allowed\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2439364,
+          "reputation": 5978,
+          "user_id": 2128327,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fdb32ecba89326d1528dbf8673e68b20?s=256&d=identicon&r=PG",
+          "display_name": "Khaled.K",
+          "link": "https://stackoverflow.com/users/2128327/khaled-k"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1445435104,
+        "last_edit_date": 1445435104,
+        "creation_date": 1445434787,
+        "answer_id": 33260915,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Array is a sequential list of items</p>\n\n<pre><code>int item = value;\n\nint [] one_dimensional_array = { value, value, value, .., value };\n\nint [][] two_dimensional_array =\n{\n  { value, value, value, .. value },\n  { value, value, value, .. value },\n    ..     ..     ..        ..\n  { value, value, value, .. value }\n};\n</code></pre>\n\n<p>If it's an object, then it's the same concept</p>\n\n<pre><code>Object item = new Object();\n\nObject [] one_dimensional_array = { new Object(), new Object(), .. new Object() };\n\nObject [][] two_dimensional_array =\n{\n  { new Object(), new Object(), .. new Object() },\n  { new Object(), new Object(), .. new Object() },\n    ..            ..               ..\n  { new Object(), new Object(), .. new Object() }\n};\n</code></pre>\n\n<p>In case of objects, you need to either assign it to <code>null</code> to initialize them using <code>new Type(..)</code>, classes like <code>String</code> and <code>Integer</code> are special cases that will be handled as following</p>\n\n<pre><code>String [] a = { \"hello\", \"world\" };\n// is equivalent to\nString [] a = { new String({'h','e','l','l','o'}), new String({'w','o','r','l','d'}) };\n\nInteger [] b = { 1234, 5678 };\n// is equivalent to\nInteger [] b = { new Integer(1234), new Integer(5678) };\n</code></pre>\n\n<p>In general you can create arrays that's <code>M</code> dimensional</p>\n\n<pre><code>int [][]..[] array =\n//  ^ M times [] brackets\n\n    {{..{\n//  ^ M times { bracket\n\n//            this is array[0][0]..[0]\n//                         ^ M times [0]\n\n    }}..}\n//  ^ M times } bracket\n;\n</code></pre>\n\n<p>It's worthy to note that creating an <code>M</code> dimensional array is expensive in terms of Space. Since when you create an <code>M</code> dimensional array with <code>N</code> on all the dimensions, The total size of the array is bigger than <code>N^M</code>, since each array has a reference, and at the M-dimension there is an (M-1)-dimensional array of references. The total size is as following</p>\n\n<pre><code>Space = N^M + N^(M-1) + N^(M-2) + .. + N^0\n//      ^                              ^ array reference\n//      ^ actual data\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1428064,
+          "reputation": 3485,
+          "user_id": 1351103,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://lh4.googleusercontent.com/-CnOAitf9lAo/AAAAAAAAAAI/AAAAAAAAADQ/j5QE1jDtV7M/s256-rj/photo.jpg",
+          "display_name": "Evgenii",
+          "link": "https://stackoverflow.com/users/1351103/evgenii"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1446124188,
+        "creation_date": 1446124188,
+        "answer_id": 33415164,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>function compare(propName) {\n    return function(a,b) {\n        if (a[propName] &lt; b[propName])\n            return -1;\n        if (a[propName] &gt; b[propName])\n            return 1;\n        return 0;\n    };\n}\n\nobjs.sort(compare(\"last_nom\"));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 187629,
+          "reputation": 38979,
+          "user_id": 425823,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/00d813f85062c23d43043e6132278610?s=256&d=identicon&r=PG",
+          "display_name": "Greg Gum",
+          "link": "https://stackoverflow.com/users/425823/greg-gum"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1659708162,
+        "last_edit_date": 1659708162,
+        "creation_date": 1449233449,
+        "answer_id": 34088840,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>!!x</code> is shorthand for <code>Boolean(x)</code>.</p>\n<p>The first bang forces the JavaScript engine to run <code>Boolean(x)</code>, but it also has the side effect of inverting the value.  So the second bang undoes the side effect.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3995319,
+          "reputation": 399,
+          "user_id": 3293027,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/154b3507d19f0f9c8b14f3b7811c4b64?s=256&d=identicon&r=PG",
+          "display_name": "soundyogi",
+          "link": "https://stackoverflow.com/users/3293027/soundyogi"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1454823634,
+        "score": 11,
+        "last_activity_date": 1454852035,
+        "last_edit_date": 1592644375,
+        "creation_date": 1454823634,
+        "answer_id": 35250157,
+        "question_id": 111102,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Functions containing no free variables are called pure functions.</h2>\n<h2>Functions containing one or more free variables are called closures.</h2>\n<pre><code>var pure = function pure(x){\n  return x \n  // only own environment is used\n}\n\nvar foo = &quot;bar&quot;\n\nvar closure = function closure(){\n  return foo\n  // foo is free variable from the outer environment\n}\n</code></pre>\n<p><sup>src: <a href=\"https://leanpub.com/javascriptallongesix/read#leanpub-auto-if-functions-without-free-variables-are-pure-are-closures-impure\" rel=\"noreferrer\">https://leanpub.com/javascriptallongesix/read#leanpub-auto-if-functions-without-free-variables-are-pure-are-closures-impure</a></sup></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6733230,
+          "reputation": 1715,
+          "user_id": 5188835,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AZ3qH.png?s=256",
+          "display_name": "Cheezy Code",
+          "link": "https://stackoverflow.com/users/5188835/cheezy-code"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1664044566,
+        "last_edit_date": 1664044566,
+        "creation_date": 1462300764,
+        "answer_id": 37011914,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Although people have mentioned the use of regex, there's a better approach if you want to replace the text irrespective of the case of the text. Like uppercase or lowercase. Use the below syntax:</p>\n<pre><code>// Consider the below example\noriginalString.replace(/stringToBeReplaced/gi, '');\n\n// The output will be all the occurrences removed irrespective of casing.\n</code></pre>\n<p>You can refer to the detailed example <a href=\"http://www.cheezycode.com/2015/08/javascript-hacks-for-html-webpage.html\" rel=\"nofollow noreferrer\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 332614,
+          "reputation": 344,
+          "user_id": 658018,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/81ea98333954e3e8d764a3fdb3353703?s=256&d=identicon&r=PG",
+          "display_name": "Cdaragorn",
+          "link": "https://stackoverflow.com/users/658018/cdaragorn"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1463063785,
+        "score": 11,
+        "last_activity_date": 1463063785,
+        "creation_date": 1463063785,
+        "answer_id": 37190132,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A lot of the confusion surrounding this issue comes from the fact that Java has attempted to redefine what \"Pass by value\" and \"Pass by reference\" mean. It's important to understand that these are <a href=\"https://en.wikipedia.org/wiki/Jargon\" rel=\"noreferrer\">Industry Terms</a>, and cannot be correctly understood outside of that context. They are meant to help you as you code and are valuable to understand, so let's first go over what they mean. </p>\n\n<p>A good description of both can be found <a href=\"http://cplus.about.com/od/glossar1/g/passbyrefdefn.htm\" rel=\"noreferrer\">here</a>.</p>\n\n<p><strong>Pass By Value</strong> The value the function received is a copy of the object the caller is using. It is entirely unique to the function and anything you do to that object will only be seen within the function.</p>\n\n<p><strong>Pass By Reference</strong> The value the function received is a reference to the object the caller is using. Anything the function does to the object that value refers to will be seen by the caller and it will be working with those changes from that point on.</p>\n\n<p>As is clear from those definitions, the fact that the reference is passed by value is irrelevant. If we were to accept that definition, then these terms become meaningless and all languages everywhere are only Pass By Value.</p>\n\n<p>No matter how you pass the reference in, it can only ever be passed by value. That isn't the point. The point is that you passed a reference to your own object to the function, not a copy of it. The fact that you can throw away the reference you received is irrelevant. Again, if we accepted that definition, these terms become meaningless and everyone is always passing by value.</p>\n\n<p>And no, C++'s special \"pass by reference\" syntax is not the exclusive definition of pass by reference. It is purely a convenience syntax meant to make it so that you don't need to use pointer syntax after passing the pointer in. It is still passing a pointer, the compiler is just hiding that fact from you. It also still passes that pointer BY VALUE, the compiler is just hiding that from you.</p>\n\n<p>So, with this understanding, we can look at Java and see that it actually has both. All Java primitive types are always pass by value because you receive a copy of the caller's object and cannot modify their copy. All Java reference types are always pass by reference because you receive a reference to the caller's object and can directly modify their object. </p>\n\n<p>The fact that you cannot modify the caller's reference has nothing to do with pass by reference and is true in every language that supports pass by reference.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2819940,
+          "reputation": 14061,
+          "user_id": 2423906,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/rkpYv.jpg?s=256",
+          "display_name": "SedJ601",
+          "link": "https://stackoverflow.com/users/2423906/sedj601"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1475157354,
+        "creation_date": 1475157354,
+        "answer_id": 39772342,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This may help someone.</p>\n\n<p>HTML5</p>\n\n<pre><code> &lt;input id=\"check_box\" type=\"checkbox\" onclick=\"handleOnClick()\"&gt;\n</code></pre>\n\n<p>JavaScript.</p>\n\n<pre><code>  function handleOnClick(){\n\n      if($(\"#check_box\").prop('checked'))\n      {        \n          console.log(\"current state: checked\");\n      }\n      else\n      {         \n          console.log(\"current state: unchecked\");\n      }    \n }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 543933,
+          "reputation": 12536,
+          "user_id": 913223,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/9DqJ8.png?s=256",
+          "display_name": "Daniel Sokolowski",
+          "link": "https://stackoverflow.com/users/913223/daniel-sokolowski"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1547270997,
+        "last_edit_date": 1547270997,
+        "creation_date": 1476421270,
+        "answer_id": 40035233,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If I read the specs right then <code>let</code> <strong>thankfully</strong> can also be leveraged to avoid <a href=\"https://stackoverflow.com/questions/592396/what-is-the-purpose-of-a-self-executing-function-in-javascript#592414\">self invoking functions</a> used to simulate private only members - <em>a popular design pattern that decreases code readability, complicates debugging, that adds no real code protection or other benefit - except maybe satisfying someone's desire for semantics, so stop using it. /rant</em></p>\n\n<pre><code>var SomeConstructor;\n\n{\n    let privateScope = {};\n\n    SomeConstructor = function SomeConstructor () {\n        this.someProperty = \"foo\";\n        privateScope.hiddenProperty = \"bar\";\n    }\n\n    SomeConstructor.prototype.showPublic = function () {\n        console.log(this.someProperty); // foo\n    }\n\n    SomeConstructor.prototype.showPrivate = function () {\n        console.log(privateScope.hiddenProperty); // bar\n    }\n\n}\n\nvar myInstance = new SomeConstructor();\n\nmyInstance.showPublic();\nmyInstance.showPrivate();\n\nconsole.log(privateScope.hiddenProperty); // error\n</code></pre>\n\n<p>See '<a href=\"https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Statements/let#Emulating_private_interfaces\" rel=\"noreferrer\">Emulating private interfaces</a>'</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 970000,
+          "reputation": 1815,
+          "user_id": 992706,
+          "user_type": "registered",
+          "accept_rate": 63,
+          "profile_image": "https://www.gravatar.com/avatar/c4157893cac7f2758cdce7f48120828e?s=256&d=identicon&r=PG",
+          "display_name": "Bharath",
+          "link": "https://stackoverflow.com/users/992706/bharath"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1482913139,
+        "creation_date": 1482913139,
+        "answer_id": 41358034,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A <code>@Service</code> to quote spring documentation,</p>\n\n<blockquote>\n  <p>Indicates that an annotated class is a \"Service\", <strong>originally defined\n  by Domain-Driven Design (Evans, 2003) as \"an operation offered as an\n  interface that stands alone in the model, with no encapsulated state.\"</strong>\n  May also indicate that a class is a \"Business Service Facade\" (in the\n  Core J2EE patterns sense), or something similar. This annotation is a\n  general-purpose stereotype and individual teams may narrow their\n  semantics and use as appropriate.</p>\n</blockquote>\n\n<p>If you look at domain driven design by eric evans, </p>\n\n<blockquote>\n  <p>A SERVICE is an operation offered as an interface that stands alone in\n  the model, without encapsulating state, as ENTITIES and VALUE OBJECTS\n  do. SERVICES are a common pattern in technical frameworks, but they\n  can also apply in the domain layer. The name service emphasizes the\n  relationship with other objects. Unlike ENTITIES and VALUE OBJECTS, it\n  is defined purely in terms of what it can do for a client. A SERVICE\n  tends to be named for an activity, rather than an entity—a verb rather\n  than a noun. A SERVICE can still have an abstract, intentional\n  definition; it just has a different flavor than the definition of an\n  object. A SERVICE should still have a defined responsibility, and that\n  responsibility and the interface fulfilling it should be defined as\n  part of the domain model. Operation names should come from the\n  UBIQUITOUS LANGUAGE or be introduced into it. Parameters and results\n  should be domain objects. SERVICES should be used judiciously and not\n  allowed to strip the ENTITIES and VALUE OBJECTS of all their behavior.\n  But when an operation is actually an important domain concept, a\n  SERVICE forms a natural part of a MODEL-DRIVEN DESIGN. Declared in the\n  model as a SERVICE, rather than as a phony object that doesn't\n  actually represent anything, the standalone operation will not mislead\n  anyone. </p>\n</blockquote>\n\n<p>and a <code>Repository</code> as per Eric Evans,</p>\n\n<blockquote>\n  <p>A REPOSITORY represents all objects of a certain type as a conceptual\n  set (usually emulated). It acts like a collection, except with more\n  elaborate querying capability. Objects of the appropriate type are\n  added and removed, and the machinery behind the REPOSITORY inserts\n  them or deletes them from the database. This definition gathers a\n  cohesive set of responsibilities for providing access to the roots of\n  AGGREGATES from early life cycle through the end.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 165129,
+          "reputation": 1468,
+          "user_id": 388317,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/VHy0Nith.webp?s=256",
+          "display_name": "SyntaxSamurai",
+          "link": "https://stackoverflow.com/users/388317/syntaxsamurai"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1488314200,
+        "creation_date": 1488314200,
+        "answer_id": 42518263,
+        "question_id": 5585779,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can use <code>new Scanner(\"1244\").nextInt()</code>. Or ask if even an int exists: <code>new Scanner(\"1244\").hasNextInt()</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5764855,
+          "reputation": 12286,
+          "user_id": 4550110,
+          "user_type": "registered",
+          "accept_rate": 46,
+          "profile_image": "https://www.gravatar.com/avatar/31894f35f3c0822e32dfc76634ebb3c5?s=256&d=identicon&r=PG",
+          "display_name": "Ijaz Ahmad",
+          "link": "https://stackoverflow.com/users/4550110/ijaz-ahmad"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1697351615,
+        "last_edit_date": 1697351615,
+        "creation_date": 1491309308,
+        "answer_id": 43207419,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From the book <em>Fluent Python</em>:</p>\n<blockquote>\n<p>A basic requirement for a Python object is to provide usable\nstring   representations of itself, one used for debugging and\nlogging, another for presentation to end users. That is why the\nspecial methods <code>__repr__</code> and <code>__str__</code> exist in the data model.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25438,
+          "reputation": 285759,
+          "user_id": 65387,
+          "user_type": "registered",
+          "accept_rate": 66,
+          "profile_image": "https://i.sstatic.net/TMBb4wtJ.png?s=256",
+          "display_name": "mpen",
+          "link": "https://stackoverflow.com/users/65387/mpen"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1567376995,
+        "last_edit_date": 1567376995,
+        "creation_date": 1491768541,
+        "answer_id": 43311380,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Remove one value, using loose comparison, without mutating the original array, ES6</h2>\n\n<pre><code>/**\n * Removes one instance of `value` from `array`, without mutating the original array. Uses loose comparison.\n *\n * @param {Array} array Array to remove value from\n * @param {*} value Value to remove\n * @returns {Array} Array with `value` removed\n */\nexport function arrayRemove(array, value) {\n    for(let i=0; i&lt;array.length; ++i) {\n        if(array[i] == value) {\n            let copy = [...array];\n            copy.splice(i, 1);\n            return copy;\n        }\n    }\n    return array;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7986289,
+          "reputation": 609,
+          "user_id": 6025696,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c34e201a1f8b79ba8de4cff80b6ac782?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sampath",
+          "link": "https://stackoverflow.com/users/6025696/sampath"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1568540897,
+        "last_edit_date": 1568540897,
+        "creation_date": 1492507684,
+        "answer_id": 43468415,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I use it like</p>\n\n<pre><code>&lt;tbody&gt;\n  { numrows ? (\n     numrows.map(obj =&gt; { return &lt;ObjectRow /&gt; }) \n    ) : null\n  }\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2375630,
+          "reputation": 32131,
+          "user_id": 2815219,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d10432298a6eacf6be2f263d8fc3776b?s=256&d=identicon&r=PG",
+          "display_name": "Raman Sahasi",
+          "link": "https://stackoverflow.com/users/2815219/raman-sahasi"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1493012179,
+        "score": 11,
+        "last_activity_date": 1688558222,
+        "last_edit_date": 1688558222,
+        "creation_date": 1493012179,
+        "answer_id": 43580481,
+        "question_id": 5585779,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In programming competitions, where you're assured that the number will always be a valid integer, then you can write your own method to parse the input. This will skip all validation-related code (since you don't need any of that) and will be a bit more efficient.</p>\n<ol>\n<li>For valid positive integer:</li>\n</ol>\n<pre class=\"lang-java prettyprint-override\"><code>        private static int parseInt(String str) {\n            int i, n = 0;\n\n            for (i = 0; i &lt; str.length(); i++) {\n                n *= 10;\n                n += str.charAt(i) - 48;\n            }\n\n            return n;\n        }\n</code></pre>\n<ol start=\"2\">\n<li>For both positive and negative integers:</li>\n</ol>\n<pre class=\"lang-java prettyprint-override\"><code>        private static int parseInt(String str) {\n            int i = 0, n = 0, sign = 1;\n            if (str.charAt(0) == '-') {\n                i = 1;\n                sign = -1;\n            }\n\n            for (; i &lt; str.length(); i++) {\n                n *= 10;\n                n += str.charAt(i) - 48;\n            }\n\n            return sign * n;\n        }\n</code></pre>\n<ol start=\"3\">\n<li>If you are expecting whitespace before or after these numbers,\nthen make sure to do a <code>str = str.trim()</code> before processing further.</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6453072,
+          "reputation": 39182,
+          "user_id": 4999394,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://i.sstatic.net/19vKMg83.jpg?s=256",
+          "display_name": "Ravindra babu",
+          "link": "https://stackoverflow.com/users/4999394/ravindra-babu"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1688560407,
+        "last_edit_date": 1688560407,
+        "creation_date": 1494015116,
+        "answer_id": 43813062,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>New <code>Thread</code> and <a href=\"https://developer.android.com/reference/android/os/AsyncTask.html\" rel=\"nofollow noreferrer\">AsyncTask</a> solutions have been explained already.</p>\n<p><code>AsyncTask</code> should ideally be used for short operations. Normal <code>Thread</code> is not preferable for Android.</p>\n<p>Have a look at alternate solution using <a href=\"https://developer.android.com/reference/android/os/HandlerThread.html\" rel=\"nofollow noreferrer\">HandlerThread</a> and <a href=\"https://developer.android.com/reference/android/os/Handler.html\" rel=\"nofollow noreferrer\">Handler</a></p>\n<p><strong>HandlerThread</strong></p>\n<blockquote>\n<p>Handy class for starting a new thread that has a looper. The looper can then be used to create handler classes. Note that <code>start()</code> must still be called.</p>\n</blockquote>\n<p><strong>Handler:</strong></p>\n<blockquote>\n<p>A Handler allows you to send and process Message and Runnable objects associated with a thread's MessageQueue. Each Handler instance is associated with a single thread and that thread's message queue. When you create a new Handler, it is bound to the thread / message queue of the thread that is creating it -- from that point on, it will deliver messages and runnables to that message queue and execute them as they come out of the message queue.</p>\n</blockquote>\n<p>Solution:</p>\n<ol>\n<li><p>Create <code>HandlerThread</code></p>\n</li>\n<li><p>Call <code>start()</code> on <code>HandlerThread</code></p>\n</li>\n<li><p>Create <code>Handler</code> by getting <code>Looper</code> from <code>HanlerThread</code></p>\n</li>\n<li><p>Embed your Network operation related code in <code>Runnable</code> object</p>\n</li>\n<li><p>Submit <code>Runnable</code> task to <code>Handler</code></p>\n</li>\n</ol>\n<p>Sample code snippet, which address  <code>NetworkOnMainThreadException</code></p>\n<pre><code>HandlerThread handlerThread = new HandlerThread(&quot;URLConnection&quot;);\nhandlerThread.start();\nhandler mainHandler = new Handler(handlerThread.getLooper());\n\nRunnable myRunnable = new Runnable() {\n    @Override\n    public void run() {\n        try {\n            Log.d(&quot;Ravi&quot;, &quot;Before IO call&quot;);\n            URL page = new URL(&quot;http://www.google.com&quot;);\n            StringBuffer text = new StringBuffer();\n            HttpURLConnection conn = (HttpURLConnection) page.openConnection();\n            conn.connect();\n            InputStreamReader in = new InputStreamReader((InputStream) conn.getContent());\n            BufferedReader buff = new BufferedReader(in);\n            String line;\n            while ( (line =  buff.readLine()) != null) {\n                text.append(line + &quot;\\n&quot;);\n            }\n            Log.d(&quot;Ravi&quot;, &quot;After IO call&quot;);\n            Log.d(&quot;Ravi&quot;,text.toString());\n\n        } catch (Exception err) {\n            err.printStackTrace();\n        }\n    }\n};\nmainHandler.post(myRunnable);\n</code></pre>\n<p>Pros of using this approach:</p>\n<ol>\n<li>Creating a new <code>Thread/AsyncTask</code> for each network operation is expensive. The <code>Thread/AsyncTask</code> will be destroyed and re-created for the next Network operations. But with <code>Handler</code> and <code>HandlerThread</code> approach, you can submit many network operations (as Runnable tasks) to single <code>HandlerThread</code> by using <code>Handler</code>.</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7086416,
+          "reputation": 105696,
+          "user_id": 5423108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WtfBG.png?s=256",
+          "display_name": "Alireza",
+          "link": "https://stackoverflow.com/users/5423108/alireza"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1501389014,
+        "last_edit_date": 1501389014,
+        "creation_date": 1494338196,
+        "answer_id": 43871841,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>They are pretty similar with some small differences, first one is a variable which assigned to an anonymous function (Function Declaration) and second one is the normal way to create a function in JavaScript(Anonymous function Declaration), both has usage, cons and pros:</p>\n\n<p><strong>1. Function Expression</strong><br></p>\n\n<pre><code>var functionOne = function() {\n    // Some code\n};\n</code></pre>\n\n<blockquote>\n  <p>A Function Expression defines a function as a part of a larger\n  expression syntax (typically a variable assignment ). Functions\n  defined via Functions Expressions can be named or anonymous. Function\n  Expressions must not start with “function” (hence the parentheses\n  around the self invoking example below).</p>\n</blockquote>\n\n<p>Assign a variable to a function, means no Hoisting, as we know functions in JavaScript can Hoist, means they can be called before they get declared, while variables need to be declared before getting access to them, so means in this case we can not access the function before where it's declared, also it could be a way that you write your functions, for the functions which return another function, this kind of declaration could make sense, also in ECMA6 &amp; above you can assign this to an arrow function which can be used to call anonymous functions, also this way of declaring is a better way to create Constructor functions in JavaScript.</p>\n\n<p><strong>2. Function Declaration</strong><br></p>\n\n<pre><code>function functionTwo() {\n    // Some code\n}\n</code></pre>\n\n<blockquote>\n  <p>A Function Declaration defines a named function variable without\n  requiring variable assignment. Function Declarations occur as\n  standalone constructs and cannot be nested within non-function blocks.\n  It’s helpful to think of them as siblings of Variable Declarations.\n  Just as Variable Declarations must start with “var”, Function\n  Declarations must begin with “function”.</p>\n</blockquote>\n\n<p>This is the normal way of calling a function in JavaScript, this function can be called before you even declare it as in JavaScript all functions get Hoisted, but if you have 'use strict' this won't Hoist as expected, it's a good way to call all normal functions which are not big in lines and neither are a  constructor function.</p>\n\n<p>Also, if you need more info about how hoisting works in JavaScript, visit the link below:</p>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Glossary/Hoisting\" rel=\"noreferrer\">https://developer.mozilla.org/en-US/docs/Glossary/Hoisting</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3169145,
+          "reputation": 1555,
+          "user_id": 2678523,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/a0f35b06c8cb23a6c7395870d3427ee5?s=256&d=identicon&r=PG",
+          "display_name": "hailong",
+          "link": "https://stackoverflow.com/users/2678523/hailong"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1586653900,
+        "last_edit_date": 1586653900,
+        "creation_date": 1501455352,
+        "answer_id": 45405497,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I post my code that removes an array element in place, and reduce the array length as well.</p>\n\n<pre><code>function removeElement(idx, arr) {\n    // Check the index value\n    if (idx &lt; 0 || idx &gt;= arr.length) {\n        return;\n    }\n    // Shift the elements\n    for (var i = idx; i &gt; 0; --i) {\n        arr[i] = arr[i - 1];\n    }\n    // Remove the first element in array\n    arr.shift();\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5304861,
+          "reputation": 1961,
+          "user_id": 4233180,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-FXCjt68DFoA/AAAAAAAAAAI/AAAAAAAAACs/hqpMFb_4--c/s256-rj/photo.jpg",
+          "display_name": "Supriya",
+          "link": "https://stackoverflow.com/users/4233180/supriya"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1504464768,
+        "score": 11,
+        "last_activity_date": 1751971510,
+        "last_edit_date": 1751971510,
+        "creation_date": 1504464768,
+        "answer_id": 46026822,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Java is pass by value.</p>\n<p>There are already great answers on this question. Somehow, I was never clear on pass by value/reference with respect to primitive data types and with respect to objects. Therefore, I tested it out for my satisfaction and clarity with the following piece of code; might help somebody seeking similar clarity:</p>\n<pre><code>class Test {\n\n    public static void main (String[] args) throws java.lang.Exception\n    {\n        // Primitive type\n        System.out.println(&quot;Primitve: &quot;);\n        int a = 5;\n        primitiveFunc(a);\n        System.out.println(&quot;Three: &quot; + a); // 5\n\n        // Object\n        System.out.println(&quot;Object: &quot;);\n        DummyObject dummyObject = new DummyObject();\n        System.out.println(&quot;One: &quot; + dummyObject.getObj()); // 555\n        objectFunc(dummyObject);\n        System.out.println(&quot;Four: &quot; + dummyObject.getObj()); // 666 (555 if line in method uncommented.)\n\n    }\n\n    private static void primitiveFunc(int b) {\n        System.out.println(&quot;One: &quot; + b); // 5\n        b = 10;\n        System.out.println(&quot;Two: &quot; + b); // 10\n    }\n\n    private static void objectFunc(DummyObject b) {\n        System.out.println(&quot;Two: &quot; + b.getObj()); // 555\n        //b = new DummyObject();\n        b.setObj(666);\n        System.out.println(&quot;Three: &quot; + b.getObj()); // 666\n    }\n\n}\n\nclass DummyObject {\n    private int obj = 555;\n    public int getObj() { return obj; }\n    public void setObj(int num) { obj = num; }\n}\n</code></pre>\n<p>If the line <code>b = new DummyObject()</code> is uncommented, the modifications made thereafter are made on a <em>new</em> object, a new instantiation. Hence, it is not reflected in the place where the method is called from. However, otherwise, the change is reflected as the modifications are only made on a &quot;reference&quot; of the object, i.e - b points to the same dummyObject.</p>\n<p>Illustrations in one of the answers in this question (<em><a href=\"https://stackoverflow.com/questions/40480/is-java-pass-by-reference-or-pass-by-value/12429953#12429953\">Is Java &quot;pass-by-reference&quot; or &quot;pass-by-value&quot;?</a></em>) can help gain a deeper understanding.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7976364,
+          "reputation": 419,
+          "user_id": 6019407,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-2CGlzZF7iHc/AAAAAAAAAAI/AAAAAAAADVk/U8o9Z7wFY4I/s256-rj/photo.jpg",
+          "display_name": "Rafa&#235;l Dera",
+          "link": "https://stackoverflow.com/users/6019407/rafa%c3%abl-dera"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1558440531,
+        "last_edit_date": 1558440531,
+        "creation_date": 1504623554,
+        "answer_id": 46058078,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I'm adding this as I haven't seen it in any of the other answers and it might be useful for someone struggling with something similar. The <a href=\"https://docs.python.org/library/functions.html#globals\" rel=\"noreferrer\"><code>globals()</code></a> function returns a mutable global symbol dictionary where you can \"magically\" make data available for the rest of your code. \nFor example:</p>\n\n<pre><code>from pickle import load\ndef loaditem(name):\n    with open(r\"C:\\pickle\\file\\location\"+\"\\{}.dat\".format(name), \"rb\") as openfile:\n        globals()[name] = load(openfile)\n    return True\n</code></pre>\n\n<p>and </p>\n\n<pre><code>from pickle import dump\ndef dumpfile(name):\n    with open(name+\".dat\", \"wb\") as outfile:\n        dump(globals()[name], outfile)\n    return True\n</code></pre>\n\n<p>Will just let you dump/load variables out of and into the global namespace. Super convenient, no muss, no fuss. Pretty sure it's Python 3 only.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7201768,
+          "reputation": 147,
+          "user_id": 5498758,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c336771852e4caf1bba75ee1eb3b6e79?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "poynting",
+          "link": "https://stackoverflow.com/users/5498758/poynting"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1508162878,
+        "creation_date": 1508162878,
+        "answer_id": 46772324,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>None of the answers address the issue of having children that are <strong>NOT</strong> React components, such as text strings. A workaround could be something like this:</p>\n\n<pre><code>// Render method of Parent component\nrender(){\n    let props = {\n        setAlert : () =&gt; {alert(\"It works\")}\n    };\n    let childrenWithProps = React.Children.map( this.props.children, function(child) {\n        if (React.isValidElement(child)){\n            return React.cloneElement(child, props);\n        }\n          return child;\n      });\n    return &lt;div&gt;{childrenWithProps}&lt;/div&gt;\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1336491,
+          "reputation": 1347,
+          "user_id": 1279118,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/xdqun.jpg?s=256",
+          "display_name": "Moslem Shahsavan",
+          "link": "https://stackoverflow.com/users/1279118/moslem-shahsavan"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1509194536,
+        "creation_date": 1509194536,
+        "answer_id": 46989846,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>var</code> is global scope (hoist-able) variable.</p>\n\n<p><code>let</code> and <code>const</code> is block scope.</p>\n\n<blockquote>\n  <p>test.js</p>\n</blockquote>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>{\r\n    let l = 'let';\r\n    const c = 'const';\r\n    var v = 'var';\r\n    v2 = 'var 2';\r\n}\r\n\r\nconsole.log(v, this.v);\r\nconsole.log(v2, this.v2);\r\nconsole.log(l); // ReferenceError: l is not defined\r\nconsole.log(c); // ReferenceError: c is not defined</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9471410,
+          "reputation": 171,
+          "user_id": 7042153,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/k83jM.jpg?s=256",
+          "display_name": "David Arul",
+          "link": "https://stackoverflow.com/users/7042153/david-arul"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1509542392,
+        "creation_date": 1509542392,
+        "answer_id": 47055819,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>if($('jquery_selector').is(\":checked\")){\r\n  //somecode\r\n}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js\"&gt;&lt;/script&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9079714,
+          "reputation": 2142,
+          "user_id": 6759926,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/eeQrl.jpg?s=256",
+          "display_name": "shivampip",
+          "link": "https://stackoverflow.com/users/6759926/shivampip"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1688556338,
+        "last_edit_date": 1688556338,
+        "creation_date": 1509891497,
+        "answer_id": 47122590,
+        "question_id": 46898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Iterating a <a href=\"https://docs.oracle.com/javase/10/docs/api/java/util/Map.html\" rel=\"nofollow noreferrer\">Map</a> is very easy.</p>\n<pre><code>for (Object key : map.keySet()) {\n   Object value = map.get(key);\n   // Do your stuff\n}\n</code></pre>\n<p>For instance, you have a <code>Map&lt;String, int&gt; data;</code></p>\n<pre><code>for (Object key : data.keySet()) {\n  int value = data.get(key);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6079744,
+          "reputation": 445,
+          "user_id": 4745890,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-VcVRsccYCEU/AAAAAAAAAAI/AAAAAAAAAis/1YWdWeVJ3lo/s256-rj/photo.jpg",
+          "display_name": "Utpal Kumar",
+          "link": "https://stackoverflow.com/users/4745890/utpal-kumar"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1521713405,
+        "last_edit_date": 1521713405,
+        "creation_date": 1510545135,
+        "answer_id": 47256829,
+        "question_id": 46898,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There are a lot of ways to do this. Below is a few simple steps:</p>\n\n<p>Suppose you have one Map like:</p>\n\n<pre><code>Map&lt;String, Integer&gt; m = new HashMap&lt;String, Integer&gt;();\n</code></pre>\n\n<p>Then you can do something like the below to iterate over map elements.</p>\n\n<pre><code>// ********** Using an iterator ****************\nIterator&lt;Entry&lt;String, Integer&gt;&gt; me = m.entrySet().iterator();\nwhile(me.hasNext()){\n    Entry&lt;String, Integer&gt; pair = me.next();\n    System.out.println(pair.getKey() + \":\" + pair.getValue());\n}\n\n// *********** Using foreach ************************\nfor(Entry&lt;String, Integer&gt; me : m.entrySet()){\n    System.out.println(me.getKey() + \" : \" + me.getValue());\n}\n\n// *********** Using keySet *****************************\nfor(String s : m.keySet()){\n    System.out.println(s + \" : \" + m.get(s));\n}\n\n// *********** Using keySet and iterator *****************\nIterator&lt;String&gt; me = m.keySet().iterator();\nwhile(me.hasNext()){\n    String key = me.next();\n    System.out.println(key + \" : \" + m.get(key));\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3975337,
+          "reputation": 2151,
+          "user_id": 3278654,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KgiNq.jpg?s=256",
+          "display_name": "Olemak",
+          "link": "https://stackoverflow.com/users/3278654/olemak"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1513246195,
+        "creation_date": 1513246195,
+        "answer_id": 47810722,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As of writing this, the top answer is 9 years old, and a lot has changed since then - not least, we have near universal support for a non-hacky solution:</p>\n\n<pre><code>Date.now()\n</code></pre>\n\n<p>If you want to be absolutely certain that this won't break in some ancient (pre ie9) browser, you can put it behind a check, like so:</p>\n\n<pre><code>const currentTimestamp = (!Date.now ? +new Date() : Date.now());\n</code></pre>\n\n<p>This will return the milliseconds since epoch time, of course, not seconds.</p>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now\" rel=\"noreferrer\" title=\"Date.now on MDN\">MDN Documentation on Date.now</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8858034,
+          "reputation": 8778,
+          "user_id": 6615163,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hSNqz.png?s=256",
+          "display_name": "hygull",
+          "link": "https://stackoverflow.com/users/6615163/hygull"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1612037948,
+        "last_edit_date": 1612037948,
+        "creation_date": 1527187371,
+        "answer_id": 50516140,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>@johnstock</strong>, we can also use JavaScript's prototyping concept to add method to objects to delete any passed key available in calling object.</p>\n<p>Above answers are appreciated.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var myObject = {\n  \"ircEvent\": \"PRIVMSG\",\n  \"method\": \"newURI\",\n  \"regex\": \"^http://.*\"\n};\n\n// 1st and direct way \ndelete myObject.regex; // delete myObject[\"regex\"]\nconsole.log(myObject); // { ircEvent: 'PRIVMSG', method: 'newURI' }\n\n// 2 way -  by using the concept of JavaScript's prototyping concept\nObject.prototype.removeFromObjectByKey = function(key) {\n  // If key exists, remove it and return true\n  if (this[key] !== undefined) {\n    delete this[key]\n    return true;\n  }\n  // Else return false\n  return false;\n}\n\nvar isRemoved = myObject.removeFromObjectByKey('method')\nconsole.log(myObject) // { ircEvent: 'PRIVMSG' }\n\n// More examples\nvar obj = {\n  a: 45,\n  b: 56,\n  c: 67\n}\nconsole.log(obj) // { a: 45, b: 56, c: 67 }\n\n// Remove key 'a' from obj\nisRemoved = obj.removeFromObjectByKey('a')\nconsole.log(isRemoved); //true\nconsole.log(obj); // { b: 56, c: 67 }\n\n// Remove key 'd' from obj which doesn't exist\nvar isRemoved = obj.removeFromObjectByKey('d')\nconsole.log(isRemoved); // false\nconsole.log(obj); // { b: 56, c: 67 }</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11202401,
+          "reputation": 488,
+          "user_id": 8218976,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://lh5.googleusercontent.com/-DraqRuj79fU/AAAAAAAAAAI/AAAAAAAAADU/aXpFi_TNDNo/s256-rj/photo.jpg",
+          "display_name": "Martin Lloyd Jose",
+          "link": "https://stackoverflow.com/users/8218976/martin-lloyd-jose"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1651870150,
+        "last_edit_date": 1651870150,
+        "creation_date": 1527578989,
+        "answer_id": 50578718,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For those who are using <a href=\"https://en.wikipedia.org/wiki/Internet_Information_Services\" rel=\"noreferrer\">IIS</a> 10, this is what you should do to make this right.</p>\n<p>Be sure that you are using <em>browserHistory</em> with this. As for reference, I will give the code for the routing, but this is not what matters. What matters is the next step after the component code below:</p>\n<pre><code>class App extends Component {\n    render() {\n        return (\n            &lt;Router history={browserHistory}&gt;\n                &lt;div&gt;\n                    &lt;Root&gt;\n                        &lt;Switch&gt;\n                            &lt;Route exact path={&quot;/&quot;} component={Home} /&gt;\n                            &lt;Route path={&quot;/home&quot;} component={Home} /&gt;\n                            &lt;Route path={&quot;/createnewproject&quot;} component={CreateNewProject} /&gt;\n                            &lt;Route path={&quot;/projects&quot;} component={Projects} /&gt;\n                            &lt;Route path=&quot;*&quot; component={NotFoundRoute} /&gt;\n                        &lt;/Switch&gt;\n                    &lt;/Root&gt;\n                &lt;/div&gt;\n            &lt;/Router&gt;\n        )\n    }\n}\nrender (&lt;App /&gt;, window.document.getElementById(&quot;app&quot;));\n</code></pre>\n<p>Since the problem is IIS receives requests from client browsers, it will interpret the URL as if it is asking for a page, then returns a 404 page since there isn't any available page. Do the following:</p>\n<ol>\n<li>Open IIS</li>\n<li>Expand <em>Server</em>, and then open the <em>Sites Folder</em></li>\n<li>Click the website/application</li>\n<li>Go to the <em>Error Pages</em></li>\n<li>Open the 404 error status item in the list</li>\n<li>Instead of the option &quot;Insert content from static file into the error response&quot;, change it to &quot;Execute a URL on this site&quot; and add &quot;/&quot; slash value to the URL.</li>\n</ol>\n<p>And it will now work fine.</p>\n<p><a href=\"https://i.sstatic.net/sihHh.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/sihHh.png\" alt=\"Enter image description here\" /></a></p>\n<p><a href=\"https://i.sstatic.net/12o6e.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/12o6e.png\" alt=\"Enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11086041,
+          "reputation": 312,
+          "user_id": 9154756,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/G2ifQ.png?s=256",
+          "display_name": "Parabolord",
+          "link": "https://stackoverflow.com/users/9154756/parabolord"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1529445973,
+        "score": 11,
+        "last_activity_date": 1529445973,
+        "creation_date": 1529445973,
+        "answer_id": 50937561,
+        "question_id": 122102,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my experience, a recursive version vastly outperforms <code>JSON.parse(JSON.stringify(obj))</code>. Here is a modernized recursive deep object copy function which can fit on a single line:</p>\n\n<pre><code>function deepCopy(obj) {\n  return Object.keys(obj).reduce((v, d) =&gt; Object.assign(v, {\n    [d]: (obj[d].constructor === Object) ? deepCopy(obj[d]) : obj[d]\n  }), {});\n}\n</code></pre>\n\n<p>This is performing around <a href=\"https://www.measurethat.net/Benchmarks/ShowResult/25487\" rel=\"noreferrer\">40 times faster</a> than the <code>JSON.parse...</code> method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 261278,
+          "reputation": 2459,
+          "user_id": 545353,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/o0daF.png?s=256",
+          "display_name": "Pavel Molchanov",
+          "link": "https://stackoverflow.com/users/545353/pavel-molchanov"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1529614032,
+        "score": 11,
+        "last_activity_date": 1620857441,
+        "last_edit_date": 1620857441,
+        "creation_date": 1529614032,
+        "answer_id": 50977188,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I want to give advice on how to monitor an application for the memory leaks with the tools that are available in the JVM. It doesn't show how to generate the memory leak, but explains how to detect it with the minimum tools available.</p>\n<p>You need to monitor Java memory consumption first.</p>\n<p>The simplest way to do this is to use the <em>jstat</em> utility that comes with JVM:</p>\n<pre><code>jstat -gcutil &lt;process_id&gt; &lt;timeout&gt;\n</code></pre>\n<p>It will report memory consumption for each generation (<em>young</em>, <em>eldery</em> and <em>old</em>) and garbage collection times (<em>young</em> and <em>full</em>).</p>\n<p>As soon as you spot that a <em>full garbage collection</em> is executed too often and takes too much time, you can assume that application is leaking memory.</p>\n<p>Then you need to create a memory dump using the <em>jmap</em> utility:</p>\n<pre><code>jmap -dump:live,format=b,file=heap.bin &lt;process_id&gt;\n</code></pre>\n<p>Then you need to analyse the heap.bin file with a <em>memory analyser</em>, <em>Eclipse Memory Analyzer</em> (MAT) for example.</p>\n<p>MAT will analyze the memory and provide you suspect information about memory leaks.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3177092,
+          "reputation": 2173,
+          "user_id": 2684661,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/449f432ccdf4e14e38264be6ab98c3f2?s=256&d=identicon&r=PG",
+          "display_name": "Joshua Dyck",
+          "link": "https://stackoverflow.com/users/2684661/joshua-dyck"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1651330169,
+        "last_edit_date": 1651330169,
+        "creation_date": 1532400409,
+        "answer_id": 51489736,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're using <a href=\"https://en.wikipedia.org/wiki/Firebase\" rel=\"nofollow noreferrer\">Firebase</a>, all you have to do is make sure you've got a rewrites property in your <em>firebase.json</em> file in the root of your app (in the hosting section).</p>\n<p>For example:</p>\n<pre><code>{\n  &quot;hosting&quot;: {\n    &quot;rewrites&quot;: [{\n      &quot;source&quot;:&quot;**&quot;,\n      &quot;destination&quot;: &quot;/index.html&quot;\n    }]\n  }\n}\n</code></pre>\n<p>Further reading on the subject:</p>\n<ul>\n<li><p><em><a href=\"https://firebase.google.com/docs/hosting/full-config#rewrites\" rel=\"nofollow noreferrer\">Configure rewrites</a></em></p>\n</li>\n<li><p><em><a href=\"https://stackoverflow.com/questions/37667626/firebase-cli-configure-as-a-single-page-app-rewrite-all-urls-to-index-html\">Firebase CLI: &quot;Configure as a single-page app (rewrite all urls to /index.html)&quot;</a></em></p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6187533,
+          "reputation": 320,
+          "user_id": 4821206,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10152664687191557/picture?type=large",
+          "display_name": "Geoff Paul Bremner",
+          "link": "https://stackoverflow.com/users/4821206/geoff-paul-bremner"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1558035450,
+        "last_edit_date": 1558035450,
+        "creation_date": 1536690237,
+        "answer_id": 52282050,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Why not use subprocess module if running on a machine that supports command \n<code>mkdir</code> with <code>-p</code> option ? \nWorks on python 2.7 and python 3.6</p>\n\n<pre><code>from subprocess import call\ncall(['mkdir', '-p', 'path1/path2/path3'])\n</code></pre>\n\n<p>Should do the trick on most systems.</p>\n\n<p>In situations where portability doesn't matter (ex, using docker) the solution is a clean 2 lines. You also don't have to add logic to check if directories exist or not. Finally, it is safe to re-run without any side effects</p>\n\n<p>If you need error handling:</p>\n\n<pre><code>from subprocess import check_call\ntry:\n    check_call(['mkdir', '-p', 'path1/path2/path3'])\nexcept:\n    handle...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13380378,
+          "reputation": 5139,
+          "user_id": 9655839,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-9ihbdTh30uo/AAAAAAAAAAI/AAAAAAAADgI/_4YUEXSery0/s256-rj/photo.jpg",
+          "display_name": "Alex Montoya",
+          "link": "https://stackoverflow.com/users/9655839/alex-montoya"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1583709119,
+        "last_edit_date": 1583709119,
+        "creation_date": 1537034246,
+        "answer_id": 52347409,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using <code>.prop('checked', true|false)</code> and don’t have changed <strong>checkbox</strong>, you need to add <code>trigger('click')</code> like this:</p>\n\n<pre><code>// Check\n$('#checkboxF1').prop( \"checked\", true).trigger('click');\n\n\n// Uncheck\n$('#checkboxF1').prop( \"checked\", false).trigger('click');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3559332,
+          "reputation": 560,
+          "user_id": 2972179,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://i.sstatic.net/06ELx.png?s=256",
+          "display_name": "Burak &#214;zdemir",
+          "link": "https://stackoverflow.com/users/2972179/burak-%c3%96zdemir"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1539248612,
+        "last_edit_date": 1539248612,
+        "creation_date": 1539248254,
+        "answer_id": 52756111,
+        "question_id": 1024847,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're not joining two dictionaries, but adding new key-value pairs to a dictionary, then using the subscript notation seems like the best way.</p>\n\n<pre><code>import timeit\n\ntimeit.timeit('dictionary = {\"karga\": 1, \"darga\": 2}; dictionary.update({\"aaa\": 123123, \"asd\": 233})')\n&gt;&gt; 0.49582505226135254\n\ntimeit.timeit('dictionary = {\"karga\": 1, \"darga\": 2}; dictionary[\"aaa\"] = 123123; dictionary[\"asd\"] = 233;')\n&gt;&gt; 0.20782899856567383\n</code></pre>\n\n<p>However, if you'd like to add, for example, thousands of new key-value pairs, you should consider using the <code>update()</code> method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5037529,
+          "reputation": 155,
+          "user_id": 4045907,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-W5aHqFhrBDo/AAAAAAAAAAI/AAAAAAAABHg/NNUPJqqOiws/s256-rj/photo.jpg",
+          "display_name": "C&#233;dric",
+          "link": "https://stackoverflow.com/users/4045907/c%c3%a9dric"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1617817463,
+        "last_edit_date": 1617817463,
+        "creation_date": 1540899643,
+        "answer_id": 53063521,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wrote a small library to help with this use case:</p>\n<p><a href=\"https://pypi.org/project/citizenshell/\" rel=\"nofollow noreferrer\">https://pypi.org/project/citizenshell/</a></p>\n<p>It can be installed using</p>\n<pre><code>pip install citizenshell\n</code></pre>\n<p>And then used as follows:</p>\n<pre><code>from citizenshell import sh\nassert sh(&quot;echo Hello World&quot;) == &quot;Hello World&quot;\n</code></pre>\n<p>You can separate standard output from standard error and extract the exit code as follows:</p>\n<pre><code>result = sh(&quot;&gt;&amp;2 echo error &amp;&amp; echo output &amp;&amp; exit 13&quot;)\nassert result.stdout() == [&quot;output&quot;]\nassert result.stderr() == [&quot;error&quot;]\nassert result.exit_code() == 13\n</code></pre>\n<p>And the cool thing is that you don't have to wait for the underlying shell to exit before starting processing the output:</p>\n<pre><code>for line in sh(&quot;for i in 1 2 3 4; do echo -n 'It is '; date +%H:%M:%S; sleep 1; done&quot;, wait=False)\n    print &quot;&gt;&gt;&gt;&quot;, line + &quot;!&quot;\n</code></pre>\n<p>will print the lines as they are available thanks to the wait=False</p>\n<pre class=\"lang-none prettyprint-override\"><code>&gt;&gt;&gt; It is 14:24:52!\n&gt;&gt;&gt; It is 14:24:53!\n&gt;&gt;&gt; It is 14:24:54!\n&gt;&gt;&gt; It is 14:24:55!\n</code></pre>\n<p>More examples can be found at <a href=\"https://github.com/meuter/citizenshell\" rel=\"nofollow noreferrer\">https://github.com/meuter/citizenshell</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8115232,
+          "reputation": 648,
+          "user_id": 6116090,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/bWBZ2.png?s=256",
+          "display_name": "Empire of E",
+          "link": "https://stackoverflow.com/users/6116090/empire-of-e"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1575456561,
+        "last_edit_date": 1575456561,
+        "creation_date": 1542481902,
+        "answer_id": 53354608,
+        "question_id": 13375357,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>It's not an inside joke</strong></p>\n\n<p>Apparently it's just an application checker for\n<a href=\"https://play.google.com/store/apps/details?id=com.coffeestainstudios.goatsimulator\" rel=\"noreferrer\">Goat Simulator - by Coffee Stain Studios</a></p>\n\n<p>If you have Goat Simulator installed, you're a goat.\nIf you don't have it installed, you're not a goat.</p>\n\n<p>I imagine it was more of a personal experiment by one of the developers, most likely to find people with a common interest.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4854318,
+          "reputation": 315,
+          "user_id": 4979951,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9d5bd2da6e718f0017e80049848f19dc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "vahid",
+          "link": "https://stackoverflow.com/users/4979951/vahid"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1544204338,
+        "creation_date": 1544204338,
+        "answer_id": 53674430,
+        "question_id": 17071871,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also use .apply:</p>\n\n<pre><code>df.apply(lambda row: row[df['B'].isin(['one','three'])])\n</code></pre>\n\n<p>It actually works row-wise (i.e., applies the function to each row).</p>\n\n<p>The output is </p>\n\n<pre><code>   A      B  C   D\n0  foo    one  0   0\n1  bar    one  1   2\n3  bar  three  3   6\n6  foo    one  6  12\n7  foo  three  7  14\n</code></pre>\n\n<p>The results is the same as using as mentioned by @unutbu</p>\n\n<pre><code>df[[df['B'].isin(['one','three'])]]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1785876,
+          "reputation": 9316,
+          "user_id": 1627358,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/2Eifd.jpg?s=256",
+          "display_name": "Hussam Kurd",
+          "link": "https://stackoverflow.com/users/1627358/hussam-kurd"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1558226445,
+        "last_edit_date": 1558226445,
+        "creation_date": 1558225943,
+        "answer_id": 56203876,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You have to set the full path before creating the directory:</p>\n\n<pre><code>import os,sys,inspect\nimport pathlib\n\ncurrentdir = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))\nyour_folder = currentdir + \"/\" + \"your_folder\"\n\nif not os.path.exists(your_folder):\n   pathlib.Path(your_folder).mkdir(parents=True, exist_ok=True)\n</code></pre>\n\n<p>This works for me and hopefully, it will works for you as well</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 219731,
+          "reputation": 47121,
+          "user_id": 5884955,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://i.sstatic.net/J55wI.jpg?s=256",
+          "display_name": "prosti",
+          "link": "https://stackoverflow.com/users/5884955/prosti"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1559840023,
+        "creation_date": 1559840023,
+        "answer_id": 56481986,
+        "question_id": 1436703,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>__str__</code> can be invoked on an object by calling <code>str(obj)</code> and should return a human readable string. </p>\n\n<p><code>__repr__</code> can be invoked on an object by calling <code>repr(obj)</code> and should return internal object (object fields/attributes)</p>\n\n<p>This example may help:</p>\n\n<pre><code>class C1:pass\n\nclass C2:        \n    def __str__(self):\n        return str(f\"{self.__class__.__name__} class str \")\n\nclass C3:        \n    def __repr__(self):        \n         return str(f\"{self.__class__.__name__} class repr\")\n\nclass C4:        \n    def __str__(self):\n        return str(f\"{self.__class__.__name__} class str \")\n    def __repr__(self):        \n         return str(f\"{self.__class__.__name__} class repr\")\n\n\nci1 = C1()    \nci2 = C2()  \nci3 = C3()  \nci4 = C4()\n\nprint(ci1)       #&lt;__main__.C1 object at 0x0000024C44A80C18&gt;\nprint(str(ci1))  #&lt;__main__.C1 object at 0x0000024C44A80C18&gt;\nprint(repr(ci1)) #&lt;__main__.C1 object at 0x0000024C44A80C18&gt;\nprint(ci2)       #C2 class str\nprint(str(ci2))  #C2 class str\nprint(repr(ci2)) #&lt;__main__.C2 object at 0x0000024C44AE12E8&gt;\nprint(ci3)       #C3 class repr\nprint(str(ci3))  #C3 class repr\nprint(repr(ci3)) #C3 class repr\nprint(ci4)       #C4 class str \nprint(str(ci4))  #C4 class str \nprint(repr(ci4)) #C4 class repr\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 459552,
+          "reputation": 94165,
+          "user_id": 860099,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/WfG1n.jpg?s=256",
+          "display_name": "Kamil Kiełczewski",
+          "link": "https://stackoverflow.com/users/860099/kamil-kie%c5%82czewski"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1637494640,
+        "last_edit_date": 1637494640,
+        "creation_date": 1566966278,
+        "answer_id": 57685052,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Non in-place solution</p>\n<pre><code>arr.slice(0,i).concat(arr.slice(i+1));\n</code></pre>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let arr = [10, 20, 30, 40, 50]\n\nlet i = 2 ; // position to remove (starting from 0)\nlet r = arr.slice(0,i).concat(arr.slice(i+1));\n\nconsole.log(r);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5308524,
+          "reputation": 3348,
+          "user_id": 4235636,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-UAxLhKPD5P8/AAAAAAAAAAI/AAAAAAAAADM/sGXZz5ylO1M/s256-rj/photo.jpg",
+          "display_name": "ANIK ISLAM SHOJIB",
+          "link": "https://stackoverflow.com/users/4235636/anik-islam-shojib"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1624481035,
+        "last_edit_date": 1624481035,
+        "creation_date": 1568804359,
+        "answer_id": 57991193,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use a filter like below</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var myObject = {\n    \"ircEvent\": \"PRIVMSG\",\n    \"method\": \"newURI\",\n    \"regex\": \"^http://.*\"\n};\n\n// Way 1\n\nlet filter1 = {}\n  Object.keys({...myObject}).filter(d =&gt; {\n  if(d !== 'regex'){\n    filter1[d] = myObject[d];\n  }\n})\n\nconsole.log(filter1)\n\n// Way 2\n\nlet filter2 = Object.fromEntries(Object.entries({...myObject}).filter(d =&gt;\nd[0] !== 'regex'\n))\n\nconsole.log(filter2)</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 474840,
+          "reputation": 2576,
+          "user_id": 1263904,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://www.gravatar.com/avatar/2c81126b316d09cb8176624f2b9a816b?s=256&d=identicon&r=PG",
+          "display_name": "pritam",
+          "link": "https://stackoverflow.com/users/1263904/pritam"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1583689238,
+        "last_edit_date": 1583689238,
+        "creation_date": 1570001799,
+        "answer_id": 58197087,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Most of the answers here give a solution using -</p>\n\n<ol>\n<li>indexOf and splice</li>\n<li>delete</li>\n<li>filter</li>\n<li>regular <code>for loop</code></li>\n</ol>\n\n<p>Although all the solutions should work with these methods, I thought we could <em>use string manipulation</em>.</p>\n\n<p>Points to note about this solution -</p>\n\n<ol>\n<li>It will leave holes in the data (they could be removed with an extra filter)</li>\n<li>This solution <strong>works for not just primitive search values, but also objects</strong>.</li>\n</ol>\n\n<p>The trick is to -</p>\n\n<ol>\n<li><code>stringify</code> input data set and the search value</li>\n<li>replace the search value in the input data set with an empty string</li>\n<li>return <code>split</code> data on delimiter <code>,</code>.</li>\n</ol>\n\n<pre class=\"lang-js prettyprint-override\"><code>    remove = (input, value) =&gt; {\n        const stringVal = JSON.stringify(value);\n        const result = JSON.stringify(input)\n\n        return result.replace(stringVal, \"\").split(\",\");\n    }\n</code></pre>\n\n<p>A JSFiddle with tests for objects and numbers is created here - <a href=\"https://jsfiddle.net/4t7zhkce/33/\" rel=\"noreferrer\">https://jsfiddle.net/4t7zhkce/33/</a></p>\n\n<p>Check the <code>remove</code> method in the fiddle.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8545847,
+          "reputation": 454,
+          "user_id": 6404433,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/05d149d67f14108cf5cb96a34a7760be?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Shiva",
+          "link": "https://stackoverflow.com/users/6404433/shiva"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1639474306,
+        "last_edit_date": 1639474306,
+        "creation_date": 1570815511,
+        "answer_id": 58346110,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple solution for this requirement is using <code>find()</code></p>\n<p>If you're having array of objects like below,</p>\n<pre><code>var users = [{id: &quot;101&quot;, name: &quot;Choose one...&quot;},\n{id: &quot;102&quot;, name: &quot;shilpa&quot;},\n{id: &quot;103&quot;, name: &quot;anita&quot;},\n{id: &quot;104&quot;, name: &quot;admin&quot;},\n{id: &quot;105&quot;, name: &quot;user&quot;}];\n</code></pre>\n<p>Then you can check whether the object with your value is already present or not:</p>\n<pre><code>let data = users.find(object =&gt; object['id'] === '104');\n</code></pre>\n<p>if data is null then no admin, else it will return the existing object like:</p>\n<pre><code>{id: &quot;104&quot;, name: &quot;admin&quot;}\n</code></pre>\n<p>Then you can find the index of that object in the array and replace the object using the code:</p>\n<pre><code>let indexToUpdate = users.indexOf(data);\nlet newObject = {id: &quot;104&quot;, name: &quot;customer&quot;};\nusers[indexToUpdate] = newObject;//your new object\nconsole.log(users);\n</code></pre>\n<p>you will get value like:</p>\n<pre><code>[{id: &quot;101&quot;, name: &quot;Choose one...&quot;},\n{id: &quot;102&quot;, name: &quot;shilpa&quot;},\n{id: &quot;103&quot;, name: &quot;anita&quot;},\n{id: &quot;104&quot;, name: &quot;customer&quot;},\n{id: &quot;105&quot;, name: &quot;user&quot;}];\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 459552,
+          "reputation": 94165,
+          "user_id": 860099,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/WfG1n.jpg?s=256",
+          "display_name": "Kamil Kiełczewski",
+          "link": "https://stackoverflow.com/users/860099/kamil-kie%c5%82czewski"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1583695054,
+        "last_edit_date": 1583695054,
+        "creation_date": 1576688998,
+        "answer_id": 59397020,
+        "question_id": 9329446,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Performance</h2>\n\n<p>Today (2019-12-18) I perform test on my <a href=\"https://en.wikipedia.org/wiki/MacOS_High_Sierra\" rel=\"noreferrer\">macOS v10.13.6</a> (High Sierra), on Chrome v 79.0, Safari v13.0.4 and Firefox v71.0 (64 bit) - conclusions about optimisation (and <em><a href=\"https://stackoverflow.com/questions/3470990/is-micro-optimization-worth-the-time/3471000#3471000\">micro-optimisation</a></em> which usually is not worth to introduce it to code because the benefit is small, but code complexity grows).</p>\n\n<ul>\n<li><p>It looks like the traditional <code>for i</code> (<strong>Aa</strong>) is a good choice to write fast code on all browsers.</p></li>\n<li><p>The other solutions, like <code>for-of</code> (<strong>Ad</strong>), all in group <strong>C.</strong>... are usually 2 - 10 (and more) times slower than <strong>Aa</strong>, but for small arrays it is ok to use it - for the sake of increase code clarity.</p></li>\n<li><p>The loops with array length cached in <code>n</code> (<strong>Ab, Bb, Be</strong>) are sometimes faster, sometimes not. Probably compilers automatically detect this situation and introduce caching. The speed differences between the cached and no-cached versions (<strong>Aa, Ba, Bd</strong>) are about ~1%, so it looks like introduce <code>n</code> is a <em><a href=\"https://stackoverflow.com/questions/3470990/is-micro-optimization-worth-the-time/3471000#3471000\">micro-optimisation</a></em>.</p></li>\n<li><p>The <code>i--</code> like solutions where the loop starts from the last array element (<strong>Ac, Bc</strong>) are usually ~30% slower than forward solutions - probably the reason is the way of <a href=\"https://stackoverflow.com/questions/1950878/c-for-loop-indexing-is-forward-indexing-faster-in-new-cpus\">CPU memory cache working</a> - forward memory reading is more optimal for CPU caching). <strong>Is recommended to NOT USE such solutions.</strong></p></li>\n</ul>\n\n<h2>Details</h2>\n\n<p>In tests we calculate the sum of array elements. I perform a test for small arrays (10 elements) and big arrays (1M elements) and divide them into three groups:</p>\n\n<ul>\n<li><strong>A</strong> - <code>for</code> tests</li>\n<li><strong>B</strong> - <code>while</code> tests</li>\n<li><strong>C</strong> - other/alternative methods</li>\n</ul>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];\r\n//let arr = Array.from(Array(1000000), (x, i) =&gt; i%10);\r\n\r\nfunction Aa(a, s=0) {\r\n  for(let i=0; i&lt;a.length; i++) {\r\n    s += a[i];\r\n  }\r\n  console.log('Aa=', s);\r\n}\r\n\r\nfunction Ab(a, s=0) {\r\n  let n = a.length;\r\n  for(let i=0; i&lt;n; i++) {\r\n    s += a[i];\r\n  }\r\n  console.log('Ab=', s);\r\n}\r\n\r\nfunction Ac(a, s=0) {\r\n  for(let i=a.length; i--;) {\r\n    s += a[i];\r\n  }\r\n  console.log('Ac=', s);\r\n}\r\n\r\nfunction Ad(a, s=0) {\r\n  for(let x of a) {\r\n    s += x;\r\n  }\r\n  console.log('Ad=', s);\r\n}\r\n\r\nfunction Ae(a, s=0) {\r\n  for(let i in a) if (a.hasOwnProperty(i)) {\r\n    s += a[i];\r\n  }\r\n  console.log('Ae=', s);\r\n}\r\n\r\nfunction Ba(a, s=0) {\r\n  let i = -1;\r\n  while(++i &lt; a.length) {\r\n    s+= a[i];\r\n  }\r\n  console.log('Ba=', s);\r\n}\r\n\r\nfunction Bb(a, s=0) {\r\n  let i = -1;\r\n  let n = a.length;\r\n  while(++i &lt; n) {\r\n    s+= a[i];\r\n  }\r\n  console.log('Bb=', s);\r\n}\r\n\r\nfunction Bc(a, s=0) {\r\n  let i = a.length;\r\n  while(i--) {\r\n    s += a[i];\r\n  }\r\n  console.log('Bc=', s);\r\n}\r\n\r\nfunction Bd(a, s=0) {\r\n  let i = 0;\r\n  do {\r\n    s+= a[i]\r\n  } while (++i &lt; a.length);\r\n  console.log('Bd=', s);\r\n}\r\n\r\nfunction Be(a, s=0) {\r\n  let i = 0;\r\n  let n = a.length;\r\n  do {\r\n    s += a[i]\r\n  } while (++i &lt; n);\r\n  console.log('Be=', s);\r\n}\r\n\r\nfunction Bf(a, s=0) {\r\n  const it = a.values(); \r\n  let e;\r\n  while (!(e = it.next()).done) { \r\n    s+= e.value; \r\n  }\r\n  console.log('Bf=', s);\r\n}\r\n\r\nfunction Ca(a, s=0) {\r\n  a.map(x =&gt; { s+=x });\r\n  console.log('Ca=', s);\r\n}\r\n\r\nfunction Cb(a, s=0) {\r\n  a.forEach(x =&gt; { s+=x });\r\n  console.log('Cb=', s);\r\n}\r\n\r\nfunction Cc(a, s=0) {\r\n  a.every(x =&gt; (s += x, 1));\r\n  console.log('Cc=', s);\r\n}\r\n\r\nfunction Cd(a, s=0) {\r\n  a.filter(x =&gt; { s+=x });\r\n  console.log('Cd=',s);\r\n}\r\n\r\nfunction Ce(a, s=0) {\r\n  a.reduce((z, c) =&gt; { s+=c }, 0);\r\n  console.log('Ce=', s);\r\n}\r\n\r\nfunction Cf(a, s=0) {\r\n  a.reduceRight((z, c) =&gt; { s += c }, 0);\r\n  console.log('Cf=', s);\r\n}\r\n\r\nfunction Cg(a, s=0) {\r\n  a.some(x =&gt; { s += x } );\r\n  console.log('Cg=', s);\r\n}\r\n\r\nfunction Ch(a, s=0) {\r\n  Array.from(a, x=&gt; s += x);\r\n  console.log('Cc=', s);\r\n}\r\n\r\n\r\nAa(arr);\r\nAb(arr);\r\nAc(arr);\r\nAd(arr);\r\nAe(arr);\r\n\r\nBa(arr);\r\nBb(arr);\r\nBc(arr);\r\nBd(arr);\r\nBe(arr);\r\nBf(arr);\r\n\r\nCa(arr);\r\nCb(arr);\r\nCc(arr);\r\nCd(arr);\r\nCe(arr);\r\nCf(arr);\r\nCg(arr);\r\nCh(arr);</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;p style=\"color: red\"&gt;This snippets only PRESENTS code used for benchmark - it not perform test itself&lt;/p&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p><strong>Cross browser results</strong></p>\n\n<p>Results for all tested browsers</p>\n\n<p><a href=\"https://i.sstatic.net/bSXp2.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/bSXp2.png\" alt=\"Enter image description here\"></a>browsers**</p>\n\n<p><strong>Array with 10 elements</strong></p>\n\n<p>Results for Chrome. You can perform the test on your machine <a href=\"https://jsbench.me/pxk4bicjru\" rel=\"noreferrer\">here</a>.</p>\n\n<p><a href=\"https://i.sstatic.net/VuCMw.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/VuCMw.png\" alt=\"Enter image description here\"></a></p>\n\n<p><strong>Array with 1,000,000 elements</strong></p>\n\n<p>Results for Chrome. You can perform the test on your machine <a href=\"https://jsbench.me/9uk4bj4svg\" rel=\"noreferrer\">here</a></p>\n\n<p><a href=\"https://i.sstatic.net/8JQf6.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/8JQf6.png\" alt=\"Enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10479061,
+          "reputation": 1082,
+          "user_id": 7724629,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-nmsUql75Bek/AAAAAAAAAAI/AAAAAAAAAB4/c3OnbluaoYw/s256-rj/photo.jpg",
+          "display_name": "Tim",
+          "link": "https://stackoverflow.com/users/7724629/tim"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1584318194,
+        "last_edit_date": 1584318194,
+        "creation_date": 1579500728,
+        "answer_id": 59817826,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using the JS <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#Specifying_a_function_as_a_parameter\" rel=\"noreferrer\">replace</a> string method &amp; a regular expression w/ a <a href=\"https://www.sitepoint.com/demystifying-regex-with-practical-examples/#matching-duplicated-words\" rel=\"noreferrer\">word boundary</a> seems simple.</p>\n\n<p>Capitalize the first words' first character: \"the eiffel tower\" --> \"The eiffel tower\"</p>\n\n<pre><code>str.replace(/\\b\\w/, v =&gt; v.toUpperCase())\n</code></pre>\n\n<p>Capitalize all words' first character: \"the eiffel tower\" --> \"The Eiffel Tower\"</p>\n\n<pre><code>str.replace(/\\b\\w/g, v =&gt; v.toUpperCase())\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8791544,
+          "reputation": 5009,
+          "user_id": 6571165,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-LhXWs2W8Fng/AAAAAAAAAAI/AAAAAAAAAIU/UB8h0o8umwU/s256-rj/photo.jpg",
+          "display_name": "Gopinath",
+          "link": "https://stackoverflow.com/users/6571165/gopinath"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1580081303,
+        "creation_date": 1580081303,
+        "answer_id": 59923701,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>exists()</strong> and <strong>is_file()</strong> methods of '<strong>Path</strong>' object can be used for checking if a given path exists and is a file.</p>\n\n<p><strong>Python 3 program to check if a file exists:</strong></p>\n\n<pre><code># File name:  check-if-file-exists.py\n\nfrom pathlib import Path\n\nfilePath = Path(input(\"Enter path of the file to be found: \"))\n\nif filePath.exists() and filePath.is_file():\n    print(\"Success: File exists\")\nelse:\n    print(\"Error: File does not exist\")\n</code></pre>\n\n<p><strong>Output:</strong></p>\n\n<blockquote>\n  <p><strong>$ python3 check-if-file-exists.py</strong>  </p>\n  \n  <p>Enter path of the file to be found: <strong><em>/Users/macuser1/stack-overflow/index.html</em></strong> </p>\n  \n  <p>Success: <strong><em>File exists</em></strong></p>\n  \n  <p><strong>$ python3 check-if-file-exists.py</strong>  </p>\n  \n  <p>Enter path of the file to be found: <strong><em>hghjg jghj</em></strong></p>\n  \n  <p>Error: <strong><em>File does not exist</em></strong></p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2068678,
+          "reputation": 4031,
+          "user_id": 1843640,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://www.gravatar.com/avatar/b3e8afc504efdac083f0e8de512e306d?s=256&d=identicon&r=PG",
+          "display_name": "user1843640",
+          "link": "https://stackoverflow.com/users/1843640/user1843640"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1580744281,
+        "score": 11,
+        "last_activity_date": 1580744281,
+        "creation_date": 1580744281,
+        "answer_id": 60042450,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I prefer to keep it simple and keep my users happy.  I also prefer code which is easy to understand. RegEx is not.</p>\n\n<pre><code>function isValidEmail(value) {\n    const atLocation = value.lastIndexOf(\"@\");\n    const dotLocation = value.lastIndexOf(\".\"); \n    return (\n        atLocation &gt; 0 &amp;&amp;\n        dotLocation &gt; atLocation + 1 &amp;&amp;\n        dotLocation &lt; value.length - 1\n    );\n};\n</code></pre>\n\n<ul>\n<li>Get the location of the last \"@\" and the last \".\"</li>\n<li>Make sure the \"@\" is not the first char (there is something before it) </li>\n<li>Make sure the \".\" is after the \"@\" and that there is at least one char between them</li>\n<li>Make sure there is at least a single char after the \".\"</li>\n</ul>\n\n<p>Will this allow invalid email addresses to pass?  Sure, but I don't think you need much more for a good user experience that allows you to enable/disable a button, display an error message, etc.  You only know for sure that an email address is valid when you attempt to send an email to that address.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15502490,
+          "reputation": 2704,
+          "user_id": 11183478,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-4xd4njcRxPY/AAAAAAAAAAI/AAAAAAAAA0o/eu0gDC_AAao/s256-rj/photo.jpg",
+          "display_name": "Amar Kumar",
+          "link": "https://stackoverflow.com/users/11183478/amar-kumar"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1650461041,
+        "last_edit_date": 1650461041,
+        "creation_date": 1587241515,
+        "answer_id": 61295753,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple answer using a <em>while</em> loop:</p>\n<pre><code>arr = [8, 23, 45, 12, 78]\ni = 0\nwhile i &lt; len(arr):\n    print(&quot;Item &quot;, i + 1, &quot; = &quot;, arr[i])\n    i += 1\n</code></pre>\n<p>Output:</p>\n<pre><code>Item  1  =  8\nItem  2  =  23\nItem  3  =  45\nItem  4  =  12\nItem  5  =  78\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14692591,
+          "reputation": 2211,
+          "user_id": 10610826,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/lhqqt.png?s=256",
+          "display_name": "Mykhailo Moskura",
+          "link": "https://stackoverflow.com/users/10610826/mykhailo-moskura"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1587257408,
+        "creation_date": 1587257408,
+        "answer_id": 61298214,
+        "question_id": 6827752,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>@Component</strong> acts as @Bean annotation in configuration class , register bean in spring context. Also it is parent for @Service, @Repository and @Controller annotation.</p>\n\n<p><strong>@Service</strong>, extends @Component annotation and has only naming difference.</p>\n\n<p><strong>@Repository</strong> - extends @Component annotation and translate all database exceptions into \n<a href=\"https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/dao/DataAccessException.html\" rel=\"noreferrer\">DataAccessException</a>.</p>\n\n<p><strong>@Controller</strong> - acts as controller in MVC pattern. The dispatcher will scan such annotated classes for mapped methods, detecting @RequestMapping annotations.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8290790,
+          "reputation": 316,
+          "user_id": 6232518,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/LbEbp.png?s=256",
+          "display_name": "Alexandre ELIOT",
+          "link": "https://stackoverflow.com/users/6232518/alexandre-eliot"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1616767513,
+        "last_edit_date": 1616767513,
+        "creation_date": 1596124174,
+        "answer_id": 63176814,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I reviewed <strong>every answer</strong> of this post.\nHere is my take on the matter:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const nbRounds = 7;\nconst round = (x, n=2) =&gt; {\n  const precision = Math.pow(10, n)\n  return Math.round((x+Number.EPSILON) * precision ) / precision;\n}\nlet i = 0;\nwhile( nbRounds &gt; i++ ) {\n  console.log(\"round(1.00083899, \",i,\") &gt; \", round(1.00083899, i))\n  console.log(\"round(1.83999305, \",i,\") &gt; \", round(1.83999305, i))\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17347216,
+          "reputation": 1196,
+          "user_id": 12566550,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/jOM3E.png?s=256",
+          "display_name": "Fran&#231;ois B.",
+          "link": "https://stackoverflow.com/users/12566550/fran%c3%a7ois-b"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1771547664,
+        "last_edit_date": 1771547664,
+        "creation_date": 1604352910,
+        "answer_id": 64653674,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The easiest way is to use the <a href=\"https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.apply.html#pandas-dataframe-apply\" rel=\"nofollow noreferrer\">apply()</a> function:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def print_row(row):\n   print row['c1'], row['c2']\n\ndf.apply(lambda row: print_row(row), axis=1)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10473916,
+          "reputation": 179,
+          "user_id": 7721035,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ba3d198185e1be0f989e3e4d874cf780?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "BeK",
+          "link": "https://stackoverflow.com/users/7721035/bek"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1651328311,
+        "last_edit_date": 1651328311,
+        "creation_date": 1616056846,
+        "answer_id": 66687489,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are hosting using <a href=\"https://en.wikipedia.org/wiki/Nginx\" rel=\"nofollow noreferrer\">nginx</a> and need a quick fix...</p>\n<p>Add the following line to your nginx configuration inside the <em>location</em> block:</p>\n<pre><code>location / {\n  try_files $uri /index.html;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21317712,
+          "reputation": 475,
+          "user_id": 15691322,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiGvjmC4dVXoy0jiDX0sFyVS1x8wx5ZJ1f8jO8HTA=k-s256",
+          "display_name": "OfficialNebz",
+          "link": "https://stackoverflow.com/users/15691322/officialnebz"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1619030493,
+        "creation_date": 1619030493,
+        "answer_id": 67201732,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In Python, a metaclass is a subclass of a subclass that determines how a subclass behaves. A class is an instance of another metaclass. In Python, a class specifies how the class's instance will behave.</p>\n<p>Since metaclasses are in charge of class generation, you can write your own custom metaclasses to change how classes are created by performing additional actions or injecting code. Custom metaclasses aren't always important, but they can be.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 418148,
+          "reputation": 4145,
+          "user_id": 794539,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b694f0dd066ad600b16e4440cf0e9a91?s=256&d=identicon&r=PG",
+          "display_name": "blubberdiblub",
+          "link": "https://stackoverflow.com/users/794539/blubberdiblub"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1624700655,
+        "score": 11,
+        "last_activity_date": 1624780216,
+        "last_edit_date": 1624780216,
+        "creation_date": 1624700655,
+        "answer_id": 68141099,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Inspired by <a href=\"https://stackoverflow.com/a/2117523/794539\">broofa's answer</a> I had my own take on it:</p>\n<p>Here's the cryptographically stronger version using <code>crypto.getRandomValues</code>.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function uuidv4() {\n    const a = crypto.getRandomValues(new Uint16Array(8));\n    let i = 0;\n    return '00-0-4-1-000'.replace(/[^-]/g, \n            s =&gt; (a[i++] + s * 0x10000 &gt;&gt; s).toString(16).padStart(4, '0')\n    );\n}\n\nconsole.log(uuidv4());</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>and here's the faster version using <code>Math.random</code> using almost the same principle:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function uuidv4() {\n    return '00-0-4-1-000'.replace(/[^-]/g,\n            s =&gt; ((Math.random() + ~~s) * 0x10000 &gt;&gt; s).toString(16).padStart(4, '0')\n    );\n}\n\nconsole.log(uuidv4());</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16923030,
+          "reputation": 834,
+          "user_id": 12239357,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mCzgwvt4EmbehNegBuQ7zDZrP9F9d8-gTKjcHqh=k-s256",
+          "display_name": "Chris",
+          "link": "https://stackoverflow.com/users/12239357/chris"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1787266214,
+        "last_edit_date": 1787266214,
+        "creation_date": 1634638370,
+        "answer_id": 69628992,
+        "question_id": 50605219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>NPM =&gt; Is a JavaScript package manager.</p>\n<p>NPX =&gt; Is a tool for executing Node.js packages and execute npm package binaries.</p>\n<p>It is easy to remember:</p>\n<p>-np<em><strong>m</strong></em> stands for <em><strong>M</strong></em>ANAGER</p>\n<p>-np<em><strong>x</strong></em> stands for E<em><strong>X</strong></em>ECUTE</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19830215,
+          "reputation": 176,
+          "user_id": 14524978,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6e2edba04d4542c92611d5bbf7501cab?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Daring_T",
+          "link": "https://stackoverflow.com/users/14524978/daring-t"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1640225629,
+        "creation_date": 1640225629,
+        "answer_id": 70457032,
+        "question_id": 6996603,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is my function for deleting dirs. The &quot;path&quot; requires the full pathname.</p>\n<pre><code>import os\n\ndef rm_dir(path):\n    cwd = os.getcwd()\n    if not os.path.exists(os.path.join(cwd, path)):\n        return False\n    os.chdir(os.path.join(cwd, path))\n\n    for file in os.listdir():\n        print(&quot;file = &quot; + file)\n        os.remove(file)\n    print(cwd)\n    os.chdir(cwd)\n    os.rmdir(os.path.join(cwd, path))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14004637,
+          "reputation": 1093,
+          "user_id": 10115166,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/5ScZG.jpg?s=256",
+          "display_name": "Ali Raza",
+          "link": "https://stackoverflow.com/users/10115166/ali-raza"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1671184318,
+        "last_edit_date": 1671184318,
+        "creation_date": 1643119807,
+        "answer_id": 70850094,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The best way to remove an item from an array is to use the filter method.\n<code>.filter()</code> returns a new array without the filtered items.</p>\n<pre><code>items = items.filter(e =&gt; e.id !== item.id);\n</code></pre>\n<p>This <code>.filter()</code> method maps to a complete array and when I return the true condition, it pushes that current item to the filtered array.\nRead more on <em>filter</em> <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter\" rel=\"nofollow noreferrer\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16132321,
+          "reputation": 3195,
+          "user_id": 11645617,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Nr756.jpg?s=256",
+          "display_name": "Weilory",
+          "link": "https://stackoverflow.com/users/11645617/weilory"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1662301091,
+        "last_edit_date": 1662301091,
+        "creation_date": 1652099289,
+        "answer_id": 72172027,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For removing only the first <code>34</code> from ages, not all the ages <code>34</code>:</p>\n<pre class=\"lang-js prettyprint-override\"><code>ages.splice(ages.indexOf(34), 1);\n</code></pre>\n<p>Or you can define a method globally:</p>\n<pre class=\"lang-js prettyprint-override\"><code>function remove(array, item){\n    let ind = array.indexOf(item);\n    if(ind !== -1)\n        array.splice(ind, 1);\n}\n</code></pre>\n<p>For removing all the ages <code>34</code>:</p>\n<pre class=\"lang-js prettyprint-override\"><code>ages = ages.filter(a =&gt; a !== 34);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 186862,
+          "reputation": 230047,
+          "user_id": 424499,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/bc2071afd499daef001e75e14d7f9cce?s=256&d=identicon&r=PG",
+          "display_name": "Raymond Hettinger",
+          "link": "https://stackoverflow.com/users/424499/raymond-hettinger"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1653258369,
+        "last_edit_date": 1653258369,
+        "creation_date": 1653182285,
+        "answer_id": 72334200,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Only facts you need to know</h2>\n<p>The other answers to this question are way too long.  The actual mechanics are quite simple and there are only two essential facts:</p>\n<ol>\n<li><p>Pure Python modules are always created with the variable <code>__name__</code> set to the string <code>&quot;__main__&quot;</code>.</p>\n</li>\n<li><p>Importing a module has the side-effect of changing the <code>__name__</code> variable to the base filename without the <code>.py</code> extension.</p>\n</li>\n</ol>\n<h2>How this information is used</h2>\n<p>People write <code>__name__ == '__main__'</code> to test whether a module has been imported.</p>\n<p>It is common to have some code that shouldn't run when an import occurs: Test code, one-time use code, a command-line front-end, or a web server front-end.</p>\n<p>The idea is that person running a module directly wants these actions to happen, but a person importing the module just wants direct access to the functions, classes, and variables.</p>\n<p>As you can see from the other answers, people seem to be able to talk endlessly about this topic, but it really is a simple thing and is easily mastered.  The Python tutorial <a href=\"https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts\" rel=\"noreferrer\">covers this</a> in about two minutes worth of reading.  Don't let the other answers drown you with overexplaining :-)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12444230,
+          "reputation": 589,
+          "user_id": 9061008,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-3zRFcUyfgzU/AAAAAAAAAAI/AAAAAAAAJAs/0M9YPVYp2u8/s256-rj/photo.jpg",
+          "display_name": "Dmitry Rakovets",
+          "link": "https://stackoverflow.com/users/9061008/dmitry-rakovets"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1658469980,
+        "last_edit_date": 1658469980,
+        "creation_date": 1656651178,
+        "answer_id": 72824507,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Declaration</h1>\n<h2>One Dimensional Array</h2>\n<pre class=\"lang-java prettyprint-override\"><code>int[] nums1; // best practice\nint []nums2;\nint nums3[];\n</code></pre>\n<h2>Multidimensional array</h2>\n<pre class=\"lang-java prettyprint-override\"><code>int[][] nums1; // best practice\nint [][]nums2;\nint[] []nums3;\nint[] nums4[];\nint nums5[][];\n</code></pre>\n<h1>Declaration and Initialization</h1>\n<h2>One Dimensional Array</h2>\n<h3>With default values</h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[] nums = new int[3]; // [0, 0, 0]\n\nObject[] objects = new Object[3]; // [null, null, null]\n</code></pre>\n<h3>With array literal</h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[] nums1 = {1, 2, 3};\nint[] nums2 = new int[]{1, 2, 3};\n\nObject[] objects1 = {new Object(), new Object(), new Object()};\nObject[] objects2 = new Object[]{new Object(), new Object(), new Object()};\n</code></pre>\n<h3>With loop <code>for</code></h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[] nums = new int[3];\nfor (int i = 0; i &lt; nums.length; i++) {\n    nums[i] = i; // can contain any YOUR filling strategy\n}\n\nObject[] objects = new Object[3];\nfor (int i = 0; i &lt; objects.length; i++) {\n    objects[i] = new Object(); // can contain any YOUR filling strategy\n}\n</code></pre>\n<h3>With loop <code>for</code> and <code>Random</code></h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[] nums = new int[10];\nRandom random = new Random();\nfor (int i = 0; i &lt; nums.length; i++) {\n    nums[i] = random.nextInt(10); // random int from 0 to 9\n}\n</code></pre>\n<h3>With <code>Stream</code> (since Java 8)</h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[] nums1 = IntStream.range(0, 3)\n                       .toArray(); // [0, 1, 2]\nint[] nums2 = IntStream.rangeClosed(0, 3)\n                       .toArray(); // [0, 1, 2, 3]\nint[] nums3 = IntStream.of(10, 11, 12, 13)\n                       .toArray(); // [10, 11, 12, 13]\nint[] nums4 = IntStream.of(12, 11, 13, 10)\n                       .sorted()\n                       .toArray(); // [10, 11, 12, 13]\nint[] nums5 = IntStream.iterate(0, x -&gt; x &lt;= 3, x -&gt; x + 1)\n                       .toArray(); // [0, 1, 2, 3]\nint[] nums6 = IntStream.iterate(0, x -&gt; x + 1)\n                       .takeWhile(x -&gt; x &lt; 3)\n                       .toArray(); // [0, 1, 2]\n\nint size = 3;\nObject[] objects1 = IntStream.range(0, size)\n        .mapToObj(i -&gt; new Object()) // can contain any YOUR filling strategy\n        .toArray(Object[]::new);\n\nObject[] objects2 = Stream.generate(() -&gt; new Object()) // can contain any YOUR filling strategy\n        .limit(size)\n        .toArray(Object[]::new);\n</code></pre>\n<h3>With <code>Random</code> and <code>Stream</code> (since Java 8)</h3>\n<pre class=\"lang-java prettyprint-override\"><code>int size = 3;\nint randomNumberOrigin = -10;\nint randomNumberBound = 10\nint[] nums = new Random().ints(size, randomNumberOrigin, randomNumberBound).toArray();\n</code></pre>\n<h2>Multidimensional array</h2>\n<h3>With default value</h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[][] nums = new int[3][3]; // [[0, 0, 0], [0, 0, 0], [0, 0, 0]]\n\nObject[][] objects = new Object[3][3]; // [[null, null, null], [null, null, null], [null, null, null]]\n</code></pre>\n<h3>With array literal</h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[][] nums1 = {\n        {1, 2, 3},\n        {4, 5, 6},\n        {7, 8, 9}\n};\nint[][] nums2 = new int[][]{\n        {1, 2, 3},\n        {4, 5, 6},\n        {7, 8, 9}\n};\n\nObject[][] objects1 = {\n        {new Object(), new Object(), new Object()},\n        {new Object(), new Object(), new Object()},\n        {new Object(), new Object(), new Object()}\n};\nObject[][] objects2 = new Object[][]{\n        {new Object(), new Object(), new Object()},\n        {new Object(), new Object(), new Object()},\n        {new Object(), new Object(), new Object()}\n};\n</code></pre>\n<h3>With loop <code>for</code></h3>\n<pre class=\"lang-java prettyprint-override\"><code>int[][] nums = new int[3][3];\nfor (int i = 0; i &lt; nums.length; i++) {\n    for (int j = 0; j &lt; nums[i].length; i++) {\n        nums[i][j] = i + j; // can contain any YOUR filling strategy\n    }\n}\n\nObject[][] objects = new Object[3][3];\nfor (int i = 0; i &lt; objects.length; i++) {\n    for (int j = 0; j &lt; nums[i].length; i++) {\n        objects[i][j] = new Object(); // can contain any YOUR filling strategy\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 431633,
+          "reputation": 121,
+          "user_id": 815833,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/11a421210a3c99301bc51be896989f09?s=256&d=identicon&r=PG",
+          "display_name": "Nahuel Ramos",
+          "link": "https://stackoverflow.com/users/815833/nahuel-ramos"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1666145069,
+        "last_edit_date": 1666145069,
+        "creation_date": 1657638800,
+        "answer_id": 72954602,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Instead of using <code>Math.round</code> as <a href=\"https://stackoverflow.com/questions/11832914/how-to-round-to-at-most-2-decimal-places-if-necessary/11832950#11832950\">Brian Ustas suggests</a>, I prefer the <code>Math.trunc</code> approach to fix the the following situation:</p>\n<pre><code>const twoDecimalRound = num =&gt; Math.round(num * 100) / 100;\nconst twoDecimalTrunc = num =&gt; Math.trunc(num * 100) / 100;\nconsole.info(twoDecimalRound(79.996)); // Not desired output: 80;\nconsole.info(twoDecimalTrunc(79.996)); // Desired output: 79.99;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2391,
+          "reputation": 37651,
+          "user_id": 3320,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/82b1a2cb56adfa86634e7310ff639064?s=256&d=identicon&r=PG",
+          "display_name": "Mendelt",
+          "link": "https://stackoverflow.com/users/3320/mendelt"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1221500800,
+        "creation_date": 1221500800,
+        "answer_id": 65059,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Yes it will get called. That's the whole point of having a finally keyword. If jumping out of the try/catch block could just skip the finally block it was the same as putting the System.out.println outside the try/catch.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 66307,
+          "reputation": 17445,
+          "user_id": 194609,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://i.sstatic.net/c7bw7.png?s=256",
+          "display_name": "Karussell",
+          "link": "https://stackoverflow.com/users/194609/karussell"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1454594980,
+        "last_edit_date": 1495540966,
+        "creation_date": 1269297151,
+        "answer_id": 2496245,
+        "question_id": 322715,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>An important feature of a linked list (which I didn't read in another answer) is the concatenation of two lists. With an array this is O(n) (+ overhead of some reallocations) with a linked list this is only O(1) or O(2) ;-)</p>\n\n<p><strong>Important</strong>: For Java its <code>LinkedList</code> this is not true! See <a href=\"https://stackoverflow.com/q/2494031/587642\">Is there a fast concat method for linked list in Java?</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1456,
+          "reputation": 115988,
+          "user_id": 1942,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://www.gravatar.com/avatar/de6acc2ce773724e9329a67056f2a3d2?s=256&d=identicon&r=PG",
+          "display_name": "kemiller2002",
+          "link": "https://stackoverflow.com/users/1942/kemiller2002"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1271777521,
+        "creation_date": 1271777521,
+        "answer_id": 2676424,
+        "question_id": 322715,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>An array list is essentially an array with methods to add items etc. (and you should use a generic list instead). It is a collection of items which can be accessed through an indexer  (for example [0]). It implies a progression from one item to the next.</p>\n\n<p>A linked list specifies a progression from one item to the next (Item a -> item b).  You can get the same effect with an array list, but a linked list absolutely says what item is supposed to follow the previous one. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21489,
+          "reputation": 53750,
+          "user_id": 52249,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/44adec8d6f10bfc9c0219015a89eca61?s=256&d=identicon&r=PG",
+          "display_name": "Jay Riggs",
+          "link": "https://stackoverflow.com/users/52249/jay-riggs"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1273731557,
+        "creation_date": 1273731557,
+        "answer_id": 2824758,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Because a finally block will always be called unless you call <code>System.exit()</code> (or the thread crashes).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 616602,
+          "reputation": 101,
+          "user_id": 349636,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/2bbe789485e82f25a9248b1855fa14a7?s=256&d=identicon&r=PG",
+          "display_name": "Wasim",
+          "link": "https://stackoverflow.com/users/349636/wasim"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1440054009,
+        "last_edit_date": 1440054009,
+        "creation_date": 1274769389,
+        "answer_id": 2902505,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This is because you assigned the value of i as 12, but did not return the value of i to the function. The correct code is as follows:</p>\n\n<pre><code>public static int test() {\n    int i = 0;\n    try {\n        return i;\n    } finally {\n        i = 12;\n        System.out.println(\"finally trumps return.\");\n        return i;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 267103,
+          "reputation": 41,
+          "user_id": 555075,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/dd6673503d3a1afe38952cf355b657e8?s=256&d=identicon&r=PG",
+          "display_name": "rcof",
+          "link": "https://stackoverflow.com/users/555075/rcof"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 10,
+        "last_activity_date": 1331457014,
+        "last_edit_date": 1331457014,
+        "creation_date": 1293463022,
+        "answer_id": 4539617,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There is one more important thing to remember here. <a href=\"http://en.wikipedia.org/wiki/Section_508_Amendment_to_the_Rehabilitation_Act_of_1973\">Section 508</a> compliance.\nBecause of it, I feel it's necessary to point out that you need the anchor tag for screen readers such as <a href=\"http://en.wikipedia.org/wiki/JAWS_%28screen_reader%29\">JAWS</a> to be able to focus it through tabbing. So the solution \"just use JavaScript and forget the anchor to begin with\" is not an option for some of this. Firing the JavaScript inside the href is only necessary if you can't afford for the screen to jump back up to the top. You can use a settimeout for 0 seconds and have JavaScript fire to where you need focus but even the apage will jump to the top and then back. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 153349,
+          "reputation": 7314,
+          "user_id": 368544,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/1cd172ae553812ace293c4fe0142850b?s=256&d=identicon&r=PG",
+          "display_name": "Mart&#237;n Schonaker",
+          "link": "https://stackoverflow.com/users/368544/mart%c3%adn-schonaker"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1311330284,
+        "score": 10,
+        "last_activity_date": 1309675791,
+        "creation_date": 1309675791,
+        "answer_id": 6561539,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I think that a valid example could be using ThreadLocal variables in an environment where threads are pooled. </p>\n\n<p>For instance, using ThreadLocal variables in Servlets to communicate with other web components, having the threads being created by the container and maintaining the idle ones in a pool. ThreadLocal variables, if not correctly cleaned up, will live there until, possibly, the same web component overwrites their values.</p>\n\n<p>Of course, once identified, the problem can be solved easily.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 408170,
+          "reputation": 1329,
+          "user_id": 778659,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://i.sstatic.net/rKUVi.jpg?s=256",
+          "display_name": "Ben Xu",
+          "link": "https://stackoverflow.com/users/778659/ben-xu"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1311330284,
+        "score": 10,
+        "last_activity_date": 1620854020,
+        "last_edit_date": 1620854020,
+        "creation_date": 1310283963,
+        "answer_id": 6639894,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are many different situations memory will leak. One I encountered, which expose a map that should not be exposed and used in other place.</p>\n<pre><code>public class ServiceFactory {\n\n    private Map&lt;String, Service&gt; services;\n\n    private static ServiceFactory singleton;\n\n    private ServiceFactory() {\n        services = new HashMap&lt;String, Service&gt;();\n    }\n\n    public static synchronized ServiceFactory getDefault() {\n\n        if (singleton == null) {\n            singleton = new ServiceFactory();\n        }\n        return singleton;\n    }\n\n    public void addService(String name, Service serv) {\n        services.put(name, serv);\n    }\n\n    public void removeService(String name) {\n        services.remove(name);\n    }\n\n    public Service getService(String name, Service serv) {\n        return services.get(name);\n    }\n\n    // The problematic API, which exposes the map.\n    // and user can do quite a lot of thing from this API.\n    // for example, create service reference and forget to dispose or set it null\n    // in all this is a dangerous API, and should not expose\n    public Map&lt;String, Service&gt; getAllServices() {\n        return services;\n    }\n\n}\n\n// Resource class is a heavy class\nclass Service {\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 94649,
+          "reputation": 8865,
+          "user_id": 258289,
+          "user_type": "registered",
+          "accept_rate": 95,
+          "profile_image": "https://www.gravatar.com/avatar/8606d0375fa21edcc56cd312a2096f5d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Luigi",
+          "link": "https://stackoverflow.com/users/258289/luigi"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1347646975,
+        "score": 10,
+        "last_activity_date": 1370595076,
+        "last_edit_date": 1370595076,
+        "creation_date": 1334867121,
+        "answer_id": 10236169,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Everything is passed by value. Primitives and Object references. But objects can be changed, if their interface allows it.</p>\n\n<p>When you pass an object to a method, you are passing a reference, and the object can be modified by the method implementation. </p>\n\n<pre><code>void bithday(Person p) {\n    p.age++;\n}\n</code></pre>\n\n<p>The reference of the object itself, is passed by value: you can reassign the parameter, but the change is not reflected back:</p>\n\n<pre><code>void renameToJon(Person p) { \n    p = new Person(\"Jon\"); // this will not work\n}\n\njack = new Person(\"Jack\");\nrenameToJon(jack);\nsysout(jack); // jack is unchanged\n</code></pre>\n\n<p>As matter of effect, \"p\" is reference (pointer to the object) and can't be changed. </p>\n\n<p>Primitive types are passed by value. Object's reference can be considered a primitive type too. </p>\n\n<p>To recap, everything is passed by value.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 365893,
+          "reputation": 91693,
+          "user_id": 711085,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fabf3436107ffee76255957a7732d0f1?s=256&d=identicon&r=PG",
+          "display_name": "ninjagecko",
+          "link": "https://stackoverflow.com/users/711085/ninjagecko"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1483788642,
+        "last_edit_date": 1483788642,
+        "creation_date": 1335071821,
+        "answer_id": 10265443,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>While <code>array.indexOf(x)!=-1</code> is the most concise way to do this (and has been supported by non-Internet&nbsp;Explorer browsers for over decade...), it is not O(1), but rather O(N), which is terrible. If your array will not be changing, you can convert your array to a hashtable, then do <code>table[x]!==undefined</code> or <code>===undefined</code>:</p>\n\n<pre><code>Array.prototype.toTable = function() {\n    var t = {};\n    this.forEach(function(x){t[x]=true});\n    return t;\n}\n</code></pre>\n\n<p>Demo:</p>\n\n<pre><code>var toRemove = [2,4].toTable();\n[1,2,3,4,5].filter(function(x){return toRemove[x]===undefined})\n</code></pre>\n\n<p>(Unfortunately, while you can create an Array.prototype.contains to \"freeze\" an array and store a hashtable in this._cache in two lines, this would give wrong results if you chose to edit your array later. JavaScript has insufficient hooks to let you keep this state, unlike Python for example.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1592706,
+          "reputation": 143,
+          "user_id": 1475686,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VJB4J.gif?s=256",
+          "display_name": "Pnobuts",
+          "link": "https://stackoverflow.com/users/1475686/pnobuts"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1471041433,
+        "last_edit_date": 1471041433,
+        "creation_date": 1343895684,
+        "answer_id": 11773587,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>// Uppercase first letter\nfunction ucfirst(field) {\n    field.value = field.value.substr(0, 1).toUpperCase() + field.value.substr(1);\n}\n</code></pre>\n\n<p>Usage:</p>\n\n<pre><code>&lt;input type=\"text\" onKeyup=\"ucfirst(this)\" /&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1395758,
+          "reputation": 21,
+          "user_id": 1325547,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/01366fb80ec2039b1cd1554ffee4b4f8?s=256&d=identicon&r=PG",
+          "display_name": "cauleyfj",
+          "link": "https://stackoverflow.com/users/1325547/cauleyfj"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1380469505,
+        "score": 10,
+        "last_activity_date": 1477847724,
+        "last_edit_date": 1477847724,
+        "creation_date": 1361759218,
+        "answer_id": 15059200,
+        "question_id": 901712,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This was my workaround:</p>\n\n<pre><code>$('#vcGoButton').click(function () {\n    var buttonStatus = $('#vcChangeLocation').prop('checked');\n    console.log(\"Status is \" + buttonStatus);\n    if (buttonStatus) {\n        var address = $('#vcNewLocation').val();\n        var cabNumber = $('#vcVehicleNumber').val();\n        $.get('postCabLocation.php',\n              {address: address, cabNumber: cabNumber},\n              function(data) {\n                  console.log(\"Changed vehicle \" + cabNumber + \" location to \" + address );\n              });\n    }\n    else {\n        console.log(\"VC go button clicked, but no location action\");\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3333508,
+          "reputation": 127,
+          "user_id": 2801794,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9bb913f7a3574cecb97886236fc0cdcd?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "user2801794",
+          "link": "https://stackoverflow.com/users/2801794/user2801794"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1513047468,
+        "last_edit_date": 1513047468,
+        "creation_date": 1379756587,
+        "answer_id": 18931164,
+        "question_id": 1005073,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Simply use below code as follows.</p>\n\n<pre><code>List&lt;String&gt; list = new ArrayList&lt;String&gt;() {{\n            add(\"A\");\n            add(\"B\");\n            add(\"C\");\n}};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1024628,
+          "reputation": 2022,
+          "user_id": 1593459,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/jJEZg.png?s=256",
+          "display_name": "Ale",
+          "link": "https://stackoverflow.com/users/1593459/ale"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1413742681,
+        "last_edit_date": 1413742681,
+        "creation_date": 1385145633,
+        "answer_id": 20152162,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There is also <a href=\"http://headjs.com/\" rel=\"noreferrer\">Head.js</a>. It is very easy to deal with:</p>\n\n<pre><code>head.load(\"js/jquery.min.js\",\n          \"js/jquery.someplugin.js\",\n          \"js/jquery.someplugin.css\", function() {\n  alert(\"Everything is ok!\");\n});\n</code></pre>\n\n<p>As you see, it's easier than Require.js and as convenient as jQuery's <code>$.getScript</code> method. It also has some advanced features, like conditional loading, feature detection and <a href=\"http://headjs.com/site/api/v1.00.html\" rel=\"noreferrer\">much more</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1168126,
+          "reputation": 450,
+          "user_id": 1145945,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5c8e667c3e1e8574fb13e86fc27da057?s=256&d=identicon&r=PG",
+          "display_name": "Vinny Fonseca",
+          "link": "https://stackoverflow.com/users/1145945/vinny-fonseca"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1394202484,
+        "score": 10,
+        "last_activity_date": 1414326789,
+        "last_edit_date": 1414326789,
+        "creation_date": 1394202484,
+        "answer_id": 22252785,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I use href=\"#\" for links that I want a dummy behaviour for. Then I use this code:</p>\n\n<pre><code>$(document).ready(function() {\n    $(\"a[href='#']\").click(function(event) {\n        event.preventDefault();\n    });\n});\n</code></pre>\n\n<p>Meaning if the href equals to a hash (*=\"#\") it prevents the default link behaviour, thus still allowing you to write functionality for it, and it doesn't affect anchor clicks.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2199178,
+          "reputation": 4941,
+          "user_id": 1944063,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/782e6baa4d213719823d1a193b5d58cc?s=256&d=identicon&r=PG",
+          "display_name": "JJ_Coder4Hire",
+          "link": "https://stackoverflow.com/users/1944063/jj-coder4hire"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1398133887,
+        "score": 10,
+        "last_activity_date": 1398133887,
+        "creation_date": 1398133887,
+        "answer_id": 23209359,
+        "question_id": 901712,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Setter:</p>\n\n<pre><code>$(\"#chkmyElement\")[0].checked = true;\n</code></pre>\n\n<p>Getter:</p>\n\n<pre><code>if($(\"#chkmyElement\")[0].checked) {\n   alert(\"enabled\");\n} else {\n   alert(\"disabled\");\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 277858,
+          "reputation": 7653,
+          "user_id": 572100,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/f3aa0407e13826c2d6b2795425609160?s=256&d=identicon&r=PG",
+          "display_name": "Pradeep Mahdevu",
+          "link": "https://stackoverflow.com/users/572100/pradeep-mahdevu"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1483788442,
+        "last_edit_date": 1483788442,
+        "creation_date": 1401382525,
+        "answer_id": 23938696,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>ECMAScript 6 has an elegant proposal on find.</p>\n\n<blockquote>\n  <p>The find method executes the callback function once for each element\n  present in the array until it finds one where callback returns a true\n  value. If such an element is found, find immediately returns the value\n  of that element. Otherwise, find returns undefined. callback is\n  invoked only for indexes of the array which have assigned values; it\n  is not invoked for indexes which have been deleted or which have never\n  been assigned values.</p>\n</blockquote>\n\n<p>Here is the <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find\" rel=\"noreferrer\">MDN documentation</a> on that.</p>\n\n<p>The find functionality works like this.</p>\n\n<pre><code>function isPrime(element, index, array) {\n    var start = 2;\n    while (start &lt;= Math.sqrt(element)) {\n        if (element % start++ &lt; 1) return false;\n    }\n    return (element &gt; 1);\n}\n\nconsole.log( [4, 6, 8, 12].find(isPrime) ); // Undefined, not found\nconsole.log( [4, 5, 8, 12].find(isPrime) ); // 5\n</code></pre>\n\n<p>You can use this in ECMAScript 5 and below by <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find#Polyfill\" rel=\"noreferrer\">defining the function</a>.</p>\n\n<pre><code>if (!Array.prototype.find) {\n  Object.defineProperty(Array.prototype, 'find', {\n    enumerable: false,\n    configurable: true,\n    writable: true,\n    value: function(predicate) {\n      if (this == null) {\n        throw new TypeError('Array.prototype.find called on null or undefined');\n      }\n      if (typeof predicate !== 'function') {\n        throw new TypeError('predicate must be a function');\n      }\n      var list = Object(this);\n      var length = list.length &gt;&gt;&gt; 0;\n      var thisArg = arguments[1];\n      var value;\n\n      for (var i = 0; i &lt; length; i++) {\n        if (i in list) {\n          value = list[i];\n          if (predicate.call(thisArg, value, i, list)) {\n            return value;\n          }\n        }\n      }\n      return undefined;\n    }\n  });\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 84908,
+          "reputation": 45176,
+          "user_id": 237091,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/c7354dad23e359484f626d72b7fa121f?s=256&d=identicon&r=PG",
+          "display_name": "Scott Stafford",
+          "link": "https://stackoverflow.com/users/237091/scott-stafford"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1651767106,
+        "last_edit_date": 1651767106,
+        "creation_date": 1403098504,
+        "answer_id": 24287014,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you happen to already be using the <a href=\"https://en.wikipedia.org/wiki/D3.js\" rel=\"nofollow noreferrer\">D3.js</a> library, they have <a href=\"https://github.com/mbostock/d3/wiki/Formatting\" rel=\"nofollow noreferrer\">a powerful number formatting library</a>.</p>\n<p>Rounding specifically is at <em><a href=\"https://github.com/mbostock/d3/wiki/Formatting#d3_round\" rel=\"nofollow noreferrer\">D3 round</a></em>.</p>\n<p>In your case, the answer is:</p>\n<pre class=\"lang-none prettyprint-override\"><code>&gt; d3.round(1.777777, 2)\n1.78\n\n&gt; d3.round(1.7, 2)\n1.7\n\n&gt; d3.round(1, 2)\n1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 31771,
+          "reputation": 14720,
+          "user_id": 87520,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://www.gravatar.com/avatar/5f8aababc1007a9bfb6968c8eb360050?s=256&d=identicon&r=PG",
+          "display_name": "SamGoody",
+          "link": "https://stackoverflow.com/users/87520/samgoody"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1411934322,
+        "creation_date": 1411934322,
+        "answer_id": 26089052,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you are trying to ensure that the string you are looking for won't exist even after the replacement, you need to use a loop.</p>\n\n<p>For example:</p>\n\n<pre><code>var str = 'test aabcbc';\nstr = str.replace(/abc/g, '');\n</code></pre>\n\n<p>When complete, you will still have 'test abc'!</p>\n\n<p>The simplest loop to solve this would be:</p>\n\n<pre><code>var str = 'test aabcbc';\nwhile (str != str.replace(/abc/g, '')){\n   str.replace(/abc/g, '');\n}\n</code></pre>\n\n<p>But that runs the replacement twice for each cycle. Perhaps (at risk of being voted down) that can be combined for a slightly more efficient but less readable form:</p>\n\n<pre><code>var str = 'test aabcbc';\nwhile (str != (str = str.replace(/abc/g, ''))){}\n// alert(str); alerts 'test '!\n</code></pre>\n\n<p>This can be particularly useful when looking for duplicate strings.<br>\nFor example, if we have 'a,,,b' and we wish to remove all duplicate commas.<br>\n[In that case, one could do .replace(/,+/g,','), but at some point the regex gets complex and slow enough to loop instead.]</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3793469,
+          "reputation": 1605,
+          "user_id": 3149356,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Fi2yu.jpg?s=256",
+          "display_name": "bikz05",
+          "link": "https://stackoverflow.com/users/3149356/bikz05"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1413237110,
+        "creation_date": 1413237110,
+        "answer_id": 26349456,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Concisely, in the official Java Documentation (Click <a href=\"http://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html\" rel=\"noreferrer\">here</a>), it is written that - </p>\n\n<blockquote>\n  <p>If the JVM exits while the try or catch code is being executed, then\n  the finally block may not execute. Likewise, if the thread executing\n  the try or catch code is interrupted or killed, the finally block may\n  not execute even though the application as a whole continues.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5484394,
+          "reputation": 140,
+          "user_id": 4359708,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-Q9krKtv1iQI/AAAAAAAAAAI/AAAAAAAAAUw/cHDVdG2VZPE/s256-rj/photo.jpg",
+          "display_name": "Christian Gim&#233;nez",
+          "link": "https://stackoverflow.com/users/4359708/christian-gim%c3%a9nez"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1515382145,
+        "last_edit_date": 1515382145,
+        "creation_date": 1418593764,
+        "answer_id": 27474534,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>One possible solution:</p>\n\n<pre><code>import java.util.Arrays;\nimport java.util.List;\n\npublic class ArrayContainsElement {\n  public static final List&lt;String&gt; VALUES = Arrays.asList(\"AB\", \"BC\", \"CD\", \"AE\");\n\n  public static void main(String args[]) {\n\n      if (VALUES.contains(\"AB\")) {\n          System.out.println(\"Contains\");\n      } else {\n          System.out.println(\"Not contains\");\n      }\n  }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1179128,
+          "reputation": 942,
+          "user_id": 1154453,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/db368ab8be6b7bb9eb159e213bdc58c8?s=256&d=identicon&r=PG",
+          "display_name": "curlyhairedgenius",
+          "link": "https://stackoverflow.com/users/1154453/curlyhairedgenius"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1522444937,
+        "last_edit_date": 1592644375,
+        "creation_date": 1421007587,
+        "answer_id": 27891634,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a lot of potential answers for this question. My answer is obviously based on a number of them. This is what I ended up with after reading through all the answers.</p>\n<p>The problem with <code>$.getScript</code> and really any other solution that requires a callback when loading is complete is that if you have multiple files that use it and depend on each other you no longer have a way to know when all scripts have been loaded (once they are nested in multiple files).</p>\n<h3>Example:</h3>\n<p>file3.js</p>\n<pre><code>var f3obj = &quot;file3&quot;;\n\n// Define other stuff\n</code></pre>\n<p>file2.js:</p>\n<pre><code>var f2obj = &quot;file2&quot;;\n$.getScript(&quot;file3.js&quot;, function(){\n\n    alert(f3obj);\n\n    // Use anything defined in file3.\n});\n</code></pre>\n<p>file1.js:</p>\n<pre><code>$.getScript(&quot;file2.js&quot;, function(){\n    alert(f3obj); //This will probably fail because file3 is only guaranteed to have loaded inside the callback in file2.\n    alert(f2obj);\n\n    // Use anything defined in the loaded script...\n});\n</code></pre>\n<p>You are right when you say that you could specify Ajax to run synchronously or use <a href=\"http://en.wikipedia.org/wiki/XMLHttpRequest\" rel=\"nofollow noreferrer\">XMLHttpRequest</a>, but the current trend appears to be to deprecate synchronous requests, so you may not get full browser support now or in the future.</p>\n<p>You could try to use <code>$.when</code> to check an array of deferred objects, but now you are doing this in every file and file2 will be considered loaded as soon as the <code>$.when</code> is executed not when the callback is executed, so file1 still continues execution before file3 is loaded. This really still has the same problem.</p>\n<p>I decided to go backwards instead of forwards. Thank you <code>document.writeln</code>. I know it's taboo, but as long as it is used correctly this works well. You end up with code that can be debugged easily, shows in the DOM correctly and can ensure the order the dependencies are loaded correctly.</p>\n<p>You can of course use $ (&quot;body&quot;).append(), but then you can no longer debug correctly any more.</p>\n<p>NOTE: You must use this only while the page is loading, otherwise you get a blank screen. In other words, <strong>always place this before / outside of document.ready</strong>. I have not tested using this after the page is loaded in a click event or anything like that, but I am pretty sure it'll fail.</p>\n<p>I liked the idea of extending jQuery, but obviously you don't need to.</p>\n<p>Before calling <code>document.writeln</code>, it checks to make sure the script has not already been loading by evaluating all the script elements.</p>\n<p>I assume that a script is not fully executed until its <code>document.ready</code> event has been executed. (I know using <code>document.ready</code> is not required, but many people use it, and handling this is a safeguard.)</p>\n<p>When the additional files are loaded the <code>document.ready</code> callbacks will get executed in the wrong order. To address this when a script is actually loaded, the script that imported it is re-imported itself and execution halted. This causes the originating file to now have its <code>document.ready</code> callback executed after any from any scripts that it imports.</p>\n<p>Instead of this approach you could attempt to modify the jQuery <code>readyList</code>, but this seemed like a worse solution.</p>\n<p>Solution:</p>\n<pre><code>$.extend(true,\n{\n    import_js : function(scriptpath, reAddLast)\n    {\n        if (typeof reAddLast === &quot;undefined&quot; || reAddLast === null)\n        {\n            reAddLast = true; // Default this value to true. It is not used by the end user, only to facilitate recursion correctly.\n        }\n\n        var found = false;\n        if (reAddLast == true) // If we are re-adding the originating script we do not care if it has already been added.\n        {\n            found = $('script').filter(function () {\n                return ($(this).attr('src') == scriptpath);\n            }).length != 0; // jQuery to check if the script already exists. (replace it with straight JavaScript if you don't like jQuery.\n        }\n\n        if (found == false) {\n\n            var callingScriptPath = $('script').last().attr(&quot;src&quot;); // Get the script that is currently loading. Again this creates a limitation where this should not be used in a button, and only before document.ready.\n\n            document.writeln(&quot;&lt;script type='text/javascript' src='&quot; + scriptpath + &quot;'&gt;&lt;/script&gt;&quot;); // Add the script to the document using writeln\n\n            if (reAddLast)\n            {\n                $.import_js(callingScriptPath, false); // Call itself with the originating script to fix the order.\n                throw 'Readding script to correct order: ' + scriptpath + ' &lt; ' + callingScriptPath; // This halts execution of the originating script since it is getting reloaded. If you put a try / catch around the call to $.import_js you results will vary.\n            }\n            return true;\n        }\n        return false;\n    }\n});\n</code></pre>\n<p>Usage:</p>\n<p>File3:</p>\n<pre><code>var f3obj = &quot;file3&quot;;\n\n// Define other stuff\n$(function(){\n    f3obj = &quot;file3docready&quot;;\n});\n</code></pre>\n<p>File2:</p>\n<pre><code>$.import_js('js/file3.js');\nvar f2obj = &quot;file2&quot;;\n$(function(){\n    f2obj = &quot;file2docready&quot;;\n});\n</code></pre>\n<p>File1:</p>\n<pre><code>$.import_js('js/file2.js');\n\n// Use objects from file2 or file3\nalert(f3obj); // &quot;file3&quot;\nalert(f2obj); // &quot;file2&quot;\n\n$(function(){\n    // Use objects from file2 or file3 some more.\n    alert(f3obj); //&quot;file3docready&quot;\n    alert(f2obj); //&quot;file2docready&quot;\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4129207,
+          "reputation": 75857,
+          "user_id": 3395198,
+          "user_type": "registered",
+          "accept_rate": 54,
+          "profile_image": "https://i.sstatic.net/nu5JA.jpg?s=256",
+          "display_name": "IntelliJ Amiya",
+          "link": "https://stackoverflow.com/users/3395198/intellij-amiya"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1461663976,
+        "last_edit_date": 1461663976,
+        "creation_date": 1423554271,
+        "answer_id": 28426488,
+        "question_id": 40471,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong><code>Hashtable:</code></strong></p>\n\n<p><strong>Hashtable</strong> is a data structure that retains values of key-value pair. It doesn’t allow null for both the keys and the values. You will get a <code>NullPointerException</code> if you add null value. It is synchronized. So it comes with its cost. Only one thread can access <strong>HashTable</strong> at a particular time.</p>\n\n<p><strong>Example</strong> :</p>\n\n<pre><code>import java.util.Map;\nimport java.util.Hashtable;\n\npublic class TestClass {\n\n    public static void main(String args[ ]) {\n    Map&lt;Integer,String&gt; states= new Hashtable&lt;Integer,String&gt;();\n    states.put(1, \"INDIA\");\n    states.put(2, \"USA\");\n\n    states.put(3, null);    //will throw NullPointerEcxeption at runtime\n\n    System.out.println(states.get(1));\n    System.out.println(states.get(2));\n//  System.out.println(states.get(3));\n\n    }\n}\n</code></pre>\n\n<p><strong>HashMap:</strong></p>\n\n<p><strong>HashMap</strong> is like <strong>Hashtable</strong> but it also accepts key value pair. It allows null for both the keys and the values. Its performance better is better than <code>HashTable</code>, because it is <code>unsynchronized</code>.</p>\n\n<p><strong>Example:</strong></p>\n\n<pre><code>import java.util.HashMap;\nimport java.util.Map;\n\npublic class TestClass {\n\n    public static void main(String args[ ]) {\n    Map&lt;Integer,String&gt; states = new HashMap&lt;Integer,String&gt;();\n    states.put(1, \"INDIA\");\n    states.put(2, \"USA\");\n\n    states.put(3, null);    // Okay\n    states.put(null,\"UK\");\n\n    System.out.println(states.get(1));\n    System.out.println(states.get(2));\n    System.out.println(states.get(3));\n\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 483118,
+          "reputation": 455,
+          "user_id": 1025230,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/537231f07f093f07f8210510b2b043f1?s=256&d=identicon&r=PG",
+          "display_name": "maamirtalib",
+          "link": "https://stackoverflow.com/users/1025230/maamirtalib"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1461218753,
+        "last_edit_date": 1461218753,
+        "creation_date": 1423654818,
+        "answer_id": 28453447,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>private static Random random = new Random();    \n\npublic static int getRandomInt(int min, int max){\n  return random.nextInt(max - min + 1) + min;\n}\n</code></pre>\n\n<p>OR</p>\n\n<pre><code>public static int getRandomInt(Random random, int min, int max)\n{\n  return random.nextInt(max - min + 1) + min;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3283174,
+          "reputation": 3450,
+          "user_id": 2763256,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/EmWiu.jpg?s=256",
+          "display_name": "Kacy",
+          "link": "https://stackoverflow.com/users/2763256/kacy"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1626976468,
+        "last_edit_date": 1626976468,
+        "creation_date": 1423869017,
+        "answer_id": 28510296,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This works. I just made <a href=\"https://stackoverflow.com/questions/6343166/how-can-i-fix-android-os-networkonmainthreadexception/14443056#14443056\">Dr.Luiji's answer</a> a little simpler.</p>\n<pre><code>new Thread() {\n    @Override\n    public void run() {\n        try {\n            //Your code goes here\n        } catch (Exception e) {\n            e.printStackTrace();\n        }\n    }\n}.start();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2597730,
+          "reputation": 2054,
+          "user_id": 2251011,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/7585fe839269d49d9baa8725a1f77ebf?s=256&d=identicon&r=PG",
+          "display_name": "msysmilu",
+          "link": "https://stackoverflow.com/users/2251011/msysmilu"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1424169091,
+        "creation_date": 1424169091,
+        "answer_id": 28559884,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Although above there is a huge solution pool, no one mentioned <code>com.koushikdutta.ion</code>: <a href=\"https://github.com/koush/ion\" rel=\"noreferrer\">https://github.com/koush/ion</a></p>\n\n<p>It's also <strong>asynchronous</strong> and <strong>very simple</strong> to use:</p>\n\n<pre><code>Ion.with(context)\n.load(\"http://example.com/thing.json\")\n.asJsonObject()\n.setCallback(new FutureCallback&lt;JsonObject&gt;() {\n   @Override\n    public void onCompleted(Exception e, JsonObject result) {\n        // do stuff with the result or error\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24964,
+          "reputation": 38812,
+          "user_id": 63810,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/8bf1c9d4005ec592ac518840559db996?s=256&d=identicon&r=PG",
+          "display_name": "Rimian",
+          "link": "https://stackoverflow.com/users/63810/rimian"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1425602016,
+        "creation_date": 1425602016,
+        "answer_id": 28890441,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><a href=\"http://momentjs.com\" rel=\"noreferrer\">Moment.js</a> can abstract away a lot of the pain in dealing with Javascript Dates. </p>\n\n<p>See: <a href=\"http://momentjs.com/docs/#/displaying/unix-timestamp/\" rel=\"noreferrer\">http://momentjs.com/docs/#/displaying/unix-timestamp/</a></p>\n\n<pre><code>moment().unix();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2918605,
+          "reputation": 578,
+          "user_id": 2501328,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/66dd712d11de7f7bcdda4b50190540ab?s=256&d=identicon&r=PG",
+          "display_name": "Shineed Basheer",
+          "link": "https://stackoverflow.com/users/2501328/shineed-basheer"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1622610172,
+        "last_edit_date": 1622610172,
+        "creation_date": 1430203226,
+        "answer_id": 29912069,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In <strong>Java 8</strong> use Streams.</p>\n<pre><code>List&lt;String&gt; myList =\n        Arrays.asList(&quot;a1&quot;, &quot;a2&quot;, &quot;b1&quot;, &quot;c2&quot;, &quot;c1&quot;);\n\nmyList.stream()\n        .filter(s -&gt; s.startsWith(&quot;c&quot;))\n        .map(String::toUpperCase)\n        .sorted()\n        .forEach(System.out::println);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1594866,
+          "reputation": 8065,
+          "user_id": 1477299,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/rQIK0.jpg?s=256",
+          "display_name": "rlib",
+          "link": "https://stackoverflow.com/users/1477299/rlib"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1579868160,
+        "last_edit_date": 1579868160,
+        "creation_date": 1447676769,
+        "answer_id": 33735369,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One can use <a href=\"https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Set\" rel=\"noreferrer\">Set</a> that has the method \"has()\":</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function contains(arr, obj) {\r\n      var proxy = new Set(arr);\r\n      if (proxy.has(obj))\r\n        return true;\r\n      else\r\n        return false;\r\n    }\r\n\r\n    var arr = ['Happy', 'New', 'Year'];\r\n    console.log(contains(arr, 'Happy'));</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 45614,
+          "reputation": 4376,
+          "user_id": 134536,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://www.gravatar.com/avatar/6025d5720ca6261bd8d630cd40723d1d?s=256&d=identicon&r=PG",
+          "display_name": "Ville",
+          "link": "https://stackoverflow.com/users/134536/ville"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1628863785,
+        "last_edit_date": 1628863785,
+        "creation_date": 1449254165,
+        "answer_id": 34095198,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Even though this has been answered already, I'm adding this note for an alternative approach.</p>\n<p>I wanted to place a <strong>known number</strong> of items into an array, into specific positions, as they come off of an &quot;associative array&quot; (i.e. an object) which by definition is not guaranteed to be in a sorted order. I wanted the resulting array to be an array of objects, but the objects to be in a specific order in the array since an array guarantees their order. So I did this.</p>\n<p>First the source object, a <a href=\"https://stackoverflow.com/questions/22654170/explanation-of-jsonb-introduced-by-postgresql\">JSONB</a> string retrieved from PostgreSQL. I wanted to have it sorted by the &quot;order&quot; property in each child object.</p>\n<pre><code>var jsonb_str = '{&quot;one&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 3}, &quot;two&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 4}, &quot;three&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 5}, &quot;initialize&quot;: {&quot;abbr&quot;: &quot;init&quot;, &quot;order&quot;: 1}, &quot;start&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 2}}';\n\nvar jsonb_obj = JSON.parse(jsonb_str);\n</code></pre>\n<p>Since the number of nodes in the object is known, I first create an array with the specified length:</p>\n<pre><code>var obj_length = Object.keys(jsonb_obj).length;\nvar sorted_array = new Array(obj_length);\n</code></pre>\n<p>And then iterate the object, placing the newly created temporary objects into the desired locations in the array without really any &quot;sorting&quot; taking place.</p>\n<pre><code>for (var key of Object.keys(jsonb_obj)) {\n  var tobj = {};\n  tobj[key] = jsonb_obj[key].abbr;\n\n  var position = jsonb_obj[key].order - 1;\n  sorted_array[position] = tobj;\n}\n\nconsole.dir(sorted_array);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3661488,
+          "reputation": 317,
+          "user_id": 3051142,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/642947b1772721840eba18033c280b8c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Aly Niichi",
+          "link": "https://stackoverflow.com/users/3051142/aly-niichi"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1514690069,
+        "last_edit_date": 1514690069,
+        "creation_date": 1454904486,
+        "answer_id": 35262209,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I saw <a href=\"https://stackoverflow.com/a/5032238/3051142\">Heikki Toivonen</a> and <a href=\"https://stackoverflow.com/a/14364249\">A-B-B</a>'s answers and thought of this variation.</p>\n\n<pre><code>import os\nimport errno\n\ndef make_sure_path_exists(path):\n    try:\n        os.makedirs(path)\n    except OSError as exception:\n        if exception.errno != errno.EEXIST or not os.path.isdir(path):\n            raise\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6453072,
+          "reputation": 39182,
+          "user_id": 4999394,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://i.sstatic.net/19vKMg83.jpg?s=256",
+          "display_name": "Ravindra babu",
+          "link": "https://stackoverflow.com/users/4999394/ravindra-babu"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1457302964,
+        "last_edit_date": 1495542893,
+        "creation_date": 1455366825,
+        "answer_id": 35379881,
+        "question_id": 37628,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>From java documentation <a href=\"https://docs.oracle.com/javase/8/docs/api/java/lang/reflect/package-summary.html\" rel=\"noreferrer\">page</a></p>\n\n<blockquote>\n  <p><code>java.lang.reflect</code> package provides classes and interfaces for obtaining reflective information about classes and objects. Reflection allows programmatic access to information about the fields, methods and constructors of loaded classes, and the use of reflected fields, methods, and constructors to operate on their underlying counterparts, within security restrictions.</p>\n</blockquote>\n\n<p><code>AccessibleObject</code> allows suppression of access checks if the necessary <code>ReflectPermission</code> is available.</p>\n\n<p>Classes in this package, along with <code>java.lang.Class</code> accommodate applications such as debuggers, interpreters, object inspectors, class browsers, and services such as <code>Object Serialization</code> and <code>JavaBeans</code> that need access to either the public members of a target object (based on its runtime class) or the members declared by a given class</p>\n\n<p>It includes following functionality.</p>\n\n<ol>\n<li>Obtaining Class objects,</li>\n<li>Examining properties of a class (fields, methods, constructors),</li>\n<li>Setting and getting field values,</li>\n<li>Invoking methods,</li>\n<li>Creating new instances of objects.</li>\n</ol>\n\n<p>Have a look at this <a href=\"https://docs.oracle.com/javase/8/docs/api/java/lang/Class.html\" rel=\"noreferrer\">documentation</a> link for the methods exposed by <strong><em><code>Class</code></em></strong> class.</p>\n\n<p>From this <a href=\"http://www.ibm.com/developerworks/library/j-dyn0603/\" rel=\"noreferrer\">article</a> (by Dennis Sosnoski, President, Sosnoski Software Solutions, Inc)  and this <a href=\"http://www.security-explorations.com/materials/se-2012-01-report.pdf\" rel=\"noreferrer\">article</a> (security-explorations pdf):</p>\n\n<p>I can see considerable drawbacks than uses of using Reflection</p>\n\n<p><strong><em>User of Reflection:</em></strong></p>\n\n<ol>\n<li>It provides very versatile way of dynamically linking program components</li>\n<li>It is useful for creating libraries that work with objects in very general ways</li>\n</ol>\n\n<p><strong><em>Drawbacks of Reflection:</em></strong></p>\n\n<ol>\n<li>Reflection is much slower than direct code when used for field and method access.</li>\n<li>It can obscure what's actually going on inside your code</li>\n<li>It bypasses the source code can create maintenance problems</li>\n<li>Reflection code is also more complex than the corresponding direct code</li>\n<li>It  allows violation of key Java security constraints such\nas data access protection and type safety</li>\n</ol>\n\n<p><strong><em>General abuses:</em></strong></p>\n\n<ol>\n<li>Loading of restricted classes,</li>\n<li>Obtaining references to constructors, methods or fields of a restricted class,</li>\n<li>Creation of new object instances, methods invocation, getting or setting field values of a restricted class.</li>\n</ol>\n\n<p>Have a look at this SE question regarding abuse of reflection feature:</p>\n\n<p><a href=\"https://stackoverflow.com/questions/1196192/how-do-i-read-a-private-field-in-java\">How do I read a private field in Java?</a></p>\n\n<p><strong>Summary:</strong></p>\n\n<p><em>Insecure use of its functions conducted from within a system code can also easily lead to the compromise of a Java security mode</em>l. <strong><em>So use this feature sparingly</em></strong></p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user6017908"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1458061500,
+        "score": 10,
+        "last_activity_date": 1458061978,
+        "last_edit_date": 1458061978,
+        "creation_date": 1458061500,
+        "answer_id": 36017683,
+        "question_id": 111102,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>MDN explains it best I think:</p>\n\n<blockquote>\n  <p>Closures are functions that refer to independent (free) variables. In other words, the function defined in the closure 'remembers' the environment in which it was created.</p>\n</blockquote>\n\n<p>A closure always has an outer function and an inner function. The inner function is where all the work happens, and the outer function is just the environment that preserves the scope where the inner function was created. In this way, the inner function of a closure 'remembers' the environment/scope in which it was created. The most classic example is a counter function:</p>\n\n<pre><code>var closure = function() {\n  var count = 0;\n  return function() {\n    count++;\n    console.log(count);\n  };\n};\n\nvar counter = closure();\n\ncounter() // returns 1\ncounter() // returns 2\ncounter() // returns 3\n</code></pre>\n\n<p>In the above code, <code>count</code> is preserved by the outer function (environment function), so that every time you call <code>counter()</code>, the inner function (work function) can increment it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1072195,
+          "reputation": 4165,
+          "user_id": 1071200,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/abdd51267ac451eebb27eca7d56e7b33?s=256&d=identicon&r=PG",
+          "display_name": "Lars Gyrup Brink Nielsen",
+          "link": "https://stackoverflow.com/users/1071200/lars-gyrup-brink-nielsen"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1514495273,
+        "last_edit_date": 1514495273,
+        "creation_date": 1460353636,
+        "answer_id": 36540678,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Vanilla JavaScript (ES5.1) – <em>in place</em> edition</strong></p>\n\n<p><em>Browser support: <a href=\"http://en.wikipedia.org/wiki/Internet_Explorer_9\" rel=\"noreferrer\">Internet&nbsp;Explorer&nbsp;9</a> or later (<a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf#Browser_compatibility\" rel=\"noreferrer\">detailed browser support</a>)</em></p>\n\n<pre><code>/**\n * Removes all occurences of the item from the array.\n *\n * Modifies the array “in place”, i.e. the array passed as an argument\n * is modified as opposed to creating a new array. Also returns the modified\n * array for your convenience.\n */\nfunction removeInPlace(array, item) {\n    var foundIndex, fromIndex;\n\n    // Look for the item (the item can have multiple indices)\n    fromIndex = array.length - 1;\n    foundIndex = array.lastIndexOf(item, fromIndex);\n\n    while (foundIndex !== -1) {\n        // Remove the item (in place)\n        array.splice(foundIndex, 1);\n\n        // Bookkeeping\n        fromIndex = foundIndex - 1;\n        foundIndex = array.lastIndexOf(item, fromIndex);\n    }\n\n    // Return the modified array\n    return array;\n}\n</code></pre>\n\n<p><strong>Vanilla JavaScript (ES5.1) – <em>immutable</em> edition</strong></p>\n\n<p><em>Browser support: Same as vanilla JavaScript in place edition</em></p>\n\n<pre><code>/**\n * Removes all occurences of the item from the array.\n *\n * Returns a new array with all the items of the original array except\n * the specified item.\n */\nfunction remove(array, item) {\n    var arrayCopy;\n\n    arrayCopy = array.slice();\n\n    return removeInPlace(arrayCopy, item);\n}\n</code></pre>\n\n<p><strong>Vanilla ES6 – <em>immutable</em> edition</strong></p>\n\n<p><em>Browser support: Chrome 46, Edge 12, Firefox 16, Opera 37, Safari 8 (<a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator#Browser_compatibility\" rel=\"noreferrer\">detailed browser support</a>)</em></p>\n\n<pre><code>/**\n * Removes all occurences of the item from the array.\n *\n * Returns a new array with all the items of the original array except\n * the specified item.\n */\nfunction remove(array, item) {\n    // Copy the array\n    array = [...array];\n\n    // Look for the item (the item can have multiple indices)\n    let fromIndex = array.length - 1;\n    let foundIndex = array.lastIndexOf(item, fromIndex);\n\n    while (foundIndex !== -1) {\n        // Remove the item by generating a new array without it\n        array = [\n            ...array.slice(0, foundIndex),\n            ...array.slice(foundIndex + 1),\n        ];\n\n        // Bookkeeping\n        fromIndex = foundIndex - 1;\n        foundIndex = array.lastIndexOf(item, fromIndex)\n    }\n\n    // Return the new array\n    return array;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2485869,
+          "reputation": 1629,
+          "user_id": 2164304,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/c1e4399eb39665b0d9ab580afdb94b50?s=256&d=identicon&r=PG",
+          "display_name": "OverCoder",
+          "link": "https://stackoverflow.com/users/2164304/overcoder"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1461594748,
+        "score": 10,
+        "last_activity_date": 1548452717,
+        "last_edit_date": 1548452717,
+        "creation_date": 1461594748,
+        "answer_id": 36843568,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I made this little diagram that shows how the data gets created and passed</p>\n\n<p><a href=\"https://i.sstatic.net/77ppY.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/77ppY.png\" alt=\"Diagram of how data is created and passed\"></a></p>\n\n<p>Note: Primitive values are passed as a value, the first reference to to that value is the method's argument</p>\n\n<p>That means:</p>\n\n<ul>\n<li>You can change the value of <code>myObject</code> <em>inside</em> the function</li>\n<li>But you can't change what <code>myObject</code> references to, inside the function, because <code>point</code> is not <code>myObject</code></li>\n<li>Remember, both <code>point</code> and <code>myObject</code> are <strong>references</strong>, different <strong>references</strong>, however, those references <strong>point</strong> at the same <code>new Point(0,0)</code></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 996763,
+          "reputation": 2116,
+          "user_id": 1012506,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://www.gravatar.com/avatar/371eb765b41f62d435eeb73fddb00b02?s=256&d=identicon&r=PG",
+          "display_name": "user1012506",
+          "link": "https://stackoverflow.com/users/1012506/user1012506"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1467575133,
+        "last_edit_date": 1467575133,
+        "creation_date": 1466094418,
+        "answer_id": 37864649,
+        "question_id": 503093,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I already use the function redirect() of JavaScript. It's working.</p>\n\n<pre><code>&lt;script type=\"text/javascript\"&gt;\n    $(function () {\n        //It's similar to HTTP redirect\n        window.location.replace(\"http://www.Technomark.in\");\n\n        //It's similar to clicking on a link\n        window.location.href = \"Http://www.Technomark.in\";\n    })\n&lt;/script&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6452075,
+          "reputation": 1497,
+          "user_id": 6011619,
+          "user_type": "registered",
+          "accept_rate": 27,
+          "profile_image": "https://lh4.googleusercontent.com/-iVNzASWzVh8/AAAAAAAAAAI/AAAAAAAAABg/3eHQjfM1Qww/s256-rj/photo.jpg",
+          "display_name": "Mahendra Kulkarni",
+          "link": "https://stackoverflow.com/users/6011619/mahendra-kulkarni"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1506210464,
+        "last_edit_date": 1506210464,
+        "creation_date": 1467105182,
+        "answer_id": 38071922,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use <a href=\"http://api.jquery.com/jquery.grep/\" rel=\"noreferrer\">jQuery.grep()</a>:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var y = [1, 2, 3, 9, 4]\r\nvar removeItem = 9;\r\n\r\ny = jQuery.grep(y, function(value) {\r\n  return value != removeItem;\r\n});\r\nconsole.log(y)</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js\"&gt;&lt;/script&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6414181,
+          "reputation": 214,
+          "user_id": 4972892,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-Sd6OCn_TLZk/AAAAAAAAAAI/AAAAAAAABrQ/s9bB_fMW87I/s256-rj/photo.jpg",
+          "display_name": "Abhijeet Deshani",
+          "link": "https://stackoverflow.com/users/4972892/abhijeet-deshani"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1548359923,
+        "last_edit_date": 1548359923,
+        "creation_date": 1468475420,
+        "answer_id": 38366394,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import datetime\ndate_time = str(datetime.datetime.now()).split()\ndate,time = date_time\n</code></pre>\n\n<p><strong>date</strong> will print date and <strong>time</strong> will print time.</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 273
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "fetched_at": "2026-11-11T15:00:21.312Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/8881291;8710619;1066589;6470651;215497;322715;5585779;285793;1005073;34571/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 4,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 9827336,
+          "reputation": 775,
+          "user_id": 7280140,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://i.sstatic.net/4HhVA.jpg?s=256",
+          "display_name": "Ahmed Hussein",
+          "link": "https://stackoverflow.com/users/7280140/ahmed-hussein"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1593413584,
+        "score": -1,
+        "last_activity_date": 1593413584,
+        "creation_date": 1593413584,
+        "answer_id": 62632701,
+        "question_id": 34571,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In your class:</p>\n<pre><code>namespace my_namespace {\n    #ifdef UNIT_TEST\n        class test_class;\n    #endif\n\n    class my_class {\n        public:\n            #ifdef UNIT_TEST\n                friend class test_class;\n            #endif\n        private:\n            void fun() { cout &lt;&lt; &quot;I am private&quot; &lt;&lt; endl; }\n    }\n}\n</code></pre>\n<p>In your unit test class:</p>\n<pre><code>#ifndef UNIT_TEST\n    #define UNIT_TEST\n#endif\n\n#include &quot;my_class.h&quot;\n\nclass my_namespace::test_class {\n    public:\n        void fun() { my_obj.fun(); }\n    private:\n        my_class my_obj;\n}\n\nvoid my_unit_test() {\n    test_class test_obj;\n    test_obj.fun(); // here you accessed the private function ;)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17330754,
+          "reputation": 1114,
+          "user_id": 12553922,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fc70d0bddaa4dfb4d546b4244b7a6d98?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Anis KCHAOU",
+          "link": "https://stackoverflow.com/users/12553922/anis-kchaou"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1641086456,
+        "last_edit_date": 1641086456,
+        "creation_date": 1634995449,
+        "answer_id": 69688571,
+        "question_id": 5585779,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With Java 11, there are several ways to convert an <code>int</code> to a <code>String</code> type:</p>\n<p><em><strong>1) Integer.parseInt()</strong></em></p>\n<pre><code>String str = &quot;1234&quot;;\nint result = Integer.parseInt(str);\n</code></pre>\n<p><em><strong>2) Integer.valueOf()</strong></em></p>\n<pre><code>String str = &quot;1234&quot;;\nint result = Integer.valueOf(str).intValue();\n</code></pre>\n<p><em><strong>3) Integer constructor</strong></em></p>\n<pre><code>  String str = &quot;1234&quot;;\n  Integer result = new Integer(str);\n</code></pre>\n<p><em><strong>4) Integer.decode</strong></em></p>\n<pre><code>String str = &quot;1234&quot;;\nint result = Integer.decode(str);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23649881,
+          "reputation": 149,
+          "user_id": 17678908,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/0twVa.jpg?s=256",
+          "display_name": "TheWaterWave222",
+          "link": "https://stackoverflow.com/users/17678908/thewaterwave222"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1651019876,
+        "score": -1,
+        "last_activity_date": 1651019876,
+        "creation_date": 1651019876,
+        "answer_id": 72022022,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can try making many buffered readers try to open the same file at once with a <code>while</code> loop with a condition that is never false. And the cherry on top is these are never closed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6898784,
+          "reputation": 779,
+          "user_id": 5299082,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/fuag4.png?s=256",
+          "display_name": "Krusty the Clown",
+          "link": "https://stackoverflow.com/users/5299082/krusty-the-clown"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1698018193,
+        "creation_date": 1698018193,
+        "answer_id": 77342056,
+        "question_id": 322715,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I haven't seen any mention of this yet (maybe I missed it among the 30+ answers...), but you should ALWAYS prefer an <code>ArrayList</code> over a <code>LinkedList</code> if you know what the final size of your collection will be. You can take advantage of the <code>new ArrayList&lt;&gt;(size)</code> to ensure all insertions are O(1) (as long as you only add up to <code>size</code> elements).</p>\n<p>And yes, I'm aware <code>ImmutableCollection</code>s are technically the correct choice for fixed size collections - but they become quite the pain in the ass if you ever decide to modify your list down the line (<code>remove()</code>, <code>sublist()</code> modifications, etc.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1146772,
+          "reputation": 32608,
+          "user_id": 1129332,
+          "user_type": "registered",
+          "accept_rate": 61,
+          "profile_image": "https://i.sstatic.net/KcrPN.jpg?s=256",
+          "display_name": "Ilya Gazman",
+          "link": "https://stackoverflow.com/users/1129332/ilya-gazman"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1478174744,
+        "last_edit_date": 1478174744,
+        "creation_date": 1339405686,
+        "answer_id": 10977140,
+        "question_id": 322715,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>When should I use <code>LinkedList</code>? When working with stacks mostly, or when working with buffers.\nWhen should I use <code>ArrayList</code>? Only when working with indexes,  otherwise you can use HashTable with linked list, then you get:</p>\n\n<h2>Hash table + linked list</h2>\n\n<ul>\n<li>Access by key <strong>O(1),</strong></li>\n<li>Insert by key <strong>O(1),</strong></li>\n<li>Remove by key <strong>O(1)</strong></li>\n<li>and there is a trick to implement RemoveAll / SetAll with O(1) when using versioning</li>\n</ul>\n\n<p>It seems like a good solution, and in most of the cases it is, how ever you should know:\nHashTable takes a lot of disc space, so when you need to manage 1,000,000 elements list it can become a thing that matters. This can happen in server implementations, in clients it is rarely the case.</p>\n\n<p>Also take a look at <a href=\"http://en.wikipedia.org/wiki/Red%E2%80%93black_tree\" rel=\"nofollow noreferrer\">Red-Black-Tree</a></p>\n\n<ul>\n<li>Random access <strong>Log(n),</strong></li>\n<li>Insert <strong>Log(n),</strong></li>\n<li>Remove <strong>Log(n)</strong></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 406368,
+          "reputation": 61,
+          "user_id": 775838,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/499f844ce7e4e8d5012960aa24299f24?s=256&d=identicon&r=PG",
+          "display_name": "Hoang TO",
+          "link": "https://stackoverflow.com/users/775838/hoang-to"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1625553886,
+        "score": -2,
+        "last_activity_date": 1625553886,
+        "creation_date": 1625553886,
+        "answer_id": 68265741,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A little improvement to previous answers (to generate memory leak faster) is to use instances of DOM Document loaded from big XML files.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25104695,
+          "reputation": 13,
+          "user_id": 18954998,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AATXAJzRS3G5YeDyYGdJOA7LsyFON-660IlKoUEDbMai=k-s256",
+          "display_name": "Tiyus98",
+          "link": "https://stackoverflow.com/users/18954998/tiyus98"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1697652619,
+        "last_edit_date": 1697652619,
+        "creation_date": 1657040876,
+        "answer_id": 72873190,
+        "question_id": 215497,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When talking about access modifiers, we can easily understand very simple rules include them.</p>\n<p><strong>Private Access modifier use in</strong>: - Only the same class</p>\n<p><strong>Default Access modifier use in</strong>: - Only the same class / the same package subclasses</p>\n<p><strong>Protected Access modifier use in</strong>: - the same class / the same package subclasses / the same package non - subclasses / different package subclasses</p>\n<p><strong>Public Access modifier use in</strong>: we can use it anywhere (the same class / same package subclasses / same package non - subclasses / different package subclasses / different package non - subclasses)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10078487,
+          "reputation": 2182,
+          "user_id": 7449706,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1302265936460934/picture?type=large",
+          "display_name": "Khang Hoang Nguyen",
+          "link": "https://stackoverflow.com/users/7449706/khang-hoang-nguyen"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1567463538,
+        "last_edit_date": 1567463538,
+        "creation_date": 1548039520,
+        "answer_id": 54282976,
+        "question_id": 5585779,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wrote this fast method to parse a string input into int or long. It is faster than the current JDK 11 Integer.parseInt or Long.parseLong. Although, you only asked for int, I also included the long parser. The code parser below requires that the parser's method must be small for it to operate quickly. An alternative version is below the test code. The alternative version is pretty quick and it does not depend on the size of the class.</p>\n\n<p>This class checks for overflow, and you could customize the code to adapt to your needs. An empty string will yield 0 with my method but that is intentional. You can change that to adapt your case or use as is.</p>\n\n<p>This is only the part of the class where parseInt and parseLong are needed. Note that this only deals with base 10 numbers.</p>\n\n<p>The test code for the int parser is below the code below.</p>\n\n<pre><code>/*\n * Copyright 2019 Khang Hoang Nguyen\n * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions\n * The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n * THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n * @author: Khang Hoang Nguyen - kevin@fai.host.\n **/\nfinal class faiNumber{\n    private static final long[] longpow = {0L, 1L, 10L, 100L, 1000L, 10000L, 100000L, 1000000L, 10000000L, 100000000L, 1000000000L,\n                                           10000000000L, 100000000000L, 1000000000000L, 10000000000000L, 100000000000000L,\n                                           1000000000000000L, 10000000000000000L, 100000000000000000L, 1000000000000000000L,\n                                          };\n\n    private static final int[] intpow = { 0, 1, 10, 100, 1000, 10000,\n                                          100000, 1000000, 10000000, 100000000, 1000000000\n                                        };\n\n    /**\n     * parseLong(String str) parse a String into Long.\n     * All errors throw by this method is NumberFormatException.\n     * Better errors can be made to tailor to each use case.\n     **/\n    public static long parseLong(final String str) {\n        final int length = str.length();\n        if (length == 0)\n            return 0L;\n\n        char c1 = str.charAt(0);\n        int start;\n\n        if (c1 == '-' || c1 == '+') {\n            if (length == 1)\n                throw new NumberFormatException(String.format(\"Not a valid long value. Input '%s'.\", str));\n            start = 1;\n        } else {\n            start = 0;\n        }\n\n        /*\n         * Note: if length &gt; 19, possible scenario is to run through the string\n         * to check whether the string contains only valid digits.\n         * If the check had only valid digits then a negative sign meant underflow, else, overflow.\n         */\n        if (length - start &gt; 19)\n            throw new NumberFormatException(String.format(\"Not a valid long value. Input '%s'.\", str));\n\n        long c;\n        long out = 0L;\n\n        for ( ; start &lt; length; start++) {\n            c = (str.charAt(start) ^ '0');\n            if (c &gt; 9L)\n                throw new NumberFormatException( String.format(\"Not a valid long value. Input '%s'.\", str) );\n            out += c * longpow[length - start];\n        }\n\n        if (c1 == '-') {\n            out = ~out + 1L;\n            // If out &gt; 0 number underflow(supposed to be negative).\n            if (out &gt; 0L)\n                throw new NumberFormatException(String.format(\"Not a valid long value. Input '%s'.\", str));\n            return out;\n        }\n        // If out &lt; 0 number overflow (supposed to be positive).\n        if (out &lt; 0L)\n            throw new NumberFormatException(String.format(\"Not a valid long value. Input '%s'.\", str));\n        return out;\n    }\n\n    /**\n     * parseInt(String str) parse a string into an int.\n     * return 0 if string is empty.\n     **/\n    public static int parseInt(final String str) {\n        final int length = str.length();\n        if (length == 0)\n            return 0;\n\n        char c1 = str.charAt(0);\n        int start;\n\n        if (c1 == '-' || c1 == '+') {\n            if (length == 1)\n                throw new NumberFormatException(String.format(\"Not a valid integer value. Input '%s'.\", str));\n            start = 1;\n        } else {\n            start = 0;\n        }\n\n        int out = 0; int c;\n        int runlen = length - start;\n\n        if (runlen &gt; 9) {\n            if (runlen &gt; 10)\n                throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n\n            c = (str.charAt(start) ^ '0'); // &lt;- Any number from 0 - 255 ^ 48 will yield greater than 9 except 48 - 57\n            if (c &gt; 9)\n                throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n            if (c &gt; 2)\n                throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n            out += c * intpow[length - start++];\n        }\n\n        for ( ; start &lt; length; start++) {\n            c = (str.charAt(start) ^ '0');\n            if (c &gt; 9)\n                throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n            out += c * intpow[length - start];\n        }\n\n        if (c1 == '-') {\n            out = ~out + 1;\n            if (out &gt; 0)\n                throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n            return out;\n        }\n\n        if (out &lt; 0)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n        return out;\n    }\n}\n</code></pre>\n\n<p>Test Code Section. This should take around 200 seconds or so.</p>\n\n<pre><code>// Int Number Parser Test;\nlong start = System.currentTimeMillis();\nSystem.out.println(\"INT PARSER TEST\");\nfor (int i = Integer.MIN_VALUE; i != Integer.MAX_VALUE; i++){\n   if (faiNumber.parseInt(\"\"+i) != i)\n       System.out.println(\"Wrong\");\n   if (i == 0)\n       System.out.println(\"HalfWay Done\");\n}\n\nif (faiNumber.parseInt(\"\" + Integer.MAX_VALUE) != Integer.MAX_VALUE)\n    System.out.println(\"Wrong\");\nlong end = System.currentTimeMillis();\nlong result = (end - start);\nSystem.out.println(result);\n// INT PARSER END */\n</code></pre>\n\n<p>An alternative method which is also very fast. Note that array of int pow is not used, but a mathematical optimization of multiply by 10 by bit shifting.</p>\n\n<pre><code>public static int parseInt(final String str) {\n    final int length = str.length();\n    if (length == 0)\n        return 0;\n\n    char c1 = str.charAt(0);\n    int start;\n\n    if (c1 == '-' || c1 == '+') {\n        if (length == 1)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input '%s'.\", str));\n        start = 1;\n    } else {\n        start = 0;\n    }\n\n    int out = 0;\n    int c;\n    while (start &lt; length &amp;&amp; str.charAt(start) == '0')\n        start++; // &lt;-- This to disregard leading 0. It can be\n                 // removed if you know exactly your source\n                 // does not have leading zeroes.\n    int runlen = length - start;\n\n    if (runlen &gt; 9) {\n        if (runlen &gt; 10)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n\n        c = (str.charAt(start++) ^ '0');  // &lt;- Any number from 0 - 255 ^ 48 will yield greater than 9 except 48 - 57\n        if (c &gt; 9)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n        if (c &gt; 2)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n        out = (out &lt;&lt; 1) + (out &lt;&lt; 3) + c; // &lt;- Alternatively this can just be out = c or c above can just be out;\n    }\n\n    for ( ; start &lt; length; start++) {\n        c = (str.charAt(start) ^ '0');\n        if (c &gt; 9)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n        out = (out &lt;&lt; 1) + (out &lt;&lt; 3) + c;\n    }\n\n    if (c1 == '-') {\n        out = ~out + 1;\n        if (out &gt; 0)\n            throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n        return out;\n    }\n\n    if (out &lt; 0)\n        throw new NumberFormatException(String.format(\"Not a valid integer value. Input: '%s'.\", str));\n    return out;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8445753,
+          "reputation": 171,
+          "user_id": 6336491,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-08rOO1btHiQ/AAAAAAAAAAI/AAAAAAAAAIM/HSsILk28ewk/s256-rj/photo.jpg",
+          "display_name": "Yogesh",
+          "link": "https://stackoverflow.com/users/6336491/yogesh"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1641086633,
+        "last_edit_date": 1641086633,
+        "creation_date": 1606915500,
+        "answer_id": 65108967,
+        "question_id": 5585779,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Apart from all these answers, I found one new way, although it uses <code>Integer.parseInt()</code> internally.</p>\n<p>By using</p>\n<pre class=\"lang-java prettyprint-override\"><code>import javafx.util.converter.IntegerStringConverter;\n\nnew IntegerStringConverter().fromString(&quot;1234&quot;).intValue()\n</code></pre>\n<p>or</p>\n<pre class=\"lang-java prettyprint-override\"><code>new IntegerStringConverter().fromString(&quot;1234&quot;)\n</code></pre>\n<p>Although it is a little bit costly as new objects get created.</p>\n<p>Just go through the <code>javafx.util.StringConverter&lt;T&gt;</code> class. It helps to convert any wrapper class value to a string or vice versa.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1436602,
+          "reputation": 947,
+          "user_id": 1357822,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/a495e0bf11b45242ed52a4d34ee19f68?s=256&d=identicon&r=PG",
+          "display_name": "abaelter",
+          "link": "https://stackoverflow.com/users/1357822/abaelter"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1343740978,
+        "creation_date": 1343740978,
+        "answer_id": 11741122,
+        "question_id": 1005073,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>public static &lt;T&gt; List&lt;T&gt; asList(T... a) {\n    return new ArrayList&lt;T&gt;(a);\n}\n</code></pre>\n\n<p>This is the implementation of <code>Arrays.asList</code>, so you could go with</p>\n\n<pre><code>ArrayList&lt;String&gt; arr = (ArrayList&lt;String&gt;) Arrays.asList(\"1\", \"2\");\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 966511,
+          "reputation": 9078,
+          "user_id": 989857,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/4c2069752c78a37a40291865b26e2343?s=256&d=identicon&r=PG",
+          "display_name": "stones333",
+          "link": "https://stackoverflow.com/users/989857/stones333"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1357276935,
+        "score": -7,
+        "last_activity_date": 1358420303,
+        "last_edit_date": 1358420303,
+        "creation_date": 1357276935,
+        "answer_id": 14151509,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is a very simple Java program that will run out of space</p>\n\n<pre><code>public class OutOfMemory {\n\n    public static void main(String[] arg) {\n\n        List&lt;Long&gt; mem = new LinkedList&lt;Long&gt;();\n        while (true) {\n            mem.add(new Long(Long.MAX_VALUE));\n        }\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5920664,
+          "reputation": 25,
+          "user_id": 4658182,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a1d939487715b18f04520f9a97ebb482?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "TV Trailers",
+          "link": "https://stackoverflow.com/users/4658182/tv-trailers"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1426084687,
+        "score": -7,
+        "last_activity_date": 1426084687,
+        "creation_date": 1426084687,
+        "answer_id": 28989529,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There's no such thing as a memory leak in Java. Memory leak is a phrase borrowed from C et al. Java deals with memory allocation internally with the help of the GC. There's <em>memory wastefulness</em> (ie. leaving stranded objects), but not <em>memory leak</em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6023634,
+          "reputation": 65,
+          "user_id": 4738608,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c38fb1c2845a9dd0b50bb8f3ead5d61b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "akhambir",
+          "link": "https://stackoverflow.com/users/4738608/akhambir"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1511794285,
+        "score": -7,
+        "last_activity_date": 1511794285,
+        "creation_date": 1511794285,
+        "answer_id": 47513757,
+        "question_id": 6470651,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Just like this!</p>\n\n<pre><code>public static void main(String[] args) {\n    List&lt;Object&gt; objects = new ArrayList&lt;&gt;();\n    while(true) {\n        objects.add(new Object());\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6524595,
+          "reputation": 11,
+          "user_id": 5047682,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fc911fa76af9061bdb4713eaca7fc5e4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Boris Fain",
+          "link": "https://stackoverflow.com/users/5047682/boris-fain"
+        },
+        "is_accepted": false,
+        "score": -10,
+        "last_activity_date": 1591613469,
+        "creation_date": 1591613469,
+        "answer_id": 62260383,
+        "question_id": 322715,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>First of all use Vector instead ArrayList because you can overrite insureCapasity method ,\nin ArrayList is private and add 1.5 size of current array <a href=\"https://docs.oracle.com/javase/8/docs/api/java/util/Vector.html#ensureCapacity-int-\" rel=\"nofollow noreferrer\">https://docs.oracle.com/javase/8/docs/api/java/util/Vector.html#ensureCapacity-int-</a></p>\n\n<p>in many case it can be better that linkedList, the las has big advantage one you insert data with high freqency so size of you list changes very fast and you can't allocate size for number elements. \nIn the theory you can get error like not \"enough memory\"  but  in modern computers you have 16G and swaping disk, so if you list is billoins elements you can fail, comparing 15-20 years ago.  </p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 259
+  }
+}

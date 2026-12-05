@@ -1,0 +1,939 @@
+{
+  "fetched_at": "2026-11-11T14:59:30.734Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "tagged": "reactjs",
+    "pagesize": 30,
+    "page": 1,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "tags": [
+          "node.js",
+          "reactjs",
+          "webpack"
+        ],
+        "owner": {
+          "account_id": 20436327,
+          "reputation": 25806,
+          "user_id": 14994086,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b60275209c13e1f19f372aadb309758c?s=256&d=identicon&r=PG",
+          "display_name": "a1cd",
+          "link": "https://stackoverflow.com/users/14994086/a1cd"
+        },
+        "is_answered": true,
+        "view_count": 3533405,
+        "protected_date": 1639397463,
+        "accepted_answer_id": 69699772,
+        "answer_count": 71,
+        "score": 2572,
+        "last_activity_date": 1753067237,
+        "creation_date": 1635032397,
+        "last_edit_date": 1683755344,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/69692842/error-message-error0308010cdigital-envelope-routinesunsupported",
+        "title": "Error message &quot;error:0308010C:digital envelope routines::unsupported&quot;",
+        "body": "<p>I created the default IntelliJ IDEA React project and got this:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Error: error:0308010C:digital envelope routines::unsupported\n    at new Hash (node:internal/crypto/hash:67:19)\n    at Object.createHash (node:crypto:130:10)\n    at module.exports (/Users/user/Programming Documents/WebServer/untitled/node_modules/webpack/lib/util/createHash.js:135:53)\n    at NormalModule._initBuildHash (/Users/user/Programming Documents/WebServer/untitled/node_modules/webpack/lib/NormalModule.js:417:16)\n    at handleParseError (/Users/user/Programming Documents/WebServer/untitled/node_modules/webpack/lib/NormalModule.js:471:10)\n    at /Users/user/Programming Documents/WebServer/untitled/node_modules/webpack/lib/NormalModule.js:503:5\n    at /Users/user/Programming Documents/WebServer/untitled/node_modules/webpack/lib/NormalModule.js:358:12\n    at /Users/user/Programming Documents/WebServer/untitled/node_modules/loader-runner/lib/LoaderRunner.js:373:3\n    at iterateNormalLoaders (/Users/user/Programming Documents/WebServer/untitled/node_modules/loader-runner/lib/LoaderRunner.js:214:10)\n    at iterateNormalLoaders (/Users/user/Programming Documents/WebServer/untitled/node_modules/loader-runner/lib/LoaderRunner.js:221:10)\n/Users/user/Programming Documents/WebServer/untitled/node_modules/react-scripts/scripts/start.js:19\n  throw err;\n  ^\n</code></pre>\n<p>It seems to be a recent issue - <em><a href=\"https://github.com/webpack/webpack/issues/14532\" rel=\"noreferrer\">webpack ran into this 4 days ago and is still working on it</a></em>.</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "react-router"
+        ],
+        "owner": {
+          "account_id": 3504,
+          "reputation": 123216,
+          "user_id": 5056,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://www.gravatar.com/avatar/315b95cdcac83705c10ea14e239aeaf5?s=256&d=identicon&r=PG",
+          "display_name": "George Mauer",
+          "link": "https://stackoverflow.com/users/5056/george-mauer"
+        },
+        "is_answered": true,
+        "view_count": 1818142,
+        "protected_date": 1486121885,
+        "accepted_answer_id": 42121109,
+        "answer_count": 50,
+        "score": 2376,
+        "last_activity_date": 1770372882,
+        "creation_date": 1435340331,
+        "last_edit_date": 1753188838,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/31079081/how-can-i-programmatically-navigate-using-react-router",
+        "title": "How can I programmatically navigate using React Router?",
+        "body": "<p>With <a href=\"https://reactrouter.com/\" rel=\"nofollow noreferrer\">React Router</a>, I can use the <code>Link</code> element to create links which are natively handled by React Router.</p>\n<p>I see internally it calls <code>this.context.transitionTo(...)</code>.</p>\n<p>I want to do navigation. Not from a link, but from a dropdown selection (as an example). How can I do this in code? What is <code>this.context</code>?</p>\n<p>I saw the <code>Navigation</code> mixin, but can I do this without mixins?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "jsx"
+        ],
+        "owner": {
+          "account_id": 329265,
+          "reputation": 42203,
+          "user_id": 652693,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://www.gravatar.com/avatar/29926290cb528c96f917f09770248330?s=256&d=identicon&r=PG",
+          "display_name": "B Robster",
+          "link": "https://stackoverflow.com/users/652693/b-robster"
+        },
+        "is_answered": true,
+        "view_count": 2215355,
+        "protected_date": 1571058076,
+        "accepted_answer_id": 22877049,
+        "answer_count": 88,
+        "score": 2104,
+        "last_activity_date": 1739276819,
+        "creation_date": 1396675768,
+        "last_edit_date": 1613316971,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/22876978/loop-inside-react-jsx",
+        "title": "Loop inside React JSX",
+        "body": "<p>I'm trying to do something like the following in React JSX (where ObjectRow is a separate component):</p>\n<pre><code>&lt;tbody&gt;\n    for (var i=0; i &lt; numrows; i++) {\n        &lt;ObjectRow/&gt;\n    } \n&lt;/tbody&gt;\n</code></pre>\n<p>I realize and understand why this isn't valid JSX, since JSX maps to function calls. However, coming from template land and being new to JSX, I am unsure how I would achieve the above (adding a component multiple times).</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "spread-syntax"
+        ],
+        "owner": {
+          "account_id": 6510831,
+          "reputation": 15328,
+          "user_id": 5038178,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/6c1fa158977cf737ccf149df2f07e635?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Thomas Johansen",
+          "link": "https://stackoverflow.com/users/5038178/thomas-johansen"
+        },
+        "is_answered": true,
+        "view_count": 668311,
+        "protected_date": 1541407757,
+        "accepted_answer_id": 31049016,
+        "answer_count": 21,
+        "score": 1501,
+        "last_activity_date": 1737827494,
+        "creation_date": 1435231312,
+        "last_edit_date": 1704815401,
+        "question_id": 31048953,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/31048953/what-are-these-three-dots-in-react-doing",
+        "title": "What are these three dots in React doing?",
+        "body": "<p>What does the <code>...</code> do in this React (using JSX) code and what is it called?</p>\n\n<pre><code>&lt;Modal {...this.props} title='Modal heading' animation={false}&gt;\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 364968,
+          "reputation": 46713,
+          "user_id": 709635,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://www.gravatar.com/avatar/82997337aa826114cffe0f9af85928a0?s=256&d=identicon&r=PG",
+          "display_name": "plus-",
+          "link": "https://stackoverflow.com/users/709635/plus"
+        },
+        "is_answered": true,
+        "view_count": 1028775,
+        "protected_date": 1637872452,
+        "accepted_answer_id": 32371612,
+        "answer_count": 33,
+        "score": 1464,
+        "last_activity_date": 1724248788,
+        "creation_date": 1441270045,
+        "last_edit_date": 1441272239,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "link": "https://stackoverflow.com/questions/32370994/how-to-pass-props-to-this-props-children",
+        "title": "How to pass props to {this.props.children}",
+        "body": "<p>I'm trying to find the proper way to define some components which could be used in a generic way:</p>\n\n<pre><code>&lt;Parent&gt;\n  &lt;Child value=\"1\"&gt;\n  &lt;Child value=\"2\"&gt;\n&lt;/Parent&gt;\n</code></pre>\n\n<p>There is a logic going on for rendering between parent and children components of course, you can imagine <code>&lt;select&gt;</code> and <code>&lt;option&gt;</code> as an example of this logic.</p>\n\n<p>This is a dummy implementation for the purpose of the question:</p>\n\n<pre><code>var Parent = React.createClass({\n  doSomething: function(value) {\n  },\n  render: function() {\n    return (&lt;div&gt;{this.props.children}&lt;/div&gt;);\n  }\n});\n\nvar Child = React.createClass({\n  onClick: function() {\n    this.props.doSomething(this.props.value); // doSomething is undefined\n  },\n  render: function() {\n    return (&lt;div onClick={this.onClick}&gt;&lt;/div&gt;);\n  }\n});\n</code></pre>\n\n<p>The question is whenever you use <code>{this.props.children}</code> to define a wrapper component, how do you pass down some property to all its children?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "url",
+          "react-router"
+        ],
+        "owner": {
+          "account_id": 5511778,
+          "reputation": 13423,
+          "user_id": 4377851,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/e1e91526a08c94133a4a6d41ef5c57e8?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "DavidDev",
+          "link": "https://stackoverflow.com/users/4377851/daviddev"
+        },
+        "is_answered": true,
+        "view_count": 925556,
+        "protected_date": 1547741267,
+        "accepted_answer_id": 36623117,
+        "answer_count": 62,
+        "score": 1306,
+        "last_activity_date": 1718548010,
+        "creation_date": 1421171514,
+        "last_edit_date": 1651844945,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/27928372/react-router-urls-dont-work-when-refreshing-or-writing-manually",
+        "title": "React-router URLs don&#39;t work when refreshing or writing manually",
+        "body": "<p>I'm using React-router and it works fine while I'm clicking on link buttons, but when I refresh my webpage it does not load what I want.</p>\n<p>For instance, I am in <code>localhost/joblist</code> and everything is fine because I arrived here pressing a link. But <em>if</em> I refresh the webpage I get:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Cannot GET /joblist\n</code></pre>\n<p>By default, it didn't work like this. Initially I had my URL as <code>localhost/#/</code> and <code>localhost/#/joblist</code> and they worked perfectly fine. But I don't like this kind of URL, so trying to erase that <code>#</code>, I wrote:</p>\n<pre><code>Router.run(routes, Router.HistoryLocation, function (Handler) {\n React.render(&lt;Handler/&gt;, document.body);\n});\n</code></pre>\n<p>This problem does not happen with <code>localhost/</code>, this one always returns what I want.</p>\n<p>This app is single-page, so <code>/joblist</code> doesn't need to ask anything to any server.</p>\n<p>My entire router.</p>\n<pre><code>var routes = (\n    &lt;Route name=&quot;app&quot; path=&quot;/&quot; handler={App}&gt;\n        &lt;Route name=&quot;joblist&quot; path=&quot;/joblist&quot; handler={JobList}/&gt;\n        &lt;DefaultRoute handler={Dashboard}/&gt;\n        &lt;NotFoundRoute handler={NotFound}/&gt;\n    &lt;/Route&gt;\n);\n\nRouter.run(routes, Router.HistoryLocation, function (Handler) {\n  React.render(&lt;Handler/&gt;, document.body);\n});\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 220831,
+          "reputation": 30551,
+          "user_id": 478460,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://www.gravatar.com/avatar/81173562da1e1c9ae2ddd0df69ec4f69?s=256&d=identicon&r=PG",
+          "display_name": "Philip Walton",
+          "link": "https://stackoverflow.com/users/478460/philip-walton"
+        },
+        "is_answered": true,
+        "view_count": 1705085,
+        "accepted_answer_id": 30626072,
+        "answer_count": 24,
+        "score": 1137,
+        "last_activity_date": 1742396146,
+        "creation_date": 1433349898,
+        "last_edit_date": 1454152755,
+        "question_id": 30626030,
+        "content_license": "CC BY-SA 3.0",
+        "link": "https://stackoverflow.com/questions/30626030/can-you-force-a-react-component-to-rerender-without-calling-setstate",
+        "title": "Can you force a React component to rerender without calling setState?",
+        "body": "<p>I have an external (to the component), observable object that I want to listen for changes on. When the object is updated it emits change events, and then I want to rerender the component when any change is detected.</p>\n\n<p>With a top-level <code>React.render</code> this has been possible, but within a component it doesn't work (which makes some sense since the <code>render</code> method just returns an object).</p>\n\n<p>Here's a code example:</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>export default class MyComponent extends React.Component {\n\n  handleButtonClick() {\n    this.render();\n  }\n\n  render() {\n    return (\n      &lt;div&gt;\n        {Math.random()}\n        &lt;button onClick={this.handleButtonClick.bind(this)}&gt;\n          Click me\n        &lt;/button&gt;\n      &lt;/div&gt;\n    )\n  }\n}\n</code></pre>\n\n<p>Clicking the button internally calls <code>this.render()</code>, but that's not what actually causes the rendering to happen (you can see this in action because the text created by <code>{Math.random()}</code> doesn't change). However, if I simply call <code>this.setState()</code> instead of <code>this.render()</code>, it works fine.</p>\n\n<p><strong>So I guess my question is:</strong> do React components <em>need</em> to have state in order to rerender? Is there a way to force the component to update on demand without changing the state?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "reactjs-flux",
+          "flux",
+          "redux"
+        ],
+        "owner": {
+          "account_id": 2568689,
+          "reputation": 45902,
+          "user_id": 2761509,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/12a064cb964fc5ceea43f7a9d7d063f6?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "VB_",
+          "link": "https://stackoverflow.com/users/2761509/vb"
+        },
+        "is_answered": true,
+        "view_count": 283544,
+        "protected_date": 1545203257,
+        "closed_date": 1554993293,
+        "accepted_answer_id": 32920459,
+        "answer_count": 8,
+        "score": 1123,
+        "locked_date": 1554993532,
+        "last_activity_date": 1554988233,
+        "creation_date": 1441724714,
+        "last_edit_date": 1530763175,
+        "question_id": 32461229,
+        "link": "https://stackoverflow.com/questions/32461229/why-use-redux-over-facebook-flux",
+        "closed_reason": "Opinion-based",
+        "title": "Why use Redux over Facebook Flux?",
+        "body": "<p>I've read <a href=\"https://stackoverflow.com/questions/32021763/what-could-be-the-downsides-of-using-redux-instead-of-flux\">this answer</a>, <a href=\"http://redux.js.org/docs/recipes/ReducingBoilerplate.html\" rel=\"noreferrer\">reducing boilerplate</a>, looked at few GitHub examples and even tried redux a little bit (todo apps). </p>\n\n<p>As I understand, <a href=\"http://redux.js.org/docs/introduction/Motivation.html\" rel=\"noreferrer\">official redux doc motivations</a> provide pros comparing to traditional MVC architectures. BUT it doesn't provide an answer to the question: </p>\n\n<p><strong>Why you should use Redux over Facebook Flux?</strong> </p>\n\n<p><em>Is that only a question of programming styles: functional vs non-functional? Or the question is in abilities/dev-tools that follow from redux approach? Maybe scaling? Or testing?</em></p>\n\n<p><em>Am I right if I say that redux is a flux for people who come from functional languages?</em> </p>\n\n<p><strong>To answer this question you may compare the complexity of implementation redux's motivation points on flux vs redux.</strong></p>\n\n<p>Here are motivation points from <a href=\"http://redux.js.org/docs/introduction/Motivation.html\" rel=\"noreferrer\">official redux doc motivations</a>:</p>\n\n<ol>\n<li>Handling optimistic updates (<em>as I understand, it hardly depends on 5th point. Is it hard to implement it in facebook flux?</em>)</li>\n<li>Rendering on the server (<em>facebook flux also can do this. Any benefits comparing to redux?</em>)</li>\n<li>Fetching data before performing route transitions (<em>Why it can't be achieved in facebook flux? What's the benefits?</em>)</li>\n<li>Hot reload (<em>It's possible with <a href=\"http://gaearon.github.io/react-hot-loader/\" rel=\"noreferrer\">React Hot Reload</a>. Why do we need redux?</em>)</li>\n<li>Undo/Redo functionality</li>\n<li>Any other points? Like persisting state...</li>\n</ol>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "npm",
+          "npx"
+        ],
+        "owner": {
+          "account_id": 12826237,
+          "reputation": 11340,
+          "user_id": 9279156,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2006377589588542/picture?type=large",
+          "display_name": "Paresh Maniyar",
+          "link": "https://stackoverflow.com/users/9279156/paresh-maniyar"
+        },
+        "is_answered": true,
+        "view_count": 452125,
+        "protected_date": 1704111642,
+        "accepted_answer_id": 52018825,
+        "answer_count": 15,
+        "score": 1118,
+        "last_activity_date": 1787267099,
+        "creation_date": 1527684714,
+        "last_edit_date": 1781228170,
+        "question_id": 50605219,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/50605219/difference-between-npx-and-npm",
+        "title": "Difference between npx and npm",
+        "body": "<p>I have just started learning React, and Facebook helps in simplifying the initial setup by providing the <a href=\"https://github.com/facebook/create-react-app\" rel=\"nofollow noreferrer\">following ready-made project</a>.</p>\n<p>If I have to install the skeleton project, I have to type <code>npx create-react-app my-app</code> on the command line.</p>\n<p>Why does Facebook have <code>npx create-react-app my-app</code> on GitHub rather than <code>npm create-react-app my-app</code>?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 3751229,
+          "reputation": 13148,
+          "user_id": 3118684,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/15c1c73f4a0c5111c8116dc8205376e3?s=256&d=identicon&r=PG",
+          "display_name": "Remi Sture",
+          "link": "https://stackoverflow.com/users/3118684/remi-sture"
+        },
+        "is_answered": true,
+        "view_count": 791780,
+        "protected_date": 1715718303,
+        "accepted_answer_id": 31164090,
+        "answer_count": 29,
+        "score": 1102,
+        "last_activity_date": 1723520488,
+        "creation_date": 1435759647,
+        "last_edit_date": 1638588018,
+        "question_id": 31163693,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/31163693/how-do-i-conditionally-add-attributes-to-react-components",
+        "title": "How do I conditionally add attributes to React components?",
+        "body": "<p>Is there a way to only add attributes to a React component if a certain condition is met?</p>\n<p>I'm supposed to add required and readOnly attributes to form elements based on an Ajax call after render, but I can't see how to solve this since <code>readOnly=&quot;false&quot;</code> is not the same as omitting the attribute completely.</p>\n<p>The example below should explain what I want, but it doesn't work.</p>\n<blockquote>\n<p>(Parse Error: Unexpected identifier)</p>\n</blockquote>\n<pre class=\"lang-js prettyprint-override\"><code>function MyInput({isRequired}) {\n  return &lt;input classname=&quot;foo&quot; {isRequired ? &quot;required&quot; : &quot;&quot;} /&gt;\n}\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 195602,
+          "reputation": 63475,
+          "user_id": 438581,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/15a0033698497951faf2992ff3e1825c?s=256&d=identicon&r=PG",
+          "display_name": "Brett DeWoody",
+          "link": "https://stackoverflow.com/users/438581/brett-dewoody"
+        },
+        "is_answered": true,
+        "view_count": 1420684,
+        "accepted_answer_id": 28329550,
+        "answer_count": 32,
+        "score": 1096,
+        "last_activity_date": 1755321131,
+        "creation_date": 1423076771,
+        "last_edit_date": 1423080963,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 3.0",
+        "link": "https://stackoverflow.com/questions/28329382/understanding-unique-keys-for-array-children-in-react-js",
+        "title": "Understanding unique keys for array children in React.js",
+        "body": "<p>I'm building a React component that accepts a JSON data source and creates a sortable table.<br>\nEach of the dynamic data rows has a unique key assigned to it but I'm still getting an error of: </p>\n\n<blockquote>\n  <p>Each child in an array should have a unique \"key\" prop.<br>\n  Check the render method of TableComponent.</p>\n</blockquote>\n\n<p>My <code>TableComponent</code> render method returns:</p>\n\n<pre><code>&lt;table&gt;\n  &lt;thead key=\"thead\"&gt;\n    &lt;TableHeader columns={columnNames}/&gt;\n  &lt;/thead&gt;\n  &lt;tbody key=\"tbody\"&gt;\n    { rows }\n  &lt;/tbody&gt;\n&lt;/table&gt;\n</code></pre>\n\n<p>The <code>TableHeader</code> component is a single row and also has a unique key assigned to it.</p>\n\n<p>Each <code>row</code> in <code>rows</code> is built from a component with a unique key:</p>\n\n<pre><code>&lt;TableRowItem key={item.id} data={item} columns={columnNames}/&gt;\n</code></pre>\n\n<p>And the <code>TableRowItem</code> looks like this:</p>\n\n<pre><code>var TableRowItem = React.createClass({\n  render: function() {\n\n    var td = function() {\n        return this.props.columns.map(function(c) {\n          return &lt;td key={this.props.data[c]}&gt;{this.props.data[c]}&lt;/td&gt;;\n        }, this);\n      }.bind(this);\n\n    return (\n      &lt;tr&gt;{ td(this.props.item) }&lt;/tr&gt;\n    )\n  }\n});\n</code></pre>\n\n<p>What is causing the unique key prop error? </p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 54939,
+          "reputation": 11932,
+          "user_id": 164431,
+          "user_type": "registered",
+          "accept_rate": 95,
+          "profile_image": "https://www.gravatar.com/avatar/7bbf9f91798551044277df49f395a59c?s=256&d=identicon&r=PG",
+          "display_name": "Dave",
+          "link": "https://stackoverflow.com/users/164431/dave"
+        },
+        "is_answered": true,
+        "view_count": 1155643,
+        "protected_date": 1523949498,
+        "accepted_answer_id": 28890330,
+        "answer_count": 28,
+        "score": 995,
+        "last_activity_date": 1701489533,
+        "creation_date": 1425598102,
+        "last_edit_date": 1587481866,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/28889826/how-to-set-focus-on-an-input-field-after-rendering",
+        "title": "How to set focus on an input field after rendering?",
+        "body": "<p>What's the react way of setting focus on a particular text field after the component is rendered?</p>\n\n<p>Documentation seems to suggest using refs, e.g:</p>\n\n<p>Set <code>ref=\"nameInput\"</code> on my input field in the render function, and then call:</p>\n\n<pre><code>this.refs.nameInput.getInputDOMNode().focus(); \n</code></pre>\n\n<p>But where should I call this? I've tried a few places but I cannot get it to work.</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 2659087,
+          "reputation": 10110,
+          "user_id": 2299167,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/54f956aac378ddc49d3ecf55ba161ec7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "N8FURY",
+          "link": "https://stackoverflow.com/users/2299167/n8fury"
+        },
+        "is_answered": true,
+        "view_count": 895268,
+        "protected_date": 1547777107,
+        "accepted_answer_id": 37950970,
+        "answer_count": 24,
+        "score": 977,
+        "last_activity_date": 1739247624,
+        "creation_date": 1466526888,
+        "last_edit_date": 1608227418,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/37949981/call-child-method-from-parent",
+        "title": "Call child method from parent",
+        "body": "<p>I have two components:</p>\n<ol>\n<li>Parent component</li>\n<li>Child component</li>\n</ol>\n<p>I was trying to call Child's method from Parent, I tried this way but couldn't get a result:</p>\n<pre><code>class Parent extends Component {\n  render() {\n    return (\n      &lt;Child&gt;\n        &lt;button onClick={Child.getAlert()}&gt;Click&lt;/button&gt;\n      &lt;/Child&gt;\n      );\n    }\n  }\n\nclass Child extends Component {\n  getAlert() {\n    alert('clicked');\n  }\n \n  render() {\n    return (\n      &lt;h1 ref=&quot;hello&quot;&gt;Hello&lt;/h1&gt;\n    );\n  }\n}\n</code></pre>\n<p>Is there a way to call Child's method from Parent?</p>\n<p>Note: Child and Parent components are in two different files.</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "dom",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 111548,
+          "reputation": 23467,
+          "user_id": 294632,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://www.gravatar.com/avatar/827d1f54ddb67b01ceae7192c367978d?s=256&d=identicon&r=PG",
+          "display_name": "Thijs Koerselman",
+          "link": "https://stackoverflow.com/users/294632/thijs-koerselman"
+        },
+        "is_answered": true,
+        "view_count": 1017962,
+        "accepted_answer_id": 42234988,
+        "answer_count": 57,
+        "score": 936,
+        "last_activity_date": 1733856707,
+        "creation_date": 1442169240,
+        "last_edit_date": 1661124996,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/32553158/detect-click-outside-react-component",
+        "title": "Detect click outside React component",
+        "body": "<p>I'm looking for a way to detect if a click event happened outside of a component, as described in this <a href=\"https://css-tricks.com/dangers-stopping-event-propagation/\" rel=\"noreferrer\">article</a>. jQuery closest() is used to see if the target from a click event has the dom element as one of its parents. If there is a match the click event belongs to one of the children and is thus not considered to be outside of the component.</p>\n<p>So in my component, I want to attach a click handler to the <code>window</code>. When the handler fires I need to compare the target with the dom children of my component.</p>\n<p>The click event contains properties like &quot;path&quot; which seems to hold the dom path that the event has traveled. I'm not sure what to compare or how to best traverse it, and I'm thinking someone must have already put that in a clever utility function... No?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 2172901,
+          "reputation": 10931,
+          "user_id": 1924375,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/c999552c8c5ac5bdbe3cb0d0e219f76f?s=256&d=identicon&r=PG",
+          "display_name": "user1924375",
+          "link": "https://stackoverflow.com/users/1924375/user1924375"
+        },
+        "is_answered": true,
+        "view_count": 917953,
+        "accepted_answer_id": 29810951,
+        "answer_count": 38,
+        "score": 927,
+        "last_activity_date": 1712966209,
+        "creation_date": 1429746014,
+        "last_edit_date": 1571257551,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/29810914/react-js-onclick-cant-pass-value-to-method",
+        "title": "React js onClick can&#39;t pass value to method",
+        "body": "<p>I want to read the onClick event value properties. But when I click on it, I see something like this on the console: </p>\n\n<pre><code>SyntheticMouseEvent {dispatchConfig: Object, dispatchMarker: \".1.1.0.2.0.0:1\", nativeEvent: MouseEvent, type: \"click\", target\n</code></pre>\n\n<p>My code is working correctly. When I run I can see <code>{column}</code> but can't get it in the onClick event.</p>\n\n<p>My Code:</p>\n\n<pre><code>var HeaderRows = React.createClass({\n  handleSort:  function(value) {\n    console.log(value);\n  },\n  render: function () {\n    var that = this;\n    return(\n      &lt;tr&gt;\n        {this.props.defaultColumns.map(function (column) {\n          return (\n            &lt;th value={column} onClick={that.handleSort} &gt;{column}&lt;/th&gt;\n          );\n        })}\n        {this.props.externalColumns.map(function (column) {\n          // Multi dimension array - 0 is column name\n          var externalColumnName = column[0];\n          return ( &lt;th&gt;{externalColumnName}&lt;/th&gt;);\n        })}\n      &lt;/tr&gt;\n    );\n  }\n});\n</code></pre>\n\n<p>How can I pass a value to the <code>onClick</code> event in React js?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "react-native",
+          "javascript-framework"
+        ],
+        "owner": {
+          "account_id": 2790085,
+          "reputation": 11444,
+          "user_id": 2400485,
+          "user_type": "registered",
+          "accept_rate": 43,
+          "profile_image": "https://www.gravatar.com/avatar/a59465ee1a63e2e1be13e789814957a0?s=256&d=identicon&r=PG",
+          "display_name": "shiva kumar",
+          "link": "https://stackoverflow.com/users/2400485/shiva-kumar"
+        },
+        "is_answered": true,
+        "view_count": 442621,
+        "protected_date": 1507723776,
+        "accepted_answer_id": 34641772,
+        "answer_count": 45,
+        "score": 925,
+        "locked_date": 1629849721,
+        "last_activity_date": 1773463705,
+        "creation_date": 1452109917,
+        "last_edit_date": 1548074187,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/34641582/what-is-the-difference-between-react-native-and-react",
+        "title": "What is the difference between React Native and React?",
+        "body": "<p>I have started to learn <em>React</em> out of curiosity and wanted to know the difference between React and React Native - though could not find a satisfactory answer using Google. React and React Native seems to have the same format. Do they have completely different syntax?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "typescript"
+        ],
+        "owner": {
+          "account_id": 1406232,
+          "reputation": 153071,
+          "user_id": 1333873,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://www.gravatar.com/avatar/7ae9b432531de46073888f1a49c2391c?s=256&d=identicon&r=PG",
+          "display_name": "Golo Roden",
+          "link": "https://stackoverflow.com/users/1333873/golo-roden"
+        },
+        "is_answered": true,
+        "view_count": 548965,
+        "accepted_answer_id": 58123882,
+        "answer_count": 5,
+        "score": 913,
+        "last_activity_date": 1713524387,
+        "creation_date": 1569525525,
+        "last_edit_date": 1713524387,
+        "question_id": 58123398,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/58123398/when-to-use-jsx-element-vs-reactnode-vs-reactelement",
+        "title": "When to use JSX.Element vs ReactNode vs ReactElement?",
+        "body": "<p>I am currently migrating a React application to TypeScript. So far, this works pretty well, but I have a problem with the return types of my <code>render</code> functions, specifically in my functional components.</p>\n<p>I have always used <code>JSX.Element</code> as the return type, now this doesn't work any more if a component decides to <em>not</em> render anything, i.e. returns <code>null</code>, since <code>null</code> is not a valid value for <code>JSX.Element</code>. This was the beginning of my journey. I searched the web and found that you should use <code>ReactNode</code> instead, which includes <code>null</code> and a few other things that can happen.</p>\n<p>However, when creating a functional component, TypeScript complains about the <code>ReactNode</code> type. Again, after some searching I found, that for functional components you should use <code>ReactElement</code> instead. However, if I do so, the compatibility issue is gone, but now TypeScript again complains about <code>null</code> not being a valid value.</p>\n<p>To cut a long story short, I have three questions:</p>\n<ol>\n<li>What is the difference between <code>JSX.Element</code>, <code>ReactNode</code>, and <code>ReactElement</code>?</li>\n<li>Why do the <code>render</code> methods of class components return <code>ReactNode</code> but functional components return <code>ReactElement</code>?</li>\n<li>How do I solve this with respect to <code>null</code>?</li>\n</ol>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "asynchronous",
+          "reactjs",
+          "redux",
+          "redux-thunk"
+        ],
+        "owner": {
+          "account_id": 365438,
+          "reputation": 13293,
+          "user_id": 710356,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://www.gravatar.com/avatar/a8aa602294c27aaf830ae824c9836f3e?s=256&d=identicon&r=PG",
+          "display_name": "Stas Bichenko",
+          "link": "https://stackoverflow.com/users/710356/stas-bichenko"
+        },
+        "is_answered": true,
+        "view_count": 227450,
+        "accepted_answer_id": 34599594,
+        "answer_count": 13,
+        "score": 912,
+        "last_activity_date": 1689930786,
+        "creation_date": 1451768988,
+        "last_edit_date": 1508489596,
+        "question_id": 34570758,
+        "content_license": "CC BY-SA 3.0",
+        "link": "https://stackoverflow.com/questions/34570758/why-do-we-need-middleware-for-async-flow-in-redux",
+        "title": "Why do we need middleware for async flow in Redux?",
+        "body": "<p>According to the docs, <a href=\"http://redux.js.org/docs/advanced/AsyncFlow.html\" rel=\"noreferrer\">\"Without middleware, Redux store only supports synchronous data flow\"</a>. I don't understand why this is the case. Why can't the container component call the async API, and then <code>dispatch</code> the actions? </p>\n\n<p>For example, imagine a simple UI: a field and a button. When user pushes the button, the field gets populated with data from a remote server.</p>\n\n<p><a href=\"https://i.sstatic.net/GBI59.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/GBI59.png\" alt=\"A field and a button\"></a></p>\n\n<pre><code>import * as React from 'react';\nimport * as Redux from 'redux';\nimport { Provider, connect } from 'react-redux';\n\nconst ActionTypes = {\n    STARTED_UPDATING: 'STARTED_UPDATING',\n    UPDATED: 'UPDATED'\n};\n\nclass AsyncApi {\n    static getFieldValue() {\n        const promise = new Promise((resolve) =&gt; {\n            setTimeout(() =&gt; {\n                resolve(Math.floor(Math.random() * 100));\n            }, 1000);\n        });\n        return promise;\n    }\n}\n\nclass App extends React.Component {\n    render() {\n        return (\n            &lt;div&gt;\n                &lt;input value={this.props.field}/&gt;\n                &lt;button disabled={this.props.isWaiting} onClick={this.props.update}&gt;Fetch&lt;/button&gt;\n                {this.props.isWaiting &amp;&amp; &lt;div&gt;Waiting...&lt;/div&gt;}\n            &lt;/div&gt;\n        );\n    }\n}\nApp.propTypes = {\n    dispatch: React.PropTypes.func,\n    field: React.PropTypes.any,\n    isWaiting: React.PropTypes.bool\n};\n\nconst reducer = (state = { field: 'No data', isWaiting: false }, action) =&gt; {\n    switch (action.type) {\n        case ActionTypes.STARTED_UPDATING:\n            return { ...state, isWaiting: true };\n        case ActionTypes.UPDATED:\n            return { ...state, isWaiting: false, field: action.payload };\n        default:\n            return state;\n    }\n};\nconst store = Redux.createStore(reducer);\nconst ConnectedApp = connect(\n    (state) =&gt; {\n        return { ...state };\n    },\n    (dispatch) =&gt; {\n        return {\n            update: () =&gt; {\n                dispatch({\n                    type: ActionTypes.STARTED_UPDATING\n                });\n                AsyncApi.getFieldValue()\n                    .then(result =&gt; dispatch({\n                        type: ActionTypes.UPDATED,\n                        payload: result\n                    }));\n            }\n        };\n    })(App);\nexport default class extends React.Component {\n    render() {\n        return &lt;Provider store={store}&gt;&lt;ConnectedApp/&gt;&lt;/Provider&gt;;\n    }\n}\n</code></pre>\n\n<p>When the exported component is rendered, I can click the button and the input is updated correctly. </p>\n\n<p>Note the <code>update</code> function in the <code>connect</code> call. It dispatches an action that tells the App that it is updating, and then performs an async call. After the call finishes, the provided value is dispatched as a payload of another action.</p>\n\n<p>What is wrong with this approach? Why would I want to use Redux Thunk or Redux Promise, as the documentation suggests?</p>\n\n<p><strong>EDIT:</strong> I searched the Redux repo for clues, and found that Action Creators were required to be pure functions in the past. For example, <a href=\"https://github.com/reactjs/redux/issues/533\" rel=\"noreferrer\">here's a user trying to provide a better explanation for async data flow:</a></p>\n\n<blockquote>\n  <p>The action creator itself is still a pure function, but the thunk function it returns doesn't need to be, and it can do our async calls</p>\n</blockquote>\n\n<p><a href=\"https://github.com/reactjs/redux/issues/1088\" rel=\"noreferrer\">Action creators are no longer required to be pure.</a> So, thunk/promise middleware was definitely required in the past, but it seems that this is no longer the case?</p>\n"
+      },
+      {
+        "tags": [
+          "reactjs",
+          "react-router",
+          "query-string",
+          "url-parameters"
+        ],
+        "owner": {
+          "account_id": 2096457,
+          "reputation": 12685,
+          "user_id": 1865075,
+          "user_type": "registered",
+          "accept_rate": 93,
+          "profile_image": "https://www.gravatar.com/avatar/cdfafaae7062154743c67c4c38bae7b1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Franco",
+          "link": "https://stackoverflow.com/users/1865075/franco"
+        },
+        "is_answered": true,
+        "view_count": 2114074,
+        "protected_date": 1609798580,
+        "accepted_answer_id": 37568368,
+        "answer_count": 47,
+        "score": 909,
+        "last_activity_date": 1736309712,
+        "creation_date": 1455236353,
+        "last_edit_date": 1736240651,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/35352638/how-to-get-parameter-value-from-query-string",
+        "title": "How to get parameter value from query string?",
+        "body": "<p>How can I define a route in my routes.jsx file to capture the <code>__firebase_request_key</code> parameter value from a URL generated by Twitter's single sign on process after the redirect from their servers?</p>\n\n<pre><code>http://localhost:8000/#/signin?_k=v9ifuf&amp;__firebase_request_key=blablabla\n</code></pre>\n\n<p>I tried with the following routes configuration, but the <code>:redirectParam</code> is not catching the mentioned param:</p>\n\n<pre><code>&lt;Router&gt;\n  &lt;Route path=\"/\" component={Main}&gt;\n    &lt;Route path=\"signin\" component={SignIn}&gt;\n      &lt;Route path=\":redirectParam\" component={TwitterSsoButton} /&gt;\n    &lt;/Route&gt;\n  &lt;/Route&gt;\n&lt;/Router&gt;\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "react-hooks"
+        ],
+        "owner": {
+          "account_id": 13629968,
+          "reputation": 9203,
+          "user_id": 9832240,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b802861c709f715eca786f4326fad4ff?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Pranjal",
+          "link": "https://stackoverflow.com/users/9832240/pranjal"
+        },
+        "is_answered": true,
+        "view_count": 931165,
+        "protected_date": 1631954709,
+        "accepted_answer_id": 54069332,
+        "answer_count": 21,
+        "score": 908,
+        "last_activity_date": 1765940001,
+        "creation_date": 1546841132,
+        "last_edit_date": 1649335755,
+        "question_id": 54069253,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/54069253/the-usestate-set-method-is-not-reflecting-a-change-immediately",
+        "title": "The useState set method is not reflecting a change immediately",
+        "body": "<p>I am trying to learn hooks and the <code>useState</code> method has made me confused. I am assigning an initial value to a state in the form of an array. The set method in <code>useState</code> is not working for me, both with and without the spread syntax.</p>\n<p>I have made an API on another PC that I am calling and fetching the data which I want to set into the state.</p>\n<p>Here is my code:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;div id=\"root\"&gt;&lt;/div&gt;\n\n&lt;script type=\"text/babel\" defer&gt;\n// import React, { useState, useEffect } from \"react\";\n// import ReactDOM from \"react-dom\";\nconst { useState, useEffect } = React; // web-browser variant\n\nconst StateSelector = () =&gt; {\n  const initialValue = [\n    {\n      category: \"\",\n      photo: \"\",\n      description: \"\",\n      id: 0,\n      name: \"\",\n      rating: 0\n    }\n  ];\n\n  const [movies, setMovies] = useState(initialValue);\n\n  useEffect(() =&gt; {\n    (async function() {\n      try {\n        // const response = await fetch(\"http://192.168.1.164:5000/movies/display\");\n        // const json = await response.json();\n        // const result = json.data.result;\n        const result = [\n          {\n            category: \"cat1\",\n            description: \"desc1\",\n            id: \"1546514491119\",\n            name: \"randomname2\",\n            photo: null,\n            rating: \"3\"\n          },\n          {\n            category: \"cat2\",\n            description: \"desc1\",\n            id: \"1546837819818\",\n            name: \"randomname1\",\n            rating: \"5\"\n          }\n        ];\n        console.log(\"result =\", result);\n        setMovies(result);\n        console.log(\"movies =\", movies);\n      } catch (e) {\n        console.error(e);\n      }\n    })();\n  }, []);\n\n  return &lt;p&gt;hello&lt;/p&gt;;\n};\n\nconst rootElement = document.getElementById(\"root\");\nReactDOM.render(&lt;StateSelector /&gt;, rootElement);\n&lt;/script&gt;\n\n&lt;script src=\"https://unpkg.com/@babel/standalone@7/babel.min.js\"&gt;&lt;/script&gt;\n&lt;script src=\"https://unpkg.com/react@17/umd/react.production.min.js\"&gt;&lt;/script&gt;\n&lt;script src=\"https://unpkg.com/react-dom@17/umd/react-dom.production.min.js\"&gt;&lt;/script&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>Neither <code>setMovies(result)</code> nor <code>setMovies(...result)</code> works.</p>\n<p>I expect the <code>result</code> variable to be pushed into the <code>movies</code> array.</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 11921691,
+          "reputation": 9938,
+          "user_id": 8724053,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://lh6.googleusercontent.com/-2G6IDu0mEXI/AAAAAAAAAAI/AAAAAAAAB2I/MPfQTIc4m7E/s256-rj/photo.jpg",
+          "display_name": "Riya Kapuria",
+          "link": "https://stackoverflow.com/users/8724053/riya-kapuria"
+        },
+        "is_answered": true,
+        "view_count": 753077,
+        "accepted_answer_id": 47012342,
+        "answer_count": 28,
+        "score": 905,
+        "last_activity_date": 1745308098,
+        "creation_date": 1509356830,
+        "last_edit_date": 1571770744,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/47012169/a-component-is-changing-an-uncontrolled-input-of-type-text-to-be-controlled-erro",
+        "title": "A component is changing an uncontrolled input of type text to be controlled error in ReactJS",
+        "body": "<blockquote>\n  <p>Warning: A component is changing an uncontrolled input of type text to be controlled. Input elements should not switch from uncontrolled to controlled (or vice versa). Decide between using a controlled or uncontrolled input element for the lifetime of the component.*</p>\n</blockquote>\n\n<p>Following is my code:</p>\n\n<pre><code>constructor(props) {\n  super(props);\n  this.state = {\n    fields: {},\n    errors: {}\n  }\n  this.onSubmit = this.onSubmit.bind(this);\n}\n\n....\n\nonChange(field, e){\n  let fields = this.state.fields;\n  fields[field] = e.target.value;\n  this.setState({fields});\n}\n\n....\n\nrender() {\n  return(\n    &lt;div className=\"form-group\"&gt;\n      &lt;input\n        value={this.state.fields[\"name\"]}\n        onChange={this.onChange.bind(this, \"name\")}\n        className=\"form-control\"\n        type=\"text\"\n        refs=\"name\"\n        placeholder=\"Name *\"\n      /&gt;\n      &lt;span style={{color: \"red\"}}&gt;{this.state.errors[\"name\"]}&lt;/span&gt;\n    &lt;/div&gt;\n  )\n}\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "reactjs",
+          "react-hooks",
+          "eslint",
+          "create-react-app",
+          "use-effect"
+        ],
+        "owner": {
+          "account_id": 15810818,
+          "reputation": 8933,
+          "user_id": 11407978,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-W-Mtsnod0-Q/AAAAAAAAAAI/AAAAAAAAAAA/ACHi3rcjtg8GdeOtoJztfXFZKVDfnUEdeA/mo/s256-rj/photo.jpg",
+          "display_name": "russ",
+          "link": "https://stackoverflow.com/users/11407978/russ"
+        },
+        "is_answered": true,
+        "view_count": 1255358,
+        "protected_date": 1623391888,
+        "accepted_answer_id": 55854902,
+        "answer_count": 26,
+        "score": 890,
+        "last_activity_date": 1768355436,
+        "creation_date": 1556152514,
+        "last_edit_date": 1652746637,
+        "question_id": 55840294,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/55840294/how-to-fix-missing-dependency-warning-when-using-useeffect-react-hook",
+        "title": "How to fix missing dependency warning when using useEffect React Hook",
+        "body": "<p>With React 16.8.6 (it was good on previous version 16.8.3), I get this error when I attempt to prevent an infinite loop on a fetch request:</p>\n<pre><code>./src/components/BusinessesList.js\nLine 51:  React Hook useEffect has a missing dependency: 'fetchBusinesses'.\nEither include it or remove the dependency array  react-hooks/exhaustive-deps\n</code></pre>\n<p>I've been unable to find a solution that stops the infinite loop. I want to stay away from using <code>useReducer()</code>.  I did find this discussion <em><a href=\"https://github.com/facebook/react/issues/14920\" rel=\"noreferrer\">[ESLint] Feedback for 'exhaustive-deps' lint rule #14920</a></em> where a possible solution is <code>You can always // eslint-disable-next-line react-hooks/exhaustive-deps if you think you know what you're doing.</code> I'm not confident in what I'm doing, so I haven't tried implementing it just yet.</p>\n<p>I have this current setup, <em><a href=\"https://stackoverflow.com/questions/53243203/react-hook-useeffect-runs-continuously-forever-infinite-loop\">React hook useEffect runs continuously forever/infinite loop</a></em> and the only comment is about <code>useCallback()</code> which I'm not familiar with.</p>\n<p>How I'm currently using <code>useEffect()</code> (which I only want to run once in the beginning similar to <code>componentDidMount()</code>):</p>\n<pre><code>useEffect(() =&gt; {\n    fetchBusinesses();\n  }, []);\n</code></pre>\n<pre><code>const fetchBusinesses = () =&gt; {\n    return fetch(&quot;theURL&quot;, {method: &quot;GET&quot;}\n    )\n      .then(res =&gt; normalizeResponseErrors(res))\n      .then(res =&gt; {\n        return res.json();\n      })\n      .then(rcvdBusinesses =&gt; {\n        // some stuff\n      })\n      .catch(err =&gt; {\n        // some error handling\n      });\n  };\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "node.js",
+          "reactjs",
+          "react-router",
+          "jsx"
+        ],
+        "owner": {
+          "account_id": 7111720,
+          "reputation": 9971,
+          "user_id": 5439331,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/vnwQxZo7.jpg?s=256",
+          "display_name": "Pankaj Thakur",
+          "link": "https://stackoverflow.com/users/5439331/pankaj-thakur"
+        },
+        "is_answered": true,
+        "view_count": 1179480,
+        "protected_date": 1591373110,
+        "accepted_answer_id": 36265067,
+        "answer_count": 55,
+        "score": 856,
+        "last_activity_date": 1743659724,
+        "creation_date": 1449481560,
+        "last_edit_date": 1712071895,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/34130539/uncaught-error-invariant-violation-element-type-is-invalid-expected-a-string",
+        "title": "Uncaught Error: Invariant Violation: Element type is invalid: expected a string (for built-in components) or a class/function but got: object",
+        "body": "<p>I am getting this error:</p>\n<blockquote>\n<p>Uncaught Error: Invariant Violation: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.</p>\n</blockquote>\n<p>This is my code:</p>\n<pre><code>var React = require('react')\nvar ReactDOM =  require('react-dom')\nvar Router = require('react-router')\nvar Route = Router.Route\nvar Link = Router.Link\n\nvar App = React.createClass({\n  render() {\n    return (\n      &lt;div&gt;\n        &lt;h1&gt;App&lt;/h1&gt;\n        &lt;ul&gt;\n          &lt;li&gt;&lt;Link to=&quot;/about&quot;&gt;About&lt;/Link&gt;&lt;/li&gt;\n        &lt;/ul&gt;\n      &lt;/div&gt;\n    )\n  }\n})\n\nvar About = require('./components/Home')\nReactDOM.render((\n  &lt;Router&gt;\n    &lt;Route path=&quot;/&quot; component={App}&gt;\n      &lt;Route path=&quot;about&quot; component={About} /&gt;\n    &lt;/Route&gt;\n  &lt;/Router&gt;\n), document.body)\n</code></pre>\n<p>My <code>Home.jsx</code> file:</p>\n<pre><code>var React = require('react');\nvar RaisedButton = require('material-ui/lib/raised-button');\n\nvar Home = React.createClass({\n  render:function() {\n    return (\n        &lt;RaisedButton label=&quot;Default&quot; /&gt;\n    );\n  },\n});\n\nmodule.exports = Home;\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 1911734,
+          "reputation": 8582,
+          "user_id": 1725382,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/76f17f46769347afd7e46060687917be?s=256&d=identicon&r=PG",
+          "display_name": "user1725382",
+          "link": "https://stackoverflow.com/users/1725382/user1725382"
+        },
+        "is_answered": true,
+        "view_count": 1506590,
+        "protected_date": 1579329948,
+        "accepted_answer_id": 24534492,
+        "answer_count": 34,
+        "score": 838,
+        "last_activity_date": 1709277498,
+        "creation_date": 1404191820,
+        "last_edit_date": 1709277498,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/24502898/show-or-hide-element-in-react",
+        "title": "Show or hide element in React",
+        "body": "<p>I am messing around with React.js for the first time and cannot find a way to show or hide something on a page via click event.  I am not loading any other library to the page, so I am looking for some native way to use the React library.  This is what I have so far.  I would like to show the results div when the click event fires.</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>var Search= React.createClass({\n    handleClick: function (event) {\n        console.log(this.prop);\n    },\n    render: function () {\n        return (\n            &lt;div className=&quot;date-range&quot;&gt;\n                &lt;input type=&quot;submit&quot; value=&quot;Search&quot; onClick={this.handleClick} /&gt;\n            &lt;/div&gt;\n        );\n    }\n});\n\nvar Results = React.createClass({\n    render: function () {\n        return (\n            &lt;div id=&quot;results&quot; className=&quot;search-results&quot;&gt;\n                Some Results\n            &lt;/div&gt;\n        );\n    }\n});\n\nReact.renderComponent(&lt;Search /&gt; , document.body);\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "reactjs",
+          "npm",
+          "create-react-app",
+          "react-server"
+        ],
+        "owner": {
+          "account_id": 2858817,
+          "reputation": 12812,
+          "user_id": 7215872,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/5Ys0r.jpg?s=256",
+          "display_name": "letthefireflieslive",
+          "link": "https://stackoverflow.com/users/7215872/letthefireflieslive"
+        },
+        "is_answered": true,
+        "view_count": 1055540,
+        "protected_date": 1664880030,
+        "accepted_answer_id": 41770848,
+        "answer_count": 32,
+        "score": 814,
+        "last_activity_date": 1729697570,
+        "creation_date": 1479712044,
+        "last_edit_date": 1637127364,
+        "question_id": 40714583,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/40714583/how-to-specify-a-port-to-run-a-create-react-app-based-project",
+        "title": "How to specify a port to run a create-react-app based project?",
+        "body": "<p>My project is based on <a href=\"https://github.com/facebookincubator/create-react-app/blob/master/packages/react-scripts/template/README.md#adding-bootstrap\" rel=\"noreferrer\">create-react-app</a>. <code>npm start</code> or <code>yarn start</code> by default will run the application on <strong>port 3000</strong> and there is no option of specifying a port in the package.json. </p>\n\n<p>How can I specify a port of my choice in this case? I want to run two of this project simultaneously (for testing), one in port <code>3005</code> and other is <code>3006</code></p>\n"
+      },
+      {
+        "tags": [
+          "reactjs",
+          "react-hooks"
+        ],
+        "owner": {
+          "account_id": 17465401,
+          "reputation": 9051,
+          "user_id": 12662242,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c1f3df7bdf63aeb0a037fe1d5bb99385?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "J.Ko",
+          "link": "https://stackoverflow.com/users/12662242/j-ko"
+        },
+        "is_answered": true,
+        "view_count": 600474,
+        "protected_date": 1670932385,
+        "accepted_answer_id": 60619061,
+        "answer_count": 26,
+        "score": 808,
+        "last_activity_date": 1761490561,
+        "creation_date": 1583847657,
+        "last_edit_date": 1761490561,
+        "question_id": 60618844,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/60618844/useeffect-is-called-twice-even-if-an-empty-array-is-used-as-an-argument",
+        "title": "useEffect() is called twice even if an empty array is used as an argument",
+        "body": "<p>I am writing code so that before the data is loaded from DB, it will show loading message, and then after it is loaded, render components with the loaded data. To do this, I am using both useState hook and useEffect hook. Here is the code:</p>\n<p>The problem is, useEffect is triggered twice when I check with console.log. The code is thus querying the same data twice, which should be avoided.</p>\n<p>Below is the code that I wrote:</p>\n<pre><code>import React from 'react';\nimport './App.css';\nimport {useState,useEffect} from 'react';\nimport Postspreview from '../components/Postspreview'\n\nconst indexarray=[]; //The array to which the fetched data will be pushed\n\nfunction Home() {\n   const [isLoading,setLoad]=useState(true);\n   useEffect(()=&gt;{\n      /*\n      Query logic to query from DB and push to indexarray\n      */\n          setLoad(false);  // To indicate that the loading is complete\n    })\n   },[]);\n   if (isLoading===true){\n       console.log(&quot;Loading&quot;);\n       return &lt;div&gt;This is loading...&lt;/div&gt;\n   }\n   else {\n       console.log(&quot;Loaded!&quot;); //This is actually logged twice.\n       return (\n          &lt;div&gt;\n             &lt;div className=&quot;posts_preview_columns&quot;&gt;\n             {indexarray.map(indexarray=&gt;\n             &lt;Postspreview\n                username={indexarray.username}\n                idThumbnail={indexarray.profile_thumbnail}\n                nickname={indexarray.nickname}\n                postThumbnail={indexarray.photolink}\n             /&gt;\n             )}\n            &lt;/div&gt;\n         &lt;/div&gt;  \n         );\n    }\n}\n\nexport default Home;\n</code></pre>\n<p>Why it is called twice, and how to fix the code properly?</p>\n"
+      },
+      {
+        "tags": [
+          "reactjs",
+          "typescript",
+          "jsx",
+          "typescript2.0"
+        ],
+        "owner": {
+          "account_id": 6268495,
+          "reputation": 14369,
+          "user_id": 4873380,
+          "user_type": "registered",
+          "accept_rate": 66,
+          "profile_image": "https://lh6.googleusercontent.com/-CnxUmP3Zm98/AAAAAAAAAAI/AAAAAAAAQAs/HpiFx571Bu0/s256-rj/photo.jpg",
+          "display_name": "Asool",
+          "link": "https://stackoverflow.com/users/4873380/asool"
+        },
+        "is_answered": true,
+        "view_count": 710174,
+        "answer_count": 29,
+        "score": 805,
+        "last_activity_date": 1723567077,
+        "creation_date": 1544323113,
+        "last_edit_date": 1665651071,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/53688899/what-is-the-type-of-the-children-prop",
+        "title": "What is the type of the &#39;children&#39; prop?",
+        "body": "<p>I have a very simple functional component as follows:</p>\n\n<pre><code>import * as React from 'react';\n\nexport interface AuxProps  { \n    children: React.ReactNode\n }\n\n\nconst aux = (props: AuxProps) =&gt; props.children;\n\nexport default aux;\n</code></pre>\n\n<p>And another component:</p>\n\n<pre><code>import * as React from \"react\";\n\nexport interface LayoutProps  { \n   children: React.ReactNode\n}\n\nconst layout = (props: LayoutProps) =&gt; (\n    &lt;Aux&gt;\n        &lt;div&gt;Toolbar, SideDrawer, Backdrop&lt;/div&gt;\n        &lt;main&gt;\n            {props.children}\n        &lt;/main&gt;\n    &lt;Aux/&gt;\n);\n\nexport default layout;\n</code></pre>\n\n<p>I keep on getting the following error:</p>\n\n<blockquote>\n  <p>[ts]\n  JSX element type 'ReactNode' is not a constructor function for JSX elements.\n    Type 'undefined' is not assignable to type 'ElementClass'. [2605]</p>\n</blockquote>\n\n<p>How do I type this correctly?</p>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 163586,
+          "reputation": 9427,
+          "user_id": 385834,
+          "user_type": "registered",
+          "accept_rate": 42,
+          "profile_image": "https://i.sstatic.net/TpIt5.jpg?s=256",
+          "display_name": "Animal Rights",
+          "link": "https://stackoverflow.com/users/385834/animal-rights"
+        },
+        "is_answered": true,
+        "view_count": 348045,
+        "protected_date": 1673313443,
+        "accepted_answer_id": 27992380,
+        "answer_count": 50,
+        "score": 797,
+        "last_activity_date": 1684938669,
+        "creation_date": 1421436507,
+        "last_edit_date": 1459851664,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 3.0",
+        "link": "https://stackoverflow.com/questions/27991366/what-is-the-difference-between-state-and-props-in-react",
+        "title": "What is the difference between state and props in React?",
+        "body": "<p>I was watching a Pluralsight course on React and the instructor stated that props should not be changed. I'm now reading <a href=\"https://github.com/uberVU/react-guide/blob/master/props-vs-state.md\">an article (uberVU/react-guide)</a> on props vs. state and it says </p>\n\n<blockquote>\n  <p>Both props and state changes trigger a render update.</p>\n</blockquote>\n\n<p>Later in the article it says:</p>\n\n<blockquote>\n  <p>Props (short for properties) are a Component's configuration, its options if you may. They are received from above and immutable.</p>\n</blockquote>\n\n<ul>\n<li>So props can change but they should be immutable?</li>\n<li>When should you use props and when should you use state? </li>\n<li>If you have data that a React component needs, should it be passed through props or setup in the React component via <code>getInitialState</code>?</li>\n</ul>\n"
+      },
+      {
+        "tags": [
+          "reactjs"
+        ],
+        "owner": {
+          "account_id": 17115008,
+          "reputation": 7820,
+          "user_id": 12384756,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/6pe7B.jpg?s=256",
+          "display_name": "ajesamann",
+          "link": "https://stackoverflow.com/users/12384756/ajesamann"
+        },
+        "is_answered": true,
+        "view_count": 1106294,
+        "protected_date": 1636199545,
+        "answer_count": 44,
+        "score": 774,
+        "last_activity_date": 1736763781,
+        "creation_date": 1595886898,
+        "last_edit_date": 1643926329,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/63124161/attempted-import-error-switch-is-not-exported-from-react-router-dom",
+        "title": "Attempted import error: &#39;Switch&#39; is not exported from &#39;react-router-dom&#39;",
+        "body": "<p>I don't know why I am getting this error and I can't find an answer for it anywhere. I have uninstalled the <code>react-router-dom</code> package and reinstalled it, but it continues to tell me that the switch module is not exported from react-router-dom. Here's my code.</p>\n<p>The error I'm getting:</p>\n<blockquote>\n<p>Attempted import error: 'Switch' is not exported from 'react-router-dom'.</p>\n</blockquote>\n<h3>Code</h3>\n<pre class=\"lang-js prettyprint-override\"><code>import React from 'react';\nimport './App.css';\nimport NavBar from './components/navbar.js';\nimport Footer from './components/footer.js';\nimport Home from './components/pages/homepage/home.js';\nimport { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom';\n\nfunction App() {\n  return (\n    &lt;Router&gt;\n      &lt;div className=&quot;app-container&quot;&gt;\n        &lt;NavBar /&gt;\n        &lt;Switch&gt;\n          &lt;Route path=&quot;/home&quot; component={Home} /&gt;\n        &lt;/Switch&gt;\n        &lt;Footer /&gt;\n      &lt;/div&gt;\n    &lt;/Router&gt;\n  );\n}\n\nexport default App;\n</code></pre>\n"
+      },
+      {
+        "tags": [
+          "javascript",
+          "reactjs",
+          "ecmascript-6",
+          "arrow-functions"
+        ],
+        "owner": {
+          "account_id": 940676,
+          "reputation": 25182,
+          "user_id": 968801,
+          "user_type": "registered",
+          "accept_rate": 63,
+          "profile_image": "https://www.gravatar.com/avatar/3cbbea15b9c0b8535c24ac4f56e16413?s=256&d=identicon&r=PG",
+          "display_name": "jhamm",
+          "link": "https://stackoverflow.com/users/968801/jhamm"
+        },
+        "is_answered": true,
+        "view_count": 188295,
+        "protected_date": 1563051517,
+        "answer_count": 7,
+        "score": 749,
+        "last_activity_date": 1680792333,
+        "creation_date": 1443186391,
+        "last_edit_date": 1645021538,
+        "question_id": 32782922,
+        "content_license": "CC BY-SA 4.0",
+        "link": "https://stackoverflow.com/questions/32782922/what-do-multiple-arrow-functions-mean-in-javascript",
+        "title": "What do multiple arrow functions mean in JavaScript?",
+        "body": "<p>I have been reading a bunch of <a href=\"https://en.wikipedia.org/wiki/React_(web_framework)\" rel=\"noreferrer\">React</a> code and I see stuff like this that I don't understand:</p>\n<pre><code>handleChange = field =&gt; e =&gt; {\n  e.preventDefault();\n  /// Do something here\n}\n</code></pre>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 297
+  }
+}

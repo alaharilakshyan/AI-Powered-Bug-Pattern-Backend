@@ -1,0 +1,17 @@
+# Environment & Neo4j credentials
+.env
+*.env
+Neo4j-*.txt
+
+# Archives & local executables
+*.zip
+*.exe
+HelpX/
+
+# Python & Node artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.DS_Store

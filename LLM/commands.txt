@@ -1,0 +1,83 @@
+================================================================================
+               BUGGRAPH AI ENGINE: STEP-BY-STEP TERMINAL COMMANDS
+================================================================================
+Follow these steps in exact order.
+Do not close Terminal 1 when opening Terminal 2 -- both need to run together.
+
+--------------------------------------------------------------------------------
+STEP 1: START THE LOCAL AI SERVICE (TERMINAL 1)
+--------------------------------------------------------------------------------
+Open a NEW Command Prompt (cmd) or PowerShell window.
+Keep this window open in the background.
+
+1. Ensure the coding model is downloaded (only need to run this once):
+   ollama pull qwen2.5-coder:3b
+
+2. Start the Ollama background service:
+   ollama serve
+
+>>> STATUS: Keep Terminal 1 running. You will see Ollama listening on 127.0.0.1:11434.
+
+--------------------------------------------------------------------------------
+STEP 2: START THE FASTAPI BACKEND SERVER (TERMINAL 2)
+--------------------------------------------------------------------------------
+Open a SECOND Command Prompt (cmd) or PowerShell window.
+
+1. Navigate to this unzipped project directory:
+   Right-click inside the unzipped folder -> "Open in Terminal"
+   (or in cmd run: cd /d "path\to\this\extracted\folder")
+
+2. [ONE-TIME ONLY] Install required Python dependencies:
+   pip install -r python_dependencies.txt
+   (or: pip install fastapi uvicorn requests neo4j python-dotenv)
+
+3. [ONE-TIME ONLY] Configure Neo4j environment (skipped if only testing chat):
+   copy environment_template.md .env
+   (Open .env and fill in the shared Neo4j AuraDB credentials)
+
+4. Start the API server on port 8000:
+   python -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+
+>>> EXPECTED OUTPUT IN TERMINAL 2:
+    [RAG READY] Cached 179 questions and 5786 answers in RAM.
+    INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+
+>>> STATUS: Keep Terminal 2 running. The AI microservice is now live!
+
+--------------------------------------------------------------------------------
+STEP 3: VERIFY IN YOUR BROWSER
+--------------------------------------------------------------------------------
+Open your web browser (Chrome, Edge, Firefox) and visit:
+
+1. Interactive Swagger UI (Test any endpoint with a click):
+   http://127.0.0.1:8000/docs
+
+2. Health Check:
+   http://127.0.0.1:8000/health
+   (Should return {"status": "ok", "neo4j_connected": true, ...})
+
+--------------------------------------------------------------------------------
+STEP 4: RUN FRONTEND CHAT TOOL (FOR THE FRONTEND TEAMMATE)
+--------------------------------------------------------------------------------
+Now that Terminal 1 (Ollama) and Terminal 2 (FastAPI) are both running:
+
+Open a THIRD terminal, navigate to your frontend React/Vite/Next.js project, and run:
+   npm run dev
+
+The frontend can now send:
+  - Chat messages to: http://127.0.0.1:8000/chat
+  - Full error logs & graph requests to: http://127.0.0.1:8000/analyze
+
+--------------------------------------------------------------------------------
+QUICK CHEAT SHEET (COPY-PASTE SUMMARY)
+--------------------------------------------------------------------------------
+
+[TERMINAL 1 - OLLAMA]
+ollama serve
+
+[TERMINAL 2 - BACKEND API (RUN INSIDE THIS FOLDER)]
+python -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+
+[BROWSER TEST]
+http://127.0.0.1:8000/docs
+================================================================================

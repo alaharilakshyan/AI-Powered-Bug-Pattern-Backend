@@ -1,0 +1,1903 @@
+{
+  "fetched_at": "2026-11-11T15:07:12.102Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/136097;509211;176918;3294889;16476924;423379;415511;123198;6470428;448271/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 9074449,
+          "reputation": 1406,
+          "user_id": 6756530,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-5nfhoEEA3ow/AAAAAAAAAAI/AAAAAAAAAYE/Tbks9-Rbk20/s256-rj/photo.jpg",
+          "display_name": "Mohsen Haddadi",
+          "link": "https://stackoverflow.com/users/6756530/mohsen-haddadi"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1599902583,
+        "last_edit_date": 1599902583,
+        "creation_date": 1598601238,
+        "answer_id": 63629668,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are 2 ways to declare a variable as global:</p>\n<p><strong>1. assign variable inside functions and use global line</strong></p>\n<pre><code>def declare_a_global_variable():\n    global global_variable_1\n    global_variable_1 = 1\n\n# Note to use the function to global variables\ndeclare_a_global_variable() \n</code></pre>\n<p><strong>2. assign variable outside functions:</strong></p>\n<pre><code>global_variable_2 = 2\n</code></pre>\n<p>Now we can use these declared global variables in the other functions:</p>\n<pre><code>def declare_a_global_variable():\n    global global_variable_1\n    global_variable_1 = 1\n\n# Note to use the function to global variables\ndeclare_a_global_variable() \nglobal_variable_2 = 2\n\ndef print_variables():\n    print(global_variable_1)\n    print(global_variable_2)\nprint_variables() # prints 1 &amp; 2\n</code></pre>\n<p><strong>Note 1:</strong></p>\n<p>If you want to change a global variable inside another function like <code>update_variables()</code> you should use global line in that function before assigning the variable:</p>\n<pre><code>global_variable_1 = 1\nglobal_variable_2 = 2\n\ndef update_variables():\n    global global_variable_1\n    global_variable_1 = 11\n    global_variable_2 = 12 # will update just locally for this function\n\nupdate_variables()\nprint(global_variable_1) # prints 11\nprint(global_variable_2) # prints 2\n</code></pre>\n<p><strong>Note 2:</strong></p>\n<p>There is a exception for note 1 for list and dictionary variables while not using global line inside a function:</p>\n<pre><code># declaring some global variables\nvariable = 'peter'\nlist_variable_1 = ['a','b']\nlist_variable_2 = ['c','d']\n\ndef update_global_variables():\n    &quot;&quot;&quot;without using global line&quot;&quot;&quot;\n    variable = 'PETER' # won't update in global scope\n    list_variable_1 = ['A','B'] # won't update in global scope\n    list_variable_2[0] = 'C' # updated in global scope surprisingly this way\n    list_variable_2[1] = 'D' # updated in global scope surprisingly this way\n\nupdate_global_variables()\n\nprint('variable is: %s'%variable) # prints peter\nprint('list_variable_1 is: %s'%list_variable_1) # prints ['a', 'b']\nprint('list_variable_2 is: %s'%list_variable_2) # prints ['C', 'D']\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25298386,
+          "reputation": 26824,
+          "user_id": 19123103,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nkoKw.png?s=256",
+          "display_name": "cottontail",
+          "link": "https://stackoverflow.com/users/19123103/cottontail"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1771548084,
+        "last_edit_date": 1771548084,
+        "creation_date": 1681245287,
+        "answer_id": 75989939,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h4>1. Iterate over <code>df.index</code> and access via <code>at[]</code></h4>\n<p>A method that is quite readable is to iterate over the index (as <a href=\"https://stackoverflow.com/a/47073107/19123103\">suggested by Grag2015</a>). However, instead of chained indexing used there, use <code>at</code> for efficiency:</p>\n<pre class=\"lang-py prettyprint-override\"><code>for ind in df.index:\n    print(df.at[ind, 'col A'])\n</code></pre>\n<p>The advantage of this method over <code>for i in range(len(df))</code> is it works even if the index is not <code>RangeIndex</code>. See the following example:</p>\n<pre class=\"lang-py prettyprint-override\"><code>df = pd.DataFrame({'col A': list('ABCDE'), 'col B': range(5)}, index=list('abcde'))\n\nfor ind in df.index:\n    print(df.at[ind, 'col A'], df.at[ind, 'col B'])    # &lt;---- OK\n    df.at[ind, 'col C'] = df.at[ind, 'col B'] * 2      # &lt;---- can assign values\n        \nfor ind in range(len(df)):\n    print(df.at[ind, 'col A'], df.at[ind, 'col B'])    # &lt;---- KeyError\n</code></pre>\n<p>If the integer location of a row is needed (e.g. to get previous row's values), wrap it by <code>enumerate()</code>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>for i, ind in enumerate(df.index):\n    prev_row_ind = df.index[i-1] if i &gt; 0 else df.index[i]\n    df.at[ind, 'col C'] = df.at[prev_row_ind, 'col B'] * 2\n</code></pre>\n<hr />\n<h4>2. Use <code>get_loc</code> with <code>itertuples()</code></h4>\n<p>Even though it's much faster than <code>iterrows()</code>, a major drawback of <code>itertuples()</code> is that it mangles column labels if they contain space in them (e.g. <code>'col C'</code> becomes <code>_1</code> etc.), which makes it hard to access values in iteration.</p>\n<p>You can use <code>df.columns.get_loc()</code> to get the integer location of a column label and use it to index the namedtuples. Note that the first element of each namedtuple is the index label, so to properly access the column by integer position, you either have to add 1 to whatever is returned from <code>get_loc</code> or unpack the tuple in the beginning.</p>\n<pre class=\"lang-py prettyprint-override\"><code>df = pd.DataFrame({'col A': list('ABCDE'), 'col B': range(5)}, index=list('abcde'))\n\nfor row in df.itertuples(name=None):\n    pos = df.columns.get_loc('col B') + 1              # &lt;---- add 1 here\n    print(row[pos])\n\n\nfor ind, *row in df.itertuples(name=None):\n#   ^^^^^^^^^    &lt;---- unpacked here\n    pos = df.columns.get_loc('col B')                  # &lt;---- already unpacked\n    df.at[ind, 'col C'] = row[pos] * 2\n    print(row[pos])\n</code></pre>\n<hr />\n<h4>3. Convert to a dictionary and iterate over <code>dict_items</code></h4>\n<p>Another way to loop over a dataframe is to convert it into a dictionary in <code>orient='index'</code> and iterate over the <code>dict_items</code> or <code>dict_values</code>.</p>\n<pre class=\"lang-py prettyprint-override\"><code>df = pd.DataFrame({'col A': list('ABCDE'), 'col B': range(5)})\n\nfor row in df.to_dict('index').values():\n#                             ^^^^^^^^^         &lt;--- iterate over dict_values\n    print(row['col A'], row['col B'])\n\n\nfor index, row in df.to_dict('index').items():\n#                                    ^^^^^^^^   &lt;--- iterate over dict_items\n    df.at[index, 'col A'] = row['col A'] + str(row['col B'])\n</code></pre>\n<p>This doesn't mangle dtypes like <code>iterrows</code>, doesn't mangle column labels like <code>itertuples</code> and agnostic about the number of columns (<code>zip(df['col A'], df['col B'], ...)</code> would quickly turn cumbersome if there are many columns).</p>\n<hr />\n<p>Finally, as <a href=\"https://stackoverflow.com/a/55557758/19123103\">cs95 mentioned</a>, avoid looping as much possible. Especially if your data is numeric, there'll be an optimized method for your task in the library if you dig a little bit.</p>\n<p>That said, there are some cases where iteration is more efficient than vectorized operations. One common such task is to dump a pandas dataframe into a nested json. At least as of pandas 1.5.3, an <code>itertuples()</code> loop is much faster than any vectorized operation involving <code>groupby.apply</code> method in that case.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6576643,
+          "reputation": 99,
+          "user_id": 5082430,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7cf8472ac4ece902351e3ae79a9cd289?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Coder123",
+          "link": "https://stackoverflow.com/users/5082430/coder123"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1581599211,
+        "last_edit_date": 1581599211,
+        "creation_date": 1436101939,
+        "answer_id": 31230699,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>name =\"bar\"\nlist = [[\"foo\", 1], [\"bar\", 2], [\"baz\", 3]]\nnew_list=[]\nfor item in list:\n    new_list.append(item[0])\nprint(new_list)\ntry:\n    location= new_list.index(name)\nexcept:\n    location=-1\nprint (location)\n</code></pre>\n\n<p>This accounts for if the string is not in the list too, if it isn't in the list then <code>location = -1</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7462436,
+          "reputation": 398,
+          "user_id": 5673352,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-CADs0SZLyL8/AAAAAAAAAAI/AAAAAAAAAAA/u85Ho5TqCI4/s256-rj/photo.jpg",
+          "display_name": "Neil Chowdhury  o_O",
+          "link": "https://stackoverflow.com/users/5673352/neil-chowdhury-o-o"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1614257755,
+        "last_edit_date": 1614257755,
+        "creation_date": 1451587158,
+        "answer_id": 34550429,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To iterate over keys, it is slower but better to use <code>my_dict.keys()</code>. If you tried to do something like this:</p>\n<pre><code>for key in my_dict:\n    my_dict[key+&quot;-1&quot;] = my_dict[key]-1\n</code></pre>\n<p>it would create a runtime error because you are changing the keys while the program is running. If you are absolutely set on reducing time, use the <code>for key in my_dict</code> way, but you have been warned.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10202747,
+          "reputation": 117,
+          "user_id": 7532407,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2c93a42ca85dc6fa93081747f606163b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "vijay",
+          "link": "https://stackoverflow.com/users/7532407/vijay"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1505927221,
+        "last_edit_date": 1505927221,
+        "creation_date": 1505926640,
+        "answer_id": 46327819,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>@classmethod : can be used to create a shared global access to all the instances created of that class..... like updating a record by multiple users....\nI particulary found it use ful when creating singletons as well..:)</p>\n\n<p>@static method:  has nothing to do with the class or instance being associated with ...but for readability can use static method</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5230156,
+          "reputation": 14967,
+          "user_id": 4180797,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://www.gravatar.com/avatar/727a435b2d2ef77feabab175060d00ae?s=256&d=identicon&r=PG",
+          "display_name": "James L.",
+          "link": "https://stackoverflow.com/users/4180797/james-l"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1771547182,
+        "last_edit_date": 1771547182,
+        "creation_date": 1512150590,
+        "answer_id": 47598852,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also do NumPy indexing for even greater speed ups. It's not really iterating, but it works much better than iteration for certain applications.</p>\n<pre><code>subset = row['c1'][0:5]\nall = row['c1'][:]\n</code></pre>\n<p>You may also want to cast it to an array. These indexes/selections are supposed to act like NumPy arrays already, but I ran into issues and needed to cast</p>\n<pre><code>np.asarray(all)\nimgs[:] = cv2.resize(imgs[:], (224,224) ) # Resize every image in an hdf5 file\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10682351,
+          "reputation": 636,
+          "user_id": 7864006,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-zXJhy43MAvI/AAAAAAAAAAI/AAAAAAAAEiw/uWSz1pZbVx0/s256-rj/photo.jpg",
+          "display_name": "Ankit Gupta",
+          "link": "https://stackoverflow.com/users/7864006/ankit-gupta"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1528145581,
+        "last_edit_date": 1528145581,
+        "creation_date": 1520449784,
+        "answer_id": 49159543,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is a more functional answer to this.</p>\n\n<pre><code>list(filter(lambda x: x[1]==\"bar\",enumerate([\"foo\", \"bar\", \"baz\", \"bar\", \"baz\", \"bar\", \"a\", \"b\", \"c\"])))\n</code></pre>\n\n<p>More generic form:</p>\n\n<pre><code>def get_index_of(lst, element):\n    return list(map(lambda x: x[0],\\\n       (list(filter(lambda x: x[1]==element, enumerate(lst))))))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8773023,
+          "reputation": 121,
+          "user_id": 6559131,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-LiqIPhoYlAA/AAAAAAAAAAI/AAAAAAAAIqE/Yf3tbZ5us-0/s256-rj/photo.jpg",
+          "display_name": "Babu Chandermani",
+          "link": "https://stackoverflow.com/users/6559131/babu-chandermani"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1651338556,
+        "last_edit_date": 1651338556,
+        "creation_date": 1532351215,
+        "answer_id": 51479594,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The basic slicing technique is to define the starting point, the stopping point, and the step size—also known as stride.</p>\n<p>First, we will create a list of values to use in our slicing.</p>\n<p>Create two lists to slice. The first is a numeric list from 1 to 9 (List A). The second is also a numeric list, from 0 to 9 (List B):</p>\n<pre><code>A = list(range(1, 10, 1)) # Start, stop, and step\nB = list(range(9))\n\nprint(&quot;This is List A:&quot;, A)\nprint(&quot;This is List B:&quot;, B)\n</code></pre>\n<p>Index the number 3 from A and the number 6 from B.</p>\n<pre><code>print(A[2])\nprint(B[6])\n</code></pre>\n<h3>Basic Slicing</h3>\n<p>Extended indexing syntax used for slicing is <code>aList[start:stop:step]</code>. The start argument and the step argument both default to <code>None</code>—the only required argument is stop. Did you notice this is similar to how range was used to define lists A and B? This is because the slice object represents the set of indices specified by <code>range(start, stop, step)</code>.</p>\n<p>As you can see, defining only stop returns one element. Since the start defaults to none, this translates into retrieving only one element.</p>\n<p>It is important to note, the first element is index 0, <em>not</em> index 1. This is why we are using 2 lists for this exercise. List A's elements are numbered according to the ordinal position (the first element is 1, the second element is 2, etc.) while List B's elements are the numbers that would be used to index them (<code>[0]</code> for the first element, 0, etc.).</p>\n<p>With extended indexing syntax, we retrieve a range of values. For example, all values are retrieved with a colon.</p>\n<pre><code>A[:]\n</code></pre>\n<p>To retrieve a subset of elements, the start and stop positions need to be defined.</p>\n<p>Given the pattern <code>aList[start:stop]</code>, retrieve the first two elements from List A.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10221079,
+          "reputation": 1744,
+          "user_id": 9076666,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/6GHNH.jpg?s=256",
+          "display_name": "Sachin",
+          "link": "https://stackoverflow.com/users/9076666/sachin"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1570904177,
+        "last_edit_date": 1570904177,
+        "creation_date": 1548063779,
+        "answer_id": 54287129,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is so simple.\nTry:</p>\n\n<pre><code>import datetime\ndate_time = str(datetime.datetime.now())\ndate = date_time.split()[0]\ntime = date_time.split()[1]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2272579,
+          "reputation": 604,
+          "user_id": 1999605,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/9Ozyg.jpg?s=256",
+          "display_name": "Nicolae Petridean",
+          "link": "https://stackoverflow.com/users/1999605/nicolae-petridean"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1574250480,
+        "creation_date": 1574250480,
+        "answer_id": 58953655,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A class method receives the class as implicit first argument, just like an instance method receives the instance. It is a method which is bound to the class and not the object of the class.It has access to the state of the class as it takes a class parameter that points to the class and not the object instance. It can modify a class state that would apply across all the instances of the class. For example it can modify a class variable that will be applicable to all the instances. </p>\n\n<p>On the other hand, a static method does not receive an implicit first argument, compared to class methods or instance methods. And can’t access or modify class state. It only belongs to the class because from design point of view that is the correct way. But in terms of functionality is not bound, at runtime, to the class.</p>\n\n<p>as a guideline, use static methods as utilities, use class methods for example as factory . Or maybe to define a singleton. And use instance methods to model the state and behavior of instances.</p>\n\n<p>Hope I was clear ! </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12697897,
+          "reputation": 3071,
+          "user_id": 9225733,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5ff7d67446e1d2e299adacc3da3fcaf9?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Caveman",
+          "link": "https://stackoverflow.com/users/9225733/caveman"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1607600880,
+        "last_edit_date": 1607600880,
+        "creation_date": 1592841721,
+        "answer_id": 62518645,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>For one comparable</h3>\n<pre class=\"lang-py prettyprint-override\"><code># Throws ValueError if nothing is found\nsome_list = ['foo', 'bar', 'baz'].index('baz')\n# some_list == 2\n</code></pre>\n<h3>Custom predicate</h3>\n<pre class=\"lang-py prettyprint-override\"><code>some_list = [item1, item2, item3]\n\n# Throws StopIteration if nothing is found\n# *unless* you provide a second parameter to `next`\nindex_of_value_you_like = next(\n    i for i, item in enumerate(some_list)\n    if item.matches_your_criteria())\n</code></pre>\n<h3>Finding index of all items by predicate</h3>\n<pre class=\"lang-py prettyprint-override\"><code>index_of_staff_members = [\n    i for i, user in enumerate(users)\n    if user.is_staff()]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1522906,
+          "reputation": 48100,
+          "user_id": 1422096,
+          "user_type": "registered",
+          "accept_rate": 63,
+          "profile_image": "https://www.gravatar.com/avatar/da3871bf5450fa726f20557fa3f18f51?s=256&d=identicon&r=PG",
+          "display_name": "Basj",
+          "link": "https://stackoverflow.com/users/1422096/basj"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1607259051,
+        "creation_date": 1607259051,
+        "answer_id": 65168236,
+        "question_id": 123198,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is a simple way to do it, without any module. It's similar to <a href=\"https://stackoverflow.com/questions/123198/how-do-i-copy-a-file-in-python/45694203#45694203\">this answer</a>, but has the benefit to also work if it's a big file that doesn't fit in RAM:</p>\n<pre><code>with open('sourcefile', 'rb') as f, open('destfile', 'wb') as g:\n    while True:\n        block = f.read(16*1024*1024)  # work by blocks of 16 MB\n        if not block:  # end of file\n            break\n        g.write(block)\n</code></pre>\n<p>Since we're writing a new file, it does not preserve the modification time, etc.<br />\nWe can then use <a href=\"https://docs.python.org/3/library/os.html#os.utime\" rel=\"noreferrer\"><code>os.utime</code></a> for this if needed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5809959,
+          "reputation": 2595,
+          "user_id": 4581384,
+          "user_type": "registered",
+          "accept_rate": 92,
+          "profile_image": "https://i.sstatic.net/LUhK7.jpg?s=256",
+          "display_name": "Leonardo Wildt",
+          "link": "https://stackoverflow.com/users/4581384/leonardo-wildt"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1610570211,
+        "creation_date": 1610570211,
+        "answer_id": 65709412,
+        "question_id": 123198,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In case you've come this far down. The answer is that you need the entire path and file name</p>\n<pre><code>import os\n\nshutil.copy(os.path.join(old_dir, file), os.path.join(new_dir, file))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2202823,
+          "reputation": 309,
+          "user_id": 1946787,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cff4b709eeb4255fe6fc7dfec5a55ae3?s=256&d=identicon&r=PG",
+          "display_name": "jihed gasmi",
+          "link": "https://stackoverflow.com/users/1946787/jihed-gasmi"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1528145793,
+        "last_edit_date": 1528145793,
+        "creation_date": 1502568068,
+        "answer_id": 45654421,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Since Python lists are zero-based, we can use the zip built-in function as follows:</p>\n\n<pre><code>&gt;&gt;&gt; [i for i,j in zip(range(len(haystack)), haystack) if j == 'needle' ]\n</code></pre>\n\n<p>where \"haystack\" is the list in question and \"needle\" is the item to look for.</p>\n\n<p>(Note: Here we are iterating using i to get the indexes, but if we need rather to focus on the items we can switch to j.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11651809,
+          "reputation": 209,
+          "user_id": 8532877,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-qwam7tApKQA/AAAAAAAAAAI/AAAAAAAAAE0/RtPkCsVCtVo/s256-rj/photo.jpg",
+          "display_name": "Bojan Petrovic",
+          "link": "https://stackoverflow.com/users/8532877/bojan-petrovic"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1559294957,
+        "last_edit_date": 1559294957,
+        "creation_date": 1516113915,
+        "answer_id": 48283832,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>from time import ctime\n\n// Day {Mon,Tue,..}\nprint ctime().split()[0]\n// Month {Jan, Feb,..}\nprint ctime().split()[1]\n// Date {1,2,..}\nprint ctime().split()[2]\n// HH:MM:SS\nprint ctime().split()[3]\n// Year {2018,..}\nprint ctime().split()[4]\n</code></pre>\n\n<p>When you call <code>ctime()</code> it will convert seconds to string in format <code>'Day Month Date HH:MM:SS Year'</code> (for example: <code>'Wed January 17 16:53:22 2018'</code>), then you call <code>split()</code> method that will make a list from your string <code>['Wed','Jan','17','16:56:45','2018']</code> (default delimeter is space).</p>\n\n<p>Brackets are used to 'select' wanted argument in list.</p>\n\n<p>One should call just one code line. One should not call them like I did, that was just an example, because in some cases you will get different values, rare but not impossible cases. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1593603,
+          "reputation": 858,
+          "user_id": 1476365,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://www.gravatar.com/avatar/102efd0c8c44f241f74214fad1f828c5?s=256&d=identicon&r=PG",
+          "display_name": "Michael Swartz",
+          "link": "https://stackoverflow.com/users/1476365/michael-swartz"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1529894332,
+        "creation_date": 1529894332,
+        "answer_id": 51015649,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My contribution demonstrates the difference amongst <code>@classmethod</code>, <code>@staticmethod</code>, and instance methods, including how an instance can indirectly call a <code>@staticmethod</code>. But instead of indirectly calling a <code>@staticmethod</code> from an instance, making it private may be more \"pythonic.\" Getting something from a private method isn't demonstrated here but it's basically the same concept.</p>\n\n<pre><code>#!python3\n\nfrom os import system\nsystem('cls')\n# %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %\n\nclass DemoClass(object):\n    # instance methods need a class instance and\n    # can access the instance through 'self'\n    def instance_method_1(self):\n        return 'called from inside the instance_method_1()'\n\n    def instance_method_2(self):\n        # an instance outside the class indirectly calls the static_method\n        return self.static_method() + ' via instance_method_2()'\n\n    # class methods don't need a class instance, they can't access the\n    # instance (self) but they have access to the class itself via 'cls'\n    @classmethod\n    def class_method(cls):\n        return 'called from inside the class_method()'\n\n    # static methods don't have access to 'cls' or 'self', they work like\n    # regular functions but belong to the class' namespace\n    @staticmethod\n    def static_method():\n        return 'called from inside the static_method()'\n# %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %\n\n# works even if the class hasn't been instantiated\nprint(DemoClass.class_method() + '\\n')\n''' called from inside the class_method() '''\n\n# works even if the class hasn't been instantiated\nprint(DemoClass.static_method() + '\\n')\n''' called from inside the static_method() '''\n# %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %   %\n\n# &gt;&gt;&gt;&gt;&gt; all methods types can be called on a class instance &lt;&lt;&lt;&lt;&lt;\n# instantiate the class\ndemoclassObj = DemoClass()\n\n# call instance_method_1()\nprint(democlassObj.instance_method_1() + '\\n')\n''' called from inside the instance_method_1() '''\n\n# # indirectly call static_method through instance_method_2(), there's really no use\n# for this since a @staticmethod can be called whether the class has been\n# instantiated or not\nprint(democlassObj.instance_method_2() + '\\n')\n''' called from inside the static_method() via instance_method_2() '''\n\n# call class_method()\nprint(democlassObj.class_method() + '\\n')\n'''  called from inside the class_method() '''\n\n# call static_method()\nprint(democlassObj.static_method())\n''' called from inside the static_method() '''\n\n\"\"\"\n# whether the class is instantiated or not, this doesn't work\nprint(DemoClass.instance_method_1() + '\\n')\n'''\nTypeError: TypeError: unbound method instancemethod() must be called with\nDemoClass instance as first argument (got nothing instead)\n'''\n\"\"\"\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1205283,
+          "reputation": 15047,
+          "user_id": 1175081,
+          "user_type": "registered",
+          "accept_rate": 49,
+          "profile_image": "https://i.sstatic.net/Epc6c.png?s=256",
+          "display_name": "David Schumann",
+          "link": "https://stackoverflow.com/users/1175081/david-schumann"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1600084830,
+        "last_edit_date": 1600084830,
+        "creation_date": 1548334606,
+        "answer_id": 54347204,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You might want to consider the difference between:</p>\n\n<pre class=\"lang-py prettyprint-override\"><code>class A:\n    def foo():  # no self parameter, no decorator\n        pass\n</code></pre>\n<p>and</p>\n<pre class=\"lang-py prettyprint-override\"><code>class B:\n    @staticmethod\n    def foo():  # no self parameter\n        pass\n</code></pre>\n<p>This has changed between python2 and python3:</p>\n<p>python2:</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; A.foo()\nTypeError\n&gt;&gt;&gt; A().foo()\nTypeError\n&gt;&gt;&gt; B.foo()\n&gt;&gt;&gt; B().foo()\n</code></pre>\n<p>python3:</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; A.foo()\n&gt;&gt;&gt; A().foo()\nTypeError\n&gt;&gt;&gt; B.foo()\n&gt;&gt;&gt; B().foo()\n</code></pre>\n<p>So using  <code>@staticmethod</code> for methods only called directly from the class has become optional in python3. If you want to call them from both class and instance, you still need to use the <code>@staticmethod</code> decorator.</p>\n<p>The other cases have been well covered by unutbus answer.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15043043,
+          "reputation": 2131,
+          "user_id": 10857021,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2187664811252035/picture?type=large",
+          "display_name": "Ram Prajapati",
+          "link": "https://stackoverflow.com/users/10857021/ram-prajapati"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1559295160,
+        "last_edit_date": 1559295160,
+        "creation_date": 1551688839,
+        "answer_id": 54979470,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Get current date time attributes:</p>\n\n<pre><code>import datetime\n\ncurrentDT = datetime.datetime.now()\n\nprint (\"Current Year is: %d\" % currentDT.year)\nprint (\"Current Month is: %d\" % currentDT.month)\nprint (\"Current Day is: %d\" % currentDT.day)\nprint (\"Current Hour is: %d\" % currentDT.hour)\nprint (\"Current Minute is: %d\" % currentDT.minute)\nprint (\"Current Second is: %d\" % currentDT.second)\nprint (\"Current Microsecond is: %d\" % currentDT.microsecond)\n\n\n#!/usr/bin/python\nimport time;\n\nticks = time.time()\nprint \"Number of ticks since \"12:00am, Jan 1, 1970\":\", ticks\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7292053,
+          "reputation": 4363,
+          "user_id": 5558126,
+          "user_type": "registered",
+          "accept_rate": 87,
+          "profile_image": "https://www.gravatar.com/avatar/4cc6c0abb829cc489301c109f8ddc015?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Mister Verleg",
+          "link": "https://stackoverflow.com/users/5558126/mister-verleg"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1613192906,
+        "last_edit_date": 1613192906,
+        "creation_date": 1599662504,
+        "answer_id": 63814044,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are looking for a clear and visual example:</p>\n<pre><code>cat  = {'name': 'Snowy', 'color': 'White' ,'age': 14}\nfor key , value in cat.items():\n   print(key, ': ', value)\n</code></pre>\n<p>Result:</p>\n<pre class=\"lang-none prettyprint-override\"><code>name:  Snowy\ncolor:  White\nage:  14\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18754263,
+          "reputation": 120,
+          "user_id": 13674657,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1601251273386552/picture?type=large",
+          "display_name": "Ashvani Jaiswal",
+          "link": "https://stackoverflow.com/users/13674657/ashvani-jaiswal"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1648712213,
+        "last_edit_date": 1648712213,
+        "creation_date": 1625295504,
+        "answer_id": 68233908,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>df.iterrows()</code> returns <code>tuple(a, b)</code> where <code>a</code> is the <code>index</code> and <code>b</code> is the <code>row</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8642158,
+          "reputation": 5199,
+          "user_id": 6520041,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://lh6.googleusercontent.com/-y2Mls6eJLA0/AAAAAAAAAAI/AAAAAAAAAAA/_V6LCP-xzt8/s256-rj/photo.jpg",
+          "display_name": "FatihAkici",
+          "link": "https://stackoverflow.com/users/6520041/fatihakici"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1536605464,
+        "creation_date": 1536605464,
+        "answer_id": 52263806,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>If performance is of concern:</h1>\n\n<p>It is mentioned in numerous answers that the built-in method of <code>list.index(item)</code> method is an O(n) algorithm. It is fine if you need to perform this once. But if you need to access the indices of elements a number of times, it makes more sense to first create a dictionary (O(n)) of item-index pairs, and then access the index at O(1) every time you need it.</p>\n\n<p>If you are sure that the items in your list are never repeated, you can easily:</p>\n\n<pre><code>myList = [\"foo\", \"bar\", \"baz\"]\n\n# Create the dictionary\nmyDict = dict((e,i) for i,e in enumerate(myList))\n\n# Lookup\nmyDict[\"bar\"] # Returns 1\n# myDict.get(\"blah\") if you don't want an error to be raised if element not found.\n</code></pre>\n\n<p>If you may have duplicate elements, and need to return all of their indices:</p>\n\n<pre><code>from collections import defaultdict as dd\nmyList = [\"foo\", \"bar\", \"bar\", \"baz\", \"foo\"]\n\n# Create the dictionary\nmyDict = dd(list)\nfor i,e in enumerate(myList):\n    myDict[e].append(i)\n\n# Lookup\nmyDict[\"foo\"] # Returns [0, 4]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10944320,
+          "reputation": 150,
+          "user_id": 8042986,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10213871701855257/picture?type=large",
+          "display_name": "mjr2000",
+          "link": "https://stackoverflow.com/users/8042986/mjr2000"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1552775582,
+        "creation_date": 1552775582,
+        "answer_id": 55202153,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This example uses iloc to isolate each digit in the data frame. </p>\n\n<pre><code>import pandas as pd\n\n a = [1, 2, 3, 4]\n b = [5, 6, 7, 8]\n\n mjr = pd.DataFrame({'a':a, 'b':b})\n\n size = mjr.shape\n\n for i in range(size[0]):\n     for j in range(size[1]):\n         print(mjr.iloc[i, j])\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14552,
+          "reputation": 91113,
+          "user_id": 30038,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://i.sstatic.net/mPvRH.jpg?s=256",
+          "display_name": "Vlad Bezden",
+          "link": "https://stackoverflow.com/users/30038/vlad-bezden"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1585932622,
+        "creation_date": 1585932622,
+        "answer_id": 61016685,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are going to find an index once then using \"index\" method is fine. However, if you are going to search your data more than once then I recommend using <a href=\"https://docs.python.org/3/library/bisect.html\" rel=\"noreferrer\">bisect</a> module. Keep in mind that using bisect module data must be sorted. So you sort data once and then you can use bisect.\nUsing <a href=\"https://docs.python.org/3/library/bisect.html\" rel=\"noreferrer\">bisect</a> module on my machine is about 20 times faster than using index method.</p>\n\n<p>Here is an example of code using Python 3.8 and above syntax:</p>\n\n<pre><code>import bisect\nfrom timeit import timeit\n\ndef bisect_search(container, value):\n    return (\n      index \n      if (index := bisect.bisect_left(container, value)) &lt; len(container) \n      and container[index] == value else -1\n    )\n\ndata = list(range(1000))\n# value to search\nvalue = 666\n\n# times to test\nttt = 1000\n\nt1 = timeit(lambda: data.index(value), number=ttt)\nt2 = timeit(lambda: bisect_search(data, value), number=ttt)\n\nprint(f\"{t1=:.4f}, {t2=:.4f}, diffs {t1/t2=:.2f}\")\n</code></pre>\n\n<p>Output:</p>\n\n<pre><code>t1=0.0400, t2=0.0020, diffs t1/t2=19.60\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15502490,
+          "reputation": 2704,
+          "user_id": 11183478,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-4xd4njcRxPY/AAAAAAAAAAI/AAAAAAAAA0o/eu0gDC_AAao/s256-rj/photo.jpg",
+          "display_name": "Amar Kumar",
+          "link": "https://stackoverflow.com/users/11183478/amar-kumar"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1614257512,
+        "last_edit_date": 1614257512,
+        "creation_date": 1587243382,
+        "answer_id": 61296126,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This will print the output in <em>sorted</em> order by <em>values</em> in ascending order.</p>\n<pre><code>d = {'x': 3, 'y': 1, 'z': 2}\n\ndef by_value(item):\n    return item[1]\n\nfor key, value in sorted(d.items(), key=by_value):\n    print(key, '-&gt;', value)\n</code></pre>\n<p>Output:</p>\n<blockquote>\n<pre><code>y -&gt; 1\nz -&gt; 2\nx -&gt; 3\n</code></pre>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20613645,
+          "reputation": 332,
+          "user_id": 15132261,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/600bd494d1381f50ce473a9b840164e5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Pavn",
+          "link": "https://stackoverflow.com/users/15132261/pavn"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1619810777,
+        "last_edit_date": 1619810777,
+        "creation_date": 1619809570,
+        "answer_id": 67339244,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Though this has been answered, I am giving solution again as I prefer single line\nThis is if you wish to create global variable within function</p>\n<pre><code>def someFunc():\n    x=20\n    globals()['y']=50\nsomeFunc() # invoking function so that variable Y is created globally \nprint(y) # output 50\nprint(x) #NameError: name 'x' is not defined as x was defined locally within function\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20691600,
+          "reputation": 272,
+          "user_id": 15192858,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/fwg7F.jpg?s=256",
+          "display_name": "Abduvahob Kaxarov",
+          "link": "https://stackoverflow.com/users/15192858/abduvahob-kaxarov"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1713556672,
+        "last_edit_date": 1713556672,
+        "creation_date": 1642666640,
+        "answer_id": 70782771,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you using it for django datetime sometimes won't work on server so I recommend using timezone</p>\n<p>But for use django timezone you should set your country timezone code in your settings.py</p>\n<pre><code>TIME_ZONE = 'Asia/Tashkent'\n</code></pre>\n<p>Then you can use it</p>\n<pre><code>from django.utils import timezone\n\ntimezone.now() // for date time\n\ntimezone.now().year // for yaer\n\ntimezone.now().month // for month\n\ntimezone.now().day // for day \n\ntimezone.now().date // for date\n\ntimezone.now().hour // for hour\n\ntimezone.now().weekday // for minute\n</code></pre>\n<p>or if you want use on python</p>\n<pre><code>import time\n\ntime.strftime('%X') // '13:12:47'\n\ntime.strftime('%x') // '01/20/22'\n\ntime.strftime('%d') // '20' day\n\ntime.strftime('%m') // '01' month\n\ntime.strftime('%y') // '20' year\n\ntime.strftime('%H') // '01' hour\n\ntime.strftime('%M') // '01' minute\n\ntime.strftime('%m') // '01' second\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18492351,
+          "reputation": 236,
+          "user_id": 13471621,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/GqTtv.jpg?s=256",
+          "display_name": "H.Elci",
+          "link": "https://stackoverflow.com/users/13471621/h-elci"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1673291061,
+        "creation_date": 1673291061,
+        "answer_id": 75061865,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>For <strong>simple way</strong> and <strong>simple understandable</strong>:</p>\n</blockquote>\n<p>In Python, the slice notation <strong><code>a[start:stop:step]</code></strong> can be used to select a range of elements from a sequence (such as a list, tuple, or string).</p>\n<p>The <strong><code>start</code></strong> index is the first element that is included in the slice,</p>\n<p>The <strong><code>stop</code></strong> index is the first element that is excluded from the slice, and last one</p>\n<p>The <strong><code>step</code></strong> value is the number of indices between slice elements.</p>\n<p>For example, consider the following list:</p>\n<pre><code>a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n</code></pre>\n<p>If we want to select all elements of <strong><code>a</code></strong>, we can use the slice notation <strong><code>a[:]:</code></strong></p>\n<pre><code>&gt;&gt;&gt; a[:]\n[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n</code></pre>\n<p>If we want to select all elements of <strong><code>a</code></strong>, but skip every other element, we can use the slice notation <strong><code>a[::2]:</code></strong></p>\n<pre><code>&gt;&gt;&gt; a[::2]\n[0, 2, 4, 6, 8]\n</code></pre>\n<p>If we want to select all elements from the third element (index 2) to the seventh element (index 6), we can use the slice notation <strong><code>a[2:7]</code></strong>:</p>\n<pre><code>&gt;&gt;&gt; a[2:7]\n[2, 3, 4, 5, 6]\n</code></pre>\n<p>If we want to select all elements from the third element (index 2) to the seventh element (index 6), but skip every other element, we can use the slice notation <strong><code>a[2:7:2]</code></strong>:</p>\n<pre><code>&gt;&gt;&gt; a[2:7:2]\n[2, 4, 6]\n</code></pre>\n<p>If we want to select all elements from the third element (index 2) to the end of the list, we can use the slice notation <strong><code>a[2:]</code></strong>:</p>\n<pre><code>&gt;&gt;&gt; a[2:]\n[2, 3, 4, 5, 6, 7, 8, 9]\n</code></pre>\n<p>If we want to select all elements from the beginning of the list to the seventh element (index 6), we can use the slice notation <strong><code>a[:7]</code></strong>:</p>\n<pre><code>&gt;&gt;&gt; a[:7]\n[0, 1, 2, 3, 4, 5, 6]\n</code></pre>\n<p>If you want to learn more about slice notation, you can refer to the official <strong>Python documentation</strong>:\n<a href=\"https://docs.python.org/3/library/functions.html#slice\" rel=\"noreferrer\">Link 1</a> <a href=\"https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range\" rel=\"noreferrer\">Link 2</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1539189,
+          "reputation": 1021,
+          "user_id": 1434265,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4ffb41198fd39388023721fa17f37f84?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "mirapole",
+          "link": "https://stackoverflow.com/users/1434265/mirapole"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1693022520,
+        "last_edit_date": 1693022520,
+        "creation_date": 1517346612,
+        "answer_id": 48530557,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For those coming from another language like me, maybe with a simple loop it's easier to understand and use it:</p>\n<pre><code>mylist = [\n    &quot;foo&quot;, &quot;bar&quot;, \n    &quot;baz&quot;, &quot;bar&quot;\n]\nfor index, item in enumerate(mylist):\n    if item == &quot;bar&quot;:\n        print(index, item)\n</code></pre>\n<p>I am thankful for <em><a href=\"https://www.codecademy.com/en/forum_questions/5087f2d786a27b02000041a9\" rel=\"nofollow noreferrer\">So what exactly does enumerate do?</a></em>. That helped me to understand.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9361034,
+          "reputation": 2779,
+          "user_id": 6947349,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1682570098663073/picture?type=large",
+          "display_name": "Samuel Nde",
+          "link": "https://stackoverflow.com/users/6947349/samuel-nde"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1527193649,
+        "creation_date": 1527193649,
+        "answer_id": 50517665,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>First import the datetime module from datetime</p>\n\n<pre><code>from datetime import datetime\n</code></pre>\n\n<p>Then print the current time as 'yyyy-mm-dd hh:mm:ss'</p>\n\n<pre><code>print(str(datetime.now())\n</code></pre>\n\n<p>To get only the time in the form 'hh:mm:ss' where ss stands for the full number of seconds plus the fraction of seconds elapsed, just do;</p>\n\n<pre><code>print(str(datetime.now()[11:])\n</code></pre>\n\n<p>Converting the datetime.now() to a string yields an answer that is in the format that feels like the regular DATES AND TIMES we are used to.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2798218,
+          "reputation": 81,
+          "user_id": 2407011,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2fa982394b3808b6114f55f0f88b0763?s=256&d=identicon&r=PG",
+          "display_name": "grbruns",
+          "link": "https://stackoverflow.com/users/2407011/grbruns"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1642480499,
+        "last_edit_date": 1642480499,
+        "creation_date": 1560487860,
+        "answer_id": 56591541,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I got a little frustrated in not finding an online source, or Python documentation that describes precisely what slicing does.</p>\n<p>I took Aaron Hall's suggestion, read the relevant parts of the CPython source code, and wrote some Python code that performs slicing similarly to how it's done in CPython. I've tested my code in Python 3 on millions of random tests on integer lists.</p>\n<p>You may find the references in my code to the relevant functions in CPython helpful.</p>\n<pre><code>def slicer(x, start=None, stop=None, step=None):\n    &quot;&quot;&quot; Return the result of slicing list x.  \n\n    See the part of list_subscript() in listobject.c that pertains \n    to when the indexing item is a PySliceObject.\n    &quot;&quot;&quot;\n\n    # Handle slicing index values of None, and a step value of 0.\n    # See PySlice_Unpack() in sliceobject.c, which\n    # extracts start, stop, step from a PySliceObject.\n    maxint = 10000000       # A hack to simulate PY_SSIZE_T_MAX\n    if step is None:\n        step = 1\n    elif step == 0:\n        raise ValueError('slice step cannot be zero')\n\n    if start is None:\n        start = maxint if step &lt; 0 else 0\n    if stop is None:\n        stop = -maxint if step &lt; 0 else maxint\n\n    # Handle negative slice indexes and bad slice indexes.\n    # Compute number of elements in the slice as slice_length.\n    # See PySlice_AdjustIndices() in sliceobject.c\n    length = len(x)\n    slice_length = 0\n\n    if start &lt; 0:\n        start += length\n        if start &lt; 0:\n            start = -1 if step &lt; 0 else 0\n    elif start &gt;= length:\n        start = length - 1 if step &lt; 0 else length\n\n    if stop &lt; 0:\n        stop += length\n        if stop &lt; 0:\n            stop = -1 if step &lt; 0 else 0\n    elif stop &gt; length:\n        stop = length - 1 if step &lt; 0 else length\n\n    if step &lt; 0:\n        if stop &lt; start:\n            slice_length = (start - stop - 1) // (-step) + 1\n    else:\n        if start &lt; stop:\n            slice_length = (stop - start - 1) // step + 1\n\n    # Cases of step = 1 and step != 1 are treated separately\n    if slice_length &lt;= 0:\n        return []\n    elif step == 1:\n        # See list_slice() in listobject.c\n        result = []\n        for i in range(stop - start):\n            result.append(x[i+start])\n        return result\n    else:\n        result = []\n        cur = start\n        for i in range(slice_length):\n            result.append(x[cur])\n            cur += step\n        return result\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10112647,
+          "reputation": 8161,
+          "user_id": 8725395,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-QRInCIyofH0/AAAAAAAAAAI/AAAAAAAAAfY/keJf9mJbtxQ/s256-rj/photo.jpg",
+          "display_name": "MD SHAYON",
+          "link": "https://stackoverflow.com/users/8725395/md-shayon"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1633270151,
+        "creation_date": 1633270151,
+        "answer_id": 69425614,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I find this two solution is better and I tried it by myself</p>\n<pre><code>&gt;&gt;&gt; expences = [2200, 2350, 2600, 2130, 2190]\n&gt;&gt;&gt; 2000 in expences\nFalse\n&gt;&gt;&gt; expences.index(2200)\n0\n&gt;&gt;&gt; expences.index(2350)\n1\n&gt;&gt;&gt; index = expences.index(2350)\n&gt;&gt;&gt; expences[index]\n2350\n\n&gt;&gt;&gt; try:\n...     print(expences.index(2100))\n... except ValueError as e:\n...     print(e)\n... \n2100 is not in list\n&gt;&gt;&gt; \n\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2881635,
+          "reputation": 3249,
+          "user_id": 2472398,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EJk7b.png?s=256",
+          "display_name": "gru",
+          "link": "https://stackoverflow.com/users/2472398/gru"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1662332686,
+        "last_edit_date": 1662332686,
+        "creation_date": 1645607410,
+        "answer_id": 71234113,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Disclaimer:</strong> Although here are so many answers which recommend <strong>not</strong> using an iterative (loop) approach (and I mostly agree), I would still see it as a reasonable approach for the following situation:</p>\n<h2>Extend a dataframe with data from an API</h2>\n<p>Let's say you have a large dataframe which contains incomplete user data. Now you have to extend this data with additional columns, for example, the user's <code>age</code> and <code>gender</code>.</p>\n<p>Both values have to be fetched from a backend API. I'm assuming the API doesn't provide a &quot;batch&quot; endpoint (which would accept multiple user IDs at once). Otherwise, you should rather call the API only once.</p>\n<p>The costs (waiting time) for the network request surpass the iteration of the dataframe by far. We're talking about network round trip times of hundreds of milliseconds compared to the negligibly small gains in using alternative approaches to iterations.</p>\n<h2>One expensive network request for each row</h2>\n<p>So in this case, I would absolutely prefer using an iterative approach. Although the network request is expensive, it is guaranteed being triggered only once for each row in the dataframe. Here is an example using <a href=\"https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.iterrows.html#pandas-dataframe-iterrows\" rel=\"nofollow noreferrer\">DataFrame.iterrows</a>:</p>\n<h2>Example</h2>\n<pre class=\"lang-py prettyprint-override\"><code>for index, row in users_df.iterrows():\n  user_id = row['user_id']\n\n  # Trigger expensive network request once for each row\n  response_dict = backend_api.get(f'/api/user-data/{user_id}')\n\n  # Extend dataframe with multiple data from response\n  users_df.at[index, 'age'] = response_dict.get('age')\n  users_df.at[index, 'gender'] = response_dict.get('gender')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1063225,
+          "reputation": 69,
+          "user_id": 1064413,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/56cac7387607fcb4c341d019c13569e6?s=256&d=identicon&r=PG",
+          "display_name": "jayprakash",
+          "link": "https://stackoverflow.com/users/1064413/jayprakash"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1673866618,
+        "last_edit_date": 1673866618,
+        "creation_date": 1649097344,
+        "answer_id": 71742178,
+        "question_id": 448271,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>__init__.py</code> : It is a Python file found in a package directory, it is invoked when the package or a module in the package is imported. You can use this to execute package initialization code, i.e. whenever the package is imported the python statements are executed first before the other modules in this folder gets executed. It is similar to main function of c or Java program, but this exists in the Python package module (folder) rather than in the core Python file.\nalso it has access to global variables defined in this <code>__init__.py</code> file as when the module is imported into Python file.</p>\n<p>for eg.<br />\nI have a <code>__init__.py</code> file in a folder called <code>pymodlib</code>, this file contains the following statements:</p>\n<pre><code>print(f'Invoking __init__.py for {__name__}')\npystructures = ['for_loop', 'while__loop', 'ifCondition']\n</code></pre>\n<p>When I import this package <code>pymodlib</code> in my solution module or notebook or python console:<br />\nThese two statements get executed while importing.\nSo in the log or console you would see the following output:</p>\n<pre><code>&gt;&gt;&gt; import pymodlib\nInvoking __init__.py for pymodlib\n</code></pre>\n<p>in the next statement of python console: I can access the global variable:</p>\n<pre><code>&gt;&gt; pymodlib.pystructures\n</code></pre>\n<p>it gives the following output:</p>\n<pre><code>['for_loop', 'while__loop', 'ifCondition']\n</code></pre>\n<p>Now, from Python 3.3 onwards the use of this file has been optional to make folder a Python module. So you can skip from including it in the python module folder.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21828879,
+          "reputation": 4670,
+          "user_id": 16124033,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ddu0p.jpg?s=256",
+          "display_name": "My Car",
+          "link": "https://stackoverflow.com/users/16124033/my-car"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1744145061,
+        "last_edit_date": 1744145061,
+        "creation_date": 1664703302,
+        "answer_id": 73924789,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try the following code:</p>\n<pre><code>[&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;].index(&quot;bar&quot;)\n</code></pre>\n<p>Refer to <em><a href=\"https://www.programiz.com/python-programming/methods/list/index\" rel=\"nofollow noreferrer\">Python List index()</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3191707,
+          "reputation": 1088,
+          "user_id": 2695804,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://graph.facebook.com/100002226706946/picture?type=large",
+          "display_name": "Tushar Vazirani",
+          "link": "https://stackoverflow.com/users/2695804/tushar-vazirani"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1512124682,
+        "creation_date": 1512124682,
+        "answer_id": 47591541,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Class methods, as the name suggests, are used to make changes to classes and not the objects. To make changes to classes, they will modify the class attributes(not object attributes), since that is how you update classes.\nThis is the reason that class methods take the class(conventionally denoted by 'cls') as the first argument.</p>\n\n<pre><code>class A(object):\n    m=54\n\n    @classmethod\n    def class_method(cls):\n        print \"m is %d\" % cls.m\n</code></pre>\n\n<p>Static methods on the other hand, are used to perform functionalities that are not bound to the class i.e. they will not read or write class variables. Hence, static methods do not take classes as arguments. They are used so that classes can perform functionalities that are not directly related to the purpose of the class.</p>\n\n<pre><code>class X(object):\n    m=54 #will not be referenced\n\n    @staticmethod\n    def static_method():\n        print \"Referencing/calling a variable or function outside this class. E.g. Some global variable/function.\"\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5737711,
+          "reputation": 45833,
+          "user_id": 4531270,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://i.sstatic.net/uw3pm.png?s=256",
+          "display_name": "pylang",
+          "link": "https://stackoverflow.com/users/4531270/pylang"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1537890476,
+        "creation_date": 1537890476,
+        "answer_id": 52502151,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As indicated by @TerryA, many answers discuss how to find <em>one</em> index.</p>\n\n<p><a href=\"https://github.com/erikrose/more-itertools\" rel=\"nofollow noreferrer\"><code>more_itertools</code></a> is a third-party library with tools to locate <em>multiple</em> indices within an iterable. </p>\n\n<p><strong>Given</strong></p>\n\n<pre><code>import more_itertools as mit\n\n\niterable = [\"foo\", \"bar\", \"baz\", \"ham\", \"foo\", \"bar\", \"baz\"]\n</code></pre>\n\n<p><strong>Code</strong></p>\n\n<p>Find indices of multiple observations:</p>\n\n<pre><code>list(mit.locate(iterable, lambda x: x == \"bar\"))\n# [1, 5]\n</code></pre>\n\n<p>Test multiple items:</p>\n\n<pre><code>list(mit.locate(iterable, lambda x: x in {\"bar\", \"ham\"}))\n# [1, 3, 5]\n</code></pre>\n\n<p>See also more options with <a href=\"https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.locate\" rel=\"nofollow noreferrer\"><code>more_itertools.locate</code></a>.  Install via <a href=\"https://github.com/erikrose/more-itertools\" rel=\"nofollow noreferrer\"><code>&gt; pip install more_itertools</code></a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14713388,
+          "reputation": 3213,
+          "user_id": 10626090,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/unQ0h.jpg?s=256",
+          "display_name": "Siddharth Satpathy",
+          "link": "https://stackoverflow.com/users/10626090/siddharth-satpathy"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1543387343,
+        "last_edit_date": 1543387343,
+        "creation_date": 1542221366,
+        "answer_id": 53306924,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Let’s give the name <code>lst</code> to the list that you have. One can convert the list <code>lst</code> to a <code>numpy array</code>. And, then use <a href=\"https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.where.html\" rel=\"nofollow noreferrer\">numpy.where</a> to get the index of the chosen item in the list. Following is the way in which you will implement it.</p>\n\n<pre><code>import numpy as np\n\nlst = [\"foo\", \"bar\", \"baz\"]  #lst: : 'list' data type\nprint np.where( np.array(lst) == 'bar')[0][0]\n\n&gt;&gt;&gt; 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3992971,
+          "reputation": 3570,
+          "user_id": 3291269,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://i.sstatic.net/UaV3Z.png?s=256",
+          "display_name": "Jacky Wang",
+          "link": "https://stackoverflow.com/users/3291269/jacky-wang"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1661408561,
+        "last_edit_date": 1661408561,
+        "creation_date": 1574243433,
+        "answer_id": 58951325,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I think giving a purely Python version of <code>staticmethod</code> and <code>classmethod</code> would help to understand the difference between them at language level (Refers to <a href=\"https://docs.python.org/2/howto/descriptor.html#static-methods-and-class-methods\" rel=\"nofollow noreferrer\">Descriptor Howto Guide</a>).</p>\n<p>Both of them are non-data descriptors (It would be easier to understand them if you are familiar with <a href=\"https://docs.python.org/3/reference/datamodel.html#implementing-descriptors\" rel=\"nofollow noreferrer\">descriptors</a> first).</p>\n<pre><code>class StaticMethod(object):\n    &quot;Emulate PyStaticMethod_Type() in Objects/funcobject.c&quot;\n\n    def __init__(self, f):\n        self.f = f\n\n    def __get__(self, obj, objtype=None):\n        return self.f\n\n\nclass ClassMethod(object):\n    &quot;Emulate PyClassMethod_Type() in Objects/funcobject.c&quot;\n    def __init__(self, f):\n        self.f = f\n\n    def __get__(self, obj, cls=None):\n        def inner(*args, **kwargs):\n            if cls is None:\n                cls = type(obj)\n            return self.f(cls, *args, **kwargs)\n        return inner\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7711915,
+          "reputation": 1259,
+          "user_id": 6690508,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/75b1bf326a3da542b74fb8c0afd23d26?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "morganics",
+          "link": "https://stackoverflow.com/users/6690508/morganics"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1575970605,
+        "creation_date": 1575970605,
+        "answer_id": 59264161,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Some libraries (e.g. a Java interop library that I use) require values to be passed in a row at a time, for example, if streaming data. To replicate the streaming nature, I 'stream' my dataframe values one by one, I wrote the below, which comes in handy from time to time.</p>\n\n<pre><code>class DataFrameReader:\n  def __init__(self, df):\n    self._df = df\n    self._row = None\n    self._columns = df.columns.tolist()\n    self.reset()\n    self.row_index = 0\n\n  def __getattr__(self, key):\n    return self.__getitem__(key)\n\n  def read(self) -&gt; bool:\n    self._row = next(self._iterator, None)\n    self.row_index += 1\n    return self._row is not None\n\n  def columns(self):\n    return self._columns\n\n  def reset(self) -&gt; None:\n    self._iterator = self._df.itertuples()\n\n  def get_index(self):\n    return self._row[0]\n\n  def index(self):\n    return self._row[0]\n\n  def to_dict(self, columns: List[str] = None):\n    return self.row(columns=columns)\n\n  def tolist(self, cols) -&gt; List[object]:\n    return [self.__getitem__(c) for c in cols]\n\n  def row(self, columns: List[str] = None) -&gt; Dict[str, object]:\n    cols = set(self._columns if columns is None else columns)\n    return {c : self.__getitem__(c) for c in self._columns if c in cols}\n\n  def __getitem__(self, key) -&gt; object:\n    # the df index of the row is at index 0\n    try:\n        if type(key) is list:\n            ix = [self._columns.index(key) + 1 for k in key]\n        else:\n            ix = self._columns.index(key) + 1\n        return self._row[ix]\n    except BaseException as e:\n        return None\n\n  def __next__(self) -&gt; 'DataFrameReader':\n    if self.read():\n        return self\n    else:\n        raise StopIteration\n\n  def __iter__(self) -&gt; 'DataFrameReader':\n    return self\n</code></pre>\n\n<p>Which can be used:</p>\n\n<pre><code>for row in DataFrameReader(df):\n  print(row.my_column_name)\n  print(row.to_dict())\n  print(row['my_column_name'])\n  print(row.tolist())\n</code></pre>\n\n<p>And preserves the values/ name mapping for the rows being iterated. Obviously, is a lot slower than using apply and Cython as indicated above, but is necessary in some circumstances.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16237814,
+          "reputation": 665,
+          "user_id": 11724911,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-Pp6fOF7lQuE/AAAAAAAAAAI/AAAAAAAAAHA/1El_vu-3fqw/s256-rj/photo.jpg",
+          "display_name": "Lucas Urban",
+          "link": "https://stackoverflow.com/users/11724911/lucas-urban"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1587387223,
+        "creation_date": 1587387223,
+        "answer_id": 61322999,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The <code>time</code> module can import all sorts of time stuff, inculduing sleep and other types of stuff including - the current time type</p>\n\n<pre><code>import time\ntime.strftime(\"%T\", time.localtime())\n</code></pre>\n\n<p>The output should look like this</p>\n\n<pre><code>05:46:33\n11:22:56\n13:44:55\n22:33:44\n00:00:00\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16264540,
+          "reputation": 2044,
+          "user_id": 11745014,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Qig9K.png?s=256",
+          "display_name": "Ransaka Ravihara",
+          "link": "https://stackoverflow.com/users/11745014/ransaka-ravihara"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1592052571,
+        "creation_date": 1592052571,
+        "answer_id": 62359990,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>we can accomplish that Using datetime module</p>\n\n<pre><code>&gt;&gt;&gt; from datetime import datetime\n&gt;&gt;&gt; now = datetime.now() #get a datetime object containing current date and time\n&gt;&gt;&gt; current_time = now.strftime(\"%H:%M:%S\") #created a string representing current time\n&gt;&gt;&gt; print(\"Current Time =\", current_time)\nCurrent Time = 17:56:54\n</code></pre>\n\n<p>In addition, we can get the current time of time zome using <a href=\"http://pytz.sourceforge.net/\" rel=\"nofollow noreferrer\">pytZ module</a>.</p>\n\n<pre><code>&gt;&gt;&gt; from pytz import timezone\n&gt;&gt;&gt; import pytz\n&gt;&gt;&gt; eastern = timezone('US/Eastern')\n&gt;&gt;&gt; eastern.zone\n'US/Eastern'\n&gt;&gt;&gt; amsterdam = timezone('Europe/Amsterdam')\n&gt;&gt;&gt; datetime_eu = datetime.now(amsterdam)\n&gt;&gt;&gt; print(\"Europe time::\", datetime_eu.strftime(\"%H:%M:%S\"))\nEurope time:: 14:45:31\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 312038,
+          "reputation": 6676,
+          "user_id": 625910,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://www.gravatar.com/avatar/1347e5a346ccf41de95467eeeebac6ae?s=256&d=identicon&r=PG",
+          "display_name": "Tom Carrick",
+          "link": "https://stackoverflow.com/users/625910/tom-carrick"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1593252632,
+        "creation_date": 1593252632,
+        "answer_id": 62608622,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From Python 3.9, the <a href=\"https://docs.python.org/3.9/library/zoneinfo.html\" rel=\"nofollow noreferrer\"><code>zoneinfo</code></a> module can be used for getting timezones rather than using a third party library.</p>\n<p>To get the current time in a particular timezone:</p>\n<pre class=\"lang-py prettyprint-override\"><code>from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\ndatetime.now(tz=ZoneInfo(&quot;Europe/Amsterdam&quot;))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6368250,
+          "reputation": 4563,
+          "user_id": 4941585,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://www.gravatar.com/avatar/d1f59442f1023f6c698d10ab8e486854?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "R J",
+          "link": "https://stackoverflow.com/users/4941585/r-j"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1609548995,
+        "creation_date": 1609548995,
+        "answer_id": 65535130,
+        "question_id": 123198,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Similar to the accepted answer, the following code block might come in handy if you also want to make sure to create any (non-existent) folders in the path to the destination.</p>\n<pre><code>from os import path, makedirs\nfrom shutil import copyfile\nmakedirs(path.dirname(path.abspath(destination_path)), exist_ok=True)\ncopyfile(source_path, destination_path)\n</code></pre>\n<p>As the accepted answers notes, these lines will overwrite any file which exists at the destination path, so sometimes it might be useful to also add: <code>if not path.exists(destination_path):</code> before this code block.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21081440,
+          "reputation": 201,
+          "user_id": 15495661,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GhWogiNiROlGVjjNQU-j9xBKZQ6s4UevYlEuYXeCQ=k-s256",
+          "display_name": "Harsh",
+          "link": "https://stackoverflow.com/users/15495661/harsh"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1713556651,
+        "last_edit_date": 1713556651,
+        "creation_date": 1616998173,
+        "answer_id": 66849416,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import datetime\n\nprint('date='+datetime.datetime.now().__str__().split(' ')[0]+' '+'time='+datetime.datetime.now().__str__().split(' ')[1]\n</code></pre>\n<p>Since Qt is used extensively,</p>\n<pre><code>from PyQt5 import QDateTime\nprint(QDateTime.currentDateTime().__str__().split('(')[1].rstrip(')'))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9895426,
+          "reputation": 1162,
+          "user_id": 7327114,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-5Qw31l3i0Ss/AAAAAAAAAAI/AAAAAAAAAFc/YTZx86JYfz4/s256-rj/photo.jpg",
+          "display_name": "Franz Gastring",
+          "link": "https://stackoverflow.com/users/7327114/franz-gastring"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1750702702,
+        "last_edit_date": 1750702702,
+        "creation_date": 1640803785,
+        "answer_id": 70523709,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Certain structures in Python contains an index method that works beautifully to solve this question.</p>\n<pre><code>'oi tchau'.index('oi')     # 0\n['oi','tchau'].index('oi') # 0\n('oi','tchau').index('oi') # 0\n</code></pre>\n<p>References:</p>\n<p><a href=\"https://www.programiz.com/python-programming/methods/list/index\" rel=\"nofollow noreferrer\">In lists</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13384621,
+          "reputation": 1043,
+          "user_id": 9658895,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/twCW3.jpg?s=256",
+          "display_name": "sargupta",
+          "link": "https://stackoverflow.com/users/9658895/sargupta"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1744144961,
+        "last_edit_date": 1744144961,
+        "creation_date": 1641514084,
+        "answer_id": 70615103,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use:</p>\n<pre><code>text = [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;]\ntarget = &quot;bar&quot;\n\n[index for index, value in enumerate(text) if value == target]\n</code></pre>\n<p>For a small list of elements, this would work fine. However, if the\nlist contains a large number of elements, it is better to <strong>apply a binary search with O(log n) runtime complexity</strong>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24185242,
+          "reputation": 2430,
+          "user_id": 18145256,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5d7e3a791881756d23ab7631bf110a3b?s=256&d=identicon&r=PG",
+          "display_name": "rwan3",
+          "link": "https://stackoverflow.com/users/18145256/rwan3"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1659896717,
+        "last_edit_date": 1659896717,
+        "creation_date": 1650316389,
+        "answer_id": 71917138,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you use <em>pandas</em> a lot you can use <a href=\"https://pandas.pydata.org/docs/reference/api/pandas.Timestamp.html\" rel=\"nofollow noreferrer\"><code>Timestamp</code></a>, which is the equivalent of <em>Python</em>’s <a href=\"https://docs.python.org/3/library/datetime.html\" rel=\"nofollow noreferrer\"><code>Datetime</code></a>:</p>\n<pre><code>In [1]: import pandas as pd\n\nIn [2]: pd.Timestamp.now()\nOut[2]: Timestamp('2022-06-21 21:52:50.568788')\n</code></pre>\n<p>And just the time:</p>\n<pre><code>In [3]: pd.Timestamp.now().strftime(&quot;%H:%M:%S&quot;)\nOut[3]: '21:53:01'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2444067,
+          "reputation": 7431,
+          "user_id": 2131849,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/8Q9j2.png?s=256",
+          "display_name": "Tcll",
+          "link": "https://stackoverflow.com/users/2131849/tcll"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1682854289,
+        "last_edit_date": 1682854289,
+        "creation_date": 1682428771,
+        "answer_id": 76101623,
+        "question_id": 123198,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For the answer everyone recommends, if you prefer not to use the standard modules, or have completely removed them as I've done, preferring more core C methods over poorly written python methods</p>\n<p>The way shutil works is symlink/hardlink safe, but is rather slow due to <code>os.path.normpath()</code> containing a while (nt, mac) or for (posix) loop, used in testing if <code>src</code> and <code>dst</code> are the same in <code>shutil.copyfile()</code></p>\n<p><em>This part is mostly unneeded if you know for certain <code>src</code> and <code>dst</code> will never be the same file, otherwise a faster C approach could potentially be used.<br>\n(note that just because a module may be C doesn't inherently mean it's faster, know that what you use is actually written well before you use it)</em></p>\n<p>After that initial testing, <code>copyfile()</code> runs a for loop on a dynamic tuple of <code>(src, dst)</code>, testing for special files (such as sockets or devices in posix).</p>\n<p>Finally, if <code>follow_symlinks</code> is False, <code>copyfile()</code> tests if <code>src</code> is a symlink with <code>os.path.islink()</code>, which varies between <code>nt.lstat()</code> or <code>posix.lstat()</code> (<code>os.lstat()</code>) on Windows and Linux, or <code>Carbon.File.ResolveAliasFile(s, 0)[2]</code> on Mac.<br>\nIf that test resolves True, the core code that copies a symlink/hardlink is:</p>\n<pre class=\"lang-py prettyprint-override\"><code>        os.symlink(os.readlink(src), dst)\n</code></pre>\n<p>Hardlinks in posix are done with <code>posix.link()</code>, which <code>shutil.copyfile()</code> doesn't call, despite being callable through <code>os.link()</code>.<br>\n(probably because the only way to check for hardlinks is to hashmap the <code>os.lstat()</code> (<code>st_ino</code> and <code>st_dev</code> specifically) of the first inode we know about, and assume that's the hardlink target)</p>\n<p>Else, file copying is done via basic file buffers:</p>\n<pre class=\"lang-py prettyprint-override\"><code>       with open(src, 'rb') as fsrc:\n           with open(dst, 'wb') as fdst:\n               copyfileobj(fsrc, fdst)\n</code></pre>\n<p>(similar to other answers here)</p>\n<p><code>copyfileobj()</code> is a bit special in that it's buffer safe, using a <code>length</code> argument to read the file buffer in chunks:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def copyfileobj(fsrc, fdst, length=16*1024):\n    &quot;&quot;&quot;copy data from file-like object fsrc to file-like object fdst&quot;&quot;&quot;\n    while 1:\n        buf = fsrc.read(length)\n        if not buf:\n            break\n        fdst.write(buf)\n</code></pre>\n<p>Hope this answer helps shed some light on the mystery of file copying using core mechanisms in python. :)</p>\n<p>Overall, shutil isn't too poorly written, especially after the second test in <code>copyfile()</code>, so it's not a horrible choice to use if you're lazy, but the initial tests will be a bit slow for a mass copy due to the minor bloat.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8306545,
+          "reputation": 60331,
+          "user_id": 6243352,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/193965abcb7230d85c6264e55e2f0bda?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "ggorlen",
+          "link": "https://stackoverflow.com/users/6243352/ggorlen"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1684033704,
+        "last_edit_date": 1684033704,
+        "creation_date": 1684032336,
+        "answer_id": 76245607,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Amazingly, <a href=\"https://docs.python.org/3/library/functions.html#next\" rel=\"nofollow noreferrer\"><code>next</code></a>'s fallback value second parameter mentioned in <a href=\"https://stackoverflow.com/questions/604802/python-finding-an-element-in-a-list#comment116866572_3785811\">this comment</a> in a duplicate thread hasn't been shown here yet.</p>\n<p>The basic <code>.index()</code> works well when you can compare whole objects, but it's common to need to search a list of objects or dicts for a particular item by a certain property, in which case a generator with a condition is the natural choice:</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; users = [{&quot;id&quot;: 2, &quot;name&quot;: &quot;foo&quot;}, {&quot;id&quot;: 3, &quot;name&quot;: &quot;bar&quot;}]\n&gt;&gt;&gt; target_id = 2\n&gt;&gt;&gt; found_user = next(x for x in users if x[&quot;id&quot;] == target_id)\n&gt;&gt;&gt; found_user\n{'id': 2, 'name': 'foo'}\n</code></pre>\n<p>This stops at the first matching element and is reasonably succinct.</p>\n<p>However, if no matching element is found, a <code>StopIteration</code> error is raised, which is a little awkward to deal with. Luckily, <code>next</code> offers a second parameter <code>next(gen, default)</code> fallback to provide a more natural, <code>except</code>-free control flow:</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; found_user = next((x for x in users if x[&quot;id&quot;] == target_id), None)\n&gt;&gt;&gt; if not found_user:\n...     print(&quot;user not found&quot;)\n... \nuser not found\n</code></pre>\n<p>This is a bit more verbose, but still fairly readable.</p>\n<p>If an index is desired:</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; found_idx = next((i for i, x in enumerate(users) if x[&quot;id&quot;] == 1), None)\n&gt;&gt;&gt; found_idx\nNone\n&gt;&gt;&gt; next((i for i, x in enumerate(users) if x[&quot;id&quot;] == 3), None)\n1\n</code></pre>\n<p>As <a href=\"https://stackoverflow.com/questions/176918/finding-the-index-of-an-item-in-a-list/76245607#comment103542321_49093542\">this comment</a> points out, it may be best not to return the typical -1 for a missing index, since that's a valid index in Python. Raising is appropriate if <code>None</code> seems odd to return.</p>\n<p>These are a bit verbose, but feel free to bury the code in a helper function if you're using it repeatedly, providing an arbitrary predicate.</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; def find(it, pred):\n...     return next((x for x in it if pred(x)), None)\n...\n&gt;&gt;&gt; find(users, lambda user: user[&quot;id&quot;] == 2)\n{'id': 2, 'name': 'foo'}\n&gt;&gt;&gt; print(find(users, lambda user: user[&quot;id&quot;] == 42))\nNone\n&gt;&gt;&gt; find(&quot;foobAr&quot;, str.isupper) # works on any iterable!\n'A'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9857812,
+          "reputation": 18779,
+          "user_id": 7301792,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://i.sstatic.net/K6k1M.png?s=256",
+          "display_name": "Wizard",
+          "link": "https://stackoverflow.com/users/7301792/wizard"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1513077499,
+        "last_edit_date": 1513077499,
+        "creation_date": 1513071650,
+        "answer_id": 47769396,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Analyze @staticmethod <strong>literally</strong> providing different insights.</p>\n\n<p>A normal method of a class is an implicit <strong>dynamic</strong> method which takes the instance as first argument.<br>\nIn contrast, a staticmethod does not take the instance as first argument, so is called <strong>'static'</strong>.</p>\n\n<p>A staticmethod is indeed such a normal function the same as those outside a class definition.<br>\nIt is luckily grouped into the class just in order to stand closer where it is applied, or you might scroll around to find it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7847191,
+          "reputation": 1554,
+          "user_id": 8569905,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/x8uQj.jpg?s=256",
+          "display_name": "Banghua Zhao",
+          "link": "https://stackoverflow.com/users/8569905/banghua-zhao"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1545971681,
+        "creation_date": 1545971681,
+        "answer_id": 53953716,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is easy to understand if we could relate slicing to <code>range</code>, which gives the indexes. We can categorize slicing into the following two categories:</p>\n\n<hr>\n\n<h2>1. No step or step > 0. For example, <code>[i:j]</code> or <code>[i:j:k]</code> (k>0)</h2>\n\n<p>Suppose the sequence is <code>s=[1,2,3,4,5]</code>.</p>\n\n<ul>\n<li>if <code>0&lt;i&lt;len(s)</code> and <code>0&lt;j&lt;len(s)</code>, then <code>[i:j:k] -&gt; range(i,j,k)</code></li>\n</ul>\n\n<p>For example, <code>[0:3:2] -&gt; range(0,3,2) -&gt; 0, 2</code></p>\n\n<ul>\n<li>if <code>i&gt;len(s)</code> or <code>j&gt;len(s)</code>, then <code>i=len(s)</code> or <code>j=len(s)</code></li>\n</ul>\n\n<p>For example, <code>[0:100:2] -&gt; range(0,len(s),2) -&gt; range(0,5,2) -&gt; 0, 2, 4</code></p>\n\n<ul>\n<li>if <code>i&lt;0</code> or <code>j&lt;0</code>, then <code>i=max(0,len(s)+i)</code> or <code>j=max(0,len(s)+j)</code></li>\n</ul>\n\n<p>For example, <code>[0:-3:2] -&gt; range(0,len(s)-3,2) -&gt; range(0,2,2) -&gt; 0</code></p>\n\n<p>For another example, <code>[0:-1:2] -&gt; range(0,len(s)-1,2) -&gt; range(0,4,2) -&gt; 0, 2</code></p>\n\n<ul>\n<li>if <code>i</code> is not specified, then <code>i=0</code></li>\n</ul>\n\n<p>For example, <code>[:4:2] -&gt; range(0,4,2) -&gt; range(0,4,2) -&gt; 0, 2</code></p>\n\n<ul>\n<li>if <code>j</code> is not specified, then <code>j=len(s)</code></li>\n</ul>\n\n<p>For example, <code>[0::2] -&gt; range(0,len(s),2) -&gt; range(0,5,2) -&gt; 0, 2, 4</code></p>\n\n<hr>\n\n<h2>2. Step &lt; 0. For example, <code>[i:j:k]</code> (k&lt;0)</h2>\n\n<p>Suppose the sequence is <code>s=[1,2,3,4,5]</code>.</p>\n\n<ul>\n<li>if <code>0&lt;i&lt;len(s)</code> and <code>0&lt;j&lt;len(s)</code>, then <code>[i:j:k] -&gt; range(i,j,k)</code></li>\n</ul>\n\n<p>For example, <code>[5:0:-2] -&gt; range(5,0,-2) -&gt; 5, 3, 1</code></p>\n\n<ul>\n<li>if <code>i&gt;len(s)</code> or <code>j&gt;len(s)</code>, then <code>i=len(s)-1</code> or <code>j=len(s)-1</code></li>\n</ul>\n\n<p>For example, <code>[100:0:-2] -&gt; range(len(s)-1,0,-2) -&gt; range(4,0,-2) -&gt; 4, 2</code></p>\n\n<ul>\n<li>if <code>i&lt;0</code> or <code>j&lt;0</code>, then <code>i=max(-1,len(s)+i)</code> or <code>j=max(-1,len(s)+j)</code></li>\n</ul>\n\n<p>For example, <code>[-2:-10:-2] -&gt; range(len(s)-2,-1,-2) -&gt; range(3,-1,-2) -&gt; 3, 1</code></p>\n\n<ul>\n<li>if <code>i</code> is not specified, then <code>i=len(s)-1</code></li>\n</ul>\n\n<p>For example, <code>[:0:-2] -&gt; range(len(s)-1,0,-2) -&gt; range(4,0,-2) -&gt; 4, 2</code></p>\n\n<ul>\n<li>if <code>j</code> is not specified, then <code>j=-1</code></li>\n</ul>\n\n<p>For example, <code>[2::-2] -&gt; range(2,-1,-2) -&gt; 2, 0</code></p>\n\n<p>For another example, <code>[::-1] -&gt; range(len(s)-1,-1,-1) -&gt; range(4,-1,-1) -&gt; 4, 3, 2, 1, 0</code></p>\n\n<hr>\n\n<h2>In summary</h2>\n\n<p><a href=\"https://i.sstatic.net/4DLrK.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/4DLrK.png\" alt=\"enter image description here\"></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1440951,
+          "reputation": 2966,
+          "user_id": 1361125,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a2c93b2a2ddf3b7cce3985f9e53591b3?s=256&d=identicon&r=PG",
+          "display_name": "imz22",
+          "link": "https://stackoverflow.com/users/1361125/imz22"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1662335258,
+        "last_edit_date": 1662335258,
+        "creation_date": 1601670647,
+        "answer_id": 64177887,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Along with the great answers in this post I am going to propose <strong>Divide and Conquer</strong> approach, I am not writing this answer to abolish the other great answers but to fulfill them with another approach which was working efficiently for me. It has two steps of <code>splitting</code> and <code>merging</code> the pandas dataframe:</p>\n<p><strong>PROS of Divide and Conquer:</strong></p>\n<ul>\n<li>You don't need to use vectorization or any other methods to cast the type of your dataframe into another type</li>\n<li>You don't need to Cythonize your code which normally takes extra time from you</li>\n<li>Both <code>iterrows()</code> and <code>itertuples()</code> in my case were having the same performance over entire dataframe</li>\n<li>Depends on your choice of slicing <code>index</code>, you will be able to exponentially quicken the iteration. The higher <code>index</code>, the quicker your iteration process.</li>\n</ul>\n<p><strong>CONS of Divide and Conquer:</strong></p>\n<ul>\n<li>You shouldn't have dependency over the iteration process to the same dataframe and different <em>slice</em>. Meaning if you want to read or write from other <em>slice</em>, it maybe difficult to do that.</li>\n</ul>\n<p><strong>===================    Divide and Conquer Approach    =================</strong></p>\n<p><strong>Step 1: Splitting/Slicing</strong></p>\n<p>In this step, we are going to divide the iteration over the entire dataframe. Think that you are going to read a <a href=\"https://%3Chttps://en.wikipedia.org/wiki/Comma-separated_values%3E\" rel=\"nofollow noreferrer\">CSV</a> file into pandas df then iterate over it. In may case I have 5,000,000 records and I am going to split it into 100,000 records.</p>\n<p><strong>NOTE:</strong> I need to reiterate as other runtime analysis explained in the other solutions in this page, &quot;number of records&quot; has exponential proportion of &quot;runtime&quot; on search on the df. Based on the benchmark on my data here are the results:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Number of records | Iteration rate [per second]\n========================================\n100,000           | 500\n500,000           | 200\n1,000,000         | 50\n5,000,000         | 20\n</code></pre>\n<p><strong>Step 2: Merging</strong></p>\n<p>This is going to be an easy step, just merge all the written CSV files into one dataframe and write it into a bigger CSV file.</p>\n<p>Here is the sample code:</p>\n<pre><code># Step 1 (Splitting/Slicing)\nimport pandas as pd\ndf_all = pd.read_csv('C:/KtV.csv')\ndf_index = 100000\ndf_len = len(df)\nfor i in range(df_len // df_index + 1):\n    lower_bound = i * df_index\n    higher_bound = min(lower_bound + df_index, df_len)\n    # Splitting/slicing df (make sure to copy() otherwise it will be a view\n    df = df_all[lower_bound:higher_bound].copy()\n    '''\n    Write your iteration over the sliced df here\n    using iterrows() or intertuples() or ...\n    '''\n    # Writing into CSV files\n    df.to_csv('C:/KtV_prep_' + str(i) + '.csv')\n\n\n\n# Step 2 (Merging)\nfilename = 'C:/KtV_prep_'\ndf = (pd.read_csv(f) for f in [filename + str(i) + '.csv' for i in range(ktv_len // ktv_index + 1)])\ndf_prep_all = pd.concat(df)\ndf_prep_all.to_csv('C:/KtV_prep_all.csv')\n</code></pre>\n<p><strong>Reference:</strong></p>\n<p><a href=\"https://stackoverflow.com/questions/7837722/what-is-the-most-efficient-way-to-loop-through-dataframes-with-pandas\">Efficient way of iteration over datafreame</a></p>\n<p><a href=\"https://stackoverflow.com/questions/20906474/import-multiple-csv-files-into-pandas-and-concatenate-into-one-dataframe\">Concatenate CSV files into one Pandas Dataframe</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9605621,
+          "reputation": 40541,
+          "user_id": 7131757,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://i.sstatic.net/8GwzL.jpg?s=256",
+          "display_name": "Giorgos Myrianthous",
+          "link": "https://stackoverflow.com/users/7131757/giorgos-myrianthous"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1612455050,
+        "last_edit_date": 1612455050,
+        "creation_date": 1612454416,
+        "answer_id": 66049235,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>First let's start with an example code that we'll use to understand both concepts:</p>\n<pre><code>class Employee:\n\n    NO_OF_EMPLOYEES = 0\n  \n    def __init__(self, first_name, last_name, salary):\n        self.first_name = first_name\n        self.last_name = last_name\n        self.salary = salary\n        self.increment_employees()\n\n    def give_raise(self, amount):\n        self.salary += amount\n\n    @classmethod\n    def employee_from_full_name(cls, full_name, salary):\n        split_name = full_name.split(' ')\n        first_name = split_name[0]\n        last_name = split_name[1]\n        return cls(first_name, last_name, salary)\n\n    @classmethod\n    def increment_employees(cls):\n        cls.NO_OF_EMPLOYEES += 1\n\n    @staticmethod\n    def get_employee_legal_obligations_txt():\n        legal_obligations = &quot;&quot;&quot;\n        1. An employee must complete 8 hours per working day\n        2. ...\n        &quot;&quot;&quot;\n        return legal_obligations\n</code></pre>\n<hr />\n<p><strong>Class method</strong></p>\n<p>A class method accepts the class itself as an implicit argument and -optionally- any other arguments specified in the definition. It’s important to understand that a class method, does not have access to object instances (like instance methods do). Therefore, class methods cannot be used to alter the state of an instantiated object but instead, they are capable of changing the class state which is shared amongst all the instances of that class.\nClass methods are typically useful when we need to access the class itself — for example, when we want to create a factory method, that is a method that creates instances of the class. In other words, class methods can serve as alternative constructors.</p>\n<p>In our example code, an instance of <code>Employee</code> can be constructed by providing three arguments; <code>first_name</code> , <code>last_name</code> and <code>salary</code>.</p>\n<pre><code>employee_1 = Employee('Andrew', 'Brown', 85000)\nprint(employee_1.first_name)\nprint(employee_1.salary)\n\n'Andrew'\n85000\n</code></pre>\n<p>Now let’s assume that there’s a chance that the name of an Employee can be provided in a single field in which the first and last names are separated by a whitespace. In this case, we could possibly use our class method called <code>employee_from_full_name</code> that accepts three arguments in total. The first one, is the class itself, which is an implicit argument which means that it won’t be provided when calling the method — Python will automatically do this for us:</p>\n<pre><code>employee_2 = Employee.employee_from_full_name('John Black', 95000)\nprint(employee_2.first_name)\nprint(employee_2.salary)\n\n'John'\n95000\n</code></pre>\n<p>Note that it is also possible to call <code>employee_from_full_name</code> from object instances although in this context it doesn’t make a lot of sense:</p>\n<pre><code>employee_1 = Employee('Andrew', 'Brown', 85000)\nemployee_2 = employee_1.employee_from_full_name('John Black', 95000)\n</code></pre>\n<p>Another reason why we might want to create a class method, is when we need to change the state of the class. In our example, the class variable <code>NO_OF_EMPLOYEES</code> keeps track of the number of employees currently working for the company. This method is called every time a new instance of Employee is created and it updates the count accordingly:</p>\n<pre><code>employee_1 = Employee('Andrew', 'Brown', 85000)\nprint(f'Number of employees: {Employee.NO_OF_EMPLOYEES}')\nemployee_2 = Employee.employee_from_full_name('John Black', 95000)\nprint(f'Number of employees: {Employee.NO_OF_EMPLOYEES}')\n\nNumber of employees: 1\nNumber of employees: 2\n</code></pre>\n<hr />\n<p><strong>Static methods</strong></p>\n<p>On the other hand, in static methods neither the instance (i.e. <code>self</code>) nor the class itself (i.e. <code>cls</code>) is passed as an implicit argument. This means that such methods, are not capable of accessing the class itself or its instances.\nNow one could argue that static methods are not useful in the context of classes as they can also be placed in helper modules instead of adding them as members of the class. In object oriented programming, it is important to structure your classes into logical chunks and thus, static methods are quite useful when we need to add a method under a class simply because it logically belongs to the class.\nIn our example, the static method named <code>get_employee_legal_obligations_txt</code> simply returns a string that contains the legal obligations of every single employee of a company. This function, does not interact with the class itself nor with any instance. It could have been placed into a different helper module however, it is only relevant to this class and therefore we have to place it under the Employee class.</p>\n<p>A static method can be access directly from the class itself</p>\n<pre><code>print(Employee.get_employee_legal_obligations_txt())\n\n\n    1. An employee must complete 8 hours per working day\n    2. ...\n</code></pre>\n<p>or from an instance of the class:</p>\n<pre><code>employee_1 = Employee('Andrew', 'Brown', 85000)\nprint(employee_1.get_employee_legal_obligations_txt())\n\n\n    1. An employee must complete 8 hours per working day\n    2. ...\n</code></pre>\n<hr />\n<p><strong>References</strong></p>\n<ul>\n<li><a href=\"https://towardsdatascience.com/whats-the-difference-between-static-and-class-methods-in-python-1ef581de4351\" rel=\"nofollow noreferrer\">What's the difference between static and class methods in Python?</a></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6357899,
+          "reputation": 1862,
+          "user_id": 4948719,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8a1a46f141b909bbbc4a3c47b65fdb46?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "tbrugere",
+          "link": "https://stackoverflow.com/users/4948719/tbrugere"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1641415706,
+        "last_edit_date": 1641415706,
+        "creation_date": 1622020150,
+        "answer_id": 67701850,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As <a href=\"https://stackoverflow.com/questions/16476924/how-to-iterate-over-rows-in-a-dataframe-in-pandas/16476974#16476974\">the accepted answer</a> states, the fastest way to apply a function over rows is to use a <strong>vectorized function</strong>, the so-called NumPy <code>ufuncs</code> (universal functions).</p>\n<p>But what should you do when the function you want to apply isn't already implemented in NumPy?</p>\n<p>Well, using the <code>vectorize</code> decorator from <code>numba</code>, you can easily create ufuncs directly in Python like this:</p>\n<pre class=\"lang-py prettyprint-override\"><code>from numba import vectorize, float64\n\n@vectorize([float64(float64)])\ndef f(x):\n    #x is your line, do something with it, and return a float\n</code></pre>\n<p>The documentation for this function is here: <em><a href=\"https://numba.pydata.org/numba-doc/latest/user/vectorize.html\" rel=\"nofollow noreferrer\">Creating NumPy universal functions</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23735359,
+          "reputation": 63,
+          "user_id": 17754099,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiXlz9SWauyZQ0XNO49llvYzbXa6DNlVQBia2Vb=k-s256",
+          "display_name": "Oscar Nguyen",
+          "link": "https://stackoverflow.com/users/17754099/oscar-nguyen"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1728185282,
+        "last_edit_date": 1728185282,
+        "creation_date": 1644548884,
+        "answer_id": 71074895,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For example, in this code:</p>\n<pre><code>myVar = 12\n\ndef myFunc():\n  myVar += 12\n</code></pre>\n<p><code>myVar</code> is a global variable.</p>\n<p><strong>Key:</strong></p>\n<p>If you declare a variable outside the brackets, it become global (accessible to all functions and other brackets).</p>\n<p>If you declare a variable inside the brackets, it become local (only accessible inside the brackets).</p>\n<p>If you want to declare a global variable inside the strings, use the keyword <code>global</code> before the variable you want to declare:</p>\n<pre><code>myVar = 124\ndef myFunc():\n  global myVar2\n  myVar2 = 100\nmyFunc()\nprint(myVar2)\n</code></pre>\n<p>Here, you would have 100 printed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22473413,
+          "reputation": 790,
+          "user_id": 16673529,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rWzhUfkZ.jpg?s=256",
+          "display_name": "Olney1",
+          "link": "https://stackoverflow.com/users/16673529/olney1"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1681990781,
+        "last_edit_date": 1681990781,
+        "creation_date": 1662066342,
+        "answer_id": 73575408,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are so many complex solutions here it could be confusing for a beginner. I find this is the most simple solution to the question - as it just returns the current time as asked (no frills):</p>\n<pre><code>import datetime\n\ntime_now = datetime.datetime.now()\n\ndisplay_time = time_now.strftime(&quot;%H:%M&quot;)\nprint(display_time)\n</code></pre>\n<p>If you wanted more detail back than just the current time, you can do what some others have suggested here:</p>\n<pre><code>import datetime\n\ntime_now = datetime.datetime.now()\nprint(time_now)\n</code></pre>\n<p>Although this approach is shorter to write, it returns the current date and milliseconds as well, which may not be required when simply looking to return the current time.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3926947,
+          "reputation": 43828,
+          "user_id": 3247006,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XWktDtSc.jpg?s=256",
+          "display_name": "Super Kai - Kazuya Ito",
+          "link": "https://stackoverflow.com/users/3247006/super-kai-kazuya-ito"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1688428497,
+        "last_edit_date": 1688428497,
+        "creation_date": 1668659482,
+        "answer_id": 74470227,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>@classmethod</code> is more powerful than <code>@staticmethod</code>.</p>\n<h3><code>@classmethod</code>:</h3>\n<ul>\n<li><p>can call class variables and instance, class and static methods both by <code>cls</code> and directly by class name but not instance variables.</p>\n</li>\n<li><p>can be called both by object and directly by class name.</p>\n</li>\n<li><p>needs <code>cls</code> for the 1st argument otherwise <code>@classmethod</code> cannot be called and the name of <code>cls</code> is used in convention so other names instead of <code>cls</code> still work.</p>\n</li>\n</ul>\n<h3><code>@staticmethod</code>:</h3>\n<ul>\n<li><p>can be called both by an object and directly by class name.</p>\n</li>\n<li><p>can call class variables and instance, class and static methods directly by class name but not instance variables.</p>\n</li>\n<li><p>doesn't need <code>self</code> or <code>cls</code>.</p>\n</li>\n</ul>\n<p>*In detail, I also explain about <strong>instance method</strong> in <a href=\"https://stackoverflow.com/questions/46230482/what-is-an-instance-method-in-python/74482579#74482579\"><strong>my answer</strong></a> for <a href=\"https://stackoverflow.com/questions/46230482/what-is-an-instance-method-in-python\"><strong>What is an &quot;instance method&quot; in Python?</strong></a></p>\n<h1><code>@classmethod</code>:</h1>\n<p>For example, <code>@classmethod</code> can call the class variable and the instance, class and static methods both by <code>cls</code> and directly by class name and <code>@classmethod</code> can be called both by object and directly by class name as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>class Person:\n    x = &quot;Hello&quot;\n    def __init__(self, name):\n        self.name = name\n    \n    @classmethod # Here\n    def test1(cls):\n        print(cls.x)   # Class variable by `cls`\n        cls.test2(cls) # Instance method by `cls`\n        cls.test3()    # Class method by `cls`\n        cls.test4()    # Static method by `cls`\n        print()\n        print(Person.x)       # Class variable by class name\n        Person.test2(&quot;Test2&quot;) # Instance method by class name\n        Person.test3()        # Class method by class name\n        Person.test4()        # Static method by class name\n    \n    def test2(self):\n        print(&quot;Test2&quot;)\n        \n    @classmethod\n    def test3(cls):\n        print(&quot;Test3&quot;)\n        \n    @staticmethod\n    def test4():\n        print(&quot;Test4&quot;)\n\nobj = Person(&quot;John&quot;)\nobj.test1() # By object\n\n# Or\n\nPerson.test1() # By class name\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Hello\nTest2\nTest3\nTest4\n\nHello\nTest2\nTest3\nTest4\n</code></pre>\n<p>And, <code>@classmethod</code> cannot call instance variables both by <code>cls</code> and directly by class name so if <code>@classmethod</code> tries to call the instance variable both by <code>cls</code> and directly by class name as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n    \n    @classmethod\n    def test1(cls):\n        print(cls.name) # Instance variable by `cls`\n        \n        # Or\n\n        print(Person.name) # Instance variable by class name\n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1()\n\n# Or\n\nPerson.test1()\n</code></pre>\n<p>The error below occurs:</p>\n<blockquote>\n<p>AttributeError: type object 'Person' has no attribute 'name'</p>\n</blockquote>\n<p>And, if <code>@classmethod</code> doesn't have <code>cls</code>:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n    \n    @classmethod\n    def test1(): # Without &quot;cls&quot;\n        print(&quot;Test1&quot;)\n  \n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1()\n\n# Or\n\nPerson.test1()\n</code></pre>\n<p><code>@classmethod</code> cannot be called, then the error below occurs as shown below:</p>\n<blockquote>\n<p>TypeError: test1() takes 0 positional arguments but 1 was given</p>\n</blockquote>\n<p>And, the name of <code>cls</code> is used in convention so other name instead of <code>cls</code> still work as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n\n    @classmethod\n    def test1(orange):\n        print(orange.x)      # Class variable\n        orange.test2(orange) # Instance method\n        orange.test3()       # Class method\n        orange.test4()       # Static method\n\n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1()\n\n# Or\n\nPerson.test1()\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Hello\nTest2\nTest3\nTest4\n</code></pre>\n<h1><code>@staticmethod</code>:</h1>\n<p>For example, <code>@staticmethod</code> can be called both by object and directly by class name as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code>class Person:\n    x = &quot;Hello&quot;\n    def __init__(self, name):\n        self.name = name\n\n    @staticmethod # Here\n    def test1():\n        print(&quot;Test1&quot;)\n    \n    def test2(self):\n        print(&quot;Test2&quot;)\n        \n    @classmethod\n    def test3(cls):\n        print(&quot;Test3&quot;)\n        \n    @staticmethod\n    def test4():\n        print(&quot;Test4&quot;)\n\nobj = Person(&quot;John&quot;)\nobj.test1() # By object\n\n# Or\n\nPerson.test1() # By class name\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Test1\n</code></pre>\n<p>And, <code>@staticmethod</code> can call the class variable and the instance, class and static methods directly by class name but not instance variable as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n    \n    @staticmethod\n    def test1():\n        print(Person.x)       # Class variable\n        Person.test2(&quot;Test2&quot;) # Instance method\n        Person.test3()        # Class method\n        Person.test4()        # Static method\n            \n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1()\n\n# Or\n\nPerson.test1()\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Hello\nTest2\nTest3\nTest4\n</code></pre>\n<p>And, if <code>@staticmethod</code> tries to call the instance variable as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n    \n    @staticmethod\n    def test1():\n        print(Person.name) # Instance variable\n            \n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1()\n\n# Or\n\nPerson.test1()\n</code></pre>\n<p>The error below occurs:</p>\n<blockquote>\n<p>AttributeError: type object 'Person' has no attribute 'name'</p>\n</blockquote>\n<p>And, <code>@staticmethod</code> doesn't need <code>self</code> or <code>cls</code> so if <code>@staticmethod</code> has <code>self</code> or <code>cls</code>, you need to pass an argument as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n    \n    @staticmethod\n    def test1(self): # With &quot;self&quot;\n        print(self)\n\n    # Or\n\n    @staticmethod\n    def test1(cls): # With &quot;cls&quot;\n        print(cls)\n\n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1(&quot;Test1&quot;) # With an argument\n\n# Or\n\nPerson.test1(&quot;Test1&quot;) # With an argument\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>Test1\n</code></pre>\n<p>Otherwise, if you don't pass an argument as shown below:</p>\n<pre class=\"lang-py prettyprint-override\"><code># ...\n    \n    @staticmethod\n    def test1(self): # With &quot;self&quot;\n        print(&quot;Test1&quot;)\n\n    # Or\n\n    @staticmethod\n    def test1(cls): # With &quot;cls&quot;\n        print(&quot;Test1&quot;)\n\n# ...\n\nobj = Person(&quot;John&quot;)\nobj.test1() # Without an argument\n\n# Or\n\nPerson.test1() # Without an argument\n</code></pre>\n<p>These errors below occur:</p>\n<blockquote>\n<p>TypeError: test1() missing 1 required positional argument: 'self'</p>\n</blockquote>\n<blockquote>\n<p>TypeError: test1() missing 1 required positional argument: 'cls'</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24418751,
+          "reputation": 59,
+          "user_id": 18345303,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Gwcwc.jpg?s=256",
+          "display_name": "JCE2423",
+          "link": "https://stackoverflow.com/users/18345303/jce2423"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1680311643,
+        "creation_date": 1680311643,
+        "answer_id": 75903786,
+        "question_id": 123198,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I would like to propose a different solution.</p>\n<pre><code>def copy(source, destination):\n   with open(source, 'rb') as file:\n       myFile = file.read()\n   with open(destination, 'wb') as file:\n       file.write(myFile)\n\ncopy(&quot;foo.txt&quot;, &quot;bar.txt&quot;)\n</code></pre>\n<p>The file is opened, and it's data is written to a new file of your choosing.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 389189,
+          "reputation": 8154,
+          "user_id": 748503,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rH5oy.jpg?s=256",
+          "display_name": "James McGuigan",
+          "link": "https://stackoverflow.com/users/748503/james-mcguigan"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1592385356,
+        "creation_date": 1592385356,
+        "answer_id": 62425566,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want the time for purpose of timing function calls, then you want time.perf_counter().</p>\n\n<pre><code>start_time = time.perf_counter()\nexpensive_function()\ntime_taken = time.perf_counter() - start_time\nprint(f'expensive_function() took {round(time_taken,2)}s')\n</code></pre>\n\n<blockquote>\n  <p>time.perf_counter() → float</p>\n  \n  <p>Return the value (in fractional seconds) of a performance counter, i.e. a clock with the highest available resolution to measure a short duration. It does include time elapsed during sleep and is system-wide. The reference point of the returned value is undefined, so that only the difference between the results of consecutive calls is valid.</p>\n  \n  <p>New in version 3.3.</p>\n  \n  <hr>\n  \n  <p>time.perf_counter_ns() → int</p>\n  \n  <p>Similar to perf_counter(), but return time as nanoseconds.</p>\n  \n  <p>New in version 3.7.</p>\n</blockquote>\n\n<ul>\n<li><a href=\"https://docs.python.org/3/library/time.html#time.perf_counter\" rel=\"nofollow noreferrer\">https://docs.python.org/3/library/time.html#time.perf_counter</a></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1024628,
+          "reputation": 2022,
+          "user_id": 1593459,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/jJEZg.png?s=256",
+          "display_name": "Ale",
+          "link": "https://stackoverflow.com/users/1593459/ale"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1596219175,
+        "creation_date": 1596219175,
+        "answer_id": 63197044,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One pretty important practical difference occurs when subclassing. If you don't mind, I'll hijack @unutbu's example:</p>\n<pre class=\"lang-py prettyprint-override\"><code>class A: \n    def foo(self, x): \n        print(&quot;executing foo(%s, %s)&quot; % (self, x)) \n \n    @classmethod\n    def class_foo(cls, x): \n        print(&quot;executing class_foo(%s, %s)&quot; % (cls, x))\n \n    @staticmethod \n    def static_foo(x): \n        print(&quot;executing static_foo(%s)&quot; % x)\n\nclass B(A):\n    pass\n</code></pre>\n<p>In <code>class_foo</code>, the method knows which class it is called on:</p>\n<pre class=\"lang-py prettyprint-override\"><code>A.class_foo(1)\n# =&gt; executing class_foo(&lt;class '__main__.A'&gt;, 1)\nB.class_foo(1)\n# =&gt; executing class_foo(&lt;class '__main__.B'&gt;, 1)\n</code></pre>\n<p>In <code>static_foo</code>, there is no way to determine whether it is called on <code>A</code> or <code>B</code>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>A.static_foo(1)\n# =&gt; executing static_foo(1)\nB.static_foo(1)\n# =&gt; executing static_foo(1)\n</code></pre>\n<p>Note that this doesn't mean you can't use other methods in a <code>staticmethod</code>, you just have to reference the class directly, which means subclasses' staticmethods will still reference the parent class:</p>\n<pre class=\"lang-py prettyprint-override\"><code>class A:\n    @classmethod\n    def class_qux(cls, x):\n        print(f&quot;executing class_qux({cls}, {x})&quot;)\n    \n    @classmethod\n    def class_bar(cls, x):\n        cls.class_qux(x)\n\n    @staticmethod\n    def static_bar(x):\n        A.class_qux(x)\n\nclass B(A):\n    pass\n\nA.class_bar(1)\n# =&gt; executing class_qux(&lt;class '__main__.A'&gt;, 1)\nB.class_bar(1)\n# =&gt; executing class_qux(&lt;class '__main__.B'&gt;, 1)\nA.static_bar(1)\n# =&gt; executing class_qux(&lt;class '__main__.A'&gt;, 1)\nB.static_bar(1)\n# =&gt; executing class_qux(&lt;class '__main__.A'&gt;, 1)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 991685,
+          "reputation": 989,
+          "user_id": 2821756,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f3562321369576141b2380483969bca4?s=256&d=identicon&r=PG",
+          "display_name": "Sia",
+          "link": "https://stackoverflow.com/users/2821756/sia"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1612323168,
+        "creation_date": 1612323168,
+        "answer_id": 66020869,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>tldr;</p>\n<p>A <code>staticmethod</code> is essentially a function bound to a class (and consequently its instances)</p>\n<p>A <code>classmethod</code> is essentially an inheritable <code>staticmethod</code>.</p>\n<p>For details, see the excellent answers by others.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6582356,
+          "reputation": 11448,
+          "user_id": 5086255,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ebxcE.jpg?s=256",
+          "display_name": "sahasrara62",
+          "link": "https://stackoverflow.com/users/5086255/sahasrara62"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1552901529,
+        "creation_date": 1552901529,
+        "answer_id": 55218236,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>using dictionary , where process the list first and then add the index to it </p>\n\n<pre><code>from collections import defaultdict\n\nindex_dict = defaultdict(list)    \nword_list =  ['foo','bar','baz','bar','any', 'foo', 'much']\n\nfor word_index in range(len(word_list)) :\n    index_dict[word_list[word_index]].append(word_index)\n\nword_index_to_find = 'foo'       \nprint(index_dict[word_index_to_find])\n\n# output :  [0, 5]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8985858,
+          "reputation": 26451,
+          "user_id": 6699447,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8f56070ad38a9729c82d20a299e73386?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "user459872",
+          "link": "https://stackoverflow.com/users/6699447/user459872"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1744144342,
+        "last_edit_date": 1744144342,
+        "creation_date": 1638103035,
+        "answer_id": 70143454,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A Pythonic way would to use <code>enumerate</code>, but you can also use <a href=\"https://docs.python.org/3/library/operator.html#operator.indexOf\" rel=\"nofollow noreferrer\"><code>indexOf</code></a> from the <code>operator</code> module. Please note that this will raise <a href=\"https://github.com/python/cpython/blob/3.10/Lib/operator.py#L179\" rel=\"nofollow noreferrer\"><code>ValueError</code> if <code>b</code> not in <code>a</code>.</a></p>\n<pre class=\"lang-none prettyprint-override\"><code>&gt;&gt;&gt; from operator import indexOf\n&gt;&gt;&gt;\n&gt;&gt;&gt; help(indexOf)\nHelp on built-in function indexOf in module _operator:\n\nindexOf(a, b, /)\n    Return the first index of b in a.\n\n&gt;&gt;&gt; indexOf((&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;), &quot;bar&quot;) # with tuple\n1\n&gt;&gt;&gt; indexOf([&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;], &quot;bar&quot;) # with list\n1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17749650,
+          "reputation": 1344,
+          "user_id": 12888115,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/1CRRX.jpg?s=256",
+          "display_name": "Kofi",
+          "link": "https://stackoverflow.com/users/12888115/kofi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1645336518,
+        "creation_date": 1645336518,
+        "answer_id": 71191706,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Attributes of now() can be used to get the current time in python:</p>\n<pre><code># importing datetime module for now()\nimport datetime\n    \n# using now() to get current time\ncurrent_time = datetime.datetime.now()\n    \n# Printing attributes of now().\nprint (&quot;The attributes of now() are : &quot;)\n    \nprint (&quot;Year : &quot;, end = &quot;&quot;)\nprint (current_time.year)\n    \nprint (&quot;Month : &quot;, end = &quot;&quot;)\nprint (current_time.month)\n    \nprint (&quot;Day : &quot;, end = &quot;&quot;)\nprint (current_time.day)\n    \nprint (&quot;Hour : &quot;, end = &quot;&quot;)\nprint (current_time.hour)\n    \nprint (&quot;Minute : &quot;, end = &quot;&quot;)\nprint (current_time.minute)\n    \nprint (&quot;Second : &quot;, end = &quot;&quot;)\nprint (current_time.second)\n    \nprint (&quot;Microsecond : &quot;, end = &quot;&quot;)\nprint (current_time.microsecond)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21102849,
+          "reputation": 422,
+          "user_id": 15512418,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/228fb695d7328b6e0f00978aada90352?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "zeeshan12396",
+          "link": "https://stackoverflow.com/users/15512418/zeeshan12396"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1650021050,
+        "creation_date": 1650021050,
+        "answer_id": 71883300,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>Initialized = 0  #Here This Initialized is global variable  \n\ndef Initialize():\n     print(&quot;Initialized!&quot;)\n     Initialized = 1  #This is local variable and assigning 1 to local variable\nwhile Initialized == 0:  \n</code></pre>\n<p>Here we are comparing global variable Initialized that 0, so while loop condition got true</p>\n<pre><code>     Initialize()\n</code></pre>\n<p>Function will get called.Loop will be infinite</p>\n<pre><code>#if we do Initialized=1 then loop will terminate  \n\nelse:\n    print(&quot;Lets do something else now!&quot;)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16956257,
+          "reputation": 113,
+          "user_id": 12264572,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mAQpEQXto9TGE5eGRfDjpU2P0Xs3mDopUI8-BdH8Mw=k-s256",
+          "display_name": "Kyle Meador",
+          "link": "https://stackoverflow.com/users/12264572/kyle-meador"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1683644283,
+        "last_edit_date": 1683644283,
+        "creation_date": 1653456481,
+        "answer_id": 72372369,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are lots of answers already, but I wanted to add a performance comparison:</p>\n<pre class=\"lang-none prettyprint-override\"><code>python3.8 -m timeit -s 'fun = &quot;this is fun;slicer = slice(0, 3)&quot;' &quot;fun_slice = fun[slicer]&quot;\n10000000 loops, best of 5: 29.8 nsec per loop\n\npython3.8 -m timeit -s 'fun = &quot;this is fun&quot;' &quot;fun_slice = fun[0:3]&quot;\n10000000 loops, best of 5: 37.9 nsec per loop\n\npython3.8 -m timeit -s 'fun = &quot;this is fun&quot;' &quot;fun_slice = fun[slice(0, 3)]&quot;\n5000000 loops, best of 5: 68.7 nsec per loop\n\npython3.8 -m timeit -s 'fun = &quot;this is fun&quot;' &quot;slicer = slice(0, 3)&quot;\n5000000 loops, best of 5: 42.8 nsec per loop\n</code></pre>\n<p>So, if you are using the same slice repeatedly, it would be beneficial and improve readability to use a slice object. However, if you are slicing only a handful of times, the <code>[:]</code> notation should be preferred.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21828879,
+          "reputation": 4670,
+          "user_id": 16124033,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ddu0p.jpg?s=256",
+          "display_name": "My Car",
+          "link": "https://stackoverflow.com/users/16124033/my-car"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1672644500,
+        "creation_date": 1672644500,
+        "answer_id": 74979870,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use slice syntax to return a sequence of characters.</p>\n<p>Specify a start and end index, separated by colons, to return part of the string.</p>\n<p>Example:</p>\n<p>Get the characters from position 2 to position 5 (not included):</p>\n<pre><code>b = &quot;Hello, World!&quot;\nprint(b[2:5])\n</code></pre>\n<p>Slice From the Start</p>\n<p>By omitting the starting index, the range will start from the first character:</p>\n<p>Example:</p>\n<p>Get the characters from the start to position 5 (not included):</p>\n<pre><code>b = &quot;Hello, World!&quot;\nprint(b[:5])\n</code></pre>\n<p>Slice To the End</p>\n<p>By omitting the end index, the range will end:</p>\n<p>Example:</p>\n<p>Get the characters from position 2, and all the way to the end:</p>\n<pre><code>b = &quot;Hello, World!&quot;\nprint(b[2:])\n</code></pre>\n<p>Negative Indexing</p>\n<p>Use a negative index to start slicing from the end of the string:\nexample.</p>\n<p>Get the characters:</p>\n<p>From: &quot;o&quot; in &quot;World!&quot; (position -5)</p>\n<p>To, but not included: &quot;d&quot; in &quot;World!&quot; (position -2):</p>\n<pre><code>b = &quot;Hello, World!&quot;\nprint(b[-5:-2])\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5565460,
+          "reputation": 1010,
+          "user_id": 5213451,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/e6e3b8e0c7d6876c16a832c49abd02d0?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Thrastylon",
+          "link": "https://stackoverflow.com/users/5213451/thrastylon"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1684312432,
+        "creation_date": 1684312432,
+        "answer_id": 76270065,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is no special upside of <code>@staticmethod</code> over <code>@classmethod</code>.\nIf you're starting a codebase from scratch and want to lean towards simplicity and consistency, just stick with <code>@classmethod</code>.</p>\n<p>If you don't trust me, what about the creator of Python?</p>\n<blockquote>\n<p>Honestly, staticmethod was something of a mistake -- I was trying to\ndo something like Java class methods but once it was released I found\nwhat was really needed was classmethod. But it was too late to get rid\nof staticmethod.</p>\n<p>— Guido van Rossum, <a href=\"https://mail.python.org/pipermail/python-ideas/2016-July/041189.html\" rel=\"nofollow noreferrer\"><em>RE: Good uses for staticmethod</em></a></p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25298386,
+          "reputation": 26824,
+          "user_id": 19123103,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nkoKw.png?s=256",
+          "display_name": "cottontail",
+          "link": "https://stackoverflow.com/users/19123103/cottontail"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1686981558,
+        "creation_date": 1686981558,
+        "answer_id": 76494930,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to loop over a dictionary and modify it in iteration (perhaps add/delete a key), in Python 2, it was possible by looping over <code>my_dict.keys()</code>. In Python 3, the iteration has to be over an explicit copy of the keys (otherwise it throws a <code>RuntimeError</code>) because <code>my_dict.keys()</code> returns a view of the dictionary keys, so any change to <code>my_dict</code> changes the view as well.</p>\n<pre class=\"lang-py prettyprint-override\"><code>my_dict = {'a': 1, 'b': 2, 'c': 3}\nfor k in my_dict:\n    my_dict.pop(k)        # &lt;---- error\n\n\n# remove keys from my_dict\nfor k in list(my_dict):\n    my_dict.pop(k)        # &lt;---- OK\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13425568,
+          "reputation": 5175,
+          "user_id": 9920947,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/iN61o.jpg?s=256",
+          "display_name": "Hadi Mir",
+          "link": "https://stackoverflow.com/users/9920947/hadi-mir"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1695382520,
+        "creation_date": 1695382520,
+        "answer_id": 77157264,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One of the simplest ways to find the index of an element in a list is to do as follows</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>arr = [\"foo\", \"bar\", \"baz\"] \nel = \"bar\"\ntry:\n  index = arr.index(el)\n  return index\nexcept:\n  return 'element not found'</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1225478,
+          "reputation": 1678,
+          "user_id": 1191101,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/6dgF4.jpg?s=256",
+          "display_name": "Alejadro Xalabarder",
+          "link": "https://stackoverflow.com/users/1191101/alejadro-xalabarder"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1744145805,
+        "last_edit_date": 1744145805,
+        "creation_date": 1698344044,
+        "answer_id": 77369448,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A function &quot;indexof&quot;, similar to another languages that returns -1 if the element is not found, can be written like:</p>\n<pre><code>def indexof (obj, elem, offset=0):\n    if elem in obj[offset:]:\n        return offset + obj[offset:].index(elem)\n    return -1\n\n\nobj = [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;, &quot;foo&quot;]\n\nprint (indexof(obj, &quot;not here&quot;))\nprint (indexof(obj, &quot;baz&quot;))\nprint (indexof(obj, &quot;foo&quot;, 1))\n</code></pre>\n<p>which returns</p>\n<pre class=\"lang-none prettyprint-override\"><code>-1\n2\n3\n</code></pre>\n<p>Or an optimized version for big lists</p>\n<pre><code>def indexof (obj, elem, offset=0):\n    if offset == 0:\n       # No need for a sublist\n       if elem in obj:\n          return obj.index(elem)\n       return -1\n\n    sublist = obj[offset:]\n    if elem in sublist:\n        return offset + sublist.index(elem)\n    return -1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9746314,
+          "reputation": 506,
+          "user_id": 7226192,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fd2de742eb145d008b2a9a9d812ce0ef?s=256&d=identicon&r=PG",
+          "display_name": "JamesC",
+          "link": "https://stackoverflow.com/users/7226192/jamesc"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1742886155,
+        "last_edit_date": 1742886155,
+        "creation_date": 1720682776,
+        "answer_id": 78734109,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Most of the answers here are great, but some are very long, especially for those who seek short-yet-to-the-point answer.</p>\n<p>So, in a unit/file each variable outside any function is considered a global variable.\nAnd if you'd like to use it inside a function of that unit you'll need to explicitly declare you're referring to that global variable.</p>\n<p>Here is a simple example:</p>\n<p>Say, I need a static/global variable to keep its value during the entire running of the program and not reset when leaving its scope, and say we need to increase it by 1 every time we enter the function, or set it to a new integer value.</p>\n<p>A correct and simple way to do it is this:</p>\n<pre><code>myGlobalVar = 0\n\ndef foo(newVal=None):\n\n    global myGlobalVar # Declare you are referring to the global var above\n\n    if((newVal==None) or (not str(newVal).isnumeric())):\n        myGlobalVar = myGlobalVar + 1\n    else:\n        myGlobalVar =  newVal\n\n    print(&quot;myGlobalVar is: &quot; + str(myGlobalVar))\n</code></pre>\n<p>If we call from anywhere in the code (other modules, files, and functions):</p>\n<pre><code>lg.foo()\nlg.foo()\nlg.foo(13)\nlg.foo()\nlg.foo(&quot;asd12&quot;)\nlg.foo()\nlg.foo(0)\nlg.foo()\nlg.foo()\n</code></pre>\n<p>We'll get:</p>\n<pre class=\"lang-none prettyprint-override\"><code>myGlobalVar is: 1\nmyGlobalVar is: 2\nmyGlobalVar is: 13\nmyGlobalVar is: 14\nmyGlobalVar is: 15\nmyGlobalVar is: 16\nmyGlobalVar is: 0\nmyGlobalVar is: 1\nmyGlobalVar is: 2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 29723923,
+          "reputation": 432,
+          "user_id": 22780476,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/ACg8ocKQr0Gzesee-wVOgUZTiA37dP9w6qEc10Zn_Q6RSpkWgnkK=k-s256",
+          "display_name": "amrita yadav",
+          "link": "https://stackoverflow.com/users/22780476/amrita-yadav"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1744146694,
+        "last_edit_date": 1744146694,
+        "creation_date": 1740561829,
+        "answer_id": 79469156,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here are different methods to find all occurrences of &quot;bar&quot; in a list, I have ranked by execution speed and usecase:</p>\n<pre><code>lst = [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;]\nitem = &quot;bar&quot;\n</code></pre>\n<p><code>itertools.compress</code> <strong>(Fastest: ~0.026 s) Memory Efficient</strong></p>\n<pre><code>from itertools import compress\nindices = list(compress(range(len(lst)), [val == item for val in lst]))\n</code></pre>\n<p><code>List Comprehension</code> <strong>(~0.018 s) readability and simplicity</strong></p>\n<pre><code>indices = [i for i, v in enumerate(lst) if v == item]\n</code></pre>\n<p><code>collections.deque</code> <strong>(~0.053 s) Faster Append</strong></p>\n<pre><code>from collections import deque\nindices = deque()\nfor i, val in enumerate(lst):\n    if val == item:\n        indices.append(i)\nindices = list(indices)\n</code></pre>\n<p><code>filter + lambda</code> <strong>(~0.029 s) Functional Approach</strong></p>\n<pre><code>indices = list(filter(lambda i: lst[i] == item, range(len(lst))))\n</code></pre>\n<p><code>NumPy (np.where)</code> <strong>(~0.165 s) Faster for Large Lists</strong></p>\n<pre><code>import numpy as np\nindices = np.where(np.array(lst) == item)[0].tolist()\n</code></pre>\n<p><code>Pandas (pd.Series.index)</code> <strong>(~9.475 s) Best for DataFrames &amp; Large Datasets</strong></p>\n<pre><code>import pandas as pd\nindices = pd.Series(lst).index[pd.Series(lst) == item].tolist()\n</code></pre>\n<p>Output:</p>\n<pre class=\"lang-none prettyprint-override\"><code>[1]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2967426,
+          "reputation": 1379,
+          "user_id": 2520298,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c01eb22eecbd0cf1dd01dfc376a8321b?s=256&d=identicon&r=PG",
+          "display_name": "mirek",
+          "link": "https://stackoverflow.com/users/2520298/mirek"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1583164903,
+        "creation_date": 1583164903,
+        "answer_id": 60492563,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>staticmethod has no access to attibutes of the object, of the class, or of parent classes in the inheritance hierarchy.\nIt can be called at the class directly (without creating an object).</p>\n\n<p>classmethod has no access to attributes of the object. It however can access attributes of the class and of parent classes in the inheritance hierarchy.\nIt can be called at the class directly (without creating an object). If called at the object then it is the same as normal method which doesn't access <code>self.&lt;attribute(s)&gt;</code> and accesses <code>self.__class__.&lt;attribute(s)&gt;</code> only.</p>\n\n<p>Think we have a class with <code>b=2</code>, we will create an object and re-set this to <code>b=4</code> in it.\nStaticmethod cannot access nothing from previous.\nClassmethod can access <code>.b==2</code> only, via <code>cls.b</code>.\nNormal method can access both: <code>.b==4</code> via <code>self.b</code> and <code>.b==2</code> via <code>self.__class__.b</code>.</p>\n\n<p>We could follow the KISS style (keep it simple, stupid): Don't use staticmethods and classmethods, don't use classes without instantiating them, access only the object's attributes <code>self.attribute(s)</code>. There are languages where the OOP is implemented that way and I think it is not bad idea. :)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18602155,
+          "reputation": 113,
+          "user_id": 13556726,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/LobxW.png?s=256",
+          "display_name": "dna-data",
+          "link": "https://stackoverflow.com/users/13556726/dna-data"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1619023051,
+        "last_edit_date": 1619023051,
+        "creation_date": 1614883859,
+        "answer_id": 66481258,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <code>df.iloc[]</code>. For example, using dataframe 'rows_df':</p>\n<p><a href=\"https://i.sstatic.net/eRESg.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/eRESg.png\" alt=\"Enter image description here\" /></a></p>\n<p><em>Or</em></p>\n<p>To get values from a specific row, you can convert the dataframe into ndarray.</p>\n<p>Then select the row and column values like this:</p>\n<p><a href=\"https://i.sstatic.net/7iMUn.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/7iMUn.png\" alt=\"Enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3563090,
+          "reputation": 1318,
+          "user_id": 2975438,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4a316c722c57865cf7d77c3d7e830c4f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "illuminato",
+          "link": "https://stackoverflow.com/users/2975438/illuminato"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1620131328,
+        "creation_date": 1620131328,
+        "answer_id": 67384774,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple option:</p>\n<pre><code>a = [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;]\n[i for i in range(len(a)) if a[i].find(&quot;bar&quot;) != -1]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21902049,
+          "reputation": 1210,
+          "user_id": 16187613,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Gj9dF72nwVRT23F1EOyH3QA7_NTn-tTVduynj4Hqw=k-s256",
+          "display_name": "Faraaz Kurawle",
+          "link": "https://stackoverflow.com/users/16187613/faraaz-kurawle"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1647512284,
+        "last_edit_date": 1647512284,
+        "creation_date": 1624269932,
+        "answer_id": 68065961,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's the code which will only show time according to your question:</p>\n<pre><code> from datetime import datetime\n time= datetime.now()\n b = time.strftime(&quot;%H:%M:%S&quot;)\n print(b)\n</code></pre>\n<ul>\n<li>Used <code>datetime.now()</code> to get the current date and time.</li>\n<li>Then used <code>.strftime</code> to get desired value i.e time only.</li>\n</ul>\n<p><a href=\"https://www.tutorialspoint.com/python/time_strftime.htm\" rel=\"nofollow noreferrer\"><code>strftime</code></a> is used to retrieve the desired output or to change the default format according to our need.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9934922,
+          "reputation": 5287,
+          "user_id": 7353562,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://lh5.googleusercontent.com/-qyN5nHuHEK0/AAAAAAAAAAI/AAAAAAAAABU/T8PQ2I0TKi4/s256-rj/photo.jpg",
+          "display_name": "Arpan Saini",
+          "link": "https://stackoverflow.com/users/7353562/arpan-saini"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1626805080,
+        "creation_date": 1626805080,
+        "answer_id": 68459641,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Definition of static method and class method from it's documentation. and When to use static method and when to use class method.</strong></p>\n<ul>\n<li><p><strong>Static method</strong> are like static method in java and C#, it won't use any initialize value of the class, all it need from outside to work fine.</p>\n</li>\n<li><p><strong>class method</strong>: are generally used for inheritance override, when we over-ride a method, and then we use CLS instance to tell if we want to call method of child or parent class. in case you want to use both the methods with same name and different signature.</p>\n</li>\n</ul>\n<p>staticmethod(function) -&gt; method</p>\n<pre><code>Convert a function to be a static method.\n\nA static method does not receive an implicit first argument.\nTo declare a static method, use this idiom:\n\n     class C:\n         @staticmethod\n         def f(arg1, arg2, ...):\n             ...\n\nIt can be called either on the class (e.g. C.f()) or on an instance\n(e.g. C().f()).  The instance is ignored except for its class.\n\nStatic methods in Python are similar to those found in Java or C++.\nFor a more advanced concept, see the classmethod builtin.\n&quot;&quot;&quot;\n</code></pre>\n<p>classmethod(function) -&gt; method</p>\n<pre><code>Convert a function to be a class method.\n\nA class method receives the class as implicit first argument,\njust like an instance method receives the instance.\nTo declare a class method, use this idiom:\n\n  class C:\n      @classmethod\n      def f(cls, arg1, arg2, ...):\n          ...\n\nIt can be called either on the class (e.g. C.f()) or on an instance\n(e.g. C().f()).  The instance is ignored except for its class.\nIf a class method is called for a derived class, the derived class\nobject is passed as the implied first argument.\n\nClass methods are different than C++ or Java static methods.\nIf you want those, see the staticmethod builtin.\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2441865,
+          "reputation": 141,
+          "user_id": 2130154,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/BLnMD.jpg?s=256",
+          "display_name": "theAccountant.py",
+          "link": "https://stackoverflow.com/users/2130154/theaccountant-py"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1642455652,
+        "creation_date": 1642455652,
+        "answer_id": 70747846,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A dictionary in Python is a collection of key-value pairs. Each key is connected to a value, and you can use a key to access the value associated with that key. A key's value can be a number, a string, a list, or even another dictionary. In this case, threat each &quot;key-value pair&quot; as a separate row in the table: d is your table with two columns. the key is the first column, key[value] is your second column. Your for loop is a standard way to iterate over a table.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1985247,
+          "reputation": 463,
+          "user_id": 1780667,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://i.sstatic.net/uI0nx.jpg?s=256",
+          "display_name": "Deepeshkumar",
+          "link": "https://stackoverflow.com/users/1780667/deepeshkumar"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1651723268,
+        "creation_date": 1651723268,
+        "answer_id": 72121787,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One can use zip() function to get the index of the value in the list. The code could be;</p>\n<pre><code>list1 = [&quot;foo&quot;,&quot;bar&quot;,&quot;baz&quot;]\nfor index,value in zip(range(0,len(list1)),list1):\n    if value == &quot;bar&quot;:\n        print(index)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5595162,
+          "reputation": 367,
+          "user_id": 4433157,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-d3AOHTsfRr0/AAAAAAAAAAI/AAAAAAAAABY/CC6inThwvYk/s256-rj/photo.jpg",
+          "display_name": "David Mendes",
+          "link": "https://stackoverflow.com/users/4433157/david-mendes"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1664184701,
+        "creation_date": 1664184701,
+        "answer_id": 73852182,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I'd like to add on top of all the previous answers the following, which is not official, but adheres to standards.</p>\n<p>First of all you can look at always giving the least amount of privilege necessary. So if you don't need something specific to the instance, make it a class method. If you don't need something specific to the class, make it a static method.</p>\n<p>Second thing is consider what you can communicate by the type of method that you make it. Static Method - helper function meant to be used outside of the class itself. Class function - can be called without instantiation however is meant to be used with that class only - otherwise would've been a static method ! Instance method - meant to be used only by instances.</p>\n<p>This can help you in communicating patterns and how your code should be used.</p>\n<pre><code>class Foo:\n    @classmethod\n    def bar(cls, id: int = None):\n        query = session.query(\n            a.id,\n            a.name,\n            a.address,\n        )\n\n        if id is not None:\n            query = query.filter(a.id == id)\n\n        return query\n</code></pre>\n<p>For example the above -- there is no reason why the method bar could not be static. However by making it a class method you communicate that it should be used by the class itself, as opposed it being a helper function meant to be used elsewhere !</p>\n<p>Remember the above is not official, rather my personal preference</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6317514,
+          "reputation": 1814,
+          "user_id": 6425831,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2d8df927ca885cc4a64536ee49603119?s=256&d=identicon&r=PG",
+          "display_name": "saolof",
+          "link": "https://stackoverflow.com/users/6425831/saolof"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1671028618,
+        "creation_date": 1671028618,
+        "answer_id": 74799887,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Don't. If you absolutely need to, use the <code>.index(item...)</code> method on list. However, it takes linear time, and if you find yourself reaching for it, you are probably misusing lists to do something you should not do with them.</p>\n<p>Most likely, you care either about 1) a two-way mapping between integers and items, or 2) about finding an item in a <em>sorted</em> list of items.</p>\n<p>For the first one, use a pair of dictionaries. If you want a library that does this for you, use the <code>bidict</code> library.</p>\n<p>For the second one, use methods that can properly make use of the fact that the list is sorted. Use the built-in <code>bisect</code> module in python.</p>\n<p>If you find yourself wanting to insert items in a sorted list, you should also not use a sorted list. Either weaken the sorted requirement to a heap using the builtin  <code>heapq</code> module, or use the <code>sortedcontainers</code> library.</p>\n<p>It is bad practice to use a data structure that is not designed for what you want to do. Using one that matches the task you give it will both telegraph to the reader that you want to do that specific thing, and also make your solution a lot faster/more scalable in practice.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10878712,
+          "reputation": 123,
+          "user_id": 8561349,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/wSVc0.jpg?s=256",
+          "display_name": "Sanu",
+          "link": "https://stackoverflow.com/users/8561349/sanu"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1744145146,
+        "last_edit_date": 1744145146,
+        "creation_date": 1673131480,
+        "answer_id": 75044299,
+        "question_id": 176918,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple solution in Python:</p>\n<pre><code>li1 = [&quot;foo&quot;, &quot;bar&quot;, &quot;baz&quot;]\nfor i in range(len(li1)):\n     if li1[i] == &quot;bar&quot;:\n          print(i)\n</code></pre>\n<p>The data type of the list elements is irrelevant. Just replace the &quot;bar&quot; with the element you are looking for. We can also write a function for this as:</p>\n<pre><code>def indexfinder(element,lis):\n    for i in range(len(lis)):\n        if lis[i] == element:\n            return i\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3813614,
+          "reputation": 11881,
+          "user_id": 3163618,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://www.gravatar.com/avatar/7baa9537384cb1b60aab8e624d2fde2b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "qwr",
+          "link": "https://stackoverflow.com/users/3163618/qwr"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1726438148,
+        "creation_date": 1726438148,
+        "answer_id": 78988441,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>An additional bit of info: Formally, <a href=\"https://stackoverflow.com/questions/32699437/how-to-understand-dynamic-scoping-using-python-code\">python uses <em>lexical scoping</em></a> (as do most languages). In library.py, if you defined</p>\n<pre><code>x = 1\ndef f(): return x\n</code></pre>\n<p>then in another file, file.py</p>\n<pre><code>from library import f\nx = 2\nprint(f())\n</code></pre>\n<p>that file will print 1, because <code>f</code> will use local variable <code>x</code> in its module scope, and not its immediate calling scope. Similarly, if library.py didn't define <code>x</code> at all, running file.py will complain about <code>x</code> not being defined.</p>\n<p>In <em>dynamic scoping</em>, such as in bash (not a great language to reason easily about), the value of <code>x</code> really would be determined by its closest calling namespace.</p>\n<p>You can avoid this confusion by simply not using global variables, or only using global constants defined in the same scope. By using pure functions, the return value only depends on the arguments, making reasoning about it much easier.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4007434,
+          "reputation": 113,
+          "user_id": 3301776,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/poXcnQfg.jpg?s=256",
+          "display_name": "iinquisitiveTechie",
+          "link": "https://stackoverflow.com/users/3301776/iinquisitivetechie"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1771547980,
+        "last_edit_date": 1771547980,
+        "creation_date": 1729097170,
+        "answer_id": 79095038,
+        "question_id": 16476924,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>iterrows() is not an efficient way to iterate through the rows in a pandas dataFrame especially when dealing with large data.\nIf possible, you should try to use vectorized operations or apply functions instead.</p>\n<p>You can read the documentation on <em><a href=\"https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.apply.html\" rel=\"nofollow noreferrer\">pandas.DataFrame.apply</a></em>.</p>\n<p>This might help others to code in a more Pythonic way.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21198005,
+          "reputation": 109,
+          "user_id": 15589181,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1890a30c02f3462ad1187774234d586d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rohit_VE",
+          "link": "https://stackoverflow.com/users/15589181/rohit-ve"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1621414596,
+        "last_edit_date": 1621414596,
+        "creation_date": 1621410939,
+        "answer_id": 67599090,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Let's get straight to the point. If the word key is just a variable, as you have mentioned then the main thing to note is that when you run a <strong>'FOR LOOP'</strong> over a dictionary it runs through only the <em>'keys'</em> and ignores the <em>'values'</em>.</p>\n<pre><code>d = {'x': 1, 'y': 2, 'z': 3} \nfor key in d:\n    print (key, 'corresponds to', d[key])\n</code></pre>\n<p>rather try this:</p>\n<pre><code>d = {'x': 1, 'y': 2, 'z': 3} \nfor i in d:\n    print (i, 'corresponds to', d[i])\n</code></pre>\n<p>but if you use a function like:</p>\n<pre><code>d = {'x': 1, 'y': 2, 'z': 3}\nprint(d.keys())\n</code></pre>\n<p>in the above case <strong>'keys'</strong> is just not a variable, its a function.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11259200,
+          "reputation": 1025,
+          "user_id": 8258014,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4AplU.jpg?s=256",
+          "display_name": "Sankar guru",
+          "link": "https://stackoverflow.com/users/8258014/sankar-guru"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1642427624,
+        "creation_date": 1642427624,
+        "answer_id": 70742500,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Use this  method for UTC DateTime, local Date-Time, and convert am and pm</strong></p>\n<pre><code>import pytz\nfrom datetime import datetime\n\n#UTC Time\nprint(&quot;UTC Date and time&quot;)\nepoch: datetime =datetime.now().replace(tzinfo=pytz.utc)\nprint(epoch)\n\n#local date and time\nprint(&quot;Local Date and time&quot;)\ntoday = datetime.now()\nlocal_time = today.strftime(&quot;%Y-%M-%d:%H:%M:%S&quot;)\nprint(local_time)\n\n#convert time to AM PM format\nprint(&quot;Date and time AM and PM&quot;)\nnow = today.strftime(&quot;%Y-%M-%d:%I:%M %p&quot;)\nprint(now)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24183082,
+          "reputation": 632,
+          "user_id": 18143450,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4avb0.png?s=256",
+          "display_name": "Matei Piele",
+          "link": "https://stackoverflow.com/users/18143450/matei-piele"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1644778410,
+        "creation_date": 1644778410,
+        "answer_id": 71103877,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Gets the current time and converts it to string:</p>\n<pre><code>from datetime import datetime\ndatetime.now().strftime('%Y-%m-%d %H:%M:%S')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20883683,
+          "reputation": 29,
+          "user_id": 15340769,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiSWkn6UBfEcvWBWNgf3XuR4qLh5rjIFss36WDn8Q=k-s256",
+          "display_name": "陳遠謀",
+          "link": "https://stackoverflow.com/users/15340769/%e9%99%b3%e9%81%a0%e8%ac%80"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1671309307,
+        "creation_date": 1671309307,
+        "answer_id": 74837315,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import datetime\nimport pytz # for timezone()\nimport time\n\ncurrent_time1 = datetime.datetime.now()\ncurrent_time2 = datetime.datetime.now(pytz.timezone('Asia/Taipei'))\ncurrent_time3 = datetime.datetime.utcnow()\ncurrent_time4 = datetime.datetime.now().isoformat()\ncurrent_time5 = time.gmtime(time.time())\n\nprint(&quot;datetime.datetime.now():&quot;, current_time1)\nprint(&quot;datetime.datetime.now(pytz.timezone('Asia/Taipei')):&quot;, current_time2)\nprint(&quot;datetime.utcnow():&quot;, current_time3)\nprint(&quot;datetime.datetime.now().isoformat():&quot;, current_time4)\nprint('time.gmtime(time.time()): ', current_time5)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1504646,
+          "reputation": 13913,
+          "user_id": 1408347,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://i.sstatic.net/7mD3y.jpg?s=256",
+          "display_name": "Brian",
+          "link": "https://stackoverflow.com/users/1408347/brian"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1674454995,
+        "last_edit_date": 1674454995,
+        "creation_date": 1674454513,
+        "answer_id": 75206161,
+        "question_id": 415511,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you need a time-zone aware solution. I like to use the following 5 lines of code to get the current time.</p>\n<pre><code>from datetime import datetime\nimport pytz\n\n# Specify the timezone\nmy_time_zone = pytz.timezone('Asia/Singapore')\n\n# Pass the timezone to datetime.now() function\nmy_time = datetime.now(my_time_zone)\n\n# Convert the type `my_time` to string with '%Y-%m-%d %H:%M:%S' format.\ncurrent_time = my_time.strftime('%Y-%m-%d %H:%M:%S') # current_time would be something like 2023-01-23 14:09:48\n</code></pre>\n<p>You can find the list of all timezones using <code>pytz.all_timezones</code>.</p>\n<p>The meaning of the symbols in <code>%Y-%m-%d %H:%M:%S</code> can be found in <a href=\"https://www.geeksforgeeks.org/python-strftime-function/\" rel=\"nofollow noreferrer\">geeksforgeeks Python strftime() function</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13231424,
+          "reputation": 9,
+          "user_id": 12233996,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9aefe06a7fc5373df8297828600b1009?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "m.r",
+          "link": "https://stackoverflow.com/users/12233996/m-r"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1679677570,
+        "creation_date": 1679677570,
+        "answer_id": 75836459,
+        "question_id": 3294889,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When you loop over a dict, this is what actually happening:</p>\n<pre><code>&gt;&gt;&gt; d = {'x': 1, 'y': 2, 'z': 3}\n&gt;&gt;&gt; iter(d)\nOut[408]: &lt;dict_keyiterator at 0x2b240fc6d40&gt;\n&gt;&gt;&gt; list(iter(d))\nOut[409]: ['x', 'y', 'z']\n&gt;&gt;&gt; for key in iter(d):\n        print(key)    \nx\ny\nz\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3827341,
+          "reputation": 29,
+          "user_id": 3173880,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d7d6a65490490a1f630947b7704ba864?s=256&d=identicon&r=PG",
+          "display_name": "RedMattis",
+          "link": "https://stackoverflow.com/users/3173880/redmattis"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1657805073,
+        "creation_date": 1657805073,
+        "answer_id": 72981281,
+        "question_id": 448271,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're using Python 2 and want to load siblings of your file you can simply add the parent folder of your file to your system paths of the session. It will behave about the same as if your current file was an init file.</p>\n<pre><code>import os\nimport sys\ndir_path = os.path.dirname(__file__)\nsys.path.insert(0, dir_path)\n</code></pre>\n<p>After that regular imports relative to the file's directory will work just fine. E.g.</p>\n<pre><code>import cheese\nfrom vehicle_parts import *\n# etc.\n</code></pre>\n<p>Generally you want to use a proper <strong>init</strong>.py file instead though, but when dealing with legacy code you might be stuck with f.ex. a library hard-coded to load a particular file and nothing but. For those cases this is an alternative.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18217982,
+          "reputation": 11,
+          "user_id": 15346189,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-qclbF_JFhpk/AAAAAAAAAAI/AAAAAAAAAAA/AAKWJJO7VROxswl8qQjhNcq00JwD2R11Gw/s256-rj/photo.jpg",
+          "display_name": "zaldi 1",
+          "link": "https://stackoverflow.com/users/15346189/zaldi-1"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1742875856,
+        "last_edit_date": 1742875856,
+        "creation_date": 1669862741,
+        "answer_id": 74636428,
+        "question_id": 423379,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to access a global variable, you just add the <code>global</code> keyword inside your function</p>\n<p>Example:</p>\n<pre><code>global_var = 'yeah'\n\ndef someFunc():\n   global global_var;\n   print(nam_of_var)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2155533,
+          "reputation": 57,
+          "user_id": 1910875,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/697d1374ab05f9c2a93dfdbdfd37480a?s=256&d=identicon&r=PG",
+          "display_name": "Cathal Garvey",
+          "link": "https://stackoverflow.com/users/1910875/cathal-garvey"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1355771424,
+        "last_edit_date": 1355771424,
+        "creation_date": 1355770300,
+        "answer_id": 13920259,
+        "question_id": 136097,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A quick hack-up ofotherwise identical methods in iPython reveals that <code>@staticmethod</code> yields marginal performance gains (in the nanoseconds), but otherwise it seems to serve no function. Also, any performance gains will probably be wiped out by the additional work of processing the method through <code>staticmethod()</code> during compilation (which happens prior to any code execution when you run a script).</p>\n\n<p>For the sake of code readability I'd avoid <code>@staticmethod</code> unless your method will be used for loads of work, where the nanoseconds count.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1184524,
+          "reputation": 1696,
+          "user_id": 1243435,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/3a32d55c58f4b509734db6b5efb0d6a5?s=256&d=identicon&r=PG",
+          "display_name": "Robert",
+          "link": "https://stackoverflow.com/users/1243435/robert"
+        },
+        "is_accepted": false,
+        "score": -8,
+        "last_activity_date": 1658059734,
+        "creation_date": 1658059734,
+        "answer_id": 73011643,
+        "question_id": 509211,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a simple mnemonic for remembering how it works:</p>\n<ul>\n<li><code>S L *I* C *E*</code></li>\n<li>the 'i' of slice comes first and stands for <em>inclusive</em>,</li>\n<li>the 'e' comes last and stands for <em>exclusive</em>.</li>\n</ul>\n<p>So <code>array[j:k]</code> will <em>include</em> the <code>j</code>th element and <em>exclude</em> the <code>k</code>th element.</p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 107
+  }
+}

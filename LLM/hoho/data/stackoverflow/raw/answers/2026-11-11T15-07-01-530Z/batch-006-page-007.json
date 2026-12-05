@@ -1,0 +1,1466 @@
+{
+  "fetched_at": "2026-11-11T15:07:31.618Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/950087;9329446;359494;1144783;105034;46155;1026069;901712;122102;237104/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 7,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 21059612,
+          "reputation": 1261,
+          "user_id": 15478252,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EkQkd.png?s=256",
+          "display_name": "Force Bolt",
+          "link": "https://stackoverflow.com/users/15478252/force-bolt"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1619592233,
+        "score": 1,
+        "last_activity_date": 1619592233,
+        "creation_date": 1619592233,
+        "answer_id": 67295040,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>// Try this regular Expression by ES6 function\n\nconst emailValidate = (email) =&gt; {\n  const regexp= /^[\\w.%+-]+@[\\w.-]+\\.[\\w]{2,6}$/;\n  return regexp.test(email);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19975412,
+          "reputation": 648,
+          "user_id": 14639867,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/70346299decfb6b8b351b4e7ea0ade60?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "9pfs",
+          "link": "https://stackoverflow.com/users/14639867/9pfs"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1623367769,
+        "creation_date": 1623367769,
+        "answer_id": 67929567,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Make a <code>fetch</code> request and <code>eval</code> the result.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10676697,
+          "reputation": 750,
+          "user_id": 7859952,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-G_gszv5AgEU/AAAAAAAAAAI/AAAAAAAAAjs/6cnl4h-gvdI/s256-rj/photo.jpg",
+          "display_name": "smallscript",
+          "link": "https://stackoverflow.com/users/7859952/smallscript"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1625447404,
+        "creation_date": 1625447404,
+        "answer_id": 68249879,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My general solution taken from the <code>efekt.js.st</code> library from <strong>EdgeS</strong> <em>(which I authored)</em>.</p>\n<blockquote>\n<p><strong>shameless plug alert</strong> - I am on other stackexchange network sites. This is a relink of <a href=\"https://codereview.stackexchange.com/questions/263764/dynamic-load-css-or-script\"><code>https://codereview.stackexchange.com/questions/263764/dynamic-load-css-or-script</code></a>.</p>\n</blockquote>\n<p>What code or design would you use to support dynamic-loading of <code>css</code> and <code>scripts</code>?</p>\n<p><strong>Requirements</strong></p>\n<ul>\n<li>support <strong>promise-await-async</strong> including <strong>error-handling</strong></li>\n<li>support <strong>load-once</strong> caching, including <strong>reloading</strong></li>\n<li>support load in <code>head</code>, <code>body</code>, or current <code>script-element</code></li>\n<li>support load <code>css</code>, <code>js</code>, <code>mjs</code> <em>modules</em> or other script-types</li>\n<li>support other tag <strong>attrs</strong>, like <code>nonce</code>, <code>crossorigin</code>, etc</li>\n</ul>\n<pre class=\"lang-js prettyprint-override\"><code>static loadScriptOrStyle(url, options) {\n  // provenance :&lt;# **Smallscript EdgeS efekt** `efekt.js.st` github libraries #&gt;\n  // returns    :&lt;Promise#onload;onerror&gt;\n  // options    :&lt;# `fIgnoreCache`, `fAppendToHead`, `fUrlIsStyle`, `attrs:{}` #&gt;\n  const head = document.head; let node = options?.fAppendToBody ? document.body : head;\n  const url_loader_cache = document.head.url_loader_cache\n    ? head.url_loader_cache\n    : (head.url_loader_cache = {script:{},link:{}})\n  const kind = (options?.fUrlIsStyle || /\\.css(?:(?:\\?|#).*)?$/i.test(url))\n    ? 'link' : 'script';\n  // check already-loaded cache\n  if(url_loader_cache[kind][url]) {\n    const el = url_loader_cache[kind][url];\n    // support `fIgnoreCache` reload-option; should not use on `head`\n    if(options?.fIgnoreCache)\n      el.remove();\n    else\n      return(new CustomEvent('cache',{detail:el}));\n  }\n  // (re)create and record it\n  const self = document.currentScript;\n  const el = url_loader_cache[kind][url] = document.createElement(kind);\n  const append = (!self || options?.fAppendToHead || options?.fAppendToBody)\n    ? el =&gt; node.appendChild(el)\n    : el =&gt; self.parentNode.insertBefore(el, self);\n  const load = new Promise((resolve, reject) =&gt; {\n    el.onload  = e =&gt; {e.detail = el;resolve(e)};\n    el.onerror = e =&gt; {e.detail = el;reject(e)};\n    // `onload` or `onerror` possibly alter `cache` value\n    // throw(new URIError(`The ${url} didn't load correctly.`))\n  });\n  // configure `module` attr, as appropriate\n  if(/\\.mjs(?:(?:\\?|#).*)?$/i.test(url))\n    el.type = 'module'\n  // configure other attrs as appropriate (referrer, nonce, etc)\n  for(const key in options?.attrs) {el[key] = attrs[key]}\n  // trigger it\n  if(kind === 'link') el.rel = 'stylesheet', el.href = url; else el.src = url;\n  append(el);\n  return(load);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1857353,
+          "reputation": 4575,
+          "user_id": 11209037,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1b4e84cca9044533aeec2f160746862d?s=256&d=identicon&r=PG",
+          "display_name": "francis",
+          "link": "https://stackoverflow.com/users/11209037/francis"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1627048557,
+        "creation_date": 1627048557,
+        "answer_id": 68500364,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using RegExp:</p>\n<pre><code>console.log(new RegExp('26242').test(['23525', '26242', '25272'].join(''))) // true\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22517997,
+          "reputation": 186,
+          "user_id": 16711980,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XewOT.jpg?s=256",
+          "display_name": "Enrico K&#246;nig",
+          "link": "https://stackoverflow.com/users/16711980/enrico-k%c3%b6nig"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1641464434,
+        "creation_date": 1641464434,
+        "answer_id": 70605647,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>So if you want it quick, and easy...\nTry this:</p>\n<pre><code>function include(filename)\n{\n    var head = document.getElementsByTagName('head')[0];\n\n    var script = document.createElement('script');\n    script.src = filename;\n    script.type = 'text/javascript';\n\n    head.appendChild(script)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22517997,
+          "reputation": 186,
+          "user_id": 16711980,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XewOT.jpg?s=256",
+          "display_name": "Enrico K&#246;nig",
+          "link": "https://stackoverflow.com/users/16711980/enrico-k%c3%b6nig"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1663432662,
+        "last_edit_date": 1663432662,
+        "creation_date": 1641472646,
+        "answer_id": 70607206,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It’s this simple:</p>\n<pre><code>var js = document.createElement(&quot;script&quot;);\n\njs.type = &quot;text/javascript&quot;;\njs.src = jsFilePath;\n\ndocument.body.appendChild(js);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4944718,
+          "reputation": 27387,
+          "user_id": 4116300,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://i.sstatic.net/AmEPY.png?s=256",
+          "display_name": "Roh&#236;t J&#237;ndal",
+          "link": "https://stackoverflow.com/users/4116300/roh%c3%act-j%c3%adndal"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1652853064,
+        "creation_date": 1652853064,
+        "answer_id": 72283811,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're just trying to check whether a value is included in a collection, It would be more appropriate to use a <code>Set</code>, As <code>Arrays</code> can have duplicate values whereas <code>Sets</code> cannot. Also, Replacing <code>array.includes</code> with <code>set.has</code> improves the performance from O(n<sup>2</sup>) to O(n). This will be useful when you have to look up multiple values for the same Set. so if you're just going to look up a single value, there's no benefit to use <code>set.has</code>, you can just use an <code>array.includes</code>.</p>\n<p>Created a <a href=\"https://jsbench.me/msl3b5k9r7/1\" rel=\"nofollow noreferrer\">jsbench</a> demo, You can run this to check the performance.</p>\n<p>Screenshot of the test execution <strong>:</strong></p>\n<p><a href=\"https://i.sstatic.net/tDfbw.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/tDfbw.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2305074,
+          "reputation": 2020,
+          "user_id": 2024493,
+          "user_type": "registered",
+          "accept_rate": 52,
+          "profile_image": "https://www.gravatar.com/avatar/bc203a72027505471c6de9bf0aca5d71?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Maciek",
+          "link": "https://stackoverflow.com/users/2024493/maciek"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1672937393,
+        "creation_date": 1672937393,
+        "answer_id": 75021804,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to have a single link to all your javascript functions which are located in different files, you can do something like this using php:</p>\n<p>Create a php file that will store all your javascript functions/triggers <code>javascript.php</code> and make sure its a <code>.php</code> file:</p>\n<p><strong>in your <code>&lt;head&gt;</code> section</strong></p>\n<pre><code> &lt;script src=&quot;/directory/javascript.php&quot;&gt;&lt;/script&gt;\n</code></pre>\n<p>Let say you have a folder called <code>/functions</code> where all the javascript files are located. Within your <code>javascript.php</code>, create a <strong>header</strong> with <strong>content type</strong> <code>application/javascript</code>, and use php <code>glob</code> to include all the javascript files/scripts like so:</p>\n<p><strong>javascript.php</strong></p>\n<pre><code>&lt;?php \nheader(&quot;content-type:application/javascript&quot;);\nforeach(glob(&quot;/functions/*.js&quot;) as $filename){include($filename);}\n?&gt; \n</code></pre>\n<p>Now you can just create separate javascript files and add them to your <code>/functions</code> folder, or whatever you may call it. Those will be automatically included into the <code>javascript.php</code> file that is actually a functioning js file which you can link in your <code>&lt;head&gt;</code> section.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12244316,
+          "reputation": 725,
+          "user_id": 8936389,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/P3nEp.jpg?s=256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/8936389/zia"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1681787212,
+        "creation_date": 1681787212,
+        "answer_id": 76040796,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is how you can do.</p>\n<pre><code>const arr = [1, 2, 3, 4, 5];\n\nconsole.log(arr.includes(3)); // true\nconsole.log(arr.includes(6)); // false\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19382588,
+          "reputation": 311,
+          "user_id": 14173491,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OZHNc.jpg?s=256",
+          "display_name": "perona chan",
+          "link": "https://stackoverflow.com/users/14173491/perona-chan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1684416585,
+        "creation_date": 1684416585,
+        "answer_id": 76281319,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>see lots of results</p>\n<pre class=\"lang-js prettyprint-override\"><code>\nconst array = [1, 2, 3, 4, 2]\n\nconsole.log(\n   array.indexOf(2),          // 1\n   array.filter(e =&gt; e == 2), // [ 2, 2 ]\n   array.includes(2),         // true\n   array.find(e =&gt; e == 2)    // 2\n)\n// view does not match\nconsole.log(\n   array.indexOf(12),          // -1\n   array.filter(e =&gt; e == 12), // []\n   array.includes(12),         // false\n   array.find(e =&gt; e == 12)    // undefined\n)\n// match\nconsole.log(\n   array.indexOf(2) != -1,               // true\n   array.filter(e =&gt; e == 2).length &gt; 0, // true\n   array.includes(2),                    // true\n   array.find(e =&gt; e == 2) != undefined  // true\n)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3531126,
+          "reputation": 1140,
+          "user_id": 2950649,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/oN6Uh.jpg?s=256",
+          "display_name": "frank-dspeed",
+          "link": "https://stackoverflow.com/users/2950649/frank-dspeed"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1700056047,
+        "last_edit_date": 1700056047,
+        "creation_date": 1700054337,
+        "answer_id": 77488026,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Note Important Information UTF-8 uses variable length encoding that means it supports up to 4 bytes for a single char the codePointAt(1) &gt;&gt; 7 indicates thats prv codePoint is a Char also codePointAt() &gt;&gt; 7 if codePointAt(1) &gt;&gt; 11 it indicates we got a 2 bytes utf 8 message so 16 and 21 are the indicators for 4 bytes utf-8 chars. So codePointAt(4) &gt;&gt; 21 === 0 indicates its a 4 byte utf-8 char. All this checks are costly so the most performant efficient method on all string length is</p>\n<pre class=\"lang-js prettyprint-override\"><code>const upperCaseFirstLatterUtf8 = (str) =&gt; {\n    const b = str.substr(0,4).normalize();\n    return b[0].toUpperCase() + b.substr(1) + str.substr(4);    \n}\nupperCaseFirstLatterUtf8('\\u006E\\u0303me!')\n</code></pre>\n<p>That's the only correct method to handle utf-8 chars as explained they got variable length of up to 4 bit this uses normalize which is relative expensive but the only performant way to archive our goal even checking all the charCodes is not faster. Then we return the remaining chars and the uppercase first letter as single utf-32 char so it is always 4 bit and shifts by 7</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19767344,
+          "reputation": 315,
+          "user_id": 14475036,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JYRr4.jpg?s=256",
+          "display_name": "Vijay",
+          "link": "https://stackoverflow.com/users/14475036/vijay"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1708316860,
+        "creation_date": 1708316860,
+        "answer_id": 78018351,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>charAt and toUpperCase:</strong>\nYou can use the charAt method to get the first character of the string and then use toUpperCase to convert it to uppercase. After that, you can concatenate the rest of the string.</p>\n<pre><code>function capitalizeFirstLetter(str) {\n    return str.charAt(0).toUpperCase() + str.slice(1);\n}\n\nlet inputString = &quot;hello world&quot;;\nlet result = capitalizeFirstLetter(inputString);\nconsole.log(result); // Output: Hello world\n</code></pre>\n<p><strong>charAt and slice:</strong>\nAnother way is to use slice to get the substring from the second character to the end of the string and then concatenate it with the uppercase first character.</p>\n<pre><code>function capitalizeFirstLetter(str) {\n    return str.slice(0, 1).toUpperCase() + str.slice(1);\n}\n\nlet inputString = &quot;hello world&quot;;\nlet result = capitalizeFirstLetter(inputString);\nconsole.log(result); // Output: Hello world\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8470274,
+          "reputation": 155,
+          "user_id": 6353145,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/J5VHz32C.png?s=256",
+          "display_name": "Rahman Qadirzade",
+          "link": "https://stackoverflow.com/users/6353145/rahman-qadirzade"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1738262662,
+        "last_edit_date": 1738262662,
+        "creation_date": 1733392334,
+        "answer_id": 79254138,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>function checkArrayItem(Array, search_key, search_value){\n   return Array.filter(x =&gt; x[search_key] == search_value).length &gt; 0 ? true : false;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 67536,
+          "reputation": 592,
+          "user_id": 197586,
+          "user_type": "registered",
+          "accept_rate": 38,
+          "profile_image": "https://www.gravatar.com/avatar/c7a674d8601171b23eb585fe68d3a1ce?s=256&d=identicon&r=PG",
+          "display_name": "Yogesh Jindal",
+          "link": "https://stackoverflow.com/users/197586/yogesh-jindal"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1405103793,
+        "score": 0,
+        "last_activity_date": 1405103793,
+        "creation_date": 1405103793,
+        "answer_id": 24704328,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>One of my coworker shared this regex with me. I like it a lot.</p>\n\n<pre><code>function isValidEmailAddress (email) {\n    var validEmail = false;\n    if (email) {\n        email = email.trim().toLowerCase();\n        var pattern = /^[\\w-']+(\\.[\\w-']+)*@([a-zA-Z0-9]+[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*?\\.[a-zA-Z]{2,6}|(\\d{1,3}\\.){3}\\d{1,3})(:\\d{4})?$/;\n        validEmail = pattern.exec(email);\n    }\n\n    return validEmail;\n}\n\nif (typeof String.prototype.trim !== 'function') {\n    String.prototype.trim = function() {\n        return this.replace(/^\\s+|\\s+$/g, '');\n    };\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6458573,
+          "reputation": 37,
+          "user_id": 5003158,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://lh3.googleusercontent.com/-Qrp3rZrRtD0/AAAAAAAAAAI/AAAAAAAAAGU/WTSvYm4YnnQ/s256-rj/photo.jpg",
+          "display_name": "jaydev thakkar",
+          "link": "https://stackoverflow.com/users/5003158/jaydev-thakkar"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1436429959,
+        "score": 0,
+        "last_activity_date": 1440137734,
+        "last_edit_date": 1440137734,
+        "creation_date": 1436429959,
+        "answer_id": 31311899,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>\\b[a-z][\\w\\d_\\.]+@\\w+\\.[a-z]{2}[a-z]?\\.?[a-z]{,2}\\s\n</code></pre>\n\n<p>It allows:</p>\n\n<pre><code>abcxyz123@qwert.com    \nabc123xyz@asdf.co.in   \nabc1_xyz1@gmail1.com   \nabc.xyz@gmail.com.in\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4724570,
+          "reputation": 3574,
+          "user_id": 3821621,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://i.sstatic.net/wBN2Z.jpg?s=256",
+          "display_name": "Vikash",
+          "link": "https://stackoverflow.com/users/3821621/vikash"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1461871850,
+        "score": 0,
+        "last_activity_date": 1461877657,
+        "last_edit_date": 1461877657,
+        "creation_date": 1461871850,
+        "answer_id": 36923847,
+        "question_id": 901712,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>if($('#isAgeSelected').prop('checked')) {\n    // do your action \n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8665732,
+          "reputation": 143,
+          "user_id": 6486347,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/bDiBr.jpg?s=256",
+          "display_name": "yanguya995",
+          "link": "https://stackoverflow.com/users/6486347/yanguya995"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1467392402,
+        "creation_date": 1467392402,
+        "answer_id": 38150563,
+        "question_id": 359494,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Javascript is loosely typed just like php is,</p>\n\n<pre><code>var x = \"20\";\nvar y =20;\n\nif (x===y) // false\n</code></pre>\n\n<p>This will always give you a false because even though the values of the variables are the same, the data types are not</p>\n\n<p>One is string the the other is int</p>\n\n<pre><code>If(x==y)//true\n</code></pre>\n\n<p>This however just checks if the content is the same, regardless of the data types...</p>\n\n<p>I dont want to say the values are equal because a string value cannot be equal to an int value logically</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5549759,
+          "reputation": 102,
+          "user_id": 4403281,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/77fc7890a5b1b88769adfbf65354d6c1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "lugreen",
+          "link": "https://stackoverflow.com/users/4403281/lugreen"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1472659067,
+        "score": 0,
+        "last_activity_date": 1472659067,
+        "creation_date": 1472659067,
+        "answer_id": 39254139,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This may be of use to someone...</p>\n\n<pre><code>var d = new Date().valueOf();\nvar n = d.toString();\nvar result = '';\nvar length = 32;\nvar p = 0;\nvar chars = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\n\nfor (var i = length; i &gt; 0; --i){\n    result += ((i &amp; 1) &amp;&amp; n.charAt(p) ? '&lt;b&gt;' + n.charAt(p) + '&lt;/b&gt;' : chars[Math.floor(Math.random() * chars.length)]);\n    if(i &amp; 1) p++;\n};\n</code></pre>\n\n<p><a href=\"https://jsfiddle.net/j0evrdf1/1/\" rel=\"nofollow\">https://jsfiddle.net/j0evrdf1/1/</a></p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user2006656"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1473238055,
+        "score": 0,
+        "last_activity_date": 1473238055,
+        "creation_date": 1473238055,
+        "answer_id": 39365250,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>function randomHex(length) {\n    var random_string = '';\n    if(!length){\n        length = 1;\n    }\n    for(var i=0; i&lt;length; i+=1){\n        random_string += Math.floor(Math.random() * 15).toString(16);\n    }\n    return random_string;\n}\n\nfunction guid() {\n    return randomHex(8);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5325705,
+          "reputation": 99,
+          "user_id": 4247829,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/eac736d12820d6b8e1580262ebde8789?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Jangli Coder",
+          "link": "https://stackoverflow.com/users/4247829/jangli-coder"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1489823831,
+        "score": 0,
+        "last_activity_date": 1489823831,
+        "creation_date": 1489823831,
+        "answer_id": 42871920,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you define your regular expression as a string then all backslashes need to be escaped, so instead of '\\w' you should have '\\w'.</p>\n\n<p>Alternatively, define it as a regular expression:</p>\n\n<pre><code>var pattern = /^\\w+@[a-zA-Z_]+?\\.[a-zA-Z]{2,3}$/; \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7086416,
+          "reputation": 105696,
+          "user_id": 5423108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WtfBG.png?s=256",
+          "display_name": "Alireza",
+          "link": "https://stackoverflow.com/users/5423108/alireza"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1717323373,
+        "last_edit_date": 1717323373,
+        "creation_date": 1494159032,
+        "answer_id": 43831317,
+        "question_id": 359494,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <code>===</code> if you want to compare a couple of things in JavaScript, it's called <strong>strict equality</strong>, it means this will return true if <strong>only both type and value are the same</strong>, so there wouldn't be any unwanted type correction for you and if you using <code>==</code>, you don't care about the type and in many cases, you could face issues with loose equality comparison. <br><br></p>\n<p><strong>Strict equality using ===</strong></p>\n<blockquote>\n<p>Strict equality compares two values for equality. Neither value is\nimplicitly converted to some other value before being compared. If the\nvalues have different types, the values are considered unequal.\nOtherwise, if the values have the same type and are not numbers,\nthey're considered equal if they have the same value. Finally, if both\nvalues are numbers, they're considered equal if they're both not NaN\nand are the same value, or if one is +0 and one is -0.</p>\n</blockquote>\n<pre><code>var num = 0;\nvar obj = new String('0');\nvar str = '0';\n\nconsole.log(num === num); // true\nconsole.log(obj === obj); // true\nconsole.log(str === str); // true\n\nconsole.log(num === obj); // false\nconsole.log(num === str); // false\nconsole.log(obj === str); // false\nconsole.log(null === undefined); // false\nconsole.log(obj === null); // false\nconsole.log(obj === undefined); // false\n</code></pre>\n<p><br><strong>Loose equality using ==</strong></p>\n<blockquote>\n<p>Loose equality compares two values for equality, after converting both\nvalues to a common type.  After conversions (one or both sides may\nundergo conversions), the final equality comparison is performed\nexactly as === performs it.  Loose equality is symmetric: A == B\nalways has identical semantics to B == A for any values of A and B\n(except for the order of applied conversions).</p>\n</blockquote>\n<pre><code>var num = 0;\nvar obj = new String('0');\nvar str = '0';\n\nconsole.log(num == num); // true\nconsole.log(obj == obj); // true\nconsole.log(str == str); // true\n\nconsole.log(num == obj); // true\nconsole.log(num == str); // true\nconsole.log(obj == str); // true\nconsole.log(null == undefined); // true\n\n// both false, except in rare cases\nconsole.log(obj == null);\nconsole.log(obj == undefined);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9913038,
+          "reputation": 118,
+          "user_id": 7338983,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-JU_aml2PH24/AAAAAAAAAAI/AAAAAAAAAN8/J3JNuz4RVJQ/s256-rj/photo.jpg",
+          "display_name": "Narendra Kalekar",
+          "link": "https://stackoverflow.com/users/7338983/narendra-kalekar"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1501586714,
+        "last_edit_date": 1501586714,
+        "creation_date": 1501578833,
+        "answer_id": 45433694,
+        "question_id": 359494,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The reason it suggest to replace <code>==</code> with <code>===</code> is that the <code>===</code> operator is more reliable than <code>==</code>. In our context reliable means <code>===</code> also goes for type checking. Considering the best programming practices we should always choose more reliable feature over less reliable one. Again whenever we think about exactly equal to operator most of the time, we are by default consider the type should be same. As <code>===</code> provides the same, we should go for it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7794958,
+          "reputation": 6035,
+          "user_id": 5896426,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/HSaN7.jpg?s=256",
+          "display_name": "Bekim Bacaj",
+          "link": "https://stackoverflow.com/users/5896426/bekim-bacaj"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1512510854,
+        "last_edit_date": 1512510854,
+        "creation_date": 1511725121,
+        "answer_id": 47500217,
+        "question_id": 359494,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The dilemma of \"Should I use <code>==</code> or <code>===</code> in JavaScript comparison\" is equal or analogous to a question of: \"Should I use a 'spoon' or a 'fork' for eating. </p>\n\n<p>The only reasonable answer to this question is that </p>\n\n<ol>\n<li>You should use <strong>Dynamic Type</strong> comparison e.g.:<code>==</code> for <strong><em>loose Type</em></strong> comparisons. </li>\n<li>You should use <strong>Static Type</strong> comparison e.g.:<code>===</code> for <strong><em>strong Type</em></strong> comparisons. </li>\n</ol>\n\n<p>That's because they are not the same. They don't have the same purpose and are not meant to be used for the same purpose.</p>\n\n<p>Of course both 'forks' and 'spoons' are meant for 'eating', but you will chose to use them accordingly to what you've been served to eat.</p>\n\n<p>Meaning: you'll resolve to using a 'spoon' i.e.: <code>==</code> for having a 'soup', and / or the 'fork' i.e.: <code>===</code> for picking. </p>\n\n<p>Asking if it is better to use a \"fork\" or a \"spoon\" for \"eating\" - is equall to asking if it is better to use a static [===] versus dynamic [==] eq., op. in JS. Both questions are equally wrong and reflect a very narrow or shallow understanding of the subject in question.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2866227,
+          "reputation": 801,
+          "user_id": 2460504,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7522ea29503d45650aa175b2df6855c6?s=256&d=identicon&r=PG",
+          "display_name": "Andr&#233;s",
+          "link": "https://stackoverflow.com/users/2460504/andr%c3%a9s"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1542511881,
+        "last_edit_date": 1542511881,
+        "creation_date": 1517007935,
+        "answer_id": 48470814,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I just want to share my solution, based on some of the functional features of last versions of JavaScript:</p>\n\n<pre><code>   var str = \"Test abc test test abc test test test abc test test abc\";\n\n   var result = str.split(' ').reduce((a, b) =&gt; {\n      return b == 'abc' ? a : a + ' ' + b;   })\n\n  console.warn(result)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6200010,
+          "reputation": 149,
+          "user_id": 5547512,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/stQaH.jpg?s=256",
+          "display_name": "Shivam Gupta",
+          "link": "https://stackoverflow.com/users/5547512/shivam-gupta"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1525108357,
+        "creation_date": 1525108357,
+        "answer_id": 50105173,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is the nice and cleaner version;</p>\n\n<pre><code>var str = '';\nreturn str.replace(new RegExp('^'+str[0]+''), str[0].toUpperCase());\n</code></pre>\n\n<p>Results:</p>\n\n<p>this is a test --> This is a test</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9529329,
+          "reputation": 81,
+          "user_id": 7081569,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-YRT3PiPurdc/AAAAAAAAAAI/AAAAAAAAAbk/3-_MGNB1tKE/s256-rj/photo.jpg",
+          "display_name": "Jacob Ochoa",
+          "link": "https://stackoverflow.com/users/7081569/jacob-ochoa"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1543609428,
+        "score": 0,
+        "last_activity_date": 1617385526,
+        "last_edit_date": 1617385526,
+        "creation_date": 1543609428,
+        "answer_id": 53564402,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The following is not v4 compliant, but it could easily be altered to be. It's just an example of extending the <em>Uint8Array</em> type, and using <em>crypto.getRandomValues()</em> to generate the UUID byte values.</p>\n<pre><code>class uuid extends Uint8Array {\n    constructor() {\n        super(16)\n        /* Not v4, just some random bytes */\n        window.crypto.getRandomValues(this)\n    }\n    toString() {\n        let id = new String()\n        for (let i = 0; i &lt; this.length; i++) {\n            /* Convert uint8 to hex string */\n            let hex = this[i].toString(16).toUpperCase()\n\n            /* Add zero padding */\n            while (hex.length &lt; 2) {\n                hex = String(0).concat(hex)\n            }\n            id += hex\n\n            /* Add dashes */\n            if (i == 4 || i == 6 || i == 8 || i == 10 || i == 16) {\n                id += '-'\n            }\n        }\n        return id\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9449325,
+          "reputation": 44,
+          "user_id": 7026838,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/0lc66.jpg?s=256",
+          "display_name": "Brijesh Kumar Kushwaha",
+          "link": "https://stackoverflow.com/users/7026838/brijesh-kumar-kushwaha"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1583692187,
+        "last_edit_date": 1583692187,
+        "creation_date": 1549700906,
+        "answer_id": 54604533,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The simplest solution -</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let str = \"Test abc test test abc test test test abc test test abc\";\r\n\r\nstr = str.split(\" \");\r\nstr = str.filter((ele, key)=&gt; ele!==\"abc\")\r\nstr = str.join(\" \")</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p>Or simply -</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>str = str.split(\" \").filter((ele, key) =&gt; ele != \"abc\").join(\" \")</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14797402,
+          "reputation": 1150,
+          "user_id": 10686697,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SHFbh.jpg?s=256",
+          "display_name": "alejoko",
+          "link": "https://stackoverflow.com/users/10686697/alejoko"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1676246931,
+        "last_edit_date": 1676246931,
+        "creation_date": 1550139653,
+        "answer_id": 54688067,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I prefer to use a solution oriented to a functional programming (mapping an array):</p>\n<pre><code>Array.from(str).map((letter, i) =&gt; i === 0 ? letter.toUpperCase() : letter ).join('');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11023704,
+          "reputation": 529,
+          "user_id": 8097218,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8c1603a08ef4d7e2fcd4ee5773ba62c7?s=256&d=identicon&r=PG",
+          "display_name": "B. Bohdan",
+          "link": "https://stackoverflow.com/users/8097218/b-bohdan"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1551457660,
+        "score": 0,
+        "last_activity_date": 1563223247,
+        "last_edit_date": 1563223247,
+        "creation_date": 1551457660,
+        "answer_id": 54948659,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is my version of an email validator. This code is done with object-oriented programming and realized as a class with static methods. You will find two versions of the validators: strict(<code>EmailValidator.validate</code>) and kind(<code>EmailValidator.validateKind</code>).</p>\n\n<p>The first throws an error if an email is invalid and returns email otherwise. The second returns Boolean value that says if an email is valid. I prefer the strict version in most of the cases.</p>\n\n<pre><code>export class EmailValidator {\n    /**\n     * @param {string} email\n     * @return {string}\n     * @throws {Error}\n     */\n    static validate(email) {\n        email = this.prepareEmail(email);\n\n        const isValid = this.validateKind(email);\n\n        if (isValid)\n            return email;\n\n        throw new Error(`Got invalid email: ${email}.`);\n    }\n\n    /**\n     * @param {string} email\n     * @return {boolean}\n     */\n    static validateKind(email) {\n        email = this.prepareEmail(email);\n\n        const regex = this.getRegex();\n\n        return regex.test(email);\n    }\n\n    /**\n     * @return {RegExp}\n     * @private\n     */\n    static getRegex() {\n        return /^(([^&lt;&gt;()\\[\\]\\\\.,;:\\s@\"]+(\\.[^&lt;&gt;()\\[\\]\\\\.,;:\\s@\"]+)*)|(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$/;\n    }\n\n    /**\n     * @param {string} email\n     * @return {string}\n     * @private\n     */\n    static prepareEmail(email) {\n        return String(email).toLowerCase();\n    }\n}\n</code></pre>\n\n<p>To validate an email you can follow these ways:</p>\n\n<pre><code>// First way.\n\ntry {\n    EmailValidator.validate('balovbohdan@gmail.com');\n} catch (e) {\n    console.error(e.message);\n}\n</code></pre>\n\n<pre><code>// Second way.\n\nconst email = 'balovbohdan@gmail.com';\nconst isValid = EmailValidator.validateKind(email);\n\nif (isValid)\n    console.log(`Email is valid: ${email}.`);\nelse\n    console.log(`Email is invalid: ${email}.`);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3348295,
+          "reputation": 9070,
+          "user_id": 2812955,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/4Sz4x.jpg?s=256",
+          "display_name": "Raheel",
+          "link": "https://stackoverflow.com/users/2812955/raheel"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1556009029,
+        "score": 0,
+        "last_activity_date": 1556009029,
+        "creation_date": 1556009029,
+        "answer_id": 55807372,
+        "question_id": 46155,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I am using this function </p>\n\n<pre><code>/**\n * @param {*} email\n */\nexport const validateEmail = email =&gt; {\n    return new RegExp(/[\\w-]+@([\\w-]+\\.)+[\\w-]+/gm).test(email);\n};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14415787,
+          "reputation": 886,
+          "user_id": 10413273,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/l4XdM.jpg?s=256",
+          "display_name": "Rakib Uddin",
+          "link": "https://stackoverflow.com/users/10413273/rakib-uddin"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1570202261,
+        "last_edit_date": 1570202261,
+        "creation_date": 1570202046,
+        "answer_id": 58239116,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>str = \"Test abc test test abc test test test abc test test abc\"\n\nstr.split(' ').join().replace(/abc/g,'').replace(/,/g, ' ')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14088993,
+          "reputation": 2039,
+          "user_id": 10177977,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f1eb843aca1555a604af487a436e5d40?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Hmerman6006",
+          "link": "https://stackoverflow.com/users/10177977/hmerman6006"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1663433485,
+        "last_edit_date": 1663433485,
+        "creation_date": 1587147610,
+        "answer_id": 61278138,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I did not see an answer whereby you create an object of all functions and variables in a file and then make that object an argument to refer to it in another file.</p>\n<p>E.g., you have files called 'jsMod.js', 'jsView' and 'jsContr.js':</p>\n<h3>File <em>jsMod.js</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>JSMODOBJ = {};\nJSMODOBJ.valueAddition = function(/* element value 1 */ val1, /* element value 2 */ val2) {\n  return val1 + val2;\n}\n</code></pre>\n<h3>File <em>jsView.js</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>JSVIEWOBJ = {};\nJSVIEWOBJ.elementColour = function(/* element id to change colour */ id, /* css colour classname */ col) {\n  document.getElementById(id).className = col;\n}\n</code></pre>\n<h3>File <em>jsContr.js</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>JSCONTROBJ = {};\nvar jsMod = JSMODOBJ;\nvar jsView = JSVIEWOBJ;\n\nJSCONTROBJ.changeColourByValue = function (val1, val2, id, clss) {\n  if (jsMod.valueAddition(val1,val2) !== 0) {\n    jsView.elementColour(id, clss);\n  }\n}\n</code></pre>\n<p>Then you can set the .js files dynamically by echoeing the <code>scripts</code> into your .html or .php file:</p>\n<pre class=\"lang-php prettyprint-override\"><code>&lt;?php\n  echo &quot;&lt;script src = './js/dleafView.js'&gt;&lt;/script&gt;\n        &lt;script src = './js/dleafModule.js'&gt;&lt;/script&gt;\n        &lt;script src = './js/dleafContr.js'&gt;&lt;/script&gt;&quot;;\n?&gt;\n</code></pre>\n<p>Then just call the control function within a <code>&lt;script type=&quot;text/javascript&quot;&gt;&lt;/script&gt;</code> tag.  Of course, this will take a lot of time in the beginning to set up, but it saves you time in the long run.</p>\n<p>I use this in a slightly different way, but this way also works.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6358143,
+          "reputation": 9689,
+          "user_id": 4934640,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://www.gravatar.com/avatar/fc4da8b07838a687dc223355013dce0c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Evandro Coan",
+          "link": "https://stackoverflow.com/users/4934640/evandro-coan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1663457745,
+        "last_edit_date": 1663457745,
+        "creation_date": 1587410159,
+        "answer_id": 61330269,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also use <code>gulp</code>, <code>gulp-concat</code>, <code>gulp-typescript</code> with <code>/// &lt;reference path=</code> includes:</p>\n<h3>File <em>packages.json</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>{\n  &quot;scripts&quot;: {\n    &quot;gulp&quot;: &quot;gulp main&quot;\n  },\n  &quot;dependencies&quot;: {\n    &quot;@types/gulp&quot;: &quot;^4.0.6&quot;,\n    &quot;@types/gulp-concat&quot;,\n    &quot;@types/gulp-typescript&quot;,\n    &quot;gulp&quot;: &quot;^4.0.2&quot;,\n    &quot;gulp-concat&quot;: &quot;^2.6.1&quot;,\n    &quot;gulp-resolve-dependencies&quot;: &quot;^3.0.1&quot;,\n    &quot;gulp-typescript&quot;: &quot;^6.0.0-alpha.1&quot;,\n    &quot;typescript&quot;: &quot;^3.7.3&quot;\n  }\n}\n</code></pre>\n<h3>File <em>src/someimport.ts</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>class SomeClass {\n    delay: number;\n}\n</code></pre>\n<h3>File <em>src/main.ts</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>/// &lt;reference path=&quot;./someimport.ts&quot; /&gt;\n\nsomeclass = new SomeClass();\nsomeclass.delay = 1;\n</code></pre>\n<p>This <code>main</code> <a href=\"https://en.wikipedia.org/wiki/Gulp.js\" rel=\"nofollow noreferrer\">Gulp.js</a> task (on <code>gulpfile.js</code>) targets only the <code>src/main.js</code> file, resolving all its <code>/// &lt;reference path=...</code> include references. These includes are know as <code>Triple-Slash Directives</code>, and they are used only for transpilers tools to combine files. In our case, they are used explicitly by <code>.pipe(resolveDependencies({</code> and by TypeScript itself when checking the file for missing types, variables, etc.</p>\n<ol>\n<li><em><a href=\"https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html\" rel=\"nofollow noreferrer\">Triple-Slash Directives</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/22684802/when-do-i-need-a-triple-slash-reference\">When do I need a triple slash reference?</a></em></li>\n</ol>\n<p>Refer to <em><a href=\"https://github.com/ivogabe/gulp-typescript#api-overview\" rel=\"nofollow noreferrer\">gulp-typescript</a></em> if you would like to customize the <code>var tsProject = ts.createProject</code> call and not use a <code>tsconfig.json</code> file or override its parameters.</p>\n<h3>File <em>gulpfile.js</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>var gulp = require(&quot;gulp&quot;);\nvar concat = require('gulp-concat');\nvar resolveDependencies = require('gulp-resolve-dependencies');\n\nvar ts = require(&quot;gulp-typescript&quot;);\nvar tsProject = ts.createProject(&quot;tsconfig.json&quot;);\n\ngulp.task(&quot;main&quot;, function() {\n  return gulp\n    .src([&quot;src/main.ts&quot;])\n    .pipe(resolveDependencies({\n      pattern: /^\\s*\\/\\/\\/\\s*&lt;\\s*reference\\s*path\\s*=\\s*(?:&quot;|')([^'&quot;\\n]+)/gm\n    }))\n    .on('error', function(err) {\n        console.log(err.message);\n    })\n    .pipe(tsProject())\n    .pipe(concat('main.js'))\n    .pipe(gulp.dest(&quot;build/&quot;));\n});\n</code></pre>\n<h2>Pure javascript version</h2>\n<p>If you would like to target all your TypeScript project files instead of only <code>src/main.ts</code>, you can replace this:</p>\n<pre class=\"lang-js prettyprint-override\"><code>  return gulp\n    .src([&quot;src/main.ts&quot;])\n    .pipe(resolveDependencies({\n    ...\n// --&gt;\n  return tsProject\n    .src()\n    .pipe(resolveDependencies({\n    ...\n</code></pre>\n<p>If you do not want to use TypeScript, you can use this simplified <code>gulpfile.js</code> and remove all TypeScript includes from <code>package.json</code>:</p>\n<h3>File <em>gulpfile.js</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>var gulp = require(&quot;gulp&quot;);\nvar concat = require('gulp-concat');\nvar resolveDependencies = require('gulp-resolve-dependencies');\n\ngulp.task(&quot;main&quot;, function() {\n  return gulp\n    .src([&quot;src/main.js&quot;])\n    .pipe(resolveDependencies({\n      pattern: /^\\s*\\/\\/\\/\\s*&lt;\\s*reference\\s*path\\s*=\\s*(?:&quot;|')([^'&quot;\\n]+)/gm\n    }))\n    .on('error', function(err) {\n        console.log(err.message);\n    })\n    .pipe(concat('main.js'))\n    .pipe(gulp.dest(&quot;build/&quot;));\n});\n</code></pre>\n<h3>File <em>packages.json</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>{\n  &quot;scripts&quot;: {\n    &quot;gulp&quot;: &quot;gulp main&quot;\n  },\n  &quot;dependencies&quot;: {\n    &quot;gulp&quot;: &quot;^4.0.2&quot;,\n    &quot;gulp-concat&quot;: &quot;^2.6.1&quot;,\n    &quot;gulp-resolve-dependencies&quot;: &quot;^3.0.1&quot;\n  }\n}\n</code></pre>\n<p>Then, after running the command <code>npm run gulp</code>, the file <code>build/main.js</code> is created with the following as its contents:</p>\n<h3>File <em>build/main.js</em></h3>\n<pre class=\"lang-js prettyprint-override\"><code>class SomeClass {\n}\n/// &lt;reference path=&quot;./someimport.ts&quot; /&gt;\nsomeclass = new SomeClass();\nsomeclass.delay = 1;\n</code></pre>\n<p>Which allows me to include it in the browser with the <code>script</code> tag, after serving the <code>build</code> directory files:</p>\n<pre class=\"lang-html prettyprint-override\"><code>&lt;html&gt;\n    &lt;head&gt;\n        &lt;script src=&quot;main.js&quot;&gt;&lt;/script&gt;\n    &lt;/head&gt;\n    &lt;body&gt;\n        &lt;script type=&quot;text/javascript&quot;&gt;\n            console.log(someclass.delay);\n        &lt;/script&gt;\n    &lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n<p>Related questions:</p>\n<ol>\n<li><em><a href=\"https://www.typescriptlang.org/docs/handbook/gulp.html\" rel=\"nofollow noreferrer\">TypeScript: Gulp</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/36710768/can-i-use-the-typescript-without-requirejs\">Can I use TypeScript without RequireJS?</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/52338233/gulp-simple-concatenation-of-main-file-that-requires-another-js-file\">Simple concatenation of main file that requires another JavaScript file using Gulp.js</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/19059580/client-on-node-uncaught-referenceerror-require-is-not-defined\">Client on Node.js: Uncaught ReferenceError: require is not defined</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/47318837/how-can-typescript-browser-node-modules-be-compiled-with-gulp\">How can TypeScript browser Node.js modules be compiled with Gulp.js?</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/38381621/concatenate-files-using-babel\">Concatenate files using babel</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/7576001/how-to-require-commonjs-modules-in-the-browser\">How can I &#39;require&#39; CommonJS modules in the browser?</a></em></li>\n<li><em><a href=\"https://stackoverflow.com/questions/34438378/is-there-an-alternative-to-browserify\">Is there an alternative to Browserify?</a></em></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 106243,
+          "reputation": 2635,
+          "user_id": 283102,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/cmdb8.jpg?s=256",
+          "display_name": "Shavais",
+          "link": "https://stackoverflow.com/users/283102/shavais"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1664050436,
+        "last_edit_date": 1664050436,
+        "creation_date": 1590284149,
+        "answer_id": 61980611,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I added the function below to this performance test page in the &quot;library&quot; section:</p>\n<p><a href=\"https://jsben.ch/LFfWA\" rel=\"nofollow noreferrer\">https://jsben.ch/LFfWA</a></p>\n<pre><code>function _replace(t, s, r){\n    var i = t.indexOf(s);\n    if (i == -1) return t;\n    return t.slice(0, i) + r + _replace(t.slice(i + s.length, t.length), s,r);\n}\n</code></pre>\n<p>..and put this in as the test:</p>\n<pre><code>var replaced = _replace(testString, 'abc', '123');\n</code></pre>\n<p>.. and that function performs about 34% faster for me than split or regex. The idea / hope was to end up pasting smaller and smaller pieces of the string onto the stack and then building the entire result by unrolling the stack, thereby minimizing extra string copies and extra searches through the same string data and hopefully optimizing use of the CPU cache.</p>\n<p>Part of the thought was that if the string isn't too big, it may end up in the CPU cache; passing it and pasting pieces of it puts those bits into the cache, and then the searching can operate entirely using CPU cached data. Now whether or not that's actually what ends up happening I'm sure is entirely JavaScript implementation-dependent.</p>\n<p>This isn't as fast as possible, but it's as fast as I could manage without mutable strings. Arrays in JavaScript probably have a pointer for each element, so, a solution involving a lot of array elements is not likely to be as CPU cache friendly as this.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2134870,
+          "reputation": 5179,
+          "user_id": 1894907,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/81ukt.png?s=256",
+          "display_name": "Ruslan Korkin",
+          "link": "https://stackoverflow.com/users/1894907/ruslan-korkin"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1609972045,
+        "last_edit_date": 1609972045,
+        "creation_date": 1595329278,
+        "answer_id": 63013076,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you need to have all words starting with a capital letter, you can use the following function:</p>\n<pre><code>const capitalLetters = (s) =&gt; {\n    return s.trim().split(&quot; &quot;).map(i =&gt; i[0].toUpperCase() + i.substr(1)).reduce((ac, i) =&gt; `${ac} ${i}`);\n}\n</code></pre>\n<p>Example:</p>\n<pre><code>console.log(`result: ${capitalLetters(&quot;this is a test&quot;)}`)\n// Result: &quot;This Is A Test&quot;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11152863,
+          "reputation": 633,
+          "user_id": 8185493,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8da58a9fcf31e006c3c32d60b9d6a7c5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Yudner",
+          "link": "https://stackoverflow.com/users/8185493/yudner"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1596878181,
+        "score": 0,
+        "last_activity_date": 1596878181,
+        "creation_date": 1596878181,
+        "answer_id": 63313690,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>var guid = createMyGuid();\n\nfunction createMyGuid()  \n{  \n   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {  \n      var r = Math.random()*16|0, v = c === 'x' ? r : (r&amp;0x3|0x8);  \n      return v.toString(16);  \n   });  \n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19182417,
+          "reputation": 776,
+          "user_id": 14013826,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SsuHb.jpg?s=256",
+          "display_name": "msilucifer",
+          "link": "https://stackoverflow.com/users/14013826/msilucifer"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1607967194,
+        "creation_date": 1607967194,
+        "answer_id": 65293687,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use findIndex function to check if an array has a specific value.</p>\n<pre><code>arrObj.findIndex(obj =&gt; obj === comparedValue) !== -1;\n</code></pre>\n<p>Returns true if arrObj contains comparedValue, false otherwise.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20636445,
+          "reputation": 92,
+          "user_id": 15150013,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GhjRUVf_taYCsf_XjiMgk9DhF2DX4vKeNXY65RD=k-s256",
+          "display_name": "Teymur",
+          "link": "https://stackoverflow.com/users/15150013/teymur"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1620542902,
+        "last_edit_date": 1620542902,
+        "creation_date": 1618460987,
+        "answer_id": 67102296,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You should do like that:</p>\n<pre><code>let text = &quot;lower case&quot;;\ntext = text.charAt(0).toUpperCase() + text.substring(1, text.length);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21059612,
+          "reputation": 1261,
+          "user_id": 15478252,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EkQkd.png?s=256",
+          "display_name": "Force Bolt",
+          "link": "https://stackoverflow.com/users/15478252/force-bolt"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1623075474,
+        "creation_date": 1623075474,
+        "answer_id": 67873364,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>// Try this way\n\nconst str = &quot;Test abc test test abc test test test abc test test abc&quot;;\nconst result = str.split('abc').join('');\nconsole.log(result);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 92878,
+          "reputation": 9358,
+          "user_id": 254343,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/iEaBt.jpg?s=256",
+          "display_name": "Armen Michaeli",
+          "link": "https://stackoverflow.com/users/254343/armen-michaeli"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1632437239,
+        "score": 0,
+        "last_activity_date": 1632437239,
+        "creation_date": 1632437239,
+        "answer_id": 69307671,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For situations where you already have created a URL for some resource through utilizing <a href=\"https://w3c.github.io/FileAPI/#dfn-createObjectURL\" rel=\"nofollow noreferrer\">the <code>URL.createObjectURL</code> method</a>, you probably won't do faster or shorter than the following:</p>\n<pre class=\"lang-js prettyprint-override\"><code>const uuid = url =&gt; url.substr(-36);\n</code></pre>\n<p>The above will work with any compliant implementation of <code>createObjectURL</code>, since the <a href=\"https://w3c.github.io/FileAPI/#unicodeBlobURL\" rel=\"nofollow noreferrer\">specification explicitly mandates</a> a UUID be added to the end of the URL returned by the former. So you are guaranteed the last 36 characters are the UUID part of the generated URL.</p>\n<p>To be clear, sometimes -- heck, perhaps most of the time, everything considered -- you want to generate a UUID for something else than resources you create URLs for with <code>createObjectURL</code>. In those cases, calling the latter method on some <code>new Blob()</code> is going to absolutely tank the performance (and leak memory unless you clean up after yourself using the corresponding <code>revokeObjectURL</code>). It is still quite a &quot;one-liner&quot; though.</p>\n<p>I <em>do not</em> recommend you use the above method just for generating UUIDs unless you already have URLs obtained through <code>createObjectURL</code> or something that has a UUID at the end.</p>\n<p>I just wanted to mention the above variant for completeness.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12011860,
+          "reputation": 159,
+          "user_id": 8788238,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-wUhUnhFE4g8/AAAAAAAAAAI/AAAAAAAAAL0/DzCbGGG_7NY/s256-rj/photo.jpg",
+          "display_name": "pedro casas",
+          "link": "https://stackoverflow.com/users/8788238/pedro-casas"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1664051781,
+        "last_edit_date": 1664051781,
+        "creation_date": 1632908907,
+        "answer_id": 69374032,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Repeat until you have replaced them all:</p>\n<pre><code>const regex = /^&gt;.*/im;\nwhile (regex.test(cadena)) {\n    cadena = cadena.replace(regex, '*');\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15102521,
+          "reputation": 671,
+          "user_id": 11064188,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/74642ef9fab9f4afe34946e57388cd71?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Nirvana",
+          "link": "https://stackoverflow.com/users/11064188/nirvana"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1663432712,
+        "last_edit_date": 1663432712,
+        "creation_date": 1634625371,
+        "answer_id": 69626085,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>On the back-end, you can use <a href=\"https://en.wikipedia.org/wiki/CommonJS\" rel=\"nofollow noreferrer\">CommonJS</a> modules. For example:</p>\n<pre class=\"lang-js prettyprint-override\"><code>//a.js\nfunction func () {\n   var result = &quot;OK Bro&quot;;\n   return result;\n}\n\nmodule.exports = { func };\n</code></pre>\n<pre class=\"lang-js prettyprint-override\"><code>//b.js\nvar a = require('./a.js');\nconsole.log(a.func);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23319188,
+          "reputation": 79,
+          "user_id": 17397398,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/NZ2Vg.png?s=256",
+          "display_name": "Alecx",
+          "link": "https://stackoverflow.com/users/17397398/alecx"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1664052784,
+        "last_edit_date": 1664052784,
+        "creation_date": 1638998644,
+        "answer_id": 70281897,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have read this question and answers, but I didn't find an appropriate solution for me. Although the answers are quite useful, I decided to create my own solution from scratch. The problems about this kind of replacing are:</p>\n<ul>\n<li>Often it's not enough to simply find a string which matches any upper- or lower case. E.g., for search results I need to <strong>replace it with the same case</strong>.</li>\n<li>If I deal with innerHTML, I can easily damage HTML tags (e.g., an occurrence of <strong>hr</strong> in the <strong>href</strong> attribute).</li>\n<li>The <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll\" rel=\"nofollow noreferrer\">replaceAll()</a> method is too fresh for many use cases, and it doesn't solve all the issues.</li>\n</ul>\n<p>So, I was writing functions to highlight search results in a table, where table data cells may have links inside, as well as other HTML tags. And these links were intended to be kept, so innerText was not enough.</p>\n<p>The solution I decided to provide for everyone with the same issues. Surely, you can use it not only for tables, but for any elements. Here is the code:</p>\n<pre><code>/* Iterate over table data cells to insert a highlight tag */\nfunction highlightSearchResults(textFilter) {\n  textFilter = textFilter.toLowerCase().replace('&lt;', '&amp;lt;').replace('&gt;', '&amp;gt;');\n  let tds;\n  tb = document.getElementById('sometable'); //root element where to search\n  if (tb) {\n    tds = tb.getElementsByTagName(&quot;td&quot;); //sub-elements where to make replacements\n  }\n  if (textFilter &amp;&amp; tds) {\n    for (td of tds) {\n      //specify your span class or whatever you need before and after\n      td.innerHTML = insertCaseInsensitive(td.innerHTML, textFilter, '&lt;span class=&quot;highlight&quot;&gt;', '&lt;/span&gt;');\n    }\n  }\n}\n\n/* Insert a highlight tag */\nfunction insertCaseInsensitive(srcStr, lowerCaseFilter, before, after) {\n  let lowStr = srcStr.toLowerCase();\n  let flen = lowerCaseFilter.length;\n  let i = -1;\n  while ((i = lowStr.indexOf(lowerCaseFilter, i + 1)) != -1) {\n    if (insideTag(i, srcStr)) continue;\n    srcStr = srcStr.slice(0, i) + before + srcStr.slice(i, i+flen) + after + srcStr.slice(i+flen);\n    lowStr = srcStr.toLowerCase();\n    i += before.length + after.length;\n  }\n  return srcStr;\n}\n\n/* Check if an ocurrence is inside any tag by index */\nfunction insideTag(si, s) {\n  let ahead = false;\n  let back = false;\n  for (let i = si; i &lt; s.length; i++) {\n    if (s[i] == &quot;&lt;&quot;) {\n      break;\n    }\n    if (s[i] == &quot;&gt;&quot;) {\n      ahead = true;\n      break;\n    }\n  }\n  for (let i = si; i &gt;= 0; i--) {\n    if (s[i] == &quot;&gt;&quot;) {\n      break;\n    }\n    if (s[i] == &quot;&lt;&quot;) {\n      back = true;\n      break;\n    }\n  }\n  return (ahead &amp;&amp; back);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13677323,
+          "reputation": 4339,
+          "user_id": 9868445,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/QBHGw.jpg?s=256",
+          "display_name": "aderchox",
+          "link": "https://stackoverflow.com/users/9868445/aderchox"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1663432610,
+        "last_edit_date": 1663432610,
+        "creation_date": 1653205368,
+        "answer_id": 72335692,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is the easiest solution. Use a bundler like Vite.js and then simply do:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import &quot;./path/to/js/file&quot;;\n</code></pre>\n<p><strong>That's it!</strong> The OP has asked for something like &quot;<code>@import</code> in CSS&quot; and this is exactly like that. It is also <em>not</em> as <em>rocket science complex</em> as some of the old methods. It is at least undoubtedly the most beginner-friendly method, but I'm sure non-beginners do like it as well.</p>\n<p>To get started with Vite for a <a href=\"https://en.wikipedia.org/wiki/Vanilla_software\" rel=\"nofollow noreferrer\">vanilla JavaScript</a> project, just have <a href=\"https://en.wikipedia.org/wiki/Node.js\" rel=\"nofollow noreferrer\">Node.js</a> and [NPM<a href=\"https://en.wikipedia.org/wiki/Npm_(software)\" rel=\"nofollow noreferrer\">3</a> installed, and then do:</p>\n<pre><code>npm create vite@latest &lt;your-vanilla-js-app-name&gt; --template vanilla\n</code></pre>\n<p>E.g.:</p>\n<pre><code>npm create vite@latest my-js-app --template vanilla\n</code></pre>\n<p>Now add imports like mentioned at the beginning of this answer and call it a day.</p>\n<p><em><strong>Just as a side note:</strong></em> Also another thing that might pop into your mind is namespacing issues, e.g., what if a name you have used in a file you're including is similar to a name you already have in your current file? But that's the nature of JavaScript, right? It's not an issue specific to this method.</p>\n<p>So you'll need to devise strategies for handling that separately. There's a comprehensive article on Addy Osmani's blog in case you want to learn more about that: <a href=\"https://addyosmani.com/blog/essential-js-namespacing/\" rel=\"nofollow noreferrer\">Design Patterns for Handling the Global Namespace in JavaScript</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24723312,
+          "reputation": 81,
+          "user_id": 18612097,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/d7ItW.png?s=256",
+          "display_name": "BGP100",
+          "link": "https://stackoverflow.com/users/18612097/bgp100"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1664300532,
+        "creation_date": 1664300532,
+        "answer_id": 73871751,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To import another script in JavaScript use the <code>import</code> keyword:</p>\n<pre><code>import '/src/js/example.js';\n\n// both types of quotes work\nimport &quot;/src/js/example2.js&quot;;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25642884,
+          "reputation": 44,
+          "user_id": 19411464,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiRKMhuza1UOeVQrnU_Vh0NwaDvnKQ6igvqsRZK=k-s256",
+          "display_name": "Shakil Abdus Shohid",
+          "link": "https://stackoverflow.com/users/19411464/shakil-abdus-shohid"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1671598153,
+        "last_edit_date": 1671598153,
+        "creation_date": 1671435413,
+        "answer_id": 74847447,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Complexity O(n/2)</p>\n<p>You can use any library function but I did it using core JavaScript. We search first search the element in the middle if we get return true, else we search the element in array from left to center and right to center in same time . So it will atmost O(n/2) complexity. And it will return true or false, indicate it exist or not.You can return index number instead of Boolean value</p>\n<pre><code>let isExist = (arr, element)=&gt; {\n  let index = -1;\n  if ((arr.length % 2 != 0) &amp;&amp; arr[(arr.length-1)/2]===element) {\n    index = 1;\n    return true;\n  }\n  for(let i=0; i&lt;Math.ceil(arr.length-1/2); i++){\n    if (arr[i]===element || (arr[arr.length-i]===element)) {\n      index = i;\n      break;\n    }\n  }\n  return (index&lt;0)? false : true;\n}\n\n\n\nlet array = ['apple', 'ball', 'cat', 'dog', 'egg']\n\nconsole.log(isExist(array, 'yellow'));\n//Result false because yellow doesn't exist in array\nconsole.log(isExist(array, 'cat'));\n//Result true because yellow exist in array\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5209831,
+          "reputation": 202,
+          "user_id": 5048785,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-PZu6OsRg8iI/AAAAAAAAAAI/AAAAAAAAACI/TJshYBK2NU0/s256-rj/photo.jpg",
+          "display_name": "Prasenjeet Symon",
+          "link": "https://stackoverflow.com/users/5048785/prasenjeet-symon"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1676021303,
+        "score": 0,
+        "last_activity_date": 1676021303,
+        "creation_date": 1676021303,
+        "answer_id": 75409133,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I Used this function and this is working correctly</p>\n<pre class=\"lang-ts prettyprint-override\"><code>function generateUUID(): string {\n  let d = new Date().getTime();\n  if (typeof performance !== 'undefined' &amp;&amp; typeof performance.now === 'function'){\n    d += performance.now(); //use high-precision timer if available\n  }\n  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {\n    let r = (d + Math.random() * 16) % 16 | 0;\n    d = Math.floor(d / 16);\n    return (c === 'x' ? r : (r &amp; 0x3 | 0x8)).toString(16);\n  });\n}\n\nconsole.log(generateUUID())\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19382588,
+          "reputation": 311,
+          "user_id": 14173491,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OZHNc.jpg?s=256",
+          "display_name": "perona chan",
+          "link": "https://stackoverflow.com/users/14173491/perona-chan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1683963747,
+        "creation_date": 1683963747,
+        "answer_id": 76241614,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>include js internal url path</p>\n<pre class=\"lang-js prettyprint-override\"><code>function createElement(urlPath) {\n  let s = document.createElement(&quot;script&quot;);\n  s.url = urlPath\n  document.body.appendChild(s);\n}\nfunction includeMoreJsPath(jsFilePath) {\n    for(let path of jsFilePath){\n      createElement(path)\n    }\n}\n\nincludeMoreJsPath([&quot;/path/to/some/file.js&quot;,&quot;/path/to/some/file2.js&quot;]);\n/*\n&lt;script src=&quot;/path/to/some/file.js&quot;&gt;&lt;/script&gt;\n&lt;script src=&quot;/path/to/some/file2.js&quot;&gt;&lt;/script&gt;\n*/\n</code></pre>\n<p>include the external js url path<br>\nor you can <code>eval</code> directly from text <code>code</code></p>\n<pre class=\"lang-js prettyprint-override\"><code>function createElement(code) {\n  let s = document.createElement(&quot;script&quot;);\n  s.appendChild(document.createTextNode(code));\n  document.body.appendChild(s);\n}\nasync function includeMoreJsPath(jsFilePath) {\n    for(let path of jsFilePath){\n      let code = await(await fetch(path)).text()\n      createElement(code)\n    }\n}\n\nincludeMoreJsPath([&quot;'https://cdn.jsdelivr.net/momentjs/2.17.1/moment.min.js'&quot;]);\n/*\n&lt;script&gt; ...code... &lt;/script&gt;\n*/\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3746316,
+          "reputation": 478,
+          "user_id": 3114914,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/db1096ae0258143c558a174d1f1a44f9?s=256&d=identicon&r=PG",
+          "display_name": "ramin",
+          "link": "https://stackoverflow.com/users/3114914/ramin"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1688640437,
+        "last_edit_date": 1688640437,
+        "creation_date": 1688640036,
+        "answer_id": 76627966,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>// capitalize only first character of multi words\nvar cfc = (str,fs=' ',es=' ')=&gt;{ //str = string, fs = first separator, es = end separator\n    var str = str.split(fs);\n    var str2=[];\n    str.find((item)=&gt;{\n        const a = item.charAt(0).toUpperCase()+item.slice(1).toLowerCase();\n        str2.push(a);\n    });\n    return str2.join(es);\n}\nconst str = \"stRing1#sTRIng2#strING3\";\nconsole.log(cfc(str,'#','@')); // output: String1@String2@String3\nconsole.log(cfc(str,'#',' ')); // output: String1 String2 String3</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1053260,
+          "reputation": 1437,
+          "user_id": 1056610,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ab6431b43166ac4f3ed8634914c8825f?s=256&d=identicon&r=PG",
+          "display_name": "fabiolimace",
+          "link": "https://stackoverflow.com/users/1056610/fabiolimace"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1701992657,
+        "score": 0,
+        "last_activity_date": 1701992657,
+        "creation_date": 1701992657,
+        "answer_id": 77623602,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This function is a <a href=\"https://www.ietf.org/archive/id/draft-ietf-uuidrev-rfc4122bis-14.html#name-uuid-version-7\" rel=\"nofollow noreferrer\">UUIDv7</a> generator based on an old version of <a href=\"https://stackoverflow.com/a/2117523/109538\">broofa's anwser</a>. It adds 3 lines to the old function to insert the current timestamp in the generated UUID.</p>\n<pre class=\"lang-js prettyprint-override\"><code>const v7 = () =&gt; {\n  return 'tttttttt-tttt-7xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {\n    const r = Math.trunc(Math.random() * 16);\n    const v = c == 'x' ? r : (r &amp; 0x3 | 0x8);\n    return v.toString(16);\n  }).replace(/^[t]{8}-[t]{4}/, function() {\n    const unixtimestamp = Date.now().toString(16).padStart(12, '0');\n    return unixtimestamp.slice(0, 8) + '-' + unixtimestamp.slice(8);\n  });\n}\n\nconsole.log(v7());\n</code></pre>\n<p>Gist: <a href=\"https://gist.github.com/fabiolimace/c0c11c5ea013d4ec54cf6b0d43d366c6\" rel=\"nofollow noreferrer\">https://gist.github.com/fabiolimace/c0c11c5ea013d4ec54cf6b0d43d366c6</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 327301,
+          "reputation": 4821,
+          "user_id": 1551102,
+          "user_type": "registered",
+          "accept_rate": 8,
+          "profile_image": "https://www.gravatar.com/avatar/a9d7523feac6309309a248514a228e3b?s=256&d=identicon&r=PG",
+          "display_name": "Lonare",
+          "link": "https://stackoverflow.com/users/1551102/lonare"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1710972990,
+        "score": 0,
+        "last_activity_date": 1710972990,
+        "creation_date": 1710972990,
+        "answer_id": 78196510,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The simple and straight forward answer to this question is below. This solution works on SSR components too.</p>\n<pre><code>function generateGuid() {\n  const s4 = () =&gt; {\n    return Math.floor((1 + Math.random()) * 0x10000)\n     .toString(16)\n     .substring(1);\n  };\n  return s4() + s4() + &quot;-&quot; + s4() + &quot;-&quot; + s4() + &quot;-&quot; + s4() + &quot;-&quot; + s4() + s4() + s4();\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 370787,
+          "reputation": 3184,
+          "user_id": 718960,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://i.sstatic.net/Jpkyc9S2.png?s=256",
+          "display_name": "theking2",
+          "link": "https://stackoverflow.com/users/718960/theking2"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1760689863,
+        "score": 0,
+        "last_activity_date": 1760689987,
+        "last_edit_date": 1760689987,
+        "creation_date": 1760689863,
+        "answer_id": 79792896,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>use <code>crypto.randomUUID()</code></h1>\n<p>Although most examples creating uuid probably a correct, havent't tested them all, in Javascript there is a function to do just that <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID\" rel=\"nofollow noreferrer\"><code>crypto.raqndomUUID()</code></a>.</p>\n<pre class=\"lang-js prettyprint-override\"><code>\nconst uniqueID = crypto.randomUUID();\n</code></pre>\n<p><strong>Warning</strong>: This is only available in an HTTPS context</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5088610,
+          "reputation": 6632,
+          "user_id": 4082344,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/ojDhy.png?s=256",
+          "display_name": "uingtea",
+          "link": "https://stackoverflow.com/users/4082344/uingtea"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1766430119,
+        "last_edit_date": 1766430119,
+        "creation_date": 1766427157,
+        "answer_id": 79853124,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>for small array the different is small but if you have large array or low CPU power or want the fastest convert the array to the object key value then check with <code>myObject['the value']</code></p>\n<p>Test case:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>(async () =&gt; {\n  // generate 99.999 array value\n  var array = Array.from({\n    length: 99999\n  }, (_, index) =&gt; `A${index + 1}`);\n  var object = Object.fromEntries(array.map(key =&gt; [key, 1]));\n\n  function forLoop(item, array) {\n    for (let i = 0; i &lt; array.length; i++)\n      if (item === array[i])\n        return true;\n    return false;\n  }\n\n  console.log('wait...');\n  await new Promise(resolve =&gt; setTimeout(resolve, 500));\n\n  // test 10.000 times\n  let t0 = performance.now();\n  for (let i = 0; i &lt; 10000; i++)\n    if (forLoop('ANY', array)) {};\n  let t1 = performance.now();\n  console.log(`forLoop took: ${(t1 - t0).toFixed(1)} milliseconds.`);\n  await new Promise(resolve =&gt; setTimeout(resolve, 500));\n\n  t0 = performance.now();\n  for (let i = 0; i &lt; 10000; i++)\n    if (array.includes('ANY')) {};\n  t1 = performance.now();\n  console.log(`.includes() took: ${(t1 - t0).toFixed(1)} milliseconds.`);\n  await new Promise(resolve =&gt; setTimeout(resolve, 500));\n\n  t0 = performance.now();\n  for (let i = 0; i &lt; 10000; i++)\n    if (object['ANY']) {}\n  t1 = performance.now();\n  console.log(`is object key took: ${(t1 - t0).toFixed(1)} milliseconds.`);\n})();</code></pre>\n</div>\n</div>\n</p>\n<p>below is screenshot of test 100.000 array values, Try it on  <a href=\"https://jsben.ch/F3o8N\" rel=\"nofollow noreferrer\">Javascript Loop vs .indexOf() vs .includes() vs .some() vs .find() vs .findIndex() vs is object key</a></p>\n<p><a href=\"https://i.sstatic.net/6ScY2ABM.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/6ScY2ABM.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3822827,
+          "reputation": 43,
+          "user_id": 3170475,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1616753306/picture?type=large",
+          "display_name": "Antonio Mirarchi",
+          "link": "https://stackoverflow.com/users/3170475/antonio-mirarchi"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1476553866,
+        "last_edit_date": 1476553866,
+        "creation_date": 1389121889,
+        "answer_id": 20979806,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Try this:</p>\n\n<pre><code>String.prototype.replaceAll = function (sfind, sreplace) {\n    var str = this;\n\n    while (str.indexOf(sfind) &gt; -1) {\n        str = str.replace(sfind, sreplace);\n    }\n\n    return str;\n};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4380971,
+          "reputation": 159,
+          "user_id": 3572628,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/87067016113e9c0aca3e8d3f73868c29?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sudha",
+          "link": "https://stackoverflow.com/users/3572628/sudha"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1420547695,
+        "score": -1,
+        "last_activity_date": 1427971350,
+        "last_edit_date": 1427971350,
+        "creation_date": 1420547695,
+        "answer_id": 27798820,
+        "question_id": 901712,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>$(\"#isAgeSelected\").prop('checked', true);</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12117331,
+          "reputation": 49,
+          "user_id": 8850666,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/6725e98bdca9cf4f6d0ef448e6195e2b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "John",
+          "link": "https://stackoverflow.com/users/8850666/john"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1521154113,
+        "last_edit_date": 1521154113,
+        "creation_date": 1515693817,
+        "answer_id": 48213322,
+        "question_id": 9329446,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>var a = [\"car\", \"bus\", \"truck\"]\na.forEach(function(item, index) {\n    console.log(\"Index\" + index);\n    console.log(\"Element\" + item);\n})\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11170348,
+          "reputation": 421,
+          "user_id": 8197537,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-3AnuAsHPASQ/AAAAAAAAAAI/AAAAAAAAAKg/qOCe5RLzzwE/s256-rj/photo.jpg",
+          "display_name": "Arian Saputra",
+          "link": "https://stackoverflow.com/users/8197537/arian-saputra"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1613884408,
+        "last_edit_date": 1613884408,
+        "creation_date": 1548160417,
+        "answer_id": 54308406,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can try like this:</p>\n<p>Example data:</p>\n<pre><code>var text = &quot;heloo,hai,hei&quot;\n\ntext = text.replace(/[,]+/g, '')\n</code></pre>\n<p>or</p>\n<pre><code>text.forEach((value) =&gt; {\n  hasil = hasil.replace(',', '')\n})\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8492009,
+          "reputation": 2882,
+          "user_id": 6368005,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/q8Nhm.jpg?s=256",
+          "display_name": "Mystical",
+          "link": "https://stackoverflow.com/users/6368005/mystical"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1549329116,
+        "score": -1,
+        "last_activity_date": 1549944048,
+        "last_edit_date": 1549944048,
+        "creation_date": 1549329116,
+        "answer_id": 54526566,
+        "question_id": 122102,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>How about merging the <i>keys</i> of the object with its <i>values</i>?</p>\n\n<pre><code>function deepClone(o) {\n    var keys = Object.keys(o);\n    var values = Object.values(o);\n\n    var clone = {};\n\n    keys.forEach(function(key, i) {\n        clone[key] = typeof values[i] == 'object' ? Object.create(values[i]) : values[i];\n    });\n\n    return clone;\n}\n</code></pre>\n\n<p><strong>Note:</strong> <em>This method doesn't necessarily make shallow copies</em>, but it only copies with the depth of one inner-object, meaning that when you are given something like <code>{a: {b: {c: null}}}</code>, it will only clone the objects that are directly inside of them, so  <code>deepClone(a.b).c</code> is technically a reference to <code>a.b.c</code>, while <code>deepClone(a).b</code> is a clone, <em>not a reference</em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17828482,
+          "reputation": 83,
+          "user_id": 12949123,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3b4e6bcac44e184bd022c9cd616a3a8d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "e102",
+          "link": "https://stackoverflow.com/users/12949123/e102"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1664050131,
+        "last_edit_date": 1664050131,
+        "creation_date": 1583081676,
+        "answer_id": 60477446,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I know this isn’t the best way to do this, but you can try this:</p>\n<pre><code>var annoyingString = &quot;Test abc test test abc test test test abc test test abc&quot;;\n\nwhile (annoyingString.includes(&quot;abc&quot;)) {\n    annoyingString = annoyingString.replace(&quot;abc&quot;, &quot;&quot;)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2940263,
+          "reputation": 13305,
+          "user_id": 2518317,
+          "user_type": "registered",
+          "accept_rate": 69,
+          "profile_image": "https://www.gravatar.com/avatar/2af9b5e4cff82c5868791118832f86d6?s=256&d=identicon&r=PG",
+          "display_name": "Hashbrown",
+          "link": "https://stackoverflow.com/users/2518317/hashbrown"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1642223556,
+        "score": -1,
+        "last_activity_date": 1642223556,
+        "creation_date": 1642223556,
+        "answer_id": 70719021,
+        "question_id": 105034,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a method that generates <code>RFC4122</code> using true random via <code>random.org</code>. If the fetch fails it falls back to the browser's inbuilt <code>crypto</code> library which should almost be just as good. And finally, if the user's browser in question doesn't support that, it uses <code>Math.random()</code>.</p>\n<pre><code>async function UUID() {\n    //get 31 random hex characters\n    return (await (async () =&gt; {\n        let output;\n        try {\n            //try from random.org\n            output = (await (\n                await fetch('https://www.random.org/integers/?num=31&amp;min=0&amp;max=15&amp;col=31&amp;base=16&amp;format=plain&amp;rnd=new')\n            ).text())\n                //get rid of whitespace\n                .replace(/[^0-9a-fA-F]+/g, '')\n            ;\n            if (output.length != 31)\n                throw '';\n        }\n        catch {\n            output = '';\n            try {\n                //failing that, try getting 16 8-bit digits from crypto\n                for (let num of crypto.getRandomValues(new Uint8Array(16)))\n                    //interpret as 32 4-bit hex numbers\n                    output += (num &gt;&gt; 4).toString(16) + (num &amp; 15).toString(16);\n                //we only want 31\n                output = output.substr(1);\n            }\n            catch {\n                //failing THAT, use Math.random\n                while (output.length &lt; 31)\n                    output += (0 | Math.random() * 16).toString(16);\n            }\n        }\n        return output;\n    })())\n        //split into appropriate sections, and set the 15th character to 4\n        .replace(/^(.{8})(.{4})(.{3})(.{4})/, '$1-$2-4$3-$4-')\n        //force character 20 to the correct range\n        .replace(/(?&lt;=-)[^89abAB](?=[^-]+-[^-]+$)/, (num) =&gt; (\n            (parseInt(num, 16) % 4 + 8).toString(16)\n        ))\n    ;\n}\n</code></pre>\n<p><a href=\"https://i.sstatic.net/4pby2.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/4pby2.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1678136,
+          "reputation": 4465,
+          "user_id": 1543163,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://i.sstatic.net/InntQ.png?s=256",
+          "display_name": "Tiago B&#233;rtolo",
+          "link": "https://stackoverflow.com/users/1543163/tiago-b%c3%a9rtolo"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1660509448,
+        "creation_date": 1660509448,
+        "answer_id": 73354963,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The fastest method in Javascript to find if an array contains a value is this:</p>\n<pre><code>function existsInArrayForIgnoreDataType(arr, targetElem) {\n  for (let i = 0; i &lt; arr.length; i++) {\n    if (arr[i] == targetElem) return true\n  }\n  return false\n }\n</code></pre>\n<p>You can find the complete study I did <a href=\"https://medium.com/@tiagobertolo/which-is-the-fastest-way-to-find-if-something-exists-in-an-array-in-javascript-49ab24051efb\" rel=\"nofollow noreferrer\">here</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17166386,
+          "reputation": 118,
+          "user_id": 12424622,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/PU6IG.png?s=256",
+          "display_name": "Mudassar Mustafai",
+          "link": "https://stackoverflow.com/users/12424622/mudassar-mustafai"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1751338830,
+        "last_edit_date": 1751338830,
+        "creation_date": 1680066086,
+        "answer_id": 75873304,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In the loop:</p>\n<pre><code>function capitalizeFirstIterative(array) {\n    let res = [];\n    for (let index = 0; index &lt; array.length; index++) {\n        const element = array[index];\n        res.push(element.charAt(0).toUpperCase() + element.slice(1));\n    }\n    return res;\n}\n</code></pre>\n<p>Recursively:</p>\n<pre><code>function capitalizeFirst (array) {\n  if (array.length === 1) {\n    return [array[0][0].toUpperCase() + array[0].substr(1)];\n  }\n  const res = capitalizeFirst(array.slice(0, -1));\n  const string = array.slice(array.length - 1)[0][0].toUpperCase() + array.slice(array.length-1)[0].substr(1);\n  res.push(string);\n  return res;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 30146113,
+          "reputation": 19,
+          "user_id": 23102597,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/ACg8ocLO6uy2UHuVeNBSqyvKjtoWaFdLDyBqmg4vg0tsbADE=k-s256",
+          "display_name": "James Williams",
+          "link": "https://stackoverflow.com/users/23102597/james-williams"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1706544527,
+        "creation_date": 1706544527,
+        "answer_id": 77901064,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can import the file via the following code:</p>\n<pre class=\"lang-js prettyprint-override\"><code>const require = (module) =&gt; fetch(module).then(res =&gt; res.text()).then(eval);\n\nrequire('./main.js');\n\n...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12815774,
+          "reputation": 364,
+          "user_id": 9272467,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-LtrJ4zjGNCc/AAAAAAAAAAI/AAAAAAAAADc/xLow5DPEOyQ/s256-rj/photo.jpg",
+          "display_name": "Peko Chan",
+          "link": "https://stackoverflow.com/users/9272467/peko-chan"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1567541671,
+        "last_edit_date": 1567541671,
+        "creation_date": 1544612789,
+        "answer_id": 53741678,
+        "question_id": 9329446,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I come from Python, and I found this way much clearer.</p>\n\n<p>theArray being the array, and <code>instance</code> being the elements of the array:</p>\n\n<pre><code>for (let instance of theArray)\n{\n    console.log(\"The instance\", instance);\n}\n</code></pre>\n\n<p>or</p>\n\n<pre><code>for (instance in theArray)\n{\n    console.log(\"The instance\", instance);\n}\n</code></pre>\n\n<p>compare to:</p>\n\n<pre><code>theArray.forEach(function(instance) {\n    console.log(instance);\n});\n</code></pre>\n\n<p>But at the end of the day both are doing the same thing.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11890302,
+          "reputation": 1100,
+          "user_id": 8701383,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-HInT4c4ILJ0/AAAAAAAAAAI/AAAAAAAAAPg/HZd-ZHIsiZQ/s256-rj/photo.jpg",
+          "display_name": "Nouman Dilshad",
+          "link": "https://stackoverflow.com/users/8701383/nouman-dilshad"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1664049610,
+        "last_edit_date": 1664049610,
+        "creation_date": 1558343905,
+        "answer_id": 56217803,
+        "question_id": 1144783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>All the answers are accepted, and you can do this by many ways. One of the trick to do this is this:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const str = \"Test abc test test abc test test test abc test test abc\";\n\nconst compare = \"abc\";\narrayStr = str.split(\" \");\narrayStr.forEach((element, index) =&gt; {\n  if (element == compare) {\n    arrayStr.splice(index, 1);\n  }\n});\nconst newString = arrayStr.join(\" \");\nconsole.log(newString);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10381883,
+          "reputation": 3388,
+          "user_id": 7656367,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pvdwf.jpg?s=256",
+          "display_name": "antelove",
+          "link": "https://stackoverflow.com/users/7656367/antelove"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1583680631,
+        "last_edit_date": 1583680631,
+        "creation_date": 1576319090,
+        "answer_id": 59334231,
+        "question_id": 9329446,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><a href=\"https://developer.mozilla.org/id/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach\" rel=\"nofollow noreferrer\">Mozilla documentation</a></p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>/* Get all forms */\r\ndocument.querySelectorAll( \"form\" ).forEach( form =&gt; {\r\n\r\n  /* For each form, add the onsubmit event */\r\n  form.addEventListener( \"submit\", event =&gt; {\r\n    event.preventDefault(); // Return false\r\n\r\n    /* Display it */\r\n    alert(event.target.action);\r\n    console.log(event.target);\r\n  } );\r\n\r\n} );</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;form action=\"form1.php\" &gt;\r\n  &lt;input type=\"submit\" value=\"Submit\" /&gt;\r\n&lt;/form&gt;\r\n&lt;form action=\"form2.php\" &gt;\r\n  &lt;input type=\"submit\" value=\"Submit\" /&gt;\r\n&lt;/form&gt;\r\n&lt;form action=\"form3.php\" &gt;\r\n  &lt;input type=\"submit\" value=\"Submit\" /&gt;\r\n&lt;/form&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23309814,
+          "reputation": 63,
+          "user_id": 17389235,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e292849171716aed9990b38717bbc073?s=256&d=identicon&r=PG",
+          "display_name": "Mount Mario",
+          "link": "https://stackoverflow.com/users/17389235/mount-mario"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1645901164,
+        "creation_date": 1645901164,
+        "answer_id": 71279391,
+        "question_id": 950087,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can just use the require(); tag.</p>\n<p>For example, if I had a addition.js module that I wanted to add to math.js, I would do this:</p>\n<pre><code>//this is math.js\n\n//vars\nlet a = 1;\nlet b = 3;\n\n//start of code\nconst additionfile = require('addition.js');\nwindow.alert(&quot;You added &quot; + a + &quot; and &quot; + b + &quot; together, to get &quot; + additionfile.add(a,b) + &quot;!&quot;);\n</code></pre>\n<p>if you wanted the addition.js file, it would look something like this</p>\n<pre><code>function add(a,b) {\n   const sum = a + b;\n   return sum;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20308281,
+          "reputation": 9720,
+          "user_id": 14895985,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/IRJ8i.png?s=256",
+          "display_name": "Gass",
+          "link": "https://stackoverflow.com/users/14895985/gass"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1770543940,
+        "last_edit_date": 1770543940,
+        "creation_date": 1769765942,
+        "answer_id": 79879270,
+        "question_id": 1026069,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wanted to give it a shot. You can try out the snippet</p>\n<p><strong>How does it work ?</strong></p>\n<ol>\n<li>function <strong>C</strong> receives a text <strong>T</strong> as the argument.</li>\n<li>the text <strong>T</strong> is converted into an Array using <code>split(&quot; &quot;)</code> to separate the words.</li>\n<li>the <code>map()</code> method will mutate the Array to capitalize the letters.</li>\n<li>I use two <code>join()</code> methods to convert the Arrays back into a string.</li>\n</ol>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const C = (T) =&gt; T.split(\" \").map((W) =&gt; [W[0].toUpperCase(), W.slice(1)].join(\"\")).join(\" \");</code></pre>\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;input type=\"text\" value=\"hey there! whats up?\" id=\"I\"&gt;\n&lt;button onclick=\"document.getElementById('L').textContent = C(document.getElementById('I').value)\"&gt;capitalize&lt;/button&gt;\n&lt;p&gt;\n&lt;label id=\"L\"&gt;&lt;/label&gt;</code></pre>\n</div>\n</div>\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12244316,
+          "reputation": 725,
+          "user_id": 8936389,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/P3nEp.jpg?s=256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/8936389/zia"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1707303341,
+        "last_edit_date": 1707303341,
+        "creation_date": 1681786460,
+        "answer_id": 76040733,
+        "question_id": 9329446,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I do it like this.</p>\n<p><em>foreach</em></p>\n<pre><code>const arr = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;pear&quot;, &quot;grape&quot;];\n\narr.forEach(function(element) {\n  console.log(element);\n});\n</code></pre>\n<p><em>for..of</em></p>\n<pre><code>const arr = [&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;pear&quot;, &quot;grape&quot;];\n\nfor (const element of arr) {\n  console.log(element);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 743812,
+          "reputation": 957,
+          "user_id": 725589,
+          "user_type": "unregistered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/f88b6654464f6df53b10b517e97edf29?s=256&d=identicon&r=PG",
+          "display_name": "Ekim",
+          "link": "https://stackoverflow.com/users/725589/ekim"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1483788891,
+        "last_edit_date": 1592644375,
+        "creation_date": 1305054880,
+        "answer_id": 5955215,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Literally:</p>\n<p>(using Firefox v3.6, with <code>for-in</code> caveats as previously noted\n(HOWEVER the use below might endorse <code>for-in</code> for this very purpose! That is, enumerating array elements that ACTUALLY exist via a property index (HOWEVER, in particular, the array <code>length</code> property is NOT enumerated in the <code>for-in</code> property list!).).)</p>\n<p>(Drag &amp; drop the following complete URI's for immediate mode browser testing.)</p>\n<h3>JavaScript:</h3>\n<pre><code>  function ObjInRA(ra){var has=false; for(i in ra){has=true; break;} return has;}\n\n  function check(ra){\n      return ['There is ',ObjInRA(ra)?'an':'NO',' object in [',ra,'].'].join('')\n  }\n  alert([\n            check([{}]), check([]), check([,2,3]),\n            check(['']), '\\t (a null string)', check([,,,])\n        ].join('\\n'));\n</code></pre>\n<p>which displays:</p>\n<pre><code>There is an object in [[object Object]].\nThere is NO object in [].\nThere is an object in [,2,3].\nThere is an object in [].\n     (a null string)\nThere is NO object in [,,].\n</code></pre>\n<p>Wrinkles: if looking for a &quot;specific&quot; object consider:</p>\n<p>JavaScript: <code>alert({}!={}); alert({}!=={});</code></p>\n<p>And thus:</p>\n<h3>JavaScript:</h3>\n<pre><code> obj = {prop:&quot;value&quot;}; \n ra1 = [obj]; \n ra2 = [{prop:&quot;value&quot;}];\n alert(ra1[0] == obj); \n alert(ra2[0] == obj);\n</code></pre>\n<p>Often <code>ra2</code> is considered to &quot;contain&quot; <code>obj</code> as the literal entity <code>{prop:&quot;value&quot;}</code>.</p>\n<p>A very coarse, rudimentary, naive (as in code needs qualification enhancing) solution:</p>\n<h3>JavaScript:</h3>\n<pre><code>  obj={prop:&quot;value&quot;};   ra2=[{prop:&quot;value&quot;}];\n  alert(\n    ra2 . toSource() . indexOf( obj.toSource().match(/^.(.*).$/)[1] ) != -1 ?\n      'found' :\n      'missing' );\n</code></pre>\n<p>See ref: <em><a href=\"https://stackoverflow.com/questions/3624741/searching-for-objects-in-javascript-arrays/5750179#5750179\">Searching for objects in JavaScript arrays</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2397519,
+          "reputation": 4163,
+          "user_id": 2096041,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/ru5SL.jpg?s=256",
+          "display_name": "Barry Staes",
+          "link": "https://stackoverflow.com/users/2096041/barry-staes"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1458733041,
+        "score": -5,
+        "last_activity_date": 1631820517,
+        "last_edit_date": 1631820517,
+        "creation_date": 1458733041,
+        "answer_id": 36177142,
+        "question_id": 122102,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Cloning an object using today's JavaScript: <a href=\"https://en.wikipedia.org/wiki/ECMAScript#6th_Edition_%E2%80%93_ECMAScript_2015\" rel=\"nofollow noreferrer\">ECMAScript 2015</a></strong> (formerly known as ECMAScript 6)</p>\n<pre><code>var original = {a: 1};\n\n// Method 1: New object with original assigned.\nvar copy1 = Object.assign({}, original);\n\n// Method 2: New object with spread operator assignment.\nvar copy2 = {...original};\n</code></pre>\n<p>Old browsers may not support ECMAScript 2015. A common solution is to use a JavaScript-to-JavaScript compiler like Babel to output an <a href=\"https://en.wikipedia.org/wiki/ECMAScript#5th_Edition\" rel=\"nofollow noreferrer\">ECMAScript 5</a> version of your JavaScript code.</p>\n<p>As <a href=\"https://stackoverflow.com/questions/122102/what-is-the-most-efficient-way-to-clone-an-object-in-javascript?page=2&amp;tab=oldest#comment60081951_36177142\">pointed out by @jim-hall</a>, <strong>this is only a shallow copy</strong>. Properties of properties are copied as a reference: changing one would change the value in the other object/instance.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 74775,
+          "reputation": 412,
+          "user_id": 214691,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/1d2b59d7087a22f6ae9846f11c6f97e3?s=256&d=identicon&r=PG",
+          "display_name": "Dennis Allen",
+          "link": "https://stackoverflow.com/users/214691/dennis-allen"
+        },
+        "is_accepted": false,
+        "score": -9,
+        "last_activity_date": 1548859680,
+        "last_edit_date": 1548859680,
+        "creation_date": 1280930717,
+        "answer_id": 3406317,
+        "question_id": 237104,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just another option</p>\n\n<pre><code>// usage: if ( ['a','b','c','d'].contains('b') ) { ... }\nArray.prototype.contains = function(value){\n    for (var key in this)\n        if (this[key] === value) return true;\n    return false;\n}\n</code></pre>\n\n<p>Be careful because overloading javascript array objects with custom methods can disrupt the behavior of other javascripts, causing unexpected behavior.</p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 95
+  }
+}

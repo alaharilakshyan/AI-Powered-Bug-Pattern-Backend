@@ -1,0 +1,2032 @@
+{
+  "fetched_at": "2026-11-11T15:07:09.873Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/231767;419163;394809;100003;82831;38987;89228;273192;522563;952914/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 4870650,
+          "reputation": 15252,
+          "user_id": 3927314,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/399be7d0046c4c8acf65a41153114122?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "kgf3JfUtW",
+          "link": "https://stackoverflow.com/users/3927314/kgf3jfutw"
+        },
+        "is_accepted": false,
+        "score": 24,
+        "last_activity_date": 1489441466,
+        "creation_date": 1489441466,
+        "answer_id": 42773985,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<blockquote>\n  <p>You can make the file usable as a <strong>script</strong> as well as an <strong>importable module</strong>.</p>\n</blockquote>\n\n<p><strong>fibo.py (a module named <code>fibo</code>)</strong></p>\n\n<pre><code># Other modules can IMPORT this MODULE to use the function fib\ndef fib(n):    # write Fibonacci series up to n\n    a, b = 0, 1\n    while b &lt; n:\n        print(b, end=' ')\n        a, b = b, a+b\n    print()\n\n# This allows the file to be used as a SCRIPT\nif __name__ == \"__main__\":\n    import sys\n    fib(int(sys.argv[1]))\n</code></pre>\n\n<p>Reference: <a href=\"https://docs.python.org/3.5/tutorial/modules.html\" rel=\"noreferrer\">https://docs.python.org/3.5/tutorial/modules.html</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7177918,
+          "reputation": 5643,
+          "user_id": 5483098,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/2cec73764e05013ceabf27314c2a8008?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "mdh",
+          "link": "https://stackoverflow.com/users/5483098/mdh"
+        },
+        "is_accepted": false,
+        "score": 23,
+        "last_activity_date": 1627755617,
+        "last_edit_date": 1627755617,
+        "creation_date": 1468760268,
+        "answer_id": 38421470,
+        "question_id": 952914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One can also use NumPy's <a href=\"http://docs.scipy.org/doc/numpy/reference/generated/numpy.ndarray.flat.html\" rel=\"noreferrer\">flat</a>:</p>\n<pre><code>import numpy as np\nlist(np.array(l).flat)\n</code></pre>\n<p>It only works when sublists have identical dimensions.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3651175,
+          "reputation": 4498,
+          "user_id": 3043331,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/AEYqB.png?s=256",
+          "display_name": "Ali Hallaji",
+          "link": "https://stackoverflow.com/users/3043331/ali-hallaji"
+        },
+        "is_accepted": false,
+        "score": 23,
+        "last_activity_date": 1664905197,
+        "last_edit_date": 1664905197,
+        "creation_date": 1520144677,
+        "answer_id": 49092615,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Check file or directory exists</h2>\n<p>You can follow these three ways:</p>\n<h3>1. Using isfile()</h3>\n<p>Note 1: The <code>os.path.isfile</code> used only for files</p>\n<pre><code>import os.path\nos.path.isfile(filename) # True if file exists\nos.path.isfile(dirname) # False if directory exists\n</code></pre>\n<h3>2. Using <em>exists</em></h3>\n<p>Note 2: The <code>os.path.exists</code> is used for both files and directories</p>\n<pre><code>import os.path\nos.path.exists(filename) # True if file exists\nos.path.exists(dirname) # True if directory exists\n</code></pre>\n<h3>3. The <code>pathlib.Path</code> method (included in Python 3+, installable with pip for Python 2)</h3>\n<pre><code>from pathlib import Path\nPath(filename).exists()\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12232652,
+          "reputation": 4666,
+          "user_id": 8930395,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4328c64b5421a326baf5bf7be3e06f2b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "LOrD_ARaGOrN",
+          "link": "https://stackoverflow.com/users/8930395/lord-aragorn"
+        },
+        "is_accepted": false,
+        "score": 23,
+        "last_activity_date": 1642113908,
+        "last_edit_date": 1642113908,
+        "creation_date": 1560331719,
+        "answer_id": 56558865,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Every module in Python has an attribute called <code>__name__</code>. The value of <code>__name__</code>  attribute is  <code>__main__</code> when the module is run directly, like <code>python my_module.py</code>. Otherwise (like when you say <code>import my_module</code>) the value of <code>__name__</code>  is the name of the module.</p>\n<p>Small example to explain in short.</p>\n<h3>Script <em>test.py</em></h3>\n<pre><code>apple = 42\n\ndef hello_world():\n    print(&quot;I am inside hello_world&quot;)\n\nif __name__ == &quot;__main__&quot;:\n    print(&quot;Value of __name__ is: &quot;, __name__)\n    print(&quot;Going to call hello_world&quot;)\n    hello_world()\n</code></pre>\n<p>We can execute this directly as</p>\n<pre class=\"lang-none prettyprint-override\"><code>python test.py\n</code></pre>\n<p>Output</p>\n<pre class=\"lang-none prettyprint-override\"><code>Value of __name__ is: __main__\nGoing to call hello_world\nI am inside hello_world\n</code></pre>\n<p>Now suppose we call the above script from another script:</p>\n<h3>Script <em>external_calling.py</em></h3>\n<pre><code>import test\n\nprint(test.apple)\ntest.hello_world()\n\nprint(test.__name__)\n</code></pre>\n<p>When you execute this,</p>\n<pre class=\"lang-none prettyprint-override\"><code>python external_calling.py\n</code></pre>\n<p>Output</p>\n<pre class=\"lang-none prettyprint-override\"><code>42\nI am inside hello_world\ntest\n</code></pre>\n<p>So, the above is self-explanatory that when you call <em>test</em> from another script, if loop <code>__name__</code> in <code>test.py</code> will not execute.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2293268,
+          "reputation": 1208,
+          "user_id": 2258526,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/aa66c79dea24542d1be261e460a04aae?s=256&d=identicon&r=PG",
+          "display_name": "kavadias",
+          "link": "https://stackoverflow.com/users/2258526/kavadias"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1514689968,
+        "last_edit_date": 1514689968,
+        "creation_date": 1405351747,
+        "answer_id": 24740135,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The <a href=\"https://docs.python.org/2/library/os.html#files-and-directories\" rel=\"noreferrer\">relevant Python documentation</a> suggests the use of the <a href=\"https://docs.python.org/2/library/os.html#files-and-directories\" rel=\"noreferrer\">EAFP coding style (Easier to Ask for Forgiveness than Permission)</a>. This means that the code</p>\n\n<pre><code>try:\n    os.makedirs(path)\nexcept OSError as exception:\n    if exception.errno != errno.EEXIST:\n        raise\n    else:\n        print \"\\nBE CAREFUL! Directory %s already exists.\" % path\n</code></pre>\n\n<p>is better than the alternative</p>\n\n<pre><code>if not os.path.exists(path):\n    os.makedirs(path)\nelse:\n    print \"\\nBE CAREFUL! Directory %s already exists.\" % path\n</code></pre>\n\n<p>The documentation suggests this exactly because of the race condition discussed in this question. In addition, as others mention here, there is a performance advantage in querying once instead of twice the OS. Finally, the argument placed forward, potentially, in favour of the second code in some cases --when the developer knows the environment the application is running-- can only be advocated in the special case that the program has set up a private environment for itself (and other instances of the same program).</p>\n\n<p>Even in that case, this is a bad practice and can lead to long useless debugging. For example, the fact we set the permissions for a directory should not leave us with the impression permissions are set appropriately for our purposes. A parent directory could be mounted with other permissions. In general, a program should always work correctly and the programmer should not expect one specific environment.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8378931,
+          "reputation": 1761,
+          "user_id": 6291574,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CDfBc.png?s=256",
+          "display_name": "durjoy",
+          "link": "https://stackoverflow.com/users/6291574/durjoy"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1535763651,
+        "last_edit_date": 1535763651,
+        "creation_date": 1502344216,
+        "answer_id": 45605450,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you imported NumPy already for other purposes then there is no need to import other libraries like <code>pathlib</code>, <code>os</code>, <code>paths</code>, etc.</p>\n\n<pre><code>import numpy as np\nnp.DataSource().exists(\"path/to/your/file\")\n</code></pre>\n\n<p>This will return true or false based on its existence.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1010874,
+          "reputation": 2019,
+          "user_id": 1023470,
+          "user_type": "registered",
+          "accept_rate": 38,
+          "profile_image": "https://www.gravatar.com/avatar/1d68ceedad9a00addf67556bd2175a5e?s=256&d=identicon&r=PG",
+          "display_name": "Lars",
+          "link": "https://stackoverflow.com/users/1023470/lars"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1583230012,
+        "creation_date": 1583230012,
+        "answer_id": 60504738,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Note that in python 3.6 a new dunder method <code>__init_subclass__(cls, **kwargs)</code> was introduced to replace a lot of common use cases for metaclasses. Is is called when a subclass of the defining class is created. See <a href=\"https://docs.python.org/3.6/reference/datamodel.html\" rel=\"noreferrer\">python docs</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2402196,
+          "reputation": 15919,
+          "user_id": 2111778,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://i.sstatic.net/vP0ug.jpg?s=256",
+          "display_name": "xjcl",
+          "link": "https://stackoverflow.com/users/2111778/xjcl"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1606686579,
+        "last_edit_date": 1606686579,
+        "creation_date": 1591046592,
+        "answer_id": 62141222,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong><a href=\"https://www.python.org/dev/peps/pep-0584/#specification\" rel=\"noreferrer\">New</a> in Python 3.9:</strong> Use the union operator (<code>|</code>) to merge <code>dict</code>s similar to <code>set</code>s:</p>\n<pre><code>&gt;&gt;&gt; d = {'a': 1, 'b': 2}\n&gt;&gt;&gt; e = {'a': 9, 'c': 3}\n&gt;&gt;&gt; d | e\n{'a': 9, 'b': 2, 'c': 3}\n</code></pre>\n<p>For matching keys, the <strong>right <code>dict</code> takes precedence</strong>.</p>\n<p>This also works for <code>|=</code> to modify a <code>dict</code> in-place:</p>\n<pre><code>&gt;&gt;&gt; e |= d    # e = e | d\n&gt;&gt;&gt; e\n{'a': 1, 'c': 3, 'b': 2}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 448278,
+          "reputation": 545,
+          "user_id": 842392,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Hl4rZ.jpg?s=256",
+          "display_name": "thinker007",
+          "link": "https://stackoverflow.com/users/842392/thinker007"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1650454963,
+        "last_edit_date": 1650454963,
+        "creation_date": 1336201807,
+        "answer_id": 10459739,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>According to this discussion: <em><a href=\"http://bytes.com/topic/python/answers/464012-objects-list-index\" rel=\"nofollow noreferrer\">object's list index</a></em></p>\n<p>Loop counter iteration</p>\n<p>The current idiom for looping over the indices makes use of the built-in <code>range</code> function:</p>\n<pre><code>for i in range(len(sequence)):\n    # Work with index i\n</code></pre>\n<p>Looping over both elements and indices can be achieved either by the old idiom or by using the new <code>zip</code> built-in function:</p>\n<pre><code>for i in range(len(sequence)):\n    e = sequence[i]\n    # Work with index i and element e\n</code></pre>\n<p>or</p>\n<pre><code>for i, e in zip(range(len(sequence)), sequence):\n    # Work with index i and element e\n</code></pre>\n<p>via <em><a href=\"http://www.python.org/dev/peps/pep-0212/\" rel=\"nofollow noreferrer\">PEP 212 – Loop Counter Iteration</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 890777,
+          "reputation": 791,
+          "user_id": 929095,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/de4bdd0982fc27bafaae60eef98d8bc1?s=256&d=identicon&r=PG",
+          "display_name": "houqp",
+          "link": "https://stackoverflow.com/users/929095/houqp"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1617816501,
+        "last_edit_date": 1617816501,
+        "creation_date": 1398977341,
+        "answer_id": 23416345,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wrote a library for this, <em><a href=\"https://github.com/houqp/shell.py\" rel=\"nofollow noreferrer\">shell.py</a></em>.</p>\n<p>It's basically a wrapper for popen and shlex for now. It also supports piping commands, so you can chain commands easier in Python. So you can do things like:</p>\n<pre><code>ex('echo hello shell.py') | &quot;awk '{print $2}'&quot;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6277369,
+          "reputation": 6537,
+          "user_id": 4879665,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/Tvytj.png?s=256",
+          "display_name": "Liam Giannini",
+          "link": "https://stackoverflow.com/users/4879665/liam-giannini"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1432636768,
+        "last_edit_date": 1432636768,
+        "creation_date": 1432567618,
+        "answer_id": 30441543,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can do it with this code:</p>\n\n<pre><code>ints = [8, 23, 45, 12, 78]\nindex = 0\n\nfor value in (ints):\n    index +=1\n    print index, value\n</code></pre>\n\n<p>Use this code if you need to reset the index value at the end of the loop:</p>\n\n<pre><code>ints = [8, 23, 45, 12, 78]\nindex = 0\n\nfor value in (ints):\n    index +=1\n    print index, value\n    if index &gt;= len(ints)-1:\n        index = 0\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3651175,
+          "reputation": 4498,
+          "user_id": 3043331,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/AEYqB.png?s=256",
+          "display_name": "Ali Hallaji",
+          "link": "https://stackoverflow.com/users/3043331/ali-hallaji"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1723140554,
+        "last_edit_date": 1723140554,
+        "creation_date": 1522852354,
+        "answer_id": 49653760,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We see <code>if __name__ == '__main__':</code> quite often.</p>\n<p>It checks if a module is being imported or not.</p>\n<p>In other words, the code within the <code>if</code> block will be executed only when the code runs directly. Here &quot;directly&quot; means &quot;not imported&quot;.</p>\n<p>Let's see what it does using a simple code that prints the name of the module:</p>\n<pre><code># test.py\ndef test():\n   print('test module name=%s' %(__name__))\n\nif __name__ == '__main__':\n   print('call test()')\n   test()\n</code></pre>\n<p>If we run the code directly via <code>python test.py</code>, the module name is <code>__main__</code>:</p>\n<pre><code>call test()\ntest module name=__main__\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 157541,
+          "reputation": 9592,
+          "user_id": 375570,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/e21580d3238dfce3b9b68d8a87108e12?s=256&d=identicon&r=PG",
+          "display_name": "Bijou Trouvaille",
+          "link": "https://stackoverflow.com/users/375570/bijou-trouvaille"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1374212959,
+        "creation_date": 1374212959,
+        "answer_id": 17738920,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Drawing on ideas here and elsewhere I've comprehended a function:</p>\n\n<pre><code>def merge(*dicts, **kv): \n      return { k:v for d in list(dicts) + [kv] for k,v in d.items() }\n</code></pre>\n\n<p>Usage (tested in python 3):</p>\n\n<pre><code>assert (merge({1:11,'a':'aaa'},{1:99, 'b':'bbb'},foo='bar')==\\\n    {1: 99, 'foo': 'bar', 'b': 'bbb', 'a': 'aaa'})\n\nassert (merge(foo='bar')=={'foo': 'bar'})\n\nassert (merge({1:11},{1:99},foo='bar',baz='quux')==\\\n    {1: 99, 'foo': 'bar', 'baz':'quux'})\n\nassert (merge({1:11},{1:99})=={1: 99})\n</code></pre>\n\n<p>You could use a lambda instead.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 219392,
+          "reputation": 2989,
+          "user_id": 476266,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/a53b1744cd47dc052fbd6bd5d2756ab0?s=256&d=identicon&r=PG",
+          "display_name": "Chris",
+          "link": "https://stackoverflow.com/users/476266/chris"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1495846111,
+        "last_edit_date": 1495846111,
+        "creation_date": 1392067820,
+        "answer_id": 21688350,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can write Brian's suggestion without the <code>try:</code>.</p>\n\n<pre><code>from contextlib import suppress\n\nwith suppress(IOError), open('filename'):\n    process()\n</code></pre>\n\n<p><code>suppress</code> is part of Python 3.4. In older releases you can quickly write your own suppress:</p>\n\n<pre><code>from contextlib import contextmanager\n\n@contextmanager\ndef suppress(*exceptions):\n    try:\n        yield\n    except exceptions:\n        pass\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2762926,
+          "reputation": 35557,
+          "user_id": 2379433,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/197d2417f199b0b6f951ee62e627a1d8?s=256&d=identicon&r=PG",
+          "display_name": "Mike McKerns",
+          "link": "https://stackoverflow.com/users/2379433/mike-mckerns"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1495846792,
+        "last_edit_date": 1495846792,
+        "creation_date": 1462449642,
+        "answer_id": 37050053,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I'm the author of a package that's been around for about 10 years, and it has a function that addresses this question directly. Basically, if you are on a non-Windows system, it uses <code>Popen</code> to access <code>find</code>.  However, if you are on Windows, it replicates <code>find</code> with an efficient filesystem walker.</p>\n\n<p>The code itself does not use a <code>try</code> block… except in determining the operating system and thus steering you to the \"Unix\"-style <code>find</code> or the hand-buillt <code>find</code>. Timing tests showed that the <code>try</code> was faster in determining the OS, so I did use one there (but nowhere else).</p>\n\n<pre><code>&gt;&gt;&gt; import pox\n&gt;&gt;&gt; pox.find('*python*', type='file', root=pox.homedir(), recurse=False)\n['/Users/mmckerns/.python']\n</code></pre>\n\n<p>And the doc…</p>\n\n<pre><code>&gt;&gt;&gt; print pox.find.__doc__\nfind(patterns[,root,recurse,type]); Get path to a file or directory\n\n    patterns: name or partial name string of items to search for\n    root: path string of top-level directory to search\n    recurse: if True, recurse down from root directory\n    type: item filter; one of {None, file, dir, link, socket, block, char}\n    verbose: if True, be a little verbose about the search\n\n    On some OS, recursion can be specified by recursion depth (an integer).\n    patterns can be specified with basic pattern matching. Additionally,\n    multiple patterns can be specified by splitting patterns with a ';'\n    For example:\n        &gt;&gt;&gt; find('pox*', root='..')\n        ['/Users/foo/pox/pox', '/Users/foo/pox/scripts/pox_launcher.py']\n\n        &gt;&gt;&gt; find('*shutils*;*init*')\n        ['/Users/foo/pox/pox/shutils.py', '/Users/foo/pox/pox/__init__.py']\n\n&gt;&gt;&gt;\n</code></pre>\n\n<p>The implementation, if you care to look, is here:\n<a href=\"https://github.com/uqfoundation/pox/blob/89f90fb308f285ca7a62eabe2c38acb87e89dad9/pox/shutils.py#L190\" rel=\"noreferrer\">https://github.com/uqfoundation/pox/blob/89f90fb308f285ca7a62eabe2c38acb87e89dad9/pox/shutils.py#L190</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2886675,
+          "reputation": 6013,
+          "user_id": 2476373,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/e6c2aaabb78adfe663337d1e1254eed7?s=256&d=identicon&r=PG",
+          "display_name": "Yuval Atzmon",
+          "link": "https://stackoverflow.com/users/2476373/yuval-atzmon"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1617817182,
+        "last_edit_date": 1617817182,
+        "creation_date": 1480205734,
+        "answer_id": 40824514,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Under Linux, in case you would like to call an external command that will execute independently (will keep running after the Python script terminates), you can use a simple queue as <a href=\"http://vicerveza.homeunix.net/%7Eviric/soft/ts/\" rel=\"noreferrer\">task spooler</a> or the <a href=\"https://linux.die.net/man/1/at\" rel=\"noreferrer\">at</a> command.</p>\n<p>An example with task spooler:</p>\n<pre><code>import os\nos.system('ts &lt;your-command&gt;')\n</code></pre>\n<p>Notes about task spooler (<code>ts</code>):</p>\n<ol>\n<li><p>You could set the number of concurrent processes to be run (&quot;slots&quot;) with:</p>\n<p><code>ts -S &lt;number-of-slots&gt;</code></p>\n</li>\n<li><p>Installing <code>ts</code> doesn't requires admin privileges. You can download and compile it from source with a simple <code>make</code>, add it to your path and you're done.</p>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6259647,
+          "reputation": 2597,
+          "user_id": 4867193,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4qJH0.jpg?s=256",
+          "display_name": "DrM",
+          "link": "https://stackoverflow.com/users/4867193/drm"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1558537843,
+        "last_edit_date": 1558537843,
+        "creation_date": 1534355570,
+        "answer_id": 51863929,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In your question, you write <em>\"how do I access the loop index, from 1 to 5 in this case?\"</em></p>\n\n<p>However, the index for a list runs from zero.  So, then we need to know if what you actually want is the index and item for each item in a list, or whether you really want numbers starting from 1.  Fortunately, in Python, it is easy to do either or both.</p>\n\n<p>First, to clarify, the <code>enumerate</code> function iteratively returns the index and corresponding item for each item in a list.</p>\n\n<pre><code>alist = [1, 2, 3, 4, 5]\n\nfor n, a in enumerate(alist):\n    print(\"%d %d\" % (n, a))\n</code></pre>\n\n<p>The output for the above is then,</p>\n\n<pre class=\"lang-none prettyprint-override\"><code>0 1\n1 2\n2 3\n3 4\n4 5\n</code></pre>\n\n<p>Notice that the index runs from 0. This kind of indexing is common among modern programming languages including Python and C.</p>\n\n<p>If you want your loop to span a part of the list, you can use the standard Python syntax for a part of the list. For example, to loop from the second item in a list up to but not including the last item, you could use</p>\n\n<pre><code>for n, a in enumerate(alist[1:-1]):\n    print(\"%d %d\" % (n, a))\n</code></pre>\n\n<p>Note that once again, the output index runs from 0,</p>\n\n<pre class=\"lang-none prettyprint-override\"><code>0 2\n1 3\n2 4\n</code></pre>\n\n<p>That brings us to the <code>start=n</code> switch for <code>enumerate()</code>.  This simply offsets the index, you can equivalently simply add a number to the index inside the loop.</p>\n\n<pre><code>for n, a in enumerate(alist, start=1):\n    print(\"%d %d\" % (n, a))\n</code></pre>\n\n<p>for which the output is</p>\n\n<pre class=\"lang-none prettyprint-override\"><code>1 1\n2 2\n3 3\n4 4\n5 5\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7936651,
+          "reputation": 1602,
+          "user_id": 5992385,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WcuHm.png?s=256",
+          "display_name": "Valery Ramusik",
+          "link": "https://stackoverflow.com/users/5992385/valery-ramusik"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1617817406,
+        "last_edit_date": 1617817406,
+        "creation_date": 1536963609,
+        "answer_id": 52339862,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong><a href=\"http://www.pyinvoke.org/\" rel=\"noreferrer\">Invoke</a></strong> is a Python (2.7 and 3.4+) task execution tool and library. It provides a clean, high-level API for running shell commands:</p>\n<pre><code>&gt;&gt;&gt; from invoke import run\n&gt;&gt;&gt; cmd = &quot;pip install -r requirements.txt&quot;\n&gt;&gt;&gt; result = run(cmd, hide=True, warn=True)\n&gt;&gt;&gt; print(result.ok)\nTrue\n&gt;&gt;&gt; print(result.stdout.splitlines()[-1])\nSuccessfully installed invocations-0.13.0 pep8-1.5.7 spec-1.3.1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13767357,
+          "reputation": 9228,
+          "user_id": 9935654,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-XdoefqMBYAQ/AAAAAAAAAAI/AAAAAAAAIfg/qFXt_RO4q5s/s256-rj/photo.jpg",
+          "display_name": "Carson",
+          "link": "https://stackoverflow.com/users/9935654/carson"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1576839811,
+        "creation_date": 1576839811,
+        "answer_id": 59424178,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's another example of what it can be used for:</p>\n\n<ul>\n<li>You can use the <code>metaclass</code> to change the function of its instance (the class).</li>\n</ul>\n\n<pre><code>class MetaMemberControl(type):\n    __slots__ = ()\n\n    @classmethod\n    def __prepare__(mcs, f_cls_name, f_cls_parents,  # f_cls means: future class\n                    meta_args=None, meta_options=None):  # meta_args and meta_options is not necessarily needed, just so you know.\n        f_cls_attr = dict()\n        if not \"do something or if you want to define your cool stuff of dict...\":\n            return dict(make_your_special_dict=None)\n        else:\n            return f_cls_attr\n\n    def __new__(mcs, f_cls_name, f_cls_parents, f_cls_attr,\n                meta_args=None, meta_options=None):\n\n        original_getattr = f_cls_attr.get('__getattribute__')\n        original_setattr = f_cls_attr.get('__setattr__')\n\n        def init_getattr(self, item):\n            if not item.startswith('_'):  # you can set break points at here\n                alias_name = '_' + item\n                if alias_name in f_cls_attr['__slots__']:\n                    item = alias_name\n            if original_getattr is not None:\n                return original_getattr(self, item)\n            else:\n                return super(eval(f_cls_name), self).__getattribute__(item)\n\n        def init_setattr(self, key, value):\n            if not key.startswith('_') and ('_' + key) in f_cls_attr['__slots__']:\n                raise AttributeError(f\"you can't modify private members:_{key}\")\n            if original_setattr is not None:\n                original_setattr(self, key, value)\n            else:\n                super(eval(f_cls_name), self).__setattr__(key, value)\n\n        f_cls_attr['__getattribute__'] = init_getattr\n        f_cls_attr['__setattr__'] = init_setattr\n\n        cls = super().__new__(mcs, f_cls_name, f_cls_parents, f_cls_attr)\n        return cls\n\n\nclass Human(metaclass=MetaMemberControl):\n    __slots__ = ('_age', '_name')\n\n    def __init__(self, name, age):\n        self._name = name\n        self._age = age\n\n    def __getattribute__(self, item):\n        \"\"\"\n        is just for IDE recognize.\n        \"\"\"\n        return super().__getattribute__(item)\n\n    \"\"\" with MetaMemberControl then you don't have to write as following\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def age(self):\n        return self._age\n    \"\"\"\n\n\ndef test_demo():\n    human = Human('Carson', 27)\n    # human.age = 18  # you can't modify private members:_age  &lt;-- this is defined by yourself.\n    # human.k = 18  # 'Human' object has no attribute 'k'  &lt;-- system error.\n    age1 = human._age  # It's OK, although the IDE will show some warnings. (Access to a protected member _age of a class)\n\n    age2 = human.age  # It's OK! see below:\n    \"\"\"\n    if you do not define `__getattribute__` at the class of Human,\n    the IDE will show you: Unresolved attribute reference 'age' for class 'Human'\n    but it's ok on running since the MetaMemberControl will help you.\n    \"\"\"\n\n\nif __name__ == '__main__':\n    test_demo()\n\n</code></pre>\n\n<p>The <code>metaclass</code> is powerful, there are many things (such as monkey magic) you can do with it, but be careful this may only be known to you.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6883103,
+          "reputation": 245,
+          "user_id": 14964700,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/afc492f01153400fb7ebbfbc91cba135?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Manukumar",
+          "link": "https://stackoverflow.com/users/14964700/manukumar"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1632224944,
+        "last_edit_date": 1632224944,
+        "creation_date": 1626499133,
+        "answer_id": 68417609,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>The top answer is correct</strong>.</p>\n<p>But readers may be coming here searching answers about similarly named inner classes. They are present in popular libraries, such as <code>Django</code> and <code>WTForms</code>.</p>\n<p>As DavidW points out in the comments beneath this answer, <strong>these are <em>library-specific</em> features and are not to be confused with the advanced, unrelated <em>Python language</em> feature with a similar name</strong>.</p>\n<p>Rather, these are namespaces within classes' dicts. They are constructed using inner classes for sake of readability.</p>\n<p>In this example special field, <code>abstract</code> is visibly separate from fields of Author model.</p>\n<pre><code>from django.db import models\n\nclass Author(models.Model):\n    name = models.CharField(max_length=50)\n    email = models.EmailField()\n\n    class Meta:\n        abstract = True\n</code></pre>\n<p>Another example is from the documentation for <code>WTForms</code>:</p>\n<pre><code>from wtforms.form import Form\nfrom wtforms.csrf.session import SessionCSRF\nfrom wtforms.fields import StringField\n\nclass MyBaseForm(Form):\n    class Meta:\n        csrf = True\n        csrf_class = SessionCSRF\n\n    name = StringField(&quot;name&quot;)\n</code></pre>\n<p>This syntax does not get special treatment in the python programming language. <code>Meta</code> is not a keyword here, and does not trigger metaclass behavior. Rather, third-party library code in packages like <code>Django</code> and <code>WTForms</code> reads this property in the constructors of certain classes, and elsewhere.</p>\n<p>The presence of these declarations modifies the behavior of the classes that have these declarations. For example, <code>WTForms</code> reads <code>self.Meta.csrf</code> to determine if the form needs a <code>csrf</code> field.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 296671,
+          "reputation": 2980,
+          "user_id": 601770,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/a964d8adc8460a430903e7faa76480da?s=256&d=identicon&r=PG",
+          "display_name": "Love and peace - Joe Codeswell",
+          "link": "https://stackoverflow.com/users/601770/love-and-peace-joe-codeswell"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1664913067,
+        "last_edit_date": 1664913067,
+        "creation_date": 1440864929,
+        "answer_id": 32288118,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a one-line Python command for the Linux command line environment. I find this <em>very handy</em> since I'm not such a hot Bash guy.</p>\n<pre><code>python -c &quot;import os.path; print os.path.isfile('/path_to/file.xxx')&quot;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 270089,
+          "reputation": 35881,
+          "user_id": 559827,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/4aa6db921795b84b986eb4aac8ffd569?s=256&d=identicon&r=PG",
+          "display_name": "kjo",
+          "link": "https://stackoverflow.com/users/559827/kjo"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1664486985,
+        "last_edit_date": 1664486985,
+        "creation_date": 1459170807,
+        "answer_id": 36263150,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>(For Python 2.7* only; there are simpler solutions for Python 3*.)</p>\n<p>If you're not averse to importing a standard library module, you can do</p>\n<pre><code>from functools import reduce\n\ndef merge_dicts(*dicts):\n    return reduce(lambda a, d: a.update(d) or a, dicts, {})\n</code></pre>\n<p>(The <code>or a</code> bit in the <code>lambda</code> is necessary because <code>dict.update</code> always returns <code>None</code> on success.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7047490,
+          "reputation": 2209,
+          "user_id": 5397845,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/E5eUA.jpg?s=256",
+          "display_name": "Swadhikar",
+          "link": "https://stackoverflow.com/users/5397845/swadhikar"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1496012908,
+        "last_edit_date": 1496012908,
+        "creation_date": 1466154864,
+        "answer_id": 37877635,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In Windows you can just import the <code>subprocess</code> module and run external commands by calling <code>subprocess.Popen()</code>, <code>subprocess.Popen().communicate()</code> and <code>subprocess.Popen().wait()</code> as below:</p>\n\n<pre><code># Python script to run a command line\nimport subprocess\n\ndef execute(cmd):\n    \"\"\"\n        Purpose  : To execute a command and return exit status\n        Argument : cmd - command to execute\n        Return   : exit_code\n    \"\"\"\n    process = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n    (result, error) = process.communicate()\n\n    rc = process.wait()\n\n    if rc != 0:\n        print \"Error: failed to execute command:\", cmd\n        print error\n    return result\n# def\n\ncommand = \"tasklist | grep python\"\nprint \"This process detail: \\n\", execute(command)\n</code></pre>\n\n<p>Output:</p>\n\n<pre><code>This process detail:\npython.exe                     604 RDP-Tcp#0                  4      5,660 K\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8834917,
+          "reputation": 61303,
+          "user_id": 6599590,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://i.sstatic.net/oaoEL4A4.jpg?s=256",
+          "display_name": "d&#224;h&#243;ngp&#225;o",
+          "link": "https://stackoverflow.com/users/6599590/d%c3%a0h%c3%b3ngp%c3%a1o"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1644152268,
+        "last_edit_date": 1644152268,
+        "creation_date": 1545743063,
+        "answer_id": 53922638,
+        "question_id": 394809,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Many programming languages derived from <a href=\"https://en.wikipedia.org/wiki/C_%28programming_language%29\" rel=\"noreferrer\">C</a> usually have the following syntax of the ternary conditional operator:</p>\n<pre><code>&lt;condition&gt; ? &lt;expression1&gt; : &lt;expression2&gt;\n</code></pre>\n<p>At first, the Python's <a href=\"https://en.wikipedia.org/wiki/Benevolent_dictator_for_life\" rel=\"noreferrer\">benevolent dictator for life</a> (I mean <a href=\"https://en.wikipedia.org/wiki/Guido_van_Rossum\" rel=\"noreferrer\">Guido van Rossum</a>, of course) rejected it (as non-Pythonic style), since it's quite hard to understand for people not used to C language. Also, the colon sign <strong><code>:</code></strong> already has many uses in Python. After <strong>PEP 308</strong> was approved, Python finally received its own shortcut conditional expression (what we use now):</p>\n<pre><code>&lt;expression1&gt; if &lt;condition&gt; else &lt;expression2&gt;\n</code></pre>\n<p>So, firstly it evaluates the condition. If it returns <code>True</code>, <strong>expression1</strong> will be evaluated to give the result, otherwise <strong>expression2</strong> will be evaluated. Due to <a href=\"https://en.wikipedia.org/wiki/Lazy_evaluation\" rel=\"noreferrer\">lazy evaluation</a> mechanics – only one expression will be executed.</p>\n<p>Here are some examples (conditions will be evaluated from left to right):</p>\n<pre><code>pressure = 10\nprint('High' if pressure &lt; 20 else 'Critical')\n\n# Result is 'High'\n</code></pre>\n<p>Ternary operators can be chained in series:</p>\n<pre><code>pressure = 5\nprint('Normal' if pressure &lt; 10 else 'High' if pressure &lt; 20 else 'Critical')\n\n# Result is 'Normal'\n</code></pre>\n<p>The following one is the same as previous one:</p>\n<pre><code>pressure = 5\n\nif pressure &lt; 20:\n    if pressure &lt; 10:\n        print('Normal')\n    else:\n        print('High')\nelse:\n    print('Critical')\n\n# Result is 'Normal'\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1516163,
+          "reputation": 350,
+          "user_id": 1417123,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6784b0e1cfe203931e87fc74bae33e87?s=256&d=identicon&r=PG",
+          "display_name": "kanghyojmun",
+          "link": "https://stackoverflow.com/users/1417123/kanghyojmun"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1496012509,
+        "last_edit_date": 1496012509,
+        "creation_date": 1342451784,
+        "answer_id": 11507283,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can use Popen, and then you can check the procedure's status:</p>\n\n<pre><code>from subprocess import Popen\n\nproc = Popen(['ls', '-l'])\nif proc.poll() is None:\n    proc.kill()\n</code></pre>\n\n<p>Check out <a href=\"http://docs.python.org/library/subprocess.html#popen-objects\" rel=\"noreferrer\">subprocess.Popen</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6721979,
+          "reputation": 944,
+          "user_id": 5181620,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10153561576479343/picture?type=large",
+          "display_name": "Ankur Kothari",
+          "link": "https://stackoverflow.com/users/5181620/ankur-kothari"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1590457898,
+        "last_edit_date": 1590457898,
+        "creation_date": 1528078217,
+        "answer_id": 50672647,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If I were to iterate <code>nums = [1, 2, 3, 4, 5]</code> I would do</p>\n\n<pre><code>for i, num in enumerate(nums, start=1):\n    print(i, num)\n</code></pre>\n\n<p>Or get the length as <code>l = len(nums)</code></p>\n\n<pre><code>for i in range(l):\n    print(i+1, nums[i])\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2210982,
+          "reputation": 1317,
+          "user_id": 1952852,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8dfa92044d56ff2a1fe5df317fd19790?s=256&d=identicon&r=PG",
+          "display_name": "Raja",
+          "link": "https://stackoverflow.com/users/1952852/raja"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1539832172,
+        "last_edit_date": 1539832172,
+        "creation_date": 1538887966,
+        "answer_id": 52685565,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This answer is for Java programmers learning Python.\nEvery Java file typically contains one public class. You can use that class in two ways: </p>\n\n<ol>\n<li><p>Call the class from other files. You just have to import it in the calling program.</p></li>\n<li><p>Run the class stand alone, for testing purposes. </p></li>\n</ol>\n\n<p>For the latter case, the class should contain a public static void main() method. In Python this purpose is served by the globally defined label <code>'__main__'</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3300424,
+          "reputation": 427,
+          "user_id": 3062691,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/205e5e9f95f5e1fdadba3dda6854d272?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "upandacross",
+          "link": "https://stackoverflow.com/users/3062691/upandacross"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1386094314,
+        "creation_date": 1386094314,
+        "answer_id": 20358548,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The problem I have with solutions listed to date is that, in the merged dictionary, the value for key \"b\" is 10 but, to my way of thinking, it should be 12.\nIn that light, I present the following:</p>\n\n<pre><code>import timeit\n\nn=100000\nsu = \"\"\"\nx = {'a':1, 'b': 2}\ny = {'b':10, 'c': 11}\n\"\"\"\n\ndef timeMerge(f,su,niter):\n    print \"{:4f} sec for: {:30s}\".format(timeit.Timer(f,setup=su).timeit(n),f)\n\ntimeMerge(\"dict(x, **y)\",su,n)\ntimeMerge(\"x.update(y)\",su,n)\ntimeMerge(\"dict(x.items() + y.items())\",su,n)\ntimeMerge(\"for k in y.keys(): x[k] = k in x and x[k]+y[k] or y[k] \",su,n)\n\n#confirm for loop adds b entries together\nx = {'a':1, 'b': 2}\ny = {'b':10, 'c': 11}\nfor k in y.keys(): x[k] = k in x and x[k]+y[k] or y[k]\nprint \"confirm b elements are added:\",x\n</code></pre>\n\n<h1>Results:</h1>\n\n<pre><code>0.049465 sec for: dict(x, **y)\n0.033729 sec for: x.update(y)                   \n0.150380 sec for: dict(x.items() + y.items())   \n0.083120 sec for: for k in y.keys(): x[k] = k in x and x[k]+y[k] or y[k]\n\nconfirm b elements are added: {'a': 1, 'c': 11, 'b': 12}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12921,
+          "reputation": 43280,
+          "user_id": 25700,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://www.gravatar.com/avatar/25d524bf8c1ba77469fe3f3de416335a?s=256&d=identicon&r=PG",
+          "display_name": "GetFree",
+          "link": "https://stackoverflow.com/users/25700/getfree"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1393724679,
+        "creation_date": 1393724679,
+        "answer_id": 22122836,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>It's so silly that <code>.update</code> returns nothing.<br>\nI just use a simple helper function to solve the problem:</p>\n\n<pre><code>def merge(dict1,*dicts):\n    for dict2 in dicts:\n        dict1.update(dict2)\n    return dict1\n</code></pre>\n\n<p>Examples:</p>\n\n<pre><code>merge(dict1,dict2)\nmerge(dict1,dict2,dict3)\nmerge(dict1,dict2,dict3,dict4)\nmerge({},dict1,dict2)  # this one returns a new copy\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 332768,
+          "reputation": 1317,
+          "user_id": 658247,
+          "user_type": "registered",
+          "accept_rate": 36,
+          "profile_image": "https://www.gravatar.com/avatar/80366677e22e921ad193009c1fd25c4f?s=256&d=identicon&r=PG",
+          "display_name": "amehta",
+          "link": "https://stackoverflow.com/users/658247/amehta"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1575064716,
+        "last_edit_date": 1575064716,
+        "creation_date": 1408916772,
+        "answer_id": 25476624,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple way is to use the <a href=\"https://docs.python.org/2/library/os.html\" rel=\"noreferrer\">os module</a>:</p>\n\n<pre><code>import os\nos.system('ls')\n</code></pre>\n\n<p>Alternatively, you can also use the subprocess module:</p>\n\n<pre><code>import subprocess\nsubprocess.check_call('ls')\n</code></pre>\n\n<p>If you want the result to be stored in a variable try:</p>\n\n<pre><code>import subprocess\nr = subprocess.check_output('ls')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3503553,
+          "reputation": 701,
+          "user_id": 3145137,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/Wn5vq.jpg?s=256",
+          "display_name": "reetesh11",
+          "link": "https://stackoverflow.com/users/3145137/reetesh11"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1448888640,
+        "creation_date": 1448888640,
+        "answer_id": 33999337,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>from collections import Counter\ndict1 = {'a':1, 'b': 2}\ndict2 = {'b':10, 'c': 11}\nresult = dict(Counter(dict1) + Counter(dict2))\n</code></pre>\n\n<p>This should solve your problem.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2982788,
+          "reputation": 4627,
+          "user_id": 2532408,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/gnVSN.jpg?s=256",
+          "display_name": "Marcel Wilson",
+          "link": "https://stackoverflow.com/users/2532408/marcel-wilson"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1491581459,
+        "last_edit_date": 1491581459,
+        "creation_date": 1470412477,
+        "answer_id": 38793323,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Adding one more slight variation which isn't exactly reflected in the other answers.</p>\n\n<p>This will handle the case of the <code>file_path</code> being <code>None</code> or empty string.</p>\n\n<p></p>\n\n<pre><code>def file_exists(file_path):\n    if not file_path:\n        return False\n    elif not os.path.isfile(file_path):\n        return False\n    else:\n        return True\n</code></pre>\n\n<p>Adding a variant based on suggestion from Shahbaz\n</p>\n\n<pre><code>def file_exists(file_path):\n    if not file_path:\n        return False\n    else:\n        return os.path.isfile(file_path)\n</code></pre>\n\n<p>Adding a variant based on suggestion from Peter Wood\n</p>\n\n<pre><code>def file_exists(file_path):\n    return file_path and os.path.isfile(file_path):\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 262244,
+          "reputation": 5944,
+          "user_id": 1609259,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/U1o5h.jpg?s=256",
+          "display_name": "Venu Gopal Tewari",
+          "link": "https://stackoverflow.com/users/1609259/venu-gopal-tewari"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1562651120,
+        "last_edit_date": 1562651120,
+        "creation_date": 1562650673,
+        "answer_id": 56945952,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In object-oriented programming, a metaclass is a class whose instances are classes. Just as an ordinary class defines the behavior of certain objects, a metaclass defines the behavior of certain class and their instances\nThe term metaclass simply means something used to create classes. In other words, it is the class of a class. The metaclass is used to create the class so like the object being an instance of a class, a class is an instance of a metaclass. In python classes are also considered objects.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13654645,
+          "reputation": 1217,
+          "user_id": 9851541,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-bXR5bxP84LE/AAAAAAAAAAI/AAAAAAAAMY4/rhq6pdhUmyI/s256-rj/photo.jpg",
+          "display_name": "Swati Srivastava",
+          "link": "https://stackoverflow.com/users/9851541/swati-srivastava"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1579503572,
+        "creation_date": 1579503572,
+        "answer_id": 59818321,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A class, in Python, is an object, and just like any other object, it is an instance of \"something\". This \"something\" is what is termed as a Metaclass. This metaclass is a special type of class that creates other class's objects. Hence, metaclass is responsible for making new classes. This allows the programmer to customize the way classes are generated.</p>\n\n<p>To create a metaclass, overriding of <strong>new</strong>() and <strong>init</strong>() methods is usually done. <strong>new</strong>() can be overridden to change the way objects are created, while <strong>init</strong>() can be overridden to change the way of initializing the object. Metaclass can be created by a number of ways. One of the ways is to use type() function. type() function, when called with 3 parameters, creates a metaclass. The parameters are :-</p>\n\n<ol>\n<li>Class Name</li>\n<li>Tuple having base classes inherited by class</li>\n<li>A dictionary having all class methods and class variables</li>\n</ol>\n\n<p>Another way of creating a metaclass comprises of 'metaclass' keyword. Define the metaclass as a simple class. In the parameters of inherited class, pass metaclass=metaclass_name</p>\n\n<p>Metaclass can be specifically used in the following situations :-</p>\n\n<ol>\n<li>when a particular effect has to be applied to all the subclasses</li>\n<li>Automatic change of class (on creation) is required</li>\n<li>By API developers</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8275459,
+          "reputation": 3814,
+          "user_id": 6221828,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/HDEGb.png?s=256",
+          "display_name": "Aaron_ab",
+          "link": "https://stackoverflow.com/users/6221828/aaron-ab"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1598089857,
+        "last_edit_date": 1598089857,
+        "creation_date": 1598078895,
+        "answer_id": 63533381,
+        "question_id": 231767,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Can also send data back to the generator!</h2>\n<p>Indeed, as many answers here explain, using <code>yield</code> creates a <code>generator</code>.</p>\n<p>You can use the <code>yield</code> keyword to <strong>send data back to a &quot;live&quot; generator</strong>.</p>\n<h3>Example:</h3>\n<p>Let's say we have a method which translates from english to some other language. And in the beginning of it, it does something which is heavy and should be done once. We want this method run forever (don't really know why.. :)), and receive words words to be translated.</p>\n<pre><code>def translator():\n    # load all the words in English language and the translation to 'other lang'\n    my_words_dict = {'hello': 'hello in other language', 'dog': 'dog in other language'}\n\n    while True:\n        word = (yield)\n        yield my_words_dict.get(word, 'Unknown word...')\n</code></pre>\n<p>Running:</p>\n<pre><code>my_words_translator = translator()\n\nnext(my_words_translator)\nprint(my_words_translator.send('dog'))\n\nnext(my_words_translator)\nprint(my_words_translator.send('cat'))\n</code></pre>\n<p>will print:</p>\n<pre><code>dog in other language\nUnknown word...\n</code></pre>\n<h3>To summarise:</h3>\n<p>use <code>send</code> method inside a generator to send data back to the generator. To allow that, a <code>(yield)</code> is used.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18380645,
+          "reputation": 319,
+          "user_id": 13388767,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GgQdM6ZVTzjggfUIodjOq7BhX6BoNwP0l6GlWRm1A=k-s256",
+          "display_name": "yash bhangare",
+          "link": "https://stackoverflow.com/users/13388767/yash-bhangare"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1653320135,
+        "last_edit_date": 1653320135,
+        "creation_date": 1640793726,
+        "answer_id": 70521893,
+        "question_id": 231767,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The <code>yield</code> keyword in Python used to exit from the code without disturbing the state of local variables and when again the function is called the execution starts from the last point where we left the code.</p>\n<p>The below example demonstrates the working of <code>yield</code>:</p>\n<pre><code>def counter():\n    x=2\n    while x &lt; 5:\n        yield x\n        x += 1\n        \nprint(&quot;Initial value of x: &quot;, counter()) \n\nfor y in counter():\n    print(y)\n</code></pre>\n<p>The above code generates the Below output:</p>\n<pre><code>Initial value of x:  &lt;generator object counter at 0x7f0263020ac0&gt;\n2\n3\n4\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3713175,
+          "reputation": 2963,
+          "user_id": 3089950,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/50Vwj.jpg?s=256",
+          "display_name": "IRSHAD",
+          "link": "https://stackoverflow.com/users/3089950/irshad"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1575065132,
+        "last_edit_date": 1575065132,
+        "creation_date": 1469008201,
+        "answer_id": 38477871,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To fetch the network id from the <a href=\"https://en.wikipedia.org/wiki/OpenStack\" rel=\"noreferrer\">OpenStack</a> <a href=\"https://en.wikipedia.org/wiki/OpenStack#Networking_(Neutron)\" rel=\"noreferrer\">Neutron</a>:</p>\n\n<pre><code>#!/usr/bin/python\nimport os\nnetid = \"nova net-list | awk '/ External / { print $2 }'\"\ntemp = os.popen(netid).read()  /* Here temp also contains new line (\\n) */\nnetworkId = temp.rstrip()\nprint(networkId)\n</code></pre>\n\n<p>Output of <strong>nova net-list</strong></p>\n\n<pre><code>+--------------------------------------+------------+------+\n| ID                                   | Label      | CIDR |\n+--------------------------------------+------------+------+\n| 431c9014-5b5d-4b51-a357-66020ffbb123 | test1      | None |\n| 27a74fcd-37c0-4789-9414-9531b7e3f126 | External   | None |\n| 5a2712e9-70dc-4b0e-9281-17e02f4684c9 | management | None |\n| 7aa697f5-0e60-4c15-b4cc-9cb659698512 | Internal   | None |\n+--------------------------------------+------------+------+\n</code></pre>\n\n<p>Output of <strong>print(networkId)</strong></p>\n\n<pre><code>27a74fcd-37c0-4789-9414-9531b7e3f126\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12953194,
+          "reputation": 877,
+          "user_id": 9364854,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/adbdc5848764fc9147f44ca6748dd319?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "pah8J",
+          "link": "https://stackoverflow.com/users/9364854/pah8j"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1653034950,
+        "last_edit_date": 1653034950,
+        "creation_date": 1529408669,
+        "answer_id": 50927616,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If this .py file are imported by other .py files, the code under the <code>if</code> statement will not be executed.</p>\n<p>If this .py are run by <code>python this_py.py</code> under shell, or double clicked in Windows. the code under the <code>if</code> statement will be executed.</p>\n<p>It is usually written for testing.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12818013,
+          "reputation": 340,
+          "user_id": 9274020,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EYUs2.jpg?s=256",
+          "display_name": "realmanusharma",
+          "link": "https://stackoverflow.com/users/9274020/realmanusharma"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1644151976,
+        "last_edit_date": 1644151976,
+        "creation_date": 1540152893,
+        "answer_id": 52919467,
+        "question_id": 394809,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em>Yes</em>, Python have a ternary operator, here is the syntax and an example code to demonstrate the same :)</p>\n<pre><code>#[On true] if [expression] else[On false]\n# if the expression evaluates to true then it will pass On true otherwise On false\n\na = input(&quot;Enter the First Number &quot;)\nb = input(&quot;Enter the Second Number &quot;)\n\nprint(&quot;A is Bigger&quot;) if a&gt;b else print(&quot;B is Bigger&quot;)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 414792,
+          "reputation": 2557,
+          "user_id": 789213,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/98fa9b6bfaf0a7c21e9ef848f3639c88?s=256&d=identicon&r=PG",
+          "display_name": "Garfield",
+          "link": "https://stackoverflow.com/users/789213/garfield"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1528057528,
+        "last_edit_date": 1528057528,
+        "creation_date": 1343199110,
+        "answer_id": 11644161,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Very simplest way to run any command and get the result back:</p>\n\n<pre><code>from commands import getstatusoutput\n\ntry:\n    return getstatusoutput(\"ls -ltr\")\nexcept Exception, e:\n    return None\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7053405,
+          "reputation": 5777,
+          "user_id": 5401681,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://graph.facebook.com/852873768142712/picture?type=large",
+          "display_name": "Taufiq Rahman",
+          "link": "https://stackoverflow.com/users/5401681/taufiq-rahman"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1495846663,
+        "last_edit_date": 1495846663,
+        "creation_date": 1480660748,
+        "answer_id": 40926284,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<blockquote>\n  <p><strong>How do I check whether a file exists, without using the try statement?</strong></p>\n</blockquote>\n\n<p>In 2016, this is still arguably the easiest way to check if both a file exists and if it is a file:</p>\n\n<pre><code>import os\nos.path.isfile('./file.txt')    # Returns True if exists, else False\n</code></pre>\n\n<p><code>isfile</code> is actually just a helper method that internally uses <code>os.stat</code> and <code>stat.S_ISREG(mode)</code> underneath. This <code>os.stat</code> is a lower-level method that will provide you with detailed information about files, directories, sockets, buffers, and more. <a href=\"https://docs.python.org/2/library/os.html#os.stat\" rel=\"noreferrer\">More about os.stat here</a></p>\n\n<p><strong>Note:</strong> However, this approach will not lock the file in any way and therefore your code can become vulnerable to \"<strong>time of check to time of use</strong>\" (<em>TOCTTOU</em>) bugs.</p>\n\n<p>So raising exceptions is considered to be an acceptable, and Pythonic, approach for flow control in your program. And one should consider handling missing files with IOErrors, rather than <code>if</code> statements (<em>just an advice</em>).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2147673,
+          "reputation": 5240,
+          "user_id": 1904943,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/T15Ql.jpg?s=256",
+          "display_name": "Victoria Stuart",
+          "link": "https://stackoverflow.com/users/1904943/victoria-stuart"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1642266005,
+        "last_edit_date": 1642266005,
+        "creation_date": 1513397767,
+        "answer_id": 47842472,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I found this Q/A after I was puzzled by some of the failures and errors I was getting while working with directories in Python. I am working in Python 3 (v.3.5 in an Anaconda virtual environment on an Arch Linux x86_64 system).</p>\n<p>Consider this directory structure:</p>\n<pre><code>└── output/         ## dir\n   ├── corpus       ## file\n   ├── corpus2/     ## dir\n   └── subdir/      ## dir\n</code></pre>\n<p>Here are my experiments/notes, which provides clarification:</p>\n<pre><code># ----------------------------------------------------------------------------\n# [1] https://stackoverflow.com/questions/273192/how-can-i-create-a-directory-if-it-does-not-exist\n\nimport pathlib\n\n&quot;&quot;&quot; Notes:\n        1.  Include a trailing slash at the end of the directory path\n            (&quot;Method 1,&quot; below).\n        2.  If a subdirectory in your intended path matches an existing file\n            with same name, you will get the following error:\n            &quot;NotADirectoryError: [Errno 20] Not a directory:&quot; ...\n&quot;&quot;&quot;\n# Uncomment and try each of these &quot;out_dir&quot; paths, singly:\n\n# ----------------------------------------------------------------------------\n# METHOD 1:\n# Re-running does not overwrite existing directories and files; no errors.\n\n# out_dir = 'output/corpus3'                ## no error but no dir created (missing tailing /)\n# out_dir = 'output/corpus3/'               ## works\n# out_dir = 'output/corpus3/doc1'           ## no error but no dir created (missing tailing /)\n# out_dir = 'output/corpus3/doc1/'          ## works\n# out_dir = 'output/corpus3/doc1/doc.txt'   ## no error but no file created (os.makedirs creates dir, not files!  ;-)\n# out_dir = 'output/corpus2/tfidf/'         ## fails with &quot;Errno 20&quot; (existing file named &quot;corpus2&quot;)\n# out_dir = 'output/corpus3/tfidf/'         ## works\n# out_dir = 'output/corpus3/a/b/c/d/'       ## works\n\n# [2] https://docs.python.org/3/library/os.html#os.makedirs\n\n# Uncomment these to run &quot;Method 1&quot;:\n\n#directory = os.path.dirname(out_dir)\n#os.makedirs(directory, mode=0o777, exist_ok=True)\n\n# ----------------------------------------------------------------------------\n# METHOD 2:\n# Re-running does not overwrite existing directories and files; no errors.\n\n# out_dir = 'output/corpus3'                ## works\n# out_dir = 'output/corpus3/'               ## works\n# out_dir = 'output/corpus3/doc1'           ## works\n# out_dir = 'output/corpus3/doc1/'          ## works\n# out_dir = 'output/corpus3/doc1/doc.txt'   ## no error but creates a .../doc.txt./ dir\n# out_dir = 'output/corpus2/tfidf/'         ## fails with &quot;Errno 20&quot; (existing file named &quot;corpus2&quot;)\n# out_dir = 'output/corpus3/tfidf/'         ## works\n# out_dir = 'output/corpus3/a/b/c/d/'       ## works\n\n# Uncomment these to run &quot;Method 2&quot;:\n\n#import os, errno\n#try:\n#       os.makedirs(out_dir)\n#except OSError as e:\n#       if e.errno != errno.EEXIST:\n#               raise\n# ----------------------------------------------------------------------------\n</code></pre>\n<p>Conclusion: in my opinion, &quot;Method 2&quot; is more robust.</p>\n<p>[1] <a href=\"https://stackoverflow.com/questions/273192/how-can-i-create-a-directory-if-it-does-not-exist\">How can I safely create a nested directory?</a></p>\n<p>[2] <a href=\"https://docs.python.org/3/library/os.html#os.makedirs\" rel=\"nofollow noreferrer\">https://docs.python.org/3/library/os.html#os.makedirs</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10981890,
+          "reputation": 3145,
+          "user_id": 8068733,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://graph.facebook.com/951541691615642/picture?type=large",
+          "display_name": "Ashok Kumar Jayaraman",
+          "link": "https://stackoverflow.com/users/8068733/ashok-kumar-jayaraman"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1744141609,
+        "last_edit_date": 1744141609,
+        "creation_date": 1518012250,
+        "answer_id": 48665823,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also try this:</p>\n<pre><code>data = ['itemA.ABC', 'itemB.defg', 'itemC.drug', 'itemD.ashok']\nx = []\nfor (i, item) in enumerate(data):\n      a = (i, str(item).split('.'))\n      x.append(a)\nfor index, value in x:\n     print(index, value)\n</code></pre>\n<p>The output is</p>\n<pre class=\"lang-none prettyprint-override\"><code>0 ['itemA', 'ABC']\n1 ['itemB', 'defg']\n2 ['itemC', 'drug']\n3 ['itemD', 'ashok']\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8617574,
+          "reputation": 353,
+          "user_id": 6453817,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-JwI_aHAmvgg/AAAAAAAAAAI/AAAAAAAAGv8/PgjL7mWphRc/s256-rj/photo.jpg",
+          "display_name": "preetika mondal",
+          "link": "https://stackoverflow.com/users/6453817/preetika-mondal"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1671065904,
+        "last_edit_date": 1671065904,
+        "creation_date": 1525422342,
+        "answer_id": 50170459,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>All the answers have pretty much explained the functionality. But I will provide one example of its usage which might help clearing out the concept further.</p>\n<p>Assume that you have two Python files, a.py and b.py. Now, <code>a.py</code> imports <code>b.py</code>. We run the <code>a.py</code> file, where the <code>import b.py</code> code is executed first. Before the rest of the <code>a.py</code> code runs, the code in the file <code>b.py</code> must run completely.</p>\n<p>In the b.py code, there is some code that is exclusive to that file <code>b.py</code> and we don't want any other file (other than the <code>b.py</code> file), that has imported the b.py file, to run it.</p>\n<p>So that is what this line of code checks. If it is the main file (i.e., <code>b.py</code>) running the code, which in this case it is not (<code>a.py</code> is the main file running), then only the code gets executed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13466479,
+          "reputation": 348,
+          "user_id": 9716545,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AxnVo.jpg?s=256",
+          "display_name": "Nikil Munireddy",
+          "link": "https://stackoverflow.com/users/9716545/nikil-munireddy"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1670736380,
+        "last_edit_date": 1670736380,
+        "creation_date": 1564503735,
+        "answer_id": 57276038,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If the Python interpreter is running a particular module then the <code>__name__</code> global variable will have the value <code>&quot;__main__&quot;</code>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>def a():\n    print(&quot;a&quot;)\n\ndef b():\n    print(&quot;b&quot;)\n\nif __name__ == &quot;__main__&quot;:\n\n        print (&quot;you can see me&quot;)\n        a()\nelse:\n\n        print (&quot;You can't see me&quot;)\n        b()\n</code></pre>\n<p>When you run this script, it prints:</p>\n<pre><code>you can see me\na\n</code></pre>\n<p>If you import this file, say <strong><code>A</code></strong> to file <strong><code>B</code></strong>, and execute the file <strong><code>B</code></strong> then <code>if __name__ == &quot;__main__&quot;</code> in file <strong><code>A</code></strong> becomes <em>False</em>, so it prints:</p>\n<pre><code>You can't see me\nb\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3810586,
+          "reputation": 17400,
+          "user_id": 3161575,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://i.sstatic.net/V5D7Z.png?s=256",
+          "display_name": "kederrac",
+          "link": "https://stackoverflow.com/users/3161575/kederrac"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1653174416,
+        "last_edit_date": 1653174416,
+        "creation_date": 1579986518,
+        "answer_id": 59913424,
+        "question_id": 952914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use the <code>list</code> <code>extend</code> method. It shows to be the fastest:</p>\n<pre><code>flat_list = []\nfor sublist in l:\n    flat_list.extend(sublist)\n</code></pre>\n<p>Performance:</p>\n<pre><code>import functools\nimport itertools\nimport numpy\nimport operator\nimport perfplot\n\n\ndef functools_reduce_iconcat(a):\n    return functools.reduce(operator.iconcat, a, [])\n\n\ndef itertools_chain(a):\n    return list(itertools.chain.from_iterable(a))\n\n\ndef numpy_flat(a):\n    return list(numpy.array(a).flat)\n\n\ndef extend(a):\n    n = []\n\n    list(map(n.extend, a))\n\n    return n\n\n\nperfplot.show(\n    setup = lambda n: [list(range(10))] * n,\n    kernels = [\n        functools_reduce_iconcat, extend, itertools_chain, numpy_flat\n        ],\n    n_range = [2**k for k in range(16)],\n    xlabel = 'num lists',\n    )\n</code></pre>\n<p><strong>Output:</strong></p>\n<p><a href=\"https://i.sstatic.net/xMrjA.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/xMrjA.png\" alt=\"Enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10758617,
+          "reputation": 5590,
+          "user_id": 7915759,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0e3e4654473393dd3f7d7617e85920be?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Todd",
+          "link": "https://stackoverflow.com/users/7915759/todd"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1715008708,
+        "last_edit_date": 1715008708,
+        "creation_date": 1583909379,
+        "answer_id": 60630600,
+        "question_id": 394809,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Python has a ternary form for assignments; however there may be even a shorter form that people should be aware of.</p>\n<p>It's very common to need to assign to a variable one value or another depending on a condition.</p>\n<pre><code>&gt;&gt;&gt; li1 = None\n&gt;&gt;&gt; li2 = [1, 2, 3]\n&gt;&gt;&gt;\n&gt;&gt;&gt; if li1:\n...     a = li1\n... else:\n...     a = li2\n...\n&gt;&gt;&gt; a\n[1, 2, 3]\n</code></pre>\n<p>^ This is the long form for doing such assignments.</p>\n<p>Below is the ternary form. But this isn't the most succinct way - see the last example.</p>\n<pre><code>&gt;&gt;&gt; a = li1 if li1 else li2\n&gt;&gt;&gt;\n&gt;&gt;&gt; a\n[1, 2, 3]\n&gt;&gt;&gt;\n</code></pre>\n<p>With Python, you can simply use <code>or</code> for alternative assignments.</p>\n<pre><code>&gt;&gt;&gt; a = li1 or li2\n&gt;&gt;&gt;\n&gt;&gt;&gt; a\n[1, 2, 3]\n&gt;&gt;&gt;\n</code></pre>\n<p>The above works since <code>li1</code> is <code>None</code> and the interpreter treats that as False in logic expressions. The interpreter then moves on and evaluates the second expression, which is not <code>None</code> and it's not an empty list - so it gets assigned to <em>a</em>.</p>\n<p>This also works with empty lists. For instance, if you want to assign <code>a</code> whichever list has items.</p>\n<pre><code>&gt;&gt;&gt; li1 = []\n&gt;&gt;&gt; li2 = [1, 2, 3]\n&gt;&gt;&gt;\n&gt;&gt;&gt; a = li1 or li2\n&gt;&gt;&gt;\n&gt;&gt;&gt; a\n[1, 2, 3]\n&gt;&gt;&gt;\n</code></pre>\n<p>Knowing this, you can simplify such assignments whenever you encounter them. This also works with strings and other iterables. You could assign <code>a</code> whichever string isn't empty.</p>\n<pre><code>&gt;&gt;&gt; s1 = ''\n&gt;&gt;&gt; s2 = 'hello world'\n&gt;&gt;&gt;\n&gt;&gt;&gt; a = s1 or s2\n&gt;&gt;&gt;\n&gt;&gt;&gt; a\n'hello world'\n&gt;&gt;&gt;\n</code></pre>\n<p>I always liked the C ternary syntax, but Python takes it a step further!</p>\n<p>I understand that some may say this isn't a good stylistic choice, because it relies on mechanics that aren't immediately apparent to all developers. I personally disagree with that viewpoint. Python is a syntax-rich language with lots of idiomatic tricks that aren't immediately apparent to the dabbler. But the more you learn and understand the mechanics of the underlying system, the more you appreciate it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4230213,
+          "reputation": 4531,
+          "user_id": 3462681,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/40729133386086a51e24aaf7071bbb62?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Roushan",
+          "link": "https://stackoverflow.com/users/3462681/roushan"
+        },
+        "is_accepted": true,
+        "score": 15,
+        "last_activity_date": 1586420406,
+        "creation_date": 1586420406,
+        "answer_id": 61116810,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Python 3.9+ only</strong></p>\n\n<p>Merge (|) and update (|=) operators have been added to the built-in <code>dict</code> class.</p>\n\n<pre><code>&gt;&gt;&gt; d = {'spam': 1, 'eggs': 2, 'cheese': 3}\n&gt;&gt;&gt; e = {'cheese': 'cheddar', 'aardvark': 'Ethel'}\n&gt;&gt;&gt; d | e\n{'spam': 1, 'eggs': 2, 'cheese': 'cheddar', 'aardvark': 'Ethel'}\n</code></pre>\n\n<p>The augmented assignment version operates in-place:</p>\n\n<pre><code>&gt;&gt;&gt; d |= e\n&gt;&gt;&gt; d\n{'spam': 1, 'eggs': 2, 'cheese': 'cheddar', 'aardvark': 'Ethel'}\n</code></pre>\n\n<p>See <a href=\"https://www.python.org/dev/peps/pep-0584/\" rel=\"noreferrer\">PEP 584</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 421112,
+          "reputation": 31440,
+          "user_id": 799163,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://i.sstatic.net/QGcz9.jpg?s=256",
+          "display_name": "RemcoGerlich",
+          "link": "https://stackoverflow.com/users/799163/remcogerlich"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1437144443,
+        "creation_date": 1437144443,
+        "answer_id": 31478567,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This can be done with a single dict comprehension:</p>\n\n<pre><code>&gt;&gt;&gt; x = {'a':1, 'b': 2}\n&gt;&gt;&gt; y = {'b':10, 'c': 11}\n&gt;&gt;&gt; { key: y[key] if key in y else x[key]\n      for key in set(x) + set(y)\n    }\n</code></pre>\n\n<p>In my view the best answer for the 'single expression' part as no extra functions are needed, and it is short.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 115946,
+          "reputation": 17627,
+          "user_id": 304209,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/ac832b45e72b203d51e2d501c0e52e4f?s=256&d=identicon&r=PG",
+          "display_name": "Dennis Golomazov",
+          "link": "https://stackoverflow.com/users/304209/dennis-golomazov"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1473803096,
+        "creation_date": 1473803096,
+        "answer_id": 39479473,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can use <a href=\"https://docs.python.org/2/distutils/apiref.html#distutils.dir_util.mkpath\" rel=\"noreferrer\"><code>mkpath</code></a></p>\n\n<pre><code># Create a directory and any missing ancestor directories. \n# If the directory already exists, do nothing.\n\nfrom distutils.dir_util import mkpath\nmkpath(\"test\")    \n</code></pre>\n\n<p>Note that it will create the ancestor directories as well. </p>\n\n<p>It works for Python 2 and 3.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9738976,
+          "reputation": 1152,
+          "user_id": 7221283,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3aa0241702d248ab08d79dacf537dc0b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "N.Nonkovic",
+          "link": "https://stackoverflow.com/users/7221283/n-nonkovic"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1601902092,
+        "last_edit_date": 1601902092,
+        "creation_date": 1574948449,
+        "answer_id": 59090212,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em><strong>MOST OF THE CASES:</strong></em></p>\n<p><strong>For the most of cases, a short snippet of code like this is all you are going to need</strong>:</p>\n<pre class=\"lang-py prettyprint-override\"><code>import subprocess\nimport shlex\n\nsource = &quot;test.txt&quot;\ndestination = &quot;test_copy.txt&quot;\n\nbase = &quot;cp {source} {destination}'&quot;\ncmd = base.format(source=source, destination=destination)\nsubprocess.check_call(shlex.split(cmd))\n</code></pre>\n<p><strong>It is clean and simple</strong>.</p>\n<blockquote>\n<p><code>subprocess.check_call</code> run command with arguments and wait for\ncommand to complete.</p>\n<p><code>shlex.split</code> split the string cmd using shell-like syntax</p>\n</blockquote>\n<p><em><strong>REST OF THE CASES:</strong></em></p>\n<p>If this do not work for some specific command, most probably you have a problem with <a href=\"https://en.wikipedia.org/wiki/List_of_command-line_interpreters\" rel=\"nofollow noreferrer\"> <strong>command-line interpreters</strong></a>. The operating system chose the default one which is not suitable for your type of program or could not found an adequate one on the system executable path.</p>\n<p><strong>Example:</strong></p>\n<p>Using the redirection operator on a Unix system</p>\n<pre class=\"lang-py prettyprint-override\"><code>input_1 = &quot;input_1.txt&quot;\ninput_2 = &quot;input_2.txt&quot;\noutput = &quot;merged.txt&quot;\nbase_command = &quot;/bin/bash -c 'cat {input} &gt;&gt; {output}'&quot;\n\nbase_command.format(input_1, output=output)\nsubprocess.check_call(shlex.split(base_command))\n\nbase_command.format(input_2, output=output)\nsubprocess.check_call(shlex.split(base_command))\n</code></pre>\n<blockquote>\n<p>As it is stated in <a href=\"https://www.python.org/dev/peps/pep-0020/\" rel=\"nofollow noreferrer\">The Zen of Python</a>: <strong>Explicit is better than\nimplicit</strong></p>\n</blockquote>\n<p>So if using a Python &gt;=3.6 function, it would look something like this:</p>\n<pre class=\"lang-py prettyprint-override\"><code>import subprocess\nimport shlex\n\ndef run_command(cmd_interpreter: str, command: str) -&gt; None:\n    base_command = f&quot;{cmd_interpreter} -c '{command}'&quot;\n    subprocess.check_call(shlex.split(base_command)\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13654645,
+          "reputation": 1217,
+          "user_id": 9851541,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-bXR5bxP84LE/AAAAAAAAAAI/AAAAAAAAMY4/rhq6pdhUmyI/s256-rj/photo.jpg",
+          "display_name": "Swati Srivastava",
+          "link": "https://stackoverflow.com/users/9851541/swati-srivastava"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1579256254,
+        "creation_date": 1579256254,
+        "answer_id": 59785342,
+        "question_id": 231767,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>yield in python is in a way similar to the return statement, except for some differences. If multiple values have to be returned from a function, return statement will return all the values as a list and it has to be stored in the memory in the caller block. But what if we don't want to use extra memory? Instead, we want to get the value from the function when we need it. This is where yield comes in. Consider the following function :-</p>\n\n<pre><code>def fun():\n   yield 1\n   yield 2\n   yield 3\n</code></pre>\n\n<p>And the caller is :-</p>\n\n<pre><code>def caller():\n   print ('First value printing')\n   print (fun())\n   print ('Second value printing')\n   print (fun())\n   print ('Third value printing')\n   print (fun())\n</code></pre>\n\n<p>The above code segment (caller function) when called, outputs :-</p>\n\n<pre><code>First value printing\n1\nSecond value printing\n2\nThird value printing\n3\n</code></pre>\n\n<p>As can be seen from above, yield returns a value to its caller, but when the function is called again, it doesn't start from the first statement, but from the statement right after the yield. In the above example, \"First value printing\" was printed and the function was called. 1 was returned and printed. Then \"Second value printing\" was printed and again fun() was called. Instead of printing 1 (the first statement), it returned 2, i.e., the statement just after yield 1. The same process is repeated further.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3806607,
+          "reputation": 5902,
+          "user_id": 3358488,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/aec6da605331804e6b2888a052de453e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "user118967",
+          "link": "https://stackoverflow.com/users/3358488/user118967"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1644154290,
+        "last_edit_date": 1644154290,
+        "creation_date": 1589906844,
+        "answer_id": 61896436,
+        "question_id": 394809,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Other answers correctly talk about the Python ternary operator. I would like to complement by mentioning a scenario for which the ternary operator is often used, but for which there is a better idiom. This is the scenario of using a default value.</p>\n<p>Suppose we want to use <code>option_value</code> with a default value if it is not set:</p>\n<pre><code>run_algorithm(option_value if option_value is not None else 10)\n</code></pre>\n<p>or, if <code>option_value</code> is never set to a falsy value (<code>0</code>, <code>&quot;&quot;</code>, etc.), simply</p>\n<pre><code>run_algorithm(option_value if option_value else 10)\n</code></pre>\n<p>However, in this case an ever better solution is simply to write</p>\n<pre><code>run_algorithm(option_value or 10)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 355417,
+          "reputation": 5764,
+          "user_id": 694360,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/65eb055dfae4828d3f0bc1bcb0641b65?s=256&d=identicon&r=PG",
+          "display_name": "mmj",
+          "link": "https://stackoverflow.com/users/694360/mmj"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1653174522,
+        "last_edit_date": 1653174522,
+        "creation_date": 1596898366,
+        "answer_id": 63316751,
+        "question_id": 952914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are several answers with the same recursive appending scheme as below, but none makes use of <code>try</code>, which makes the solution more robust and <em>Pythonic</em>.</p>\n<pre><code>def flatten(itr):\n    for x in itr:\n        try:\n            yield from flatten(x)\n        except TypeError:\n            yield x\n</code></pre>\n<p><strong>Usage</strong>: this is a generator, and you typically want to enclose it in an iterable builder like <code>list()</code> or <code>tuple()</code> or use it in a <code>for</code> loop.</p>\n<p>Advantages of this solution are:</p>\n<ul>\n<li>works with any kind of iterable (even future ones!)</li>\n<li>works with any combination and deepness of nesting</li>\n<li>works also if top level contains bare items</li>\n<li>no dependencies</li>\n<li>fast and efficient (you can flatten the nested iterable partially, without wasting time on the remaining part you don't need)</li>\n<li>versatile (you can use it to build an iterable of your choice or in a loop)</li>\n</ul>\n<p>N.B.: Since <em>all</em> iterables are flattened, strings are decomposed into sequences of single characters. If you don't like/want such behavior, you can use the following version which filters out from flattening iterables like strings and bytes:</p>\n<pre><code>def flatten(itr):\n    if type(itr) in (str,bytes):\n        yield itr\n    else:\n        for x in itr:\n            try:\n                yield from flatten(x)\n            except TypeError:\n                yield x\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12234954,
+          "reputation": 1985,
+          "user_id": 8929688,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/wPjQA.jpg?s=256",
+          "display_name": "George Imerlishvili",
+          "link": "https://stackoverflow.com/users/8929688/george-imerlishvili"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1649612365,
+        "creation_date": 1649612365,
+        "answer_id": 71819081,
+        "question_id": 394809,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The syntax for the ternary operator in Python is:</p>\n<p><code>[on_true] if [expression] else [on_false]</code></p>\n<p>Using that syntax, here is how we would rewrite the code above using Python’s ternary operator:</p>\n<pre class=\"lang-py prettyprint-override\"><code>game_type = 'home'\nshirt = 'white' if game_type == 'home' else 'green'\n\n</code></pre>\n<p>It's still pretty clear, but much shorter. Note that the expression could be any type of expression, including a function call, that returns a value that evaluates to True or False.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25298386,
+          "reputation": 26824,
+          "user_id": 19123103,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nkoKw.png?s=256",
+          "display_name": "cottontail",
+          "link": "https://stackoverflow.com/users/19123103/cottontail"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1692987685,
+        "last_edit_date": 1692987685,
+        "creation_date": 1692645674,
+        "answer_id": 76948173,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Yet another way to run a counter in a for loop is to use <code>itertools.count</code>.</p>\n<pre class=\"lang-py prettyprint-override\"><code>from itertools import count\n\nmy_list = ['a', 'b', 'a']\nfor i, item in zip(count(), my_list):\n    print(i, item)\n</code></pre>\n<p>This is useful especially if you want the counters to be fractional numbers. In the following example, the &quot;index&quot; starts from 1.0 and is incremented by 0.5 in each iteration.</p>\n<pre class=\"lang-py prettyprint-override\"><code>my_list = ['a', 'b', 'a']\n\nfor i, item in zip(count(start=1., step=0.5), my_list):\n    print(f&quot;loc={i}, item={item}&quot;)\n    \n# loc=1.0, item=a\n# loc=1.5, item=b\n# loc=2.0, item=a\n</code></pre>\n<p>Another method is to use <code>list.index()</code> inside a loop. However, in contrast to other answers on this page mentioning this method (<a href=\"https://stackoverflow.com/a/50780432/19123103\">1</a>, <a href=\"https://stackoverflow.com/a/50613659/19123103\">2</a>, <a href=\"https://stackoverflow.com/a/49999727/19123103\">3</a>), the starting point of the index search (which is the second argument) must be passed to the <code>list.index()</code> method. This lets you achieve 2 things: (1) Doesn't expensively loop over the list from the beginning again; (2) Can find the index of all values, even duplicates.</p>\n<pre class=\"lang-py prettyprint-override\"><code>my_list = ['a', 'b', 'a']\nidx = -1\nfor item in my_list:\n    idx = my_list.index(item, idx+1)\n    #                         ^^^^^   &lt;---- start the search from the next index\n    print(f&quot;index={idx}, item={item}&quot;)\n    \n# index=0, item=a\n# index=1, item=b\n# index=2, item=a\n</code></pre>\n<p>In terms of performance, if you want all/most of the indices, <code>enumerate()</code> is the fastest option. If you were looking for only specific indices, then <code>list.index()</code> may be <em>more</em> efficient. Below are two examples where <code>list.index()</code> is more efficient.</p>\n<h5>Example #1: Index of specific values</h5>\n<p>Suppose you want to find all indices where a specific value appears in a list (e.g. highest value). For example, in the following case, we want to find all indices that 2 appears in. This is a one-liner using <code>enumerate()</code>. However, we can also search for the indices of 2 by using the <code>list.index()</code> method in a while-loop; as mentioned before, in each iteration, we start the index search from where we left off in the previous iteration.</p>\n<pre class=\"lang-py prettyprint-override\"><code>lst = [0, 2, 1, 2]\ntarget = 2\n\nresult = []\npos = -1\nwhile True:\n    try:\n        pos = lst.index(target, pos+1)\n        result.append(pos)\n    except ValueError:\n        break\n        \nprint(result)      # [1, 3]\n</code></pre>\n<p>In fact, in certain cases, it's much faster than <code>enumerate()</code> option that produces the same output especially if the list is long.</p>\n<h5>Example #2: Index of the first number that is smaller than a target</h5>\n<p>Another common exercise where index is often needed in a loop is to find the index of the first item in a list that satisfies some condition (e.g. greater/smaller than some target value). In the following example, we want to find the index of the first value that exceeds 2.5. This is a one-liner using <code>enumerate()</code> but using <code>list.index()</code> is more efficient because getting indices that won't be used as in <code>enumerate()</code> has a cost (which <code>list.index()</code> doesn't incur).</p>\n<pre class=\"lang-py prettyprint-override\"><code>my_list = [1, 2, 3, 4]\ntarget = 2.5\n\nfor item in my_list:\n    if item &gt; target:\n        idx = my_list.index(item)\n        break\n</code></pre>\n<p>or as a one-liner:</p>\n<pre class=\"lang-py prettyprint-override\"><code>idx = next(my_list.index(item) for item in my_list if item &gt; target)\n</code></pre>\n<p><a href=\"https://i.sstatic.net/wnyNm.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/wnyNm.png\" alt=\"benchmark\" /></a></p>\n<hr />\n<p>Code used to produce the plot of runtime speed ratios:</p>\n<pre class=\"lang-py prettyprint-override\"><code>import random\nimport matplotlib.pyplot as plt\nimport perfplot\n\n\ndef enumerate_1(lst, target=3):\n    return [i for i, v in enumerate(lst) if v == target]\n\n\ndef list_index_1(lst, target=3):\n    result = []\n    pos = -1\n    while True:\n        try:\n            pos = lst.index(target, pos+1)\n            result.append(pos)\n        except ValueError:\n            break\n    return result\n\n\ndef list_index_2(lst, target):\n    for item in lst:\n        if item &gt; target:\n            return lst.index(item)\n\n\ndef enumerate_2(lst, target):\n    return next(i for i, item in enumerate(lst) if item &gt; target)\n\n\nsetups = [lambda n: [random.randint(1, 10) for _ in range(n)], \n          lambda n: (list(range(n)), n-1.5)]\nkernels_list = [[enumerate_1, list_index_1], [enumerate_2, list_index_2]]\ntitles = ['Get indices of a value', 'Get index that satisfies a condition']\nn_range = [2**k for k in range(1,21)]\nlabels = ['enumerate', 'list.index']\nxlabel = 'list length'\n\nfig, axs = plt.subplots(1, 2, figsize=(10, 5), facecolor='white', dpi=60)\nfor i, (ax, su, ks, t) in enumerate(zip(axs, setups, kernels_list, titles)):\n    plt.sca(ax)\n    perfplot.plot(ks, n_range, su, None, labels, xlabel, t, relative_to=1)\n    ax.xaxis.set_tick_params(labelsize=13)\nplt.setp(axs, ylim=(0.7, 2.4), yticks=[i*0.25 + 0.75 for i in range(7)], \n         xlim=(1, 1100000), xscale='log', xticks=[1, 100, 10000, 1000000])\nfig.tight_layout();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2572556,
+          "reputation": 738,
+          "user_id": 2230891,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XtVUX.jpg?s=256",
+          "display_name": "Pradip Das",
+          "link": "https://stackoverflow.com/users/2230891/pradip-das"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1495846165,
+        "last_edit_date": 1495846165,
+        "creation_date": 1419088900,
+        "answer_id": 27581592,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can use the \"OS\" library of Python:</p>\n\n<pre><code>&gt;&gt;&gt; import os\n&gt;&gt;&gt; os.path.exists(\"C:\\\\Users\\\\####\\\\Desktop\\\\test.txt\") \nTrue\n&gt;&gt;&gt; os.path.exists(\"C:\\\\Users\\\\####\\\\Desktop\\\\test.tx\")\nFalse\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6457681,
+          "reputation": 225,
+          "user_id": 5002508,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://www.gravatar.com/avatar/8e25ed877fae20e6e0d0d4e0d5c12a97?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "RIshu",
+          "link": "https://stackoverflow.com/users/5002508/rishu"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1558537348,
+        "last_edit_date": 1558537348,
+        "creation_date": 1528603183,
+        "answer_id": 50780432,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If there is no duplicate value in the list:</p>\n\n<pre><code>for i in ints:\n    indx = ints.index(i)\n    print(i, indx)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1898614,
+          "reputation": 8243,
+          "user_id": 1714997,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/44565e25a9f92a342de42b050e14aee5?s=256&d=identicon&r=PG",
+          "display_name": "Dominykas Mostauskis",
+          "link": "https://stackoverflow.com/users/1714997/dominykas-mostauskis"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1629221045,
+        "creation_date": 1629221045,
+        "answer_id": 68821616,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In case you're writing a file to a variable path, you can use this on the file's path to make sure that the parent directories are created.</p>\n<pre><code>from pathlib import Path\n\npath_to_file = Path(&quot;zero/or/more/directories/file.ext&quot;)\nparent_directory_of_file = path_to_file.parent\nparent_directory_of_file.mkdir(parents=True, exist_ok=True)\n</code></pre>\n<p>Works even if <code>path_to_file</code> is <code>file.ext</code> (zero directories deep).</p>\n<p>See <a href=\"https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.parent\" rel=\"noreferrer\">pathlib.PurePath.parent</a> and <a href=\"https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir\" rel=\"noreferrer\">pathlib.Path.mkdir</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 58364,
+          "reputation": 306833,
+          "user_id": 174728,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/eRO75.jpg?s=256",
+          "display_name": "John La Rooy",
+          "link": "https://stackoverflow.com/users/174728/john-la-rooy"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1384336891,
+        "creation_date": 1384336891,
+        "answer_id": 19950727,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>&gt;&gt;&gt; x = {'a':1, 'b': 2}\n&gt;&gt;&gt; y = {'b':10, 'c': 11}\n&gt;&gt;&gt; x, z = dict(x), x.update(y) or x\n&gt;&gt;&gt; x\n{'a': 1, 'b': 2}\n&gt;&gt;&gt; y\n{'c': 11, 'b': 10}\n&gt;&gt;&gt; z\n{'a': 1, 'c': 11, 'b': 10}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user2081554"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1496012844,
+        "last_edit_date": 1496012844,
+        "creation_date": 1444806771,
+        "answer_id": 33118899,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here are my two cents: In my view, this is the best practice when dealing with external commands...</p>\n\n<p>These are the return values from the execute method...</p>\n\n<pre><code>pass, stdout, stderr = execute([\"ls\",\"-la\"],\"/home/user/desktop\")\n</code></pre>\n\n<p>This is the execute method...</p>\n\n<pre><code>def execute(cmdArray,workingDir):\n\n    stdout = ''\n    stderr = ''\n\n    try:\n        try:\n            process = subprocess.Popen(cmdArray,cwd=workingDir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=1)\n        except OSError:\n            return [False, '', 'ERROR : command(' + ' '.join(cmdArray) + ') could not get executed!']\n\n        for line in iter(process.stdout.readline, b''):\n\n            try:\n                echoLine = line.decode(\"utf-8\")\n            except:\n                echoLine = str(line)\n\n            stdout += echoLine\n\n        for line in iter(process.stderr.readline, b''):\n\n            try:\n                echoLine = line.decode(\"utf-8\")\n            except:\n                echoLine = str(line)\n\n            stderr += echoLine\n\n    except (KeyboardInterrupt,SystemExit) as err:\n        return [False,'',str(err)]\n\n    process.stdout.close()\n\n    returnCode = process.wait()\n    if returnCode != 0 or stderr != '':\n        return [False, stdout, stderr]\n    else:\n        return [True, stdout, stderr]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12142184,
+          "reputation": 2317,
+          "user_id": 8865579,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/qdwq9.jpg?s=256",
+          "display_name": "DARK_C0D3R",
+          "link": "https://stackoverflow.com/users/8865579/dark-c0d3r"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1527114854,
+        "last_edit_date": 1527114854,
+        "creation_date": 1515425078,
+        "answer_id": 48153234,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Create a file, <strong>a.py</strong>:</p>\n\n<pre><code>print(__name__) # It will print out __main__\n</code></pre>\n\n<p><code>__name__</code> is always equal to <code>__main__</code> whenever that file is <strong>run directly</strong> showing that this is the main file.</p>\n\n<p>Create another file, <strong>b.py</strong>, in the same directory:</p>\n\n<pre><code>import a  # Prints a\n</code></pre>\n\n<p>Run it. It will print <strong>a</strong>, i.e., the name of the file which <strong>is imported</strong>.</p>\n\n<p>So, to show <strong>two different behavior of the same file</strong>, this is a commonly used trick:</p>\n\n<pre><code># Code to be run when imported into another python file\n\nif __name__ == '__main__':\n    # Code to be run only when run directly\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10815338,
+          "reputation": 41346,
+          "user_id": 7954504,
+          "user_type": "registered",
+          "accept_rate": 99,
+          "profile_image": "https://i.sstatic.net/6POkt.jpg?s=256",
+          "display_name": "Brad Solomon",
+          "link": "https://stackoverflow.com/users/7954504/brad-solomon"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1529437105,
+        "last_edit_date": 1529437105,
+        "creation_date": 1517510002,
+        "answer_id": 48569551,
+        "question_id": 952914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Note</strong>: Below applies to Python 3.3+ because it uses <a href=\"https://docs.python.org/3/whatsnew/3.3.html\" rel=\"noreferrer\"><code>yield_from</code></a>.  <code>six</code> is also a third-party package, though it is stable.  Alternately, you could use <code>sys.version</code>.</p>\n\n<hr>\n\n<p>In the case of <code>obj = [[1, 2,], [3, 4], [5, 6]]</code>, all of the solutions here are good, including list comprehension and <code>itertools.chain.from_iterable</code>.</p>\n\n<p>However, consider this slightly more complex case:</p>\n\n<pre><code>&gt;&gt;&gt; obj = [[1, 2, 3], [4, 5], 6, 'abc', [7], [8, [9, 10]]]\n</code></pre>\n\n<p>There are several problems here:</p>\n\n<ul>\n<li>One element, <code>6</code>, is just a scalar; it's not iterable, so the above routes will fail here.</li>\n<li>One element, <code>'abc'</code>, <em>is</em> technically iterable (all <code>str</code>s are).  However, reading between the lines a bit, you don't want to treat it as such--you want to treat it as a single element.</li>\n<li>The final element, <code>[8, [9, 10]]</code> is itself a nested iterable.  Basic list comprehension and <code>chain.from_iterable</code> only extract \"1 level down.\"</li>\n</ul>\n\n<p>You can remedy this as follows:</p>\n\n<pre><code>&gt;&gt;&gt; from collections import Iterable\n&gt;&gt;&gt; from six import string_types\n\n&gt;&gt;&gt; def flatten(obj):\n...     for i in obj:\n...         if isinstance(i, Iterable) and not isinstance(i, string_types):\n...             yield from flatten(i)\n...         else:\n...             yield i\n\n\n&gt;&gt;&gt; list(flatten(obj))\n[1, 2, 3, 4, 5, 6, 'abc', 7, 8, 9, 10]\n</code></pre>\n\n<p>Here, you check that the sub-element (1) is iterable with <a href=\"https://github.com/python/cpython/blob/master/Lib/_collections_abc.py#L243\" rel=\"noreferrer\"><code>Iterable</code></a>, an ABC from <code>itertools</code>, but also want to ensure that (2) the element is <em>not</em> \"string-like.\"</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5723975,
+          "reputation": 3404,
+          "user_id": 4521562,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Qk2hV.jpg?s=256",
+          "display_name": "am5",
+          "link": "https://stackoverflow.com/users/4521562/am5"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1542413107,
+        "last_edit_date": 1542413107,
+        "creation_date": 1521772243,
+        "answer_id": 49441486,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Often, I use the following function for external commands, and this is especially handy for <strong>long running processes</strong>. The below method <strong>tails process output</strong> <em>while</em> it is running and returns the output, <strong>raises an exception</strong> if process fails.</p>\n\n<p>It comes out if the process is done using the <strong>poll() method on the process</strong>.</p>\n\n<pre><code>import subprocess,sys\n\ndef exec_long_running_proc(command, args):\n    cmd = \"{} {}\".format(command, \" \".join(str(arg) if ' ' not in arg else arg.replace(' ','\\ ') for arg in args))\n    print(cmd)\n    process = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)\n\n    # Poll process for new output until finished\n    while True:\n        nextline = process.stdout.readline().decode('UTF-8')\n        if nextline == '' and process.poll() is not None:\n            break\n        sys.stdout.write(nextline)\n        sys.stdout.flush()\n\n    output = process.communicate()[0]\n    exitCode = process.returncode\n\n    if (exitCode == 0):\n        return output\n    else:\n        raise Exception(command, exitCode, output)\n</code></pre>\n\n<p><strong>You can invoke it like this:</strong></p>\n\n<pre><code>exec_long_running_proc(command = \"hive\", args=[\"-f\", hql_path])\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2760417,
+          "reputation": 682,
+          "user_id": 2377431,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/28d5950911da4acf1f54df4c69133a81?s=256&d=identicon&r=PG",
+          "display_name": "disooqi",
+          "link": "https://stackoverflow.com/users/2377431/disooqi"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1602915715,
+        "last_edit_date": 1602915715,
+        "creation_date": 1601997833,
+        "answer_id": 64228920,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>In Python 3.9</strong></p>\n<p>Based on <a href=\"https://www.python.org/dev/peps/pep-0584/\" rel=\"noreferrer\">PEP 584</a>, the new version of Python introduces two new operators for dictionaries: union (|) and in-place union (|=). You can use | to merge two dictionaries, while |= will update a dictionary in place:</p>\n<pre><code>&gt;&gt;&gt; pycon = {2016: &quot;Portland&quot;, 2018: &quot;Cleveland&quot;}\n&gt;&gt;&gt; europython = {2017: &quot;Rimini&quot;, 2018: &quot;Edinburgh&quot;, 2019: &quot;Basel&quot;}\n\n&gt;&gt;&gt; pycon | europython\n{2016: 'Portland', 2018: 'Edinburgh', 2017: 'Rimini', 2019: 'Basel'}\n\n&gt;&gt;&gt; pycon |= europython\n&gt;&gt;&gt; pycon\n{2016: 'Portland', 2018: 'Edinburgh', 2017: 'Rimini', 2019: 'Basel'}\n\n</code></pre>\n<p>If d1 and d2 are two dictionaries, then <code>d1 | d2</code> does the same as <code>{**d1, **d2}</code>. The | operator is used for calculating the <a href=\"https://docs.python.org/3/library/stdtypes.html#frozenset.union\" rel=\"noreferrer\">union of sets</a>, so the notation may already be familiar to you.</p>\n<p>One advantage of using <code>|</code> is that it works on different dictionary-like types and keeps the type through the merge:</p>\n<pre><code>&gt;&gt;&gt; from collections import defaultdict\n&gt;&gt;&gt; europe = defaultdict(lambda: &quot;&quot;, {&quot;Norway&quot;: &quot;Oslo&quot;, &quot;Spain&quot;: &quot;Madrid&quot;})\n&gt;&gt;&gt; africa = defaultdict(lambda: &quot;&quot;, {&quot;Egypt&quot;: &quot;Cairo&quot;, &quot;Zimbabwe&quot;: &quot;Harare&quot;})\n\n&gt;&gt;&gt; europe | africa\ndefaultdict(&lt;function &lt;lambda&gt; at 0x7f0cb42a6700&gt;,\n  {'Norway': 'Oslo', 'Spain': 'Madrid', 'Egypt': 'Cairo', 'Zimbabwe': 'Harare'})\n\n&gt;&gt;&gt; {**europe, **africa}\n{'Norway': 'Oslo', 'Spain': 'Madrid', 'Egypt': 'Cairo', 'Zimbabwe': 'Harare'}\n</code></pre>\n<p>You can use a defaultdict when you want to effectively handle missing keys. Note that <code>|</code> preserves the defaultdict, while <code>{**europe, **africa}</code> does not.</p>\n<p>There are some similarities between how <code>|</code> works for dictionaries and how <code>+</code> works for lists. In fact, the <code>+</code> operator was <a href=\"https://www.python.org/dev/peps/pep-0584/#use-the-addition-operator\" rel=\"noreferrer\">originally proposed</a> to merge dictionaries as well. This correspondence becomes even more evident when you look at the in-place operator.</p>\n<p>The basic use of <code>|=</code> is to update a dictionary in place, similar to <code>.update()</code>:</p>\n<pre><code>&gt;&gt;&gt; libraries = {\n...     &quot;collections&quot;: &quot;Container datatypes&quot;,\n...     &quot;math&quot;: &quot;Mathematical functions&quot;,\n... }\n&gt;&gt;&gt; libraries |= {&quot;zoneinfo&quot;: &quot;IANA time zone support&quot;}\n&gt;&gt;&gt; libraries\n{'collections': 'Container datatypes', 'math': 'Mathematical functions',\n 'zoneinfo': 'IANA time zone support'}\n</code></pre>\n<p>When you merge dictionaries with <code>|</code>, both dictionaries need to be of a proper dictionary type. On the other hand, the in-place operator (<code>|=</code>) is happy to work with any dictionary-like data structure:</p>\n<pre><code>&gt;&gt;&gt; libraries |= [(&quot;graphlib&quot;, &quot;Functionality for graph-like structures&quot;)]\n&gt;&gt;&gt; libraries\n{'collections': 'Container datatypes', 'math': 'Mathematical functions',\n 'zoneinfo': 'IANA time zone support',\n 'graphlib': 'Functionality for graph-like structures'}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18722371,
+          "reputation": 195,
+          "user_id": 13649935,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WCUF8.jpg?s=256",
+          "display_name": "Emma Brown",
+          "link": "https://stackoverflow.com/users/13649935/emma-brown"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1626130438,
+        "last_edit_date": 1626130438,
+        "creation_date": 1626130300,
+        "answer_id": 68354618,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I saw an interesting use case for metaclasses in a package called <code>classutilities</code>. It checks if all class variables are in upper case format (it is convenient to have unified logic for configuration classes), and checks if there are no instance level methods in class.\nAnother interesting example for metaclases was deactivation of unittests based on complex conditions (checking values of multiple environmental variables).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1134404,
+          "reputation": 5633,
+          "user_id": 1119779,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://www.gravatar.com/avatar/4cbc4488855b0421943b57de0a9018c2?s=256&d=identicon&r=PG",
+          "display_name": "imagineerThat",
+          "link": "https://stackoverflow.com/users/1119779/imagineerthat"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1496012637,
+        "last_edit_date": 1496012637,
+        "creation_date": 1371683914,
+        "answer_id": 17202916,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Just to add to the discussion, if you include using a Python console, you can call external commands from <a href=\"http://en.wikipedia.org/wiki/IPython\" rel=\"noreferrer\">IPython</a>. While in the IPython prompt, you can call shell commands by prefixing '!'. You can also combine Python code with the shell, and assign the output of shell scripts to Python variables.</p>\n\n<p>For instance:</p>\n\n<pre><code>In [9]: mylist = !ls\n\nIn [10]: mylist\nOut[10]:\n['file1',\n 'file2',\n 'file3',]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2439364,
+          "reputation": 5978,
+          "user_id": 2128327,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fdb32ecba89326d1528dbf8673e68b20?s=256&d=identicon&r=PG",
+          "display_name": "Khaled.K",
+          "link": "https://stackoverflow.com/users/2128327/khaled-k"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1444339373,
+        "last_edit_date": 1444339373,
+        "creation_date": 1438756107,
+        "answer_id": 31824912,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>import os.path\n\ndef isReadableFile(file_path, file_name):\n    full_path = file_path + \"/\" + file_name\n    try:\n        if not os.path.exists(file_path):\n            print \"File path is invalid.\"\n            return False\n        elif not os.path.isfile(full_path):\n            print \"File does not exist.\"\n            return False\n        elif not os.access(full_path, os.R_OK):\n            print \"File cannot be read.\"\n            return False\n        else:\n            print \"File can be read.\"\n            return True\n    except IOError as ex:\n        print \"I/O error({0}): {1}\".format(ex.errno, ex.strerror)\n    except Error as ex:\n        print \"Error({0}): {1}\".format(ex.errno, ex.strerror)\n    return False\n#------------------------------------------------------\n\npath = \"/usr/khaled/documents/puzzles\"\nfileName = \"puzzle_1.txt\"\n\nisReadableFile(path, fileName)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6187533,
+          "reputation": 320,
+          "user_id": 4821206,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10152664687191557/picture?type=large",
+          "display_name": "Geoff Paul Bremner",
+          "link": "https://stackoverflow.com/users/4821206/geoff-paul-bremner"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1558035450,
+        "last_edit_date": 1558035450,
+        "creation_date": 1536690237,
+        "answer_id": 52282050,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Why not use subprocess module if running on a machine that supports command \n<code>mkdir</code> with <code>-p</code> option ? \nWorks on python 2.7 and python 3.6</p>\n\n<pre><code>from subprocess import call\ncall(['mkdir', '-p', 'path1/path2/path3'])\n</code></pre>\n\n<p>Should do the trick on most systems.</p>\n\n<p>In situations where portability doesn't matter (ex, using docker) the solution is a clean 2 lines. You also don't have to add logic to check if directories exist or not. Finally, it is safe to re-run without any side effects</p>\n\n<p>If you need error handling:</p>\n\n<pre><code>from subprocess import check_call\ntry:\n    check_call(['mkdir', '-p', 'path1/path2/path3'])\nexcept:\n    handle...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5037529,
+          "reputation": 155,
+          "user_id": 4045907,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-W5aHqFhrBDo/AAAAAAAAAAI/AAAAAAAABHg/NNUPJqqOiws/s256-rj/photo.jpg",
+          "display_name": "C&#233;dric",
+          "link": "https://stackoverflow.com/users/4045907/c%c3%a9dric"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1617817463,
+        "last_edit_date": 1617817463,
+        "creation_date": 1540899643,
+        "answer_id": 53063521,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wrote a small library to help with this use case:</p>\n<p><a href=\"https://pypi.org/project/citizenshell/\" rel=\"nofollow noreferrer\">https://pypi.org/project/citizenshell/</a></p>\n<p>It can be installed using</p>\n<pre><code>pip install citizenshell\n</code></pre>\n<p>And then used as follows:</p>\n<pre><code>from citizenshell import sh\nassert sh(&quot;echo Hello World&quot;) == &quot;Hello World&quot;\n</code></pre>\n<p>You can separate standard output from standard error and extract the exit code as follows:</p>\n<pre><code>result = sh(&quot;&gt;&amp;2 echo error &amp;&amp; echo output &amp;&amp; exit 13&quot;)\nassert result.stdout() == [&quot;output&quot;]\nassert result.stderr() == [&quot;error&quot;]\nassert result.exit_code() == 13\n</code></pre>\n<p>And the cool thing is that you don't have to wait for the underlying shell to exit before starting processing the output:</p>\n<pre><code>for line in sh(&quot;for i in 1 2 3 4; do echo -n 'It is '; date +%H:%M:%S; sleep 1; done&quot;, wait=False)\n    print &quot;&gt;&gt;&gt;&quot;, line + &quot;!&quot;\n</code></pre>\n<p>will print the lines as they are available thanks to the wait=False</p>\n<pre class=\"lang-none prettyprint-override\"><code>&gt;&gt;&gt; It is 14:24:52!\n&gt;&gt;&gt; It is 14:24:53!\n&gt;&gt;&gt; It is 14:24:54!\n&gt;&gt;&gt; It is 14:24:55!\n</code></pre>\n<p>More examples can be found at <a href=\"https://github.com/meuter/citizenshell\" rel=\"nofollow noreferrer\">https://github.com/meuter/citizenshell</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1785876,
+          "reputation": 9316,
+          "user_id": 1627358,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/2Eifd.jpg?s=256",
+          "display_name": "Hussam Kurd",
+          "link": "https://stackoverflow.com/users/1627358/hussam-kurd"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1558226445,
+        "last_edit_date": 1558226445,
+        "creation_date": 1558225943,
+        "answer_id": 56203876,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You have to set the full path before creating the directory:</p>\n\n<pre><code>import os,sys,inspect\nimport pathlib\n\ncurrentdir = os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe())))\nyour_folder = currentdir + \"/\" + \"your_folder\"\n\nif not os.path.exists(your_folder):\n   pathlib.Path(your_folder).mkdir(parents=True, exist_ok=True)\n</code></pre>\n\n<p>This works for me and hopefully, it will works for you as well</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8791544,
+          "reputation": 5009,
+          "user_id": 6571165,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-LhXWs2W8Fng/AAAAAAAAAAI/AAAAAAAAAIU/UB8h0o8umwU/s256-rj/photo.jpg",
+          "display_name": "Gopinath",
+          "link": "https://stackoverflow.com/users/6571165/gopinath"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1580081303,
+        "creation_date": 1580081303,
+        "answer_id": 59923701,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>exists()</strong> and <strong>is_file()</strong> methods of '<strong>Path</strong>' object can be used for checking if a given path exists and is a file.</p>\n\n<p><strong>Python 3 program to check if a file exists:</strong></p>\n\n<pre><code># File name:  check-if-file-exists.py\n\nfrom pathlib import Path\n\nfilePath = Path(input(\"Enter path of the file to be found: \"))\n\nif filePath.exists() and filePath.is_file():\n    print(\"Success: File exists\")\nelse:\n    print(\"Error: File does not exist\")\n</code></pre>\n\n<p><strong>Output:</strong></p>\n\n<blockquote>\n  <p><strong>$ python3 check-if-file-exists.py</strong>  </p>\n  \n  <p>Enter path of the file to be found: <strong><em>/Users/macuser1/stack-overflow/index.html</em></strong> </p>\n  \n  <p>Success: <strong><em>File exists</em></strong></p>\n  \n  <p><strong>$ python3 check-if-file-exists.py</strong>  </p>\n  \n  <p>Enter path of the file to be found: <strong><em>hghjg jghj</em></strong></p>\n  \n  <p>Error: <strong><em>File does not exist</em></strong></p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15502490,
+          "reputation": 2704,
+          "user_id": 11183478,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-4xd4njcRxPY/AAAAAAAAAAI/AAAAAAAAA0o/eu0gDC_AAao/s256-rj/photo.jpg",
+          "display_name": "Amar Kumar",
+          "link": "https://stackoverflow.com/users/11183478/amar-kumar"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1650461041,
+        "last_edit_date": 1650461041,
+        "creation_date": 1587241515,
+        "answer_id": 61295753,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple answer using a <em>while</em> loop:</p>\n<pre><code>arr = [8, 23, 45, 12, 78]\ni = 0\nwhile i &lt; len(arr):\n    print(&quot;Item &quot;, i + 1, &quot; = &quot;, arr[i])\n    i += 1\n</code></pre>\n<p>Output:</p>\n<pre><code>Item  1  =  8\nItem  2  =  23\nItem  3  =  45\nItem  4  =  12\nItem  5  =  78\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21317712,
+          "reputation": 475,
+          "user_id": 15691322,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiGvjmC4dVXoy0jiDX0sFyVS1x8wx5ZJ1f8jO8HTA=k-s256",
+          "display_name": "OfficialNebz",
+          "link": "https://stackoverflow.com/users/15691322/officialnebz"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1619030493,
+        "creation_date": 1619030493,
+        "answer_id": 67201732,
+        "question_id": 100003,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In Python, a metaclass is a subclass of a subclass that determines how a subclass behaves. A class is an instance of another metaclass. In Python, a class specifies how the class's instance will behave.</p>\n<p>Since metaclasses are in charge of class generation, you can write your own custom metaclasses to change how classes are created by performing additional actions or injecting code. Custom metaclasses aren't always important, but they can be.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 186862,
+          "reputation": 230047,
+          "user_id": 424499,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/bc2071afd499daef001e75e14d7f9cce?s=256&d=identicon&r=PG",
+          "display_name": "Raymond Hettinger",
+          "link": "https://stackoverflow.com/users/424499/raymond-hettinger"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1653258369,
+        "last_edit_date": 1653258369,
+        "creation_date": 1653182285,
+        "answer_id": 72334200,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Only facts you need to know</h2>\n<p>The other answers to this question are way too long.  The actual mechanics are quite simple and there are only two essential facts:</p>\n<ol>\n<li><p>Pure Python modules are always created with the variable <code>__name__</code> set to the string <code>&quot;__main__&quot;</code>.</p>\n</li>\n<li><p>Importing a module has the side-effect of changing the <code>__name__</code> variable to the base filename without the <code>.py</code> extension.</p>\n</li>\n</ol>\n<h2>How this information is used</h2>\n<p>People write <code>__name__ == '__main__'</code> to test whether a module has been imported.</p>\n<p>It is common to have some code that shouldn't run when an import occurs: Test code, one-time use code, a command-line front-end, or a web server front-end.</p>\n<p>The idea is that person running a module directly wants these actions to happen, but a person importing the module just wants direct access to the functions, classes, and variables.</p>\n<p>As you can see from the other answers, people seem to be able to talk endlessly about this topic, but it really is a simple thing and is easily mastered.  The Python tutorial <a href=\"https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts\" rel=\"noreferrer\">covers this</a> in about two minutes worth of reading.  Don't let the other answers drown you with overexplaining :-)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3661488,
+          "reputation": 317,
+          "user_id": 3051142,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/642947b1772721840eba18033c280b8c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Aly Niichi",
+          "link": "https://stackoverflow.com/users/3051142/aly-niichi"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1514690069,
+        "last_edit_date": 1514690069,
+        "creation_date": 1454904486,
+        "answer_id": 35262209,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I saw <a href=\"https://stackoverflow.com/a/5032238/3051142\">Heikki Toivonen</a> and <a href=\"https://stackoverflow.com/a/14364249\">A-B-B</a>'s answers and thought of this variation.</p>\n\n<pre><code>import os\nimport errno\n\ndef make_sure_path_exists(path):\n    try:\n        os.makedirs(path)\n    except OSError as exception:\n        if exception.errno != errno.EEXIST or not os.path.isdir(path):\n            raise\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 293195,
+          "reputation": 13792,
+          "user_id": 596370,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/8571b5b8d990c5ed1220f78cc3b55c49?s=256&d=identicon&r=PG",
+          "display_name": "rashok",
+          "link": "https://stackoverflow.com/users/596370/rashok"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1528059268,
+        "last_edit_date": 1528059268,
+        "creation_date": 1522825064,
+        "answer_id": 49644672,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Calling an external command in Python</strong></p>\n\n<p>A simple way to call an external command is using <code>os.system(...)</code>. And this function returns the exit value of the command. But the drawback is we won't get stdout and stderr.</p>\n\n<pre><code>ret = os.system('some_cmd.sh')\nif ret != 0 :\n    print 'some_cmd.sh execution returned failure'\n</code></pre>\n\n<p><strong>Calling an external command in Python in background</strong></p>\n\n<p><code>subprocess.Popen</code> provides more flexibility for running an external command rather than using <code>os.system</code>. We can start a command in the background and wait for it to finish. And after that we can get the stdout and stderr.</p>\n\n<pre><code>proc = subprocess.Popen([\"./some_cmd.sh\"], stdout=subprocess.PIPE)\nprint 'waiting for ' + str(proc.pid)\nproc.wait()\nprint 'some_cmd.sh execution finished'\n(out, err) = proc.communicate()\nprint 'some_cmd.sh output : ' + out\n</code></pre>\n\n<p><strong>Calling a long running external command in Python in the background and stop after some time</strong></p>\n\n<p>We can even start a long running process in the background using <code>subprocess.Popen</code> and kill it after sometime once its task is done.</p>\n\n<pre><code>proc = subprocess.Popen([\"./some_long_run_cmd.sh\"], stdout=subprocess.PIPE)\n# Do something else\n# Now some_long_run_cmd.sh exeuction is no longer needed, so kill it\nos.system('kill -15 ' + str(proc.pid))\nprint 'Output : ' proc.communicate()[0]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9359310,
+          "reputation": 4173,
+          "user_id": 7245145,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/Avc0HA8J.jpg?s=256",
+          "display_name": "Steffi Keran Rani J",
+          "link": "https://stackoverflow.com/users/7245145/steffi-keran-rani-j"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1524931240,
+        "creation_date": 1524931240,
+        "answer_id": 50078422,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Call the function <code>create_dir()</code> at the entry point of your program/project.</p>\n\n<pre><code>import os\n\ndef create_dir(directory):\n    if not os.path.exists(directory):\n        print('Creating Directory '+directory)\n        os.makedirs(directory)\n\ncreate_dir('Project directory')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5170471,
+          "reputation": 7378,
+          "user_id": 4139143,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://i.sstatic.net/J8cH3.png?s=256",
+          "display_name": "PyRsquared",
+          "link": "https://stackoverflow.com/users/4139143/pyrsquared"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1650458956,
+        "last_edit_date": 1650458956,
+        "creation_date": 1527716062,
+        "answer_id": 50613659,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use the <code>index</code> method:</p>\n<pre><code>ints = [8, 23, 45, 12, 78]\ninds = [ints.index(i) for i in ints]\n</code></pre>\n<p>It is highlighted in a comment that this method doesn’t work if there are duplicates in <code>ints</code>. The method below should work for any values in <code>ints</code>:</p>\n<pre><code>ints = [8, 8, 8, 23, 45, 12, 78]\ninds = [tup[0] for tup in enumerate(ints)]\n</code></pre>\n<p>Or alternatively</p>\n<pre><code>ints = [8, 8, 8, 23, 45, 12, 78]\ninds = [tup for tup in enumerate(ints)]\n</code></pre>\n<p>if you want to get both the index and the value in <code>ints</code> as a list of tuples.</p>\n<p>It uses the method of <code>enumerate</code> in the selected answer to this question, but with list comprehension, making it faster with less code.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16830962,
+          "reputation": 561,
+          "user_id": 12168946,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TOnIc.png?s=256",
+          "display_name": "monkey",
+          "link": "https://stackoverflow.com/users/12168946/monkey"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1648300920,
+        "last_edit_date": 1648300920,
+        "creation_date": 1587989574,
+        "answer_id": 61458664,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Every module in Python has a special attribute called <code>__name__</code>. The value of the <code>__name__</code>  attribute is set to <code>'__main__'</code> when the module is executed as the main program (e.g., running <code>python foo.py</code>).</p>\n<p>Otherwise, the value of <code>__name__</code> is set to the name of the module that it was called from.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21642624,
+          "reputation": 1801,
+          "user_id": 15964568,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/N9WkM.jpg?s=256",
+          "display_name": "ToTamire",
+          "link": "https://stackoverflow.com/users/15964568/totamire"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1633281502,
+        "creation_date": 1633281502,
+        "answer_id": 69427199,
+        "question_id": 231767,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Simple answer</h1>\n<p>When function contains at least one <code>yield</code> statement, the function automaticly becomes generator function. When you call generator function, python executes code in the generator function until <code>yield</code> statement occur. <code>yield</code> statement freezes the function with all its internal states. When you call generator function again, python continues execution of code in the generator function from frozen position, until <code>yield</code> statement occur again and again. The generator function executes code until generator function runs out without <code>yield</code> statement.</p>\n<h1>Benchmark</h1>\n<p>Create a list and return it:</p>\n<pre class=\"lang-python prettyprint-override\"><code>def my_range(n):\n    my_list = []\n    i = 0\n    while i &lt; n:\n        my_list.append(i)\n        i += 1\n    return my_list\n\n@profile\ndef function():\n    my_sum = 0\n    my_values = my_range(1000000)\n    for my_value in my_values:\n        my_sum += my_value\n\nfunction()\n</code></pre>\n<p>Results with:</p>\n<pre><code>Total time: 1.07901 s\nTimer unit: 1e-06 s\n\nLine #      Hits         Time  Per Hit   % Time  Line Contents\n==============================================================\n     9                                           @profile\n    10                                           def function():\n    11         1          1.1      1.1      0.0      my_sum = 0\n    12         1     494875.0 494875.0     45.9      my_values = my_range(1000000)\n    13   1000001     262842.1      0.3     24.4      for my_value in my_values:\n    14   1000000     321289.8      0.3     29.8          my_sum += my_value\n\n\n\nLine #    Mem usage    Increment  Occurences   Line Contents\n============================================================\n     9   40.168 MiB   40.168 MiB           1   @profile\n    10                                         def function():\n    11   40.168 MiB    0.000 MiB           1       my_sum = 0\n    12   78.914 MiB   38.746 MiB           1       my_values = my_range(1000000)\n    13   78.941 MiB    0.012 MiB     1000001       for my_value in my_values:\n    14   78.941 MiB    0.016 MiB     1000000           my_sum += my_value\n</code></pre>\n<p>Generate values on the fly:</p>\n<pre class=\"lang-python prettyprint-override\"><code>def my_range(n):\n    i = 0\n    while i &lt; n:\n        yield i\n        i += 1\n\n@profile\ndef function():\n    my_sum = 0\n    \n    for my_value in my_range(1000000):\n        my_sum += my_value\n\nfunction()\n</code></pre>\n<p>Results with:</p>\n<pre><code>Total time: 1.24841 s\nTimer unit: 1e-06 s\n\nLine #      Hits         Time  Per Hit   % Time  Line Contents\n==============================================================\n     7                                           @profile\n     8                                           def function():\n     9         1          1.1      1.1      0.0      my_sum = 0\n    10\n    11   1000001     895617.3      0.9     71.7      for my_value in my_range(1000000):\n    12   1000000     352793.7      0.4     28.3          my_sum += my_value\n\n\n\nLine #    Mem usage    Increment  Occurences   Line Contents\n============================================================\n     7   40.168 MiB   40.168 MiB           1   @profile\n     8                                         def function():\n     9   40.168 MiB    0.000 MiB           1       my_sum = 0\n    10\n    11   40.203 MiB    0.016 MiB     1000001       for my_value in my_range(1000000):\n    12   40.203 MiB    0.020 MiB     1000000           my_sum += my_value\n</code></pre>\n<h1>Summary</h1>\n<p>The generator function needs a little more time to execute, than function which returns a list but it use much less memory.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 465418,
+          "reputation": 10041,
+          "user_id": 869482,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ccec7080282c1f5d9c96a9ee4c27a0f4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Jens Timmerman",
+          "link": "https://stackoverflow.com/users/869482/jens-timmerman"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1617815935,
+        "last_edit_date": 1617815935,
+        "creation_date": 1366207806,
+        "answer_id": 16062355,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a lot of different ways to run external commands in Python,\nand all of them have their own plus sides and drawbacks.</p>\n<p>My colleagues and me have been writing Python system administration tools, so we need to run a lot of external commands, and sometimes you want them to block or run asynchronously, time-out, update every second, etc.</p>\n<p>There are also different ways of handling the return code and errors,\nand you might want to parse the output, and provide new input (in an <a href=\"http://en.wikipedia.org/wiki/Expect\" rel=\"nofollow noreferrer\">expect</a> kind of style). Or you will need to redirect <a href=\"https://en.wikipedia.org/wiki/Standard_streams#Standard_input_(stdin)\" rel=\"nofollow noreferrer\">standard input</a>, <a href=\"https://en.wikipedia.org/wiki/Standard_streams#Standard_output_.28stdout.29\" rel=\"nofollow noreferrer\">standard output</a>, and <a href=\"https://en.wikipedia.org/wiki/Standard_streams#Standard_error_(stderr)\" rel=\"nofollow noreferrer\">standard error</a> to run in a different tty (e.g., when using <a href=\"https://en.wikipedia.org/wiki/GNU_Screen\" rel=\"nofollow noreferrer\">GNU Screen</a>).</p>\n<p>So you will probably have to write a lot of wrappers around the external command. So here is a Python module which we have written which can handle\nalmost anything you would want, and if not, it's very flexible so you can easily extend it:</p>\n<p><a href=\"https://github.com/hpcugent/vsc-base/blob/master/lib/vsc/utils/run.py\" rel=\"nofollow noreferrer\">https://github.com/hpcugent/vsc-base/blob/master/lib/vsc/utils/run.py</a></p>\n<p>It doesn't work stand-alone and requires some of our other tools, and got a lot of specialised functionality over the years, so it might not be a drop-in replacement for you, but it can give you a lot of information on how the internals of Python for running commands work and ideas on how to handle certain situations.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1339492,
+          "reputation": 60474,
+          "user_id": 1281485,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/G4LdD.jpg?s=256",
+          "display_name": "Alfe",
+          "link": "https://stackoverflow.com/users/1281485/alfe"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1463587052,
+        "creation_date": 1463587052,
+        "answer_id": 37304637,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I know this does not really fit the specifics of the questions (\"one liner\"), but since <em>none</em> of the answers above went into this direction while lots and lots of answers addressed the performance issue, I felt I should contribute my thoughts.</p>\n\n<p>Depending on the use case it might not be necessary to create a \"real\" merged dictionary of the given input dictionaries.  A <em>view</em> which does this might be sufficient in many cases, i. e. an object which acts <em>like</em> the merged dictionary would without computing it completely.  A lazy version of the merged dictionary, so to speak.</p>\n\n<p>In Python, this is rather simple and can be done with the code shown at the end of my post.  This given, the answer to the original question would be:</p>\n\n<pre><code>z = MergeDict(x, y)\n</code></pre>\n\n<p>When using this new object, it will behave like a merged dictionary but it will have constant creation time and constant memory footprint while leaving the original dictionaries untouched.  Creating it is way cheaper than in the other solutions proposed.</p>\n\n<p>Of course, if you use the result a lot, then you will at some point reach the limit where creating a real merged dictionary would have been the faster solution.  As I said, it depends on your use case.</p>\n\n<p>If you ever felt you would prefer to have a real merged <code>dict</code>, then calling <code>dict(z)</code> would produce it (but way more costly than the other solutions of course, so this is just worth mentioning).</p>\n\n<p>You can also use this class to make a kind of copy-on-write dictionary:</p>\n\n<pre><code>a = { 'x': 3, 'y': 4 }\nb = MergeDict(a)  # we merge just one dict\nb['x'] = 5\nprint b  # will print {'x': 5, 'y': 4}\nprint a  # will print {'y': 4, 'x': 3}\n</code></pre>\n\n<p>Here's the straight-forward code of <code>MergeDict</code>:</p>\n\n<pre><code>class MergeDict(object):\n  def __init__(self, *originals):\n    self.originals = ({},) + originals[::-1]  # reversed\n\n  def __getitem__(self, key):\n    for original in self.originals:\n      try:\n        return original[key]\n      except KeyError:\n        pass\n    raise KeyError(key)\n\n  def __setitem__(self, key, value):\n    self.originals[0][key] = value\n\n  def __iter__(self):\n    return iter(self.keys())\n\n  def __repr__(self):\n    return '%s(%s)' % (\n      self.__class__.__name__,\n      ', '.join(repr(original)\n          for original in reversed(self.originals)))\n\n  def __str__(self):\n    return '{%s}' % ', '.join(\n        '%r: %r' % i for i in self.iteritems())\n\n  def iteritems(self):\n    found = set()\n    for original in self.originals:\n      for k, v in original.iteritems():\n        if k not in found:\n          yield k, v\n          found.add(k)\n\n  def items(self):\n    return list(self.iteritems())\n\n  def keys(self):\n    return list(k for k, _ in self.iteritems())\n\n  def values(self):\n    return list(v for _, v in self.iteritems())\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 262284,
+          "reputation": 7958,
+          "user_id": 547050,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/2507aab6e1f2d957645051d515f2b9e3?s=256&d=identicon&r=PG",
+          "display_name": "David Okwii",
+          "link": "https://stackoverflow.com/users/547050/david-okwii"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1496012927,
+        "last_edit_date": 1496012927,
+        "creation_date": 1466767740,
+        "answer_id": 38012358,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use:</p>\n\n<pre><code>import subprocess\n\np = subprocess.Popen(\"df -h\", shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).communicate()[0]\nprint p.split(\"\\n\")\n</code></pre>\n\n<p>It gives nice output which is easier to work with:</p>\n\n<pre><code>['Filesystem      Size  Used Avail Use% Mounted on',\n '/dev/sda6        32G   21G   11G  67% /',\n 'none            4.0K     0  4.0K   0% /sys/fs/cgroup',\n 'udev            1.9G  4.0K  1.9G   1% /dev',\n 'tmpfs           387M  1.4M  386M   1% /run',\n 'none            5.0M     0  5.0M   0% /run/lock',\n 'none            1.9G   58M  1.9G   3% /run/shm',\n 'none            100M   32K  100M   1% /run/user',\n '/dev/sda5       340G  222G  100G  69% /home',\n '']\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8102814,
+          "reputation": 331,
+          "user_id": 6105358,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-I1W7YIMOVLg/AAAAAAAAAAI/AAAAAAAAAAw/0-nBu7QRxeE/s256-rj/photo.jpg",
+          "display_name": "mkultra",
+          "link": "https://stackoverflow.com/users/6105358/mkultra"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1627755902,
+        "last_edit_date": 1627755902,
+        "creation_date": 1477538648,
+        "answer_id": 40275594,
+        "question_id": 952914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are willing to give up a tiny amount of speed for a cleaner look, then you could use <code>numpy.concatenate().tolist()</code> or <code>numpy.concatenate().ravel().tolist()</code>:</p>\n<pre><code>import numpy\n\nl = [[1, 2, 3], [4, 5, 6], [7], [8, 9]] * 99\n\n%timeit numpy.concatenate(l).ravel().tolist()\n1000 loops, best of 3: 313 µs per loop\n\n%timeit numpy.concatenate(l).tolist()\n1000 loops, best of 3: 312 µs per loop\n\n%timeit [item for sublist in l for item in sublist]\n1000 loops, best of 3: 31.5 µs per loop\n</code></pre>\n<p>You can find out more here in the documentation, <a href=\"https://docs.scipy.org/doc/numpy/reference/generated/numpy.concatenate.html\" rel=\"nofollow noreferrer\">numpy.concatenate</a> and <a href=\"https://docs.scipy.org/doc/numpy/reference/generated/numpy.ravel.html\" rel=\"nofollow noreferrer\">numpy.ravel</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10041360,
+          "reputation": 367,
+          "user_id": 7424032,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-mNUt2R2XeSo/AAAAAAAAAAI/AAAAAAAAAAk/J91o7VsUih0/s256-rj/photo.jpg",
+          "display_name": "Michael Strobel",
+          "link": "https://stackoverflow.com/users/7424032/michael-strobel"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1514690171,
+        "last_edit_date": 1514690171,
+        "creation_date": 1486612565,
+        "answer_id": 42127930,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I use <code>os.path.exists()</code>, <a href=\"http://pastebin.com/vnVk2rY5\" rel=\"noreferrer\">here</a> is a Python 3 script that can be used to check if a directory exists, create one if it does not exist, and delete it if it does exist (if desired).</p>\n\n<p>It prompts users for input of the directory and can be easily modified.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user8468899"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1517420916,
+        "last_edit_date": 1517420916,
+        "creation_date": 1517420558,
+        "answer_id": 48548332,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As an example (in Linux):</p>\n\n<pre><code>import subprocess\nsubprocess.run('mkdir test.dir', shell=True)\n</code></pre>\n\n<p>This creates test.dir in the current directory.\nNote that this also works:</p>\n\n<pre><code>import subprocess\nsubprocess.call('mkdir test.dir', shell=True)\n</code></pre>\n\n<p>The equivalent code using os.system is:</p>\n\n<pre><code>import os\nos.system('mkdir test.dir')\n</code></pre>\n\n<p>Best practice would be to use subprocess instead of os, with .run favored over .call. \nAll you need to know about subprocess is <a href=\"https://docs.python.org/3.5/library/subprocess.html\" rel=\"noreferrer\">here</a>.\nAlso, note that all Python documentation is available for download from <a href=\"https://docs.python.org/3/download.html\" rel=\"noreferrer\">here</a>. I downloaded the PDF packed as .zip. I mention this because there's a nice overview of the os module in tutorial.pdf (page 81). Besides, it's an authoritative resource for Python coders.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4887223,
+          "reputation": 2859,
+          "user_id": 3939318,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/a93fda8d56b3f584f23469fa764e9951?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Farzad Vertigo",
+          "link": "https://stackoverflow.com/users/3939318/farzad-vertigo"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1617817631,
+        "last_edit_date": 1617817631,
+        "creation_date": 1548738700,
+        "answer_id": 54414217,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For using <code>subprocess</code> in Python 3.5+, the following did the trick for me on Linux:</p>\n<pre><code>import subprocess\n\n# subprocess.run() returns a completed process object that can be inspected\nc = subprocess.run([&quot;ls&quot;, &quot;-ltrh&quot;], stdout=subprocess.PIPE, stderr=subprocess.PIPE)\nprint(c.stdout.decode('utf-8'))\n</code></pre>\n<p>As mentioned in <a href=\"https://docs.python.org/3/library/subprocess.html#subprocess.CompletedProcess\" rel=\"nofollow noreferrer\">the documentation</a>, <code>PIPE</code> values are byte sequences and for properly showing them decoding should be considered. For later versions of Python, <code>text=True</code> and <code>encoding='utf-8'</code> are added to kwargs of <a href=\"https://docs.python.org/3.6/library/subprocess.html#subprocess.run\" rel=\"nofollow noreferrer\"><code>subprocess.run()</code></a>.</p>\n<p>The output of the abovementioned code is:</p>\n<pre><code>total 113M\n-rwxr-xr-x  1 farzad farzad  307 Jan 15  2018 vpnscript\n-rwxrwxr-x  1 farzad farzad  204 Jan 15  2018 ex\ndrwxrwxr-x  4 farzad farzad 4.0K Jan 22  2018 scripts\n.... # Some other lines\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8646937,
+          "reputation": 534,
+          "user_id": 6487422,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/t4EKo.jpg?s=256",
+          "display_name": "Devbrat Shukla",
+          "link": "https://stackoverflow.com/users/6487422/devbrat-shukla"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1616874172,
+        "last_edit_date": 1616874172,
+        "creation_date": 1589294154,
+        "answer_id": 61754517,
+        "question_id": 82831,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <a href=\"https://www.geeksforgeeks.org/python-os-path-exists-method/\" rel=\"noreferrer\">os.path.exists()</a> to check whether file exists or not:</p>\n<pre><code>def fileAtLocation(filename,path):\n    return os.path.exists(path + filename)\n \n\nfilename=&quot;dummy.txt&quot;\npath = &quot;/home/ie/SachinSaga/scripts/subscription_unit_reader_file/&quot;\n\n\nif fileAtLocation(filename,path):\n   print('file found at location..')\nelse:\n   print('file not found at location..')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7969083,
+          "reputation": 4026,
+          "user_id": 6014418,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://i.sstatic.net/2YJaO.jpg?s=256",
+          "display_name": "Ramineni Ravi Teja",
+          "link": "https://stackoverflow.com/users/6014418/ramineni-ravi-teja"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1720163302,
+        "creation_date": 1720163302,
+        "answer_id": 78710099,
+        "question_id": 952914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is very simple. Just use list comprehension.</p>\n<pre><code>d = [\n      [1, 2, 3],\n      [4, 5, 6],\n      [7],\n      [8, 9]\n    ]\n\nfinal_list = [x for i in d for x in i]\n</code></pre>\n<p><strong>output:</strong>\n[1, 2, 3, 4, 5, 6, 7, 8, 9]</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 918450,
+          "reputation": 2013,
+          "user_id": 950708,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/70551e2e21c5e5a75f8559e4cb2ba826?s=256&d=identicon&r=PG",
+          "display_name": "andruso",
+          "link": "https://stackoverflow.com/users/950708/andruso"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1575064618,
+        "last_edit_date": 1575064618,
+        "creation_date": 1397303903,
+        "answer_id": 23030076,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <a href=\"https://docs.python.org/2/library/subprocess.html\" rel=\"noreferrer\">subprocess.call</a>:</p>\n\n\n\n<pre class=\"lang-python prettyprint-override\"><code>from subprocess import call\n\n# Using list\ncall([\"echo\", \"Hello\", \"world\"])\n\n# Single string argument varies across platforms so better split it\ncall(\"echo Hello world\".split(\" \"))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3170361,
+          "reputation": 7212,
+          "user_id": 2679465,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/R2vxr.jpg?s=256",
+          "display_name": "Rajiv Sharma",
+          "link": "https://stackoverflow.com/users/2679465/rajiv-sharma"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1496013064,
+        "last_edit_date": 1496013064,
+        "creation_date": 1476152809,
+        "answer_id": 39969619,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is calling an external command and return or print the command's output:</p>\n\n<p>Python <a href=\"https://docs.python.org/2/library/subprocess.html\" rel=\"nofollow noreferrer\">Subprocess</a> check_output is good for</p>\n\n<blockquote>\n  <p>Run command with arguments and return its output as a byte string.</p>\n</blockquote>\n\n<pre><code>import subprocess\nproc = subprocess.check_output('ipconfig /all')\nprint proc\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 61175,
+          "reputation": 3813,
+          "user_id": 182469,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/522cd74f8cf03b1799d09cfb0b85b36f?s=256&d=identicon&r=PG",
+          "display_name": "Josh Bode",
+          "link": "https://stackoverflow.com/users/182469/josh-bode"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1647826045,
+        "last_edit_date": 1647826045,
+        "creation_date": 1523833375,
+        "answer_id": 49847631,
+        "question_id": 38987,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is an expression for Python 3.5 or greater that merges dictionaries using <code>reduce</code>:</p>\n<pre><code>&gt;&gt;&gt; from functools import reduce\n&gt;&gt;&gt; l = [{'a': 1}, {'b': 2}, {'a': 100, 'c': 3}]\n&gt;&gt;&gt; reduce(lambda x, y: {**x, **y}, l, {})\n{'a': 100, 'b': 2, 'c': 3}\n</code></pre>\n<p>Note: this works even if the dictionary list is empty or contains only one element.</p>\n<p>For a more efficient merge on Python 3.9 or greater, the <code>lambda</code> can be replaced directly by <code>operator.ior</code>:</p>\n<pre><code>&gt;&gt;&gt; from functools import reduce\n&gt;&gt;&gt; from operator import ior\n&gt;&gt;&gt; l = [{'a': 1}, {'b': 2}, {'a': 100, 'c': 3}]\n&gt;&gt;&gt; reduce(ior, l, {})\n{'a': 100, 'b': 2, 'c': 3}\n</code></pre>\n<p>For Python 3.8 or less, the following can be used as an alternative to <code>ior</code>:</p>\n<pre><code>&gt;&gt;&gt; from functools import reduce\n&gt;&gt;&gt; l = [{'a': 1}, {'b': 2}, {'a': 100, 'c': 3}]\n&gt;&gt;&gt; reduce(lambda x, y: x.update(y) or x, l, {})\n{'a': 100, 'b': 2, 'c': 3}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8772920,
+          "reputation": 1604,
+          "user_id": 6559063,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/NGDW5.png?s=256",
+          "display_name": "Manivannan Murugavel",
+          "link": "https://stackoverflow.com/users/6559063/manivannan-murugavel"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1558033674,
+        "last_edit_date": 1558033674,
+        "creation_date": 1523863810,
+        "answer_id": 49851755,
+        "question_id": 273192,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use this command check and create dir</p>\n\n<pre><code> if not os.path.isdir(test_img_dir):\n     os.mkdir(test_img_dir)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13358200,
+          "reputation": 125,
+          "user_id": 9641084,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d06ff0165cf42bb3ecdf52e873d9f1d3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "lola",
+          "link": "https://stackoverflow.com/users/9641084/lola"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1650456599,
+        "last_edit_date": 1650456599,
+        "creation_date": 1524567236,
+        "answer_id": 49999897,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To print a tuple of (index, value) in a list comprehension using a <em>for</em> loop:</p>\n<pre><code>ints = [8, 23, 45, 12, 78]\nprint [(i,ints[i]) for i in range(len(ints))]\n</code></pre>\n<p>Output:</p>\n<pre><code>[(0, 8), (1, 23), (2, 45), (3, 12), (4, 78)]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10607448,
+          "reputation": 1119,
+          "user_id": 7812314,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Rrz02.jpg?s=256",
+          "display_name": "dportman",
+          "link": "https://stackoverflow.com/users/7812314/dportman"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1528059385,
+        "last_edit_date": 1528059385,
+        "creation_date": 1525812595,
+        "answer_id": 50242060,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you need to call a shell command from a Python notebook (like <a href=\"https://en.wikipedia.org/wiki/IPython#Project_Jupyter\" rel=\"noreferrer\">Jupyter</a>, Zeppelin, Databricks, or Google Cloud Datalab) you can just use the <code>!</code> prefix.</p>\n\n<p>For example,</p>\n\n<pre><code>!ls -ilF\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1572203,
+          "reputation": 10853,
+          "user_id": 1459669,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://i.sstatic.net/WW5ah.jpg?s=256",
+          "display_name": "noɥʇʎԀʎzɐɹƆ",
+          "link": "https://stackoverflow.com/users/1459669/no%c9%a5%ca%87%ca%8e%d4%80%ca%8ez%c9%90%c9%b9%c6%86"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1583107248,
+        "last_edit_date": 1583107248,
+        "creation_date": 1567011380,
+        "answer_id": 57696996,
+        "question_id": 89228,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're writing a Python shell script and have <a href=\"http://en.wikipedia.org/wiki/IPython\" rel=\"nofollow noreferrer\">IPython</a> installed on your system, you can use the bang prefix to run a shell command inside IPython:</p>\n\n<pre><code>!ls\nfilelist = !ls\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1333644,
+          "reputation": 1770,
+          "user_id": 1276915,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pB1sJSXf.jpg?s=256",
+          "display_name": "Igor Micev",
+          "link": "https://stackoverflow.com/users/1276915/igor-micev"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1642114133,
+        "last_edit_date": 1642114133,
+        "creation_date": 1580493208,
+        "answer_id": 60008967,
+        "question_id": 419163,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can check up on the special variable <code>__name__</code> with this simple example:</p>\n<p>Create <em>file1.py</em></p>\n<pre><code>if __name__ == &quot;__main__&quot;:\n    print(&quot;file1 is being run directly&quot;)\nelse:\n    print(&quot;file1 is being imported&quot;)\n</code></pre>\n<p>Create *file2.<em>py</em></p>\n<pre><code>import file1 as f1\n\nprint(&quot;__name__ from file1: {}&quot;.format(f1.__name__))\nprint(&quot;__name__ from file2: {}&quot;.format(__name__))\n\nif __name__ == &quot;__main__&quot;:\n    print(&quot;file2 is being run directly&quot;)\nelse:\n    print(&quot;file2 is being imported&quot;)\n</code></pre>\n<p>Execute file2.py</p>\n<p><em>Output</em>:</p>\n<pre class=\"lang-none prettyprint-override\"><code>file1 is being imported\n__name__ from file1: file1\n__name__ from file2: __main__\nfile2 is being run directly\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17970448,
+          "reputation": 933,
+          "user_id": 14751543,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiZgL9a88dY2qtmSihzTBVgtghrlAT8mUesbbNlXA=k-s256",
+          "display_name": "Ted Shaneyfelt",
+          "link": "https://stackoverflow.com/users/14751543/ted-shaneyfelt"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1644999949,
+        "last_edit_date": 1644999949,
+        "creation_date": 1636439291,
+        "answer_id": 69893671,
+        "question_id": 231767,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple use case:</p>\n<pre><code>&gt;&gt;&gt; def foo():\n    yield 100\n    yield 20\n    yield 3\n\n    \n&gt;&gt;&gt; for i in foo(): print(i)\n\n100\n20\n3\n&gt;&gt;&gt; \n</code></pre>\n<p>How it works: when called, the function returns an object immediately. The object can be passed to the next() function. Whenever the next() function is called, your function runs up until the next yield and provides the return value for the next() function.</p>\n<p>Under the hood, the for loop recognizes that the object is a generator object and uses next() to get the next value.</p>\n<p>In some languages like ES6 and higher, it's implemented a little differently so next is a member function of the generator object, and you could pass values from the caller every time it gets the next value. So if result is the generator then you could do something like y = result.next(555), and the program yielding values could say something like z = yield 999. The value of y would be 999 that next gets from the yield, and the value of z would be 555 that yield gets from the next. Python get and send methods have a similar effect.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14266486,
+          "reputation": 4749,
+          "user_id": 10305444,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cdffaf7c0a3d7d398e9b004acd125cd6?s=256&d=identicon&r=PG",
+          "display_name": "Maifee Ul Asad",
+          "link": "https://stackoverflow.com/users/10305444/maifee-ul-asad"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1744142434,
+        "last_edit_date": 1744142434,
+        "creation_date": 1667580438,
+        "answer_id": 74320395,
+        "question_id": 522563,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One-liner lovers:</p>\n<pre class=\"lang-py prettyprint-override\"><code>[index for index, datum in enumerate(data) if 'a' in datum]\n</code></pre>\n<p>Explanation:</p>\n<pre class=\"lang-py prettyprint-override\"><code>&gt;&gt;&gt; data = ['a','ab','bb','ba','alskdhkjl','hkjferht','lal']\n&gt;&gt;&gt; data\n['a', 'ab', 'bb', 'ba', 'alskdhkjl', 'hkjferht', 'lal']\n&gt;&gt;&gt; [index for index, datum in enumerate(data) if 'a' in datum]\n[0, 1, 3, 4, 6]\n&gt;&gt;&gt; [index for index, datum in enumerate(data) if 'b' in datum]\n[1, 2, 3]\n</code></pre>\n<p>Points to take:</p>\n<ul>\n<li>Python <code>list</code> doesn't provide an index; if you are using <code>for</code></li>\n<li>If you <code>enumerate</code> a <code>list</code>, it will return you <em>another</em> <code>list</code>\n<ul>\n<li><em>but</em> that list will have a different type</li>\n<li>it will wrap each and every element with an index as <code>tuple</code></li>\n<li>we can access tuples as variables, separated with comma (<code>,</code>)</li>\n</ul>\n</li>\n</ul>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 112
+  }
+}

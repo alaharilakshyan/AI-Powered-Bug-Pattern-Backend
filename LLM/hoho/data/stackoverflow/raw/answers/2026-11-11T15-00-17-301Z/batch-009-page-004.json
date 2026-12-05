@@ -1,0 +1,2041 @@
+{
+  "fetched_at": "2026-11-11T15:00:40.382Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/221294;426258;2669690;14994391;134845;586182;400212;11832914;1129216;784929/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 4,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 13218428,
+          "reputation": 1046,
+          "user_id": 9546121,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5da3a1ffb38d7664f06ab4e2348c8f03?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Salman",
+          "link": "https://stackoverflow.com/users/9546121/salman"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1651772165,
+        "last_edit_date": 1651772165,
+        "creation_date": 1563871127,
+        "answer_id": 57160027,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The question is to round to two decimals.</p>\n<p>Let’s not make this complicated, modifying prototype chain, etc.</p>\n<p>Here is one-line solution</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let round2dec = num =&gt; Math.round(num * 100) / 100;\n\nconsole.log(round2dec(1.77));\nconsole.log(round2dec(1.774));\nconsole.log(round2dec(1.777));\nconsole.log(round2dec(10));</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 459552,
+          "reputation": 94165,
+          "user_id": 860099,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/WfG1n.jpg?s=256",
+          "display_name": "Kamil Kiełczewski",
+          "link": "https://stackoverflow.com/users/860099/kamil-kie%c5%82czewski"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1651772889,
+        "last_edit_date": 1651772889,
+        "creation_date": 1578526448,
+        "answer_id": 59655266,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The mathematical floor and round <a href=\"https://math.stackexchange.com/a/2886808/605065\">definitions</a><a href=\"https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cdpi%7B150%7D%20%5Cbg_white%20%5Cbegin%7Bmatrix%7D%20%5Cleft%20%5Clfloor%20x%20%5Cright%20%5Crfloor%20%26%20%3D%20%26%20x%20-%20%28x%20%5Cmod%201%29%20%26%20%5C%5C%20%5Cmathrm%7Bround%7D%20%28x%29%20%26%20%3D%20%26%20%5Cleft%20%5Clfloor%20x%20+%201/2%20%5Cright%20%5Crfloor%20%26%20%5Cend%7Bmatrix%7D%20%5C%5C%20%5Cphantom.%5Cqquad%20%5Cqquad%20%5Cqquad%20%5CDownarrow%20%5C%5C%20%5Cmathrm%7Bround%7D%20%28x%29%20%3D%20%28x+1/2%29%20-%20%28%28x+1/2%29%5Cmod%201%29\" rel=\"nofollow noreferrer\">:</a></p>\n<p><a href=\"https://i.sstatic.net/QOHKX.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/QOHKX.png\" alt=\"Enter image description here\" /></a></p>\n<p>lead us to</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let round= x=&gt; ( x+0.005 - (x+0.005)%0.01 +'' ).replace(/(\\...)(.*)/,'$1');\n\n// for a case like 1.384 we need to use a regexp to get only 2 digits after the dot\n// and cut off machine-error (epsilon)\n\nconsole.log(round(10));\nconsole.log(round(1.7777777));\nconsole.log(round(1.7747777));\nconsole.log(round(1.384));</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16080746,
+          "reputation": 5718,
+          "user_id": 11606728,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OMwI8.png?s=256",
+          "display_name": "Mohsen Alyafei",
+          "link": "https://stackoverflow.com/users/11606728/mohsen-alyafei"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1590386455,
+        "last_edit_date": 1590386455,
+        "creation_date": 1590172178,
+        "answer_id": 61961630,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple general rounding function could be following:</p>\n\n<h1>Steps are:</h1>\n\n<ol>\n<li>Multiply the number by (10 to the power of number of decimal place) using <strong>Math.pow(10,places)</strong>.</li>\n<li>Round the result to whole integer using <strong>Math.Round</strong>.</li>\n<li>Divide the result back by (10 to the power of number of decimal place) <strong>Math.pow(10,places)</strong>.</li>\n</ol>\n\n<h1>Example:</h1>\n\n<p>number is: 1.2375\nto be rounded to 3 decimal places</p>\n\n<ol>\n<li>1.2375 * (10^3)  ==> 1.2375 * 1000 = 1237.5</li>\n<li>Round to integer ==> 1238</li>\n<li>Divide 1238 by (10^3) ==> 1238 / 1000 = 1.238</li>\n</ol>\n\n<p><em>(note: 10^3 means Math.pow(10,3)).</em></p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code> function numberRoundDecimal(v,n) {\r\n return Math.round((v+Number.EPSILON)*Math.pow(10,n))/Math.pow(10,n)}\r\n\r\n\r\n// ------- tests --------\r\nconsole.log(numberRoundDecimal(-0.024641163062896567,3))  // -0.025\r\nconsole.log(numberRoundDecimal(0.9993360575508052,3))     // 0.999\r\nconsole.log(numberRoundDecimal(1.0020739645577939,3))     // 1.002\r\nconsole.log(numberRoundDecimal(0.975,0))                  // 1\r\nconsole.log(numberRoundDecimal(0.975,1))                  // 1\r\nconsole.log(numberRoundDecimal(0.975,2))                  // 0.98\r\nconsole.log(numberRoundDecimal(1.005,2))                  // 1.01</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 160668,
+          "reputation": 171,
+          "user_id": 380900,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zegnj.png?s=256",
+          "display_name": "superkeci",
+          "link": "https://stackoverflow.com/users/380900/superkeci"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1603467539,
+        "creation_date": 1603467539,
+        "answer_id": 64503117,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I've read all the answers, the answers of similar questions and the complexity of the most &quot;good&quot; solutions didn't satisfy me. I don't want to put a huge round function set, or a small one but fails on scientific notation. So, I came up with this function. It may help someone in my situation:</p>\n<pre><code>function round(num, dec) {\n   const [sv, ev] = num.toString().split('e');\n   return Number(Number(Math.round(parseFloat(sv + 'e' + dec)) + 'e-' + dec) + 'e' + (ev || 0));\n}\n</code></pre>\n<p>I didn't run any performance test because I will call this just to update the UI of my application. The function gives the following results for a quick test:</p>\n<pre><code>// 1/3563143 = 2.806510993243886e-7\nround(1/3563143, 2)  // returns `2.81e-7`\n\nround(1.31645, 4)    // returns 1.3165\n\nround(-17.3954, 2)   // returns -17.4\n</code></pre>\n<p>This is enough for me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8127974,
+          "reputation": 1771,
+          "user_id": 6122208,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b05556861e8b0aca8df16c3205a67bbc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Lucky Brain",
+          "link": "https://stackoverflow.com/users/6122208/lucky-brain"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1614378075,
+        "last_edit_date": 1614378075,
+        "creation_date": 1611237169,
+        "answer_id": 65828908,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is important to remember the evaluations to <code>true</code> and <code>false</code> in <strong>JavaScript</strong>:</p>\n<ul>\n<li><p>Everything with a &quot;Value&quot; is <code>true</code> (namely <strong>truthy</strong>), for example:</p>\n<ul>\n<li><code>101</code>,</li>\n<li><code>3.1415</code>,</li>\n<li><code>-11</code>,</li>\n<li><code>&quot;Lucky Brain&quot;</code>,</li>\n<li><code>new Object()</code></li>\n<li>and, of course, <code>true</code></li>\n</ul>\n</li>\n<li><p>Everything without a &quot;Value&quot; is <code>false</code> (namely <strong>falsy</strong>), for example:</p>\n<ul>\n<li><code>0</code>,</li>\n<li><code>-0</code>,</li>\n<li><code>&quot;&quot;</code> (empty string),</li>\n<li><code>undefined</code>,</li>\n<li><code>null</code>,</li>\n<li><code>NaN</code> (not a number)</li>\n<li>and, of course, <code>false</code></li>\n</ul>\n</li>\n</ul>\n<p>Applying the &quot;<strong>logical not</strong>&quot; operator (<code>!</code>) evaluates the operand, converting it to <code>boolean</code> and then negating it.  Applying it twice will negate the negation, effectively converting the value to <code>boolean</code>.  Not applying the operator will just be a regular assignment of the exact value.  Examples:</p>\n<pre><code>var value = 23; // number\nvar valueAsNegatedBoolean = !value; // boolean falsy (because 23 is truthy)\nvar valueAsBoolean = !!value; // boolean truthy\nvar copyOfValue = value; // number 23\n\nvar value2 = 0;\nvar value2AsNegatedBoolean = !value2; // boolean truthy (because 0 is falsy)\nvar value2AsBoolean = !!value2; // boolean falsy\nvar copyOfValue2 = value2; // number 0\n</code></pre>\n<ul>\n<li><code>value2 = value;</code> assigns the exact object <code>value</code> even if it is not <code>boolean</code> hence <code>value2</code> won't necessarily end up being <code>boolean</code>.</li>\n<li><code>value2 = !!value;</code> assigns a guaranteed <code>boolean</code> as the result of the double negation of the operand <code>value</code> and it is equivalent to the following but much shorter and readable:</li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>if (value) {\n  value2 = true;\n} else {\n  value2 = false;\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15514655,
+          "reputation": 969,
+          "user_id": 11192550,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OLehlT18.png?s=256",
+          "display_name": "STEVE  K.",
+          "link": "https://stackoverflow.com/users/11192550/steve-k"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1661705205,
+        "last_edit_date": 1661705205,
+        "creation_date": 1661079728,
+        "answer_id": 73433790,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can do it with array.splice:</p>\n<pre><code>/**\n * @param arr:  Array\n * @param item:  item to insert\n * @param index: index at which to insert \n * @returns array with the inserted element\n */\nexport function _arrayInsertAt&lt;T&gt;(arr: T[], item: T, index: number) {\n    return  arr.splice(index, 0, item);; \n}\n</code></pre>\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice\" rel=\"noreferrer\">Doc of array.slice</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 369728,
+          "reputation": 19306,
+          "user_id": 717267,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0748e6a1725c1eac7ca759a636f8cac5?s=256&d=identicon&r=PG",
+          "display_name": "Eduardo Cuomo",
+          "link": "https://stackoverflow.com/users/717267/eduardo-cuomo"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1670710390,
+        "last_edit_date": 1670710390,
+        "creation_date": 1423513389,
+        "answer_id": 28418627,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using xPrototype's <em><a href=\"https://github.com/reduardo7/xPrototype/blob/master/README.md#sortbycol1-col2-coln\" rel=\"nofollow noreferrer\">sortBy</a></em>:</p>\n<pre><code>var o = [\n  { Name: 'Lazslo', LastName: 'Jamf'     },\n  { Name: 'Pig',    LastName: 'Bodine'   },\n  { Name: 'Pirate', LastName: 'Prentice' },\n  { Name: 'Pag',    LastName: 'Bodine'   }\n];\n\n\n// Original\no.each(function (a, b) { console.log(a, b); });\n/*\n 0 Object {Name: &quot;Lazslo&quot;, LastName: &quot;Jamf&quot;}\n 1 Object {Name: &quot;Pig&quot;, LastName: &quot;Bodine&quot;}\n 2 Object {Name: &quot;Pirate&quot;, LastName: &quot;Prentice&quot;}\n 3 Object {Name: &quot;Pag&quot;, LastName: &quot;Bodine&quot;}\n*/\n\n\n// Sort By LastName ASC, Name ASC\no.sortBy('LastName', 'Name').each(function(a, b) { console.log(a, b); });\n/*\n 0 Object {Name: &quot;Pag&quot;, LastName: &quot;Bodine&quot;}\n 1 Object {Name: &quot;Pig&quot;, LastName: &quot;Bodine&quot;}\n 2 Object {Name: &quot;Lazslo&quot;, LastName: &quot;Jamf&quot;}\n 3 Object {Name: &quot;Pirate&quot;, LastName: &quot;Prentice&quot;}\n*/\n\n\n// Sort by LastName ASC and Name ASC\no.sortBy('LastName'.asc, 'Name'.asc).each(function(a, b) { console.log(a, b); });\n/*\n 0 Object {Name: &quot;Pag&quot;, LastName: &quot;Bodine&quot;}\n 1 Object {Name: &quot;Pig&quot;, LastName: &quot;Bodine&quot;}\n 2 Object {Name: &quot;Lazslo&quot;, LastName: &quot;Jamf&quot;}\n 3 Object {Name: &quot;Pirate&quot;, LastName: &quot;Prentice&quot;}\n*/\n\n\n// Sort by LastName DESC and Name DESC\no.sortBy('LastName'.desc, 'Name'.desc).each(function(a, b) { console.log(a, b); });\n/*\n 0 Object {Name: &quot;Pirate&quot;, LastName: &quot;Prentice&quot;}\n 1 Object {Name: &quot;Lazslo&quot;, LastName: &quot;Jamf&quot;}\n 2 Object {Name: &quot;Pig&quot;, LastName: &quot;Bodine&quot;}\n 3 Object {Name: &quot;Pag&quot;, LastName: &quot;Bodine&quot;}\n*/\n\n\n// Sort by LastName DESC and Name ASC\no.sortBy('LastName'.desc, 'Name'.asc).each(function(a, b) { console.log(a, b); });\n/*\n 0 Object {Name: &quot;Pirate&quot;, LastName: &quot;Prentice&quot;}\n 1 Object {Name: &quot;Lazslo&quot;, LastName: &quot;Jamf&quot;}\n 2 Object {Name: &quot;Pag&quot;, LastName: &quot;Bodine&quot;}\n 3 Object {Name: &quot;Pig&quot;, LastName: &quot;Bodine&quot;}\n*/\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user257319"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1427456934,
+        "last_edit_date": 1427456934,
+        "creation_date": 1427456600,
+        "answer_id": 29299909,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The advised, proper way is <code>Number(new Date())</code>, \nin terms of code- readability,</p>\n\n<p>Also, UglifyJS and Google-Closure-Compiler will lower the complexity of the parsed code-logic-tree (relevant if you are using one of them to obscure/minify your code). </p>\n\n<p>for Unix timestamp, which has a lower time resolution,  just divide current number with <code>1000</code>, keeping the whole. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4366958,
+          "reputation": 394,
+          "user_id": 3562401,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://www.gravatar.com/avatar/2e3f597e9a26ee753de74a20af2f982f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "jameslouiz",
+          "link": "https://stackoverflow.com/users/3562401/jameslouiz"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1428913741,
+        "creation_date": 1428913741,
+        "answer_id": 29600955,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>var d = new Date();\nconsole.log(d.valueOf()); \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 159543,
+          "reputation": 74364,
+          "user_id": 379008,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://i.sstatic.net/Labo5.png?s=256",
+          "display_name": "GibboK",
+          "link": "https://stackoverflow.com/users/379008/gibbok"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1659708064,
+        "last_edit_date": 1659708064,
+        "creation_date": 1435735752,
+        "answer_id": 31155099,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Some operators in JavaScript perform implicit type conversions, and are sometimes used for type conversion.</p>\n<p>The unary <code>!</code> operator converts its operand to a Boolean and negates it.</p>\n<p>This fact leads to the following idiom that you can see in your source code:</p>\n<pre><code>!!x // Same as Boolean(x). Note double exclamation mark\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 395733,
+          "reputation": 16331,
+          "user_id": 758836,
+          "user_type": "registered",
+          "accept_rate": 51,
+          "profile_image": "https://www.gravatar.com/avatar/58f86c627aaaffa73935dd28da619e33?s=256&d=identicon&r=PG",
+          "display_name": "loretoparisi",
+          "link": "https://stackoverflow.com/users/758836/loretoparisi"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1460845571,
+        "creation_date": 1460845571,
+        "answer_id": 36670493,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>To round at decimal positions <code>pos</code> (including no decimals) do <code>Math.round(num * Math.pow(10,pos)) / Math.pow(10,pos)</code></p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var console = {\r\n log: function(s) {\r\n  document.getElementById(\"console\").innerHTML += s + \"&lt;br/&gt;\"\r\n }\r\n}\r\nvar roundDecimals=function(num,pos) {\r\n return (Math.round(num * Math.pow(10,pos)) / Math.pow(10,pos) );\r\n}\r\n//https://en.wikipedia.org/wiki/Pi\r\nvar pi=3.14159265358979323846264338327950288419716939937510;\r\nfor(var i=2;i&lt;15;i++) console.log(\"pi=\"+roundDecimals(pi,i));\r\nfor(var i=15;i&gt;=0;--i) console.log(\"pi=\"+roundDecimals(pi,i));</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;div id=\"console\" /&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3873977,
+          "reputation": 4563,
+          "user_id": 3208553,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/Tjyir.png?s=256",
+          "display_name": "Luke Schoen",
+          "link": "https://stackoverflow.com/users/3208553/luke-schoen"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1670708354,
+        "last_edit_date": 1670708354,
+        "creation_date": 1468042683,
+        "answer_id": 38278742,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>Sort an array of objects</h3>\n<pre><code>// Data\nvar booksArray = [\n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\n\n// Property to sort by\nvar args = &quot;last_nom&quot;;\n\n// Function to sort the data by the given property\nfunction sortByProperty(property) {\n    return function (a, b) {\n        var sortStatus = 0,\n            aProp = a[property].toLowerCase(),\n            bProp = b[property].toLowerCase();\n        if (aProp &lt; bProp) {\n            sortStatus = -1;\n        } else if (aProp &gt; bProp) {\n            sortStatus = 1;\n        }\n        return sortStatus;\n    };\n}\n\n// Implementation\nvar sortedArray = booksArray.sort(sortByProperty(args));\n\nconsole.log(&quot;sortedArray: &quot; + JSON.stringify(sortedArray) );\n</code></pre>\n<p>Console log output:</p>\n<pre><code>&quot;sortedArray: \n[{&quot;first_nom&quot;:&quot;Pig&quot;,&quot;last_nom&quot;:&quot;Bodine&quot;},\n{&quot;first_nom&quot;:&quot;Lazslo&quot;,&quot;last_nom&quot;:&quot;Jamf&quot;},\n{&quot;first_nom&quot;:&quot;Pirate&quot;,&quot;last_nom&quot;:&quot;Prentice&quot;}]&quot;\n</code></pre>\n<p>Adapted based on this source: <em><a href=\"https://web.archive.org/web/20210515081841/http://opnsrce.github.io/code-snippet-how-to-sort-an-array-of-json-objects-by-property\" rel=\"nofollow noreferrer\">Code Snippet: How to Sort An Array of JSON Objects By Property</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8492009,
+          "reputation": 2882,
+          "user_id": 6368005,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/q8Nhm.jpg?s=256",
+          "display_name": "Mystical",
+          "link": "https://stackoverflow.com/users/6368005/mystical"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1659709209,
+        "last_edit_date": 1659709209,
+        "creation_date": 1492440467,
+        "answer_id": 43453733,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>!!</code> is similar to using the <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean\" rel=\"nofollow noreferrer\"><em>Boolean constructor</em></a>, or arguably more like the <a href=\"https://www.w3schools.com/js/js_booleans.asp\" rel=\"nofollow noreferrer\"><em>Boolean function.</em></a></p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>console.log(Boolean(null)); // Preferred over the Boolean object\n\nconsole.log(new Boolean(null).valueOf()); // Not recommended for converting non-Boolean values\n\nconsole.log(!!null); // A hacky way to omit calling the Boolean function, but essentially does the same thing.\n\n\n// The context you saw earlier (your example)\nvar vertical;\n\nfunction Example(vertical)\n{\n        this.vertical = vertical !== undefined ? !!vertical :\n        this.vertical;\n        // Let's break it down: If vertical is strictly not undefined, return the Boolean value of vertical and set it to this.vertical. If not, don't set a value for this.vertical (just ignore it and set it back to what it was before; in this case, nothing).\n\n        return this.vertical;\n}\n\nconsole.log(\"\\n---------------------\")\n\n// vertical is currently undefined\n\nconsole.log(new Example(vertical).vertical); // The falsy or truthy value of this.vertical\nconsole.log(!!new Example(vertical).vertical); // Coerced value of this.vertical\n\nvertical = 12.5; // Set vertical to 12.5, a truthy value.\nconsole.log(new Example(vertical).vertical); // The falsy or truthy value of this.vertical which happens to be true anyway\nconsole.log(!!new Example(vertical).vertical); // Coerced value of this.vertical\n\nvertical = -0; // Set vertical to -0, a falsy value.\nconsole.log(new Example(vertical).vertical); // The falsy or truthy value of this.vertical which happens to be false either way\nconsole.log(!!new Example(vertical).vertical); // Coerced value of this.vertical</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p><em>Falsy values</em> in JavaScript <strong>coerce</strong> to <em>false</em>, and <em>truthy values</em> <strong>coerce</strong> to <em>true.</em> Falsy and truthy values can also be used in <code>if</code> statements and will essentially &quot;map&quot; to their corresponding Boolean value. However, you will probably not find yourself having to use proper Boolean values often, as they mostly differ in output (return values).</p>\n<blockquote>\n<p>Although this may seem similar to casting, realistically this is likely a <em>mere</em> coincidence and is not 'built' or purposely made for and like a Boolean cast. So let's not call it that.</p>\n</blockquote>\n<hr />\n<h3>Why and how it works</h3>\n<p>To be concise, it looks something like this: <code>! ( !null )</code>. Whereas, <code>null</code> is <strong>falsy</strong>, so <code>!null</code> would be <strong>true</strong>. Then <code>!true</code> would be <strong>false</strong> and it would essentially <em>invert back</em> to what it was before, except this time as a <em>proper Boolean value</em> (or even <em>vice versa</em> with <em>truthy values</em>  like <code>{}</code> or <code>1</code>).</p>\n<br />\n<h3>Going back to your example</h3>\n<p>Overall, the context that you saw simply adjusts <code>this.vertical</code> depending on whether or not <code>vertical</code> is defined, and if so; it will be set to the resulting Boolean value of vertical, otherwise it will not change. In other words, if <code>vertical</code> is defined; <code>this.vertical</code> will be set to the Boolean value of it, otherwise, it will stay the same. I guess that in itself is an example of how you would use <code>!!</code>, and what it does.</p>\n<br />\n<h3>Vertical I/O Example</h3>\n<p>Run this example and fiddle around with the vertical value in the input. See what the result coerces to so that you can fully understand your context's code. In the input, enter any valid JavaScript value.</p>\n<p><strong>Remember to include the quotations if you are testing out a string.</strong> Don't mind the CSS and HTML code too much, simply run this snippet and play around with it. However, you might want to take a look at the non-DOM-related JavaScript code though (the use of the Example constructor and the vertical variable).</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var vertical = document.getElementById(\"vertical\");\nvar p = document.getElementById(\"result\");\n\nfunction Example(vertical)\n{\n        this.vertical = vertical !== undefined ? !!vertical :\n        this.vertical;\n\n        return this.vertical;\n}\n\ndocument.getElementById(\"run\").onclick = function()\n{\n\n  p.innerHTML = !!(new Example(eval(vertical.value)).vertical);\n\n}</code></pre>\r\n<pre class=\"snippet-code-css lang-css prettyprint-override\"><code>input\n{\n  text-align: center;\n  width: 5em;\n}\n\nbutton\n{\n  margin: 15.5px;\n  width: 14em;\n  height: 3.4em;\n  color: blue;\n}\n\nvar\n{\n  color: purple;\n}\n\np {\n  margin: 15px;\n}\n\nspan.comment {\n  color: brown;\n}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;!--Vertical I/O Example--&gt;\n&lt;h4&gt;Vertical Example&lt;/h4&gt;\n&lt;code id=\"code\"&gt;&lt;var class=\"var\"&gt;var&lt;/var&gt; vertical = &lt;input type=\"text\" id=\"vertical\" maxlength=\"9\" /&gt;; &lt;span class=\"comment\"&gt;//Enter any valid JavaScript value&lt;/span&gt;&lt;/code&gt;\n&lt;br /&gt;\n&lt;button id=\"run\"&gt;Run&lt;/button&gt;\n&lt;p id=\"result\"&gt;...&lt;/p&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6966383,
+          "reputation": 1660,
+          "user_id": 5344251,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8cb3419e507880767d60a7d0b1407f89?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Nicolo",
+          "link": "https://stackoverflow.com/users/5344251/nicolo"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1512715201,
+        "creation_date": 1512715201,
+        "answer_id": 47709011,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I know there are many answers, but most of them have side effect in some specific cases.</p>\n\n<p>Easiest and shortest solution without any side effects is following:</p>\n\n<pre><code>Number((2.3456789).toFixed(2)) // 2.35\n</code></pre>\n\n<p>It rounds properly and returns number instead of string</p>\n\n<pre><code>console.log(Number((2.345).toFixed(2)))  // 2.35\nconsole.log(Number((2.344).toFixed(2)))  // 2.34\nconsole.log(Number((2).toFixed(2)))      // 2\nconsole.log(Number((-2).toFixed(2)))     // -2\nconsole.log(Number((-2.345).toFixed(2))) // -2.35\n\nconsole.log(Number((2.345678).toFixed(3))) // 2.346\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12147348,
+          "reputation": 1337,
+          "user_id": 8869104,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OiSGu.jpg?s=256",
+          "display_name": "chandan gupta",
+          "link": "https://stackoverflow.com/users/8869104/chandan-gupta"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1531320784,
+        "last_edit_date": 1531320784,
+        "creation_date": 1530789261,
+        "answer_id": 51189904,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n  <p>It works for me. Here It will keep <strong>undefined</strong> to the end.</p>\n</blockquote>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code> function sort(items, property, direction) {\r\n\r\n    function compare(a, b) {\r\n      if(!a[property] &amp;&amp; !b[property]) {\r\n        return 0;\r\n      } else if(a[property] &amp;&amp; !b[property]) {\r\n        return -1;\r\n      } else if(!a[property] &amp;&amp; b[property]) {\r\n        return 1;\r\n      } else {\r\n        const value1 = a[property].toString().toUpperCase(); // ignore upper and lowercase\r\n        const value2 = b[property].toString().toUpperCase(); // ignore upper and lowercase\r\n        if (value1 &lt; value2) {\r\n          return direction === 0 ? -1 : 1;\r\n        } else if (value1 &gt; value2) {\r\n          return direction === 0 ? 1 : -1;\r\n        } else {\r\n          return 0;\r\n        }\r\n        \r\n      }\r\n    }\r\n    \r\n    return items.sort(compare);\r\n   } \r\n   \r\n   var items = [\r\n  { name: 'Edward', value: 21 },\r\n  { name: 'Sharpe', value: 37 },\r\n  { name: 'And', value: 45 },\r\n  { name: 'The', value: -12 },\r\n  { name: undefined, value: -12 },\r\n  { name: 'Magnetic', value: 13 },\r\n  { name: 'Zeros', value: 37 }\r\n];\r\n   console.log('Ascending Order:- ');\r\n   console.log(sort(items, 'name', 0));\r\n   console.log('Decending Order:- ');\r\n   console.log(sort(items, 'name', 1));\r\n    \r\n    </code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3403875,
+          "reputation": 922,
+          "user_id": 2855443,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://graph.facebook.com/100001822598754/picture?type=large",
+          "display_name": "Lesly Revenge",
+          "link": "https://stackoverflow.com/users/2855443/lesly-revenge"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1628864780,
+        "last_edit_date": 1628864780,
+        "creation_date": 1550357323,
+        "answer_id": 54728442,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a working function that I use in one of my applications.</p>\n<p>This checks if an item exists:</p>\n<pre><code>let ifExist = (item, strings = [ '' ], position = 0) =&gt; {\n     // Output into an array with an empty string. Important just in case their isn't any item.\n    let output = [ '' ];\n    // Check to see if the item that will be positioned exist.\n    if (item) {\n        // Output should be equal to an array of strings.\n        output = strings;\n       // Use splice() in order to break the array.\n       // Use positional parameters to state where to put the item\n       // and 0 is to not replace an index. Item is the actual item we are placing at the prescribed position.\n        output.splice(position, 0, item);\n    }\n    // Empty string is so we do not concatenate with comma or anything else.\n    return output.join(&quot;&quot;);\n};\n</code></pre>\n<p>And then I call it below.</p>\n<pre><code>ifExist(&quot;friends&quot;, [ ' ( ', ' )' ], 1)}  // Output: ( friends )\nifExist(&quot;friends&quot;, [ ' - '], 1)}  // Output:  - friends\nifExist(&quot;friends&quot;, [ ':'], 0)}  // Output:   friends:\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14042453,
+          "reputation": 2210,
+          "user_id": 10143546,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/kvznF.jpg?s=256",
+          "display_name": "hossein sedighian",
+          "link": "https://stackoverflow.com/users/10143546/hossein-sedighian"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1655157024,
+        "last_edit_date": 1655157024,
+        "creation_date": 1602195999,
+        "answer_id": 64271477,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I like a little safety and I use this:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>Array.prototype.Insert = function (item, before) {\n  if (!item) return;\n  if (before == null || before &lt; 0 || before &gt; this.length - 1) {\n    this.push(item);\n    return;\n  }\n  this.splice(before, 0, item);\n}\n\n\nvar t = [\"a\", \"b\"]\n\nt.Insert(\"v\", 1)\n\nconsole.log(t)</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 541291,
+          "reputation": 11697,
+          "user_id": 909777,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://www.gravatar.com/avatar/bfeca75af4b724e61197e63fc85dc112?s=256&d=identicon&r=PG",
+          "display_name": "Wallace Sidhr&#233;e",
+          "link": "https://stackoverflow.com/users/909777/wallace-sidhr%c3%a9e"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1616147676,
+        "creation_date": 1616147676,
+        "answer_id": 66705968,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I've been using this utility in a variety of projects and it works great. It's very modular too:</p>\n<ul>\n<li>Pass the <em>name of the key</em> to sort by</li>\n<li>Choose if the sorting is <em>ascending</em> or <em>descending</em></li>\n</ul>\n<p><strong>sortArrayOfObjsByKeyUtil.js</strong></p>\n<pre class=\"lang-js prettyprint-override\"><code>// Sort array of objects by key\n// ------------------------------------------------------------\nconst sortArrayOfObjsByKey = (array, key, ascdesc) =&gt;\n  array.sort((a, b) =&gt; {\n    const x = a[key];\n    const y = b[key];\n    if (ascdesc === 'asc') {\n      return x &lt; y ? -1 : x &gt; y ? 1 : 0;\n    }\n    if (ascdesc === 'desc') {\n      return x &gt; y ? -1 : x &lt; y ? 1 : 0;\n    }\n    return null;\n  });\n\n</code></pre>\n<p><strong>sortArrayOfObjsByKeyUtil.test.js</strong></p>\n<pre class=\"lang-js prettyprint-override\"><code>import sortArrayOfObjsByKey from './sortArrayOfObjsByKeyUtil';\n\nconst unsortedArray = [\n  {\n    _id: '3df55221-ce5c-4147-8e14-32effede6133',\n    title: 'Netlife Design',\n    address: {\n      PostalAddress: {\n        streetAddress: 'Youngstorget 3',\n        addressLocality: 'Oslo',\n        addressRegion: null,\n        postalCode: '0181',\n        addressCountry: 'Norway',\n      },\n    },\n    geopoint: { lat: 59.914322, lng: 10.749272 },\n  },\n  {\n    _id: 'cd00459f-3755-49f1-8847-66591ef935b2',\n    title: 'Home',\n    address: {\n      PostalAddress: {\n        streetAddress: 'Stockfleths gate 58A',\n        addressLocality: 'Oslo',\n        addressRegion: null,\n        postalCode: '0461',\n        addressCountry: 'Norway',\n      },\n    },\n    geopoint: { lat: 59.937316, lng: 10.751862 },\n  },\n];\n\nconst sortedArray = [\n  {\n    _id: 'cd00459f-3755-49f1-8847-66591ef935b2',\n    title: 'Home',\n    address: {\n      PostalAddress: {\n        streetAddress: 'Stockfleths gate 58A',\n        addressLocality: 'Oslo',\n        addressRegion: null,\n        postalCode: '0461',\n        addressCountry: 'Norway',\n      },\n    },\n    geopoint: { lat: 59.937316, lng: 10.751862 },\n  },\n  {\n    _id: '3df55221-ce5c-4147-8e14-32effede6133',\n    title: 'Netlife Design',\n    address: {\n      PostalAddress: {\n        streetAddress: 'Youngstorget 3',\n        addressLocality: 'Oslo',\n        addressRegion: null,\n        postalCode: '0181',\n        addressCountry: 'Norway',\n      },\n    },\n    geopoint: { lat: 59.914322, lng: 10.749272 },\n  },\n];\n\ndescribe('sortArrayOfObjsByKey', () =&gt; {\n  it(`sort array by 'title' key, ascending`, () =&gt; {\n    const testInput = sortArrayOfObjsByKey(unsortedArray, 'title', 'asc');\n    const testOutput = sortedArray;\n    expect(testInput).toEqual(testOutput);\n  });\n});\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5733651,
+          "reputation": 11566,
+          "user_id": 4700922,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/o7Svx.jpg?s=256",
+          "display_name": "Ali Sheikhpour",
+          "link": "https://stackoverflow.com/users/4700922/ali-sheikhpour"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1690979361,
+        "last_edit_date": 1690979361,
+        "creation_date": 1688370951,
+        "answer_id": 76602816,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was wondering why none of the old answers mentioned that to fully simulate the ticking, you also need to simulate the change event if you want to fire something else after simulating ticking:</p>\n<pre><code>$('.myCheckbox').prop('checked', true).trigger(&quot;change&quot;);\n$('.myCheckbox').prop('checked', false).trigger(&quot;change&quot;);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 267345,
+          "reputation": 2261,
+          "user_id": 555467,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/8883ccc26e1e116b836f14d6d8629336?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "UserBSS1",
+          "link": "https://stackoverflow.com/users/555467/userbss1"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1610613337,
+        "last_edit_date": 1610613337,
+        "creation_date": 1375791024,
+        "answer_id": 18079794,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is the <strong>simple</strong> Ajax/session based clipboard for the same website.</p>\n<p>Note that the session must be enabled &amp; valid and this solution works for the same site. I tested it on CodeIgniter, but I ran into session/Ajax problem, but <a href=\"https://stackoverflow.com/questions/7980193/codeigniter-session-bugging-out-with-ajax-calls\">this</a> solved that problem too. If you don't want to play with sessions, use a database table.</p>\n<p><strong>JavaScript/jQuery</strong></p>\n<pre><code>&lt;script type=&quot;text/javascript&quot;&gt;\n    $(document).ready(function() {\n\n        $(&quot;#copy_btn_id&quot;).click(function(){\n\n            $.post(&quot;&lt;?php echo base_url();?&gt;ajax/foo_copy/&quot;+$(this).val(), null,\n                function(data){\n                    // Copied successfully\n                }, &quot;html&quot;\n            );\n        });\n\n        $(&quot;#paste_btn_id&quot;).click(function() {\n\n           $.post(&quot;&lt;?php echo base_url();?&gt;ajax/foo_paste/&quot;, null,\n               function(data) {\n                   $('#paste_btn_id').val(data);\n               }, &quot;html&quot;\n           );\n        });\n    });\n&lt;/script&gt;\n</code></pre>\n<p><strong>HTML content</strong></p>\n<pre><code>&lt;input type='text' id='copy_btn_id' onclick='this.select();'  value='myvalue' /&gt;\n&lt;input type='text' id='paste_btn_id' value='' /&gt;\n</code></pre>\n<p><strong>PHP code</strong></p>\n<pre><code>&lt;?php\n    class Ajax extends CI_Controller {\n\n        public function foo_copy($val){\n            $this-&gt;session-&gt;set_userdata(array('clipboard_val' =&gt; $val));\n        }\n\n        public function foo_paste(){\n            echo $this-&gt;session-&gt;userdata('clipboard_val');\n            exit();\n        }\n    }\n?&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4208777,
+          "reputation": 93,
+          "user_id": 3447070,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/daQYi.jpg?s=256",
+          "display_name": "user3447070",
+          "link": "https://stackoverflow.com/users/3447070/user3447070"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1495827899,
+        "last_edit_date": 1495827899,
+        "creation_date": 1405080269,
+        "answer_id": 24697286,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Try to use the jQuery <a href=\"http://www.teamdf.com/web/jquery-number-format-redux/196\" rel=\"nofollow noreferrer\">.number plug-in</a>:</p>\n\n<pre><code>var number = 19.8000000007;\nvar res = 1 * $.number(number, 2);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1427452,
+          "reputation": 3051,
+          "user_id": 1350598,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/60b6ce3378bd1db9c91a901354a5856e?s=256&d=identicon&r=PG",
+          "display_name": "Arne H. Bitubekk",
+          "link": "https://stackoverflow.com/users/1350598/arne-h-bitubekk"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1430300080,
+        "last_edit_date": 1430300080,
+        "creation_date": 1426604260,
+        "answer_id": 29102452,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You could also override the Math.round function to do the rounding correct and add a parameter for decimals and use it like: Math.round(Number, Decimals). Keep in mind that this overrides the built in component Math.round and giving it another property then it original is.</p>\n\n<pre><code>var round = Math.round;\nMath.round = function (value, decimals) {\n  decimals = decimals || 0;\n  return Number(round(value + 'e' + decimals) + 'e-' + decimals);\n}\n</code></pre>\n\n<p>Then you can simply use it like this:</p>\n\n<pre><code>Math.round(1.005, 2);\n</code></pre>\n\n<p><a href=\"https://jsfiddle.net/k5tpq3pd/3/\" rel=\"nofollow\">https://jsfiddle.net/k5tpq3pd/3/</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8760525,
+          "reputation": 991,
+          "user_id": 6550599,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/732da010d8ae1cad9ee76641d14653d3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "karthik006",
+          "link": "https://stackoverflow.com/users/6550599/karthik006"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1670706931,
+        "last_edit_date": 1670706931,
+        "creation_date": 1522042806,
+        "answer_id": 49484621,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using <a href=\"https://en.wikipedia.org/wiki/Lodash\" rel=\"nofollow noreferrer\">Lodash</a> or <a href=\"https://en.wikipedia.org/wiki/Underscore.js\" rel=\"nofollow noreferrer\">Underscore.js</a>, it’s a piece of cake:</p>\n<pre><code>const sortedList = _.orderBy(objs, [last_nom], [asc]); // Ascending or descending\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12509571,
+          "reputation": 621,
+          "user_id": 9105286,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9fba8fc46cce6346518ed194b5ca4025?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Denis S Dujota",
+          "link": "https://stackoverflow.com/users/9105286/denis-s-dujota"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1651770389,
+        "last_edit_date": 1651770389,
+        "creation_date": 1531772769,
+        "answer_id": 51369622,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was building a simple tipCalculator and there was a lot of answers here that seemed to overcomplicate the issue. So I found summarizing the issue to be the best way to truly answer this question.</p>\n<p>If you want to create a rounded decimal number, first you call <code>toFixed(# of decimal places you want to keep)</code> and then wrap that in a <em>Number()</em>.</p>\n<p>So the end result:</p>\n<pre><code>let amountDue = 286.44;\ntip = Number((amountDue * 0.2).toFixed(2));\nconsole.log(tip)  // 57.29 instead of 57.288\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2996410,
+          "reputation": 5288,
+          "user_id": 2542883,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://www.gravatar.com/avatar/5070e197209df7a7cad137d77e87f2c7?s=256&d=identicon&r=PG",
+          "display_name": "Dmytro Medvid",
+          "link": "https://stackoverflow.com/users/2542883/dmytro-medvid"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1651770973,
+        "last_edit_date": 1651770973,
+        "creation_date": 1533211592,
+        "answer_id": 51653240,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The rounding problem can be avoided by using numbers represented in exponential notation.</p>\n<pre class=\"lang-typescript prettyprint-override\"><code>public roundFinancial(amount: number, decimals: number) {\n    return Number(Math.round(Number(`${amount}e${decimals}`)) + `e-${decimals}`);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13449798,
+          "reputation": 395,
+          "user_id": 9704900,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-IBf06gUQnTA/AAAAAAAAAAI/AAAAAAAAAAc/5OgAmnSRXNc/s256-rj/photo.jpg",
+          "display_name": "Javed Khan",
+          "link": "https://stackoverflow.com/users/9704900/javed-khan"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1559105395,
+        "score": 4,
+        "last_activity_date": 1559105395,
+        "creation_date": 1559105395,
+        "answer_id": 56353294,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use javascript:void(0) here instead of using # to stop anchor tag redirect to header section.</p>\n\n<pre><code>function helloFunction() {\n    alert(\"hello world\");\n}\n&lt;a href=\"javascript:void(0)\" onclick=\"helloFunction();\"&gt;Call Hello Function&lt;/a&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5851035,
+          "reputation": 16897,
+          "user_id": 5555938,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KMT01.jpg?s=256",
+          "display_name": "Stokely",
+          "link": "https://stackoverflow.com/users/5555938/stokely"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1614624539,
+        "score": 4,
+        "last_activity_date": 1614626393,
+        "last_edit_date": 1614626393,
+        "creation_date": 1614624539,
+        "answer_id": 66427870,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are actually <strong>four options</strong> here.</p>\n<p>Using <code>return false;</code> allows you to keep the anchor version in cases where you want a safe &quot;fallback&quot; in browsers that have <strong>JavaScript <em>disabled</em> or it is not supported in the user agent</strong> (1-5% of user's now). You can use the anchor &quot;#&quot; sign, an empty string, or a special URL for the <code>href</code> <strong>should your script fail</strong>. Note that you must use an <code>href</code> so screen readers know it is a hyperlink. (Note: I am not going to get into arguments about removing the <code>href</code> attribute as that point is moot here. Without an <code>href</code> on an anchor means the anchor is no longer a hyperlink and just an html tag with a click event on it that is captured.)</p>\n<pre><code>&lt;a href=&quot;&quot; onclick=&quot;alert('hello world!');return false;&quot;&gt;My Link&lt;/a&gt;\n&lt;a href=&quot;#&quot; onclick=&quot;alert('hello world!');return false;&quot;&gt;My Link&lt;/a&gt;\n&lt;a href=&quot;MyFallbackURL.html&quot; onclick=&quot;alert('hello world!');return false;&quot;&gt;My Link&lt;/a&gt;\n</code></pre>\n<p>Below is the more popular design today using <code>javascript:void(0)</code> inside the <code>href</code> attribute. If a browser doesn't support scripting it should post again back to its page again, as an empty string is returned for the <code>href</code> hyperlink path. Use this if you don't care who supports JavaScript.</p>\n<pre><code>&lt;a href=&quot;javascript:void(0);&quot; onclick=&quot;alert('hello world!');&quot;&gt;My Link&lt;/a&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1323590,
+          "reputation": 882,
+          "user_id": 1268893,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c10fa9c096c9190591640c75a2f6f8f4?s=256&d=identicon&r=PG",
+          "display_name": "Andrei",
+          "link": "https://stackoverflow.com/users/1268893/andrei"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1495827668,
+        "last_edit_date": 1495827668,
+        "creation_date": 1371451733,
+        "answer_id": 17141819,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is a function I came up with to do \"round up\". I used double Math.round to compensate for JavaScript's inaccurate multiplying, so 1.005 will be correctly rounded as 1.01.</p>\n\n<pre><code>function myRound(number, decimalplaces){\n    if(decimalplaces &gt; 0){\n        var multiply1 = Math.pow(10,(decimalplaces + 4));\n        var divide1 = Math.pow(10, decimalplaces);\n        return Math.round(Math.round(number * multiply1)/10000 )/divide1;\n    }\n    if(decimalplaces &lt; 0){\n        var divide2 = Math.pow(10, Math.abs(decimalplaces));\n        var multiply2 = Math.pow(10, Math.abs(decimalplaces));\n        return Math.round(Math.round(number / divide2) * multiply2);\n    }\n    return Math.round(number);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 57462,
+          "reputation": 657,
+          "user_id": 172144,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5fae0ce9ddf381c916f72074be66caf5?s=256&d=identicon&r=PG",
+          "display_name": "vsvasya",
+          "link": "https://stackoverflow.com/users/172144/vsvasya"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1495827739,
+        "last_edit_date": 1495827739,
+        "creation_date": 1372812074,
+        "answer_id": 17438012,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I wrote the following set of functions for myself. Maybe it will help you too.</p>\n\n<pre><code>function float_exponent(number) {\n    exponent = 1;\n    while (number &lt; 1.0) {\n        exponent += 1\n        number *= 10\n    }\n    return exponent;\n}\nfunction format_float(number, extra_precision) {\n    precision = float_exponent(number) + (extra_precision || 0)\n    return number.toFixed(precision).split(/\\.?0+$/)[0]\n}\n</code></pre>\n\n<p>Usage:</p>\n\n<pre><code>format_float(1.01); // 1\nformat_float(1.06); // 1.1\nformat_float(0.126); // 0.13\nformat_float(0.000189); // 0.00019\n</code></pre>\n\n<p>For you case:</p>\n\n<pre><code>format_float(10, 1); // 10\nformat_float(9.1, 1); // 9.1\nformat_float(1.77777, 1); // 1.78\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4554077,
+          "reputation": 53,
+          "user_id": 3698272,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6ee34b24f62e84aa76347831e0f4beaf?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "user3698272",
+          "link": "https://stackoverflow.com/users/3698272/user3698272"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1403926513,
+        "creation_date": 1403926513,
+        "answer_id": 24463307,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>a = 1;\nalert(!a) // -&gt; false : a is not not defined\nalert(!!a) // -&gt; true : a is not not defined\n</code></pre>\n\n<p>For <code>!a</code>, it checks whether <code>a</code> is <strong>NOT</strong> defined, while <code>!!a</code> checks if the variable is defined.</p>\n\n<p><code>!!a</code> is the same as <code>!(!a)</code>. If <code>a</code> is defined, <code>a</code> is <code>true</code>, <code>!a</code> is <code>false</code>, and <code>!!a</code> is <code>true</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1061165,
+          "reputation": 2974,
+          "user_id": 1062764,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://graph.facebook.com/1804501/picture?type=large",
+          "display_name": "Eugene",
+          "link": "https://stackoverflow.com/users/1062764/eugene"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1427399232,
+        "creation_date": 1427399232,
+        "answer_id": 29287521,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>var my_timestamp = ~~(Date.now()/1000);</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3698231,
+          "reputation": 3562,
+          "user_id": 3078890,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/ZrmGo.jpg?s=256",
+          "display_name": "Morteza Tourani",
+          "link": "https://stackoverflow.com/users/3078890/morteza-tourani"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1670710291,
+        "last_edit_date": 1670710291,
+        "creation_date": 1435540207,
+        "answer_id": 31106445,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I just enhanced <a href=\"https://stackoverflow.com/questions/1129216/sort-array-of-objects-by-string-property-value/4760279#4760279\">Ege Özcan's dynamic sort</a> to dive deep inside objects.</p>\n<p>If the data looks like this:</p>\n<pre><code>obj = [\n    {\n        a: { a: 1, b: 2, c: 3 },\n        b: { a: 4, b: 5, c: 6 }\n    },\n    {\n        a: { a: 3, b: 2, c: 1 },\n        b: { a: 6, b: 5, c: 4 }\n}];\n</code></pre>\n<p>And if you want to sort it over a <strong>a.a</strong> property, I think my enhancement helps very well. I add new functionality to objects like this:</p>\n<pre><code>Object.defineProperty(Object.prototype, 'deepVal', {\n    enumerable: false,\n    writable: true,\n    value: function (propertyChain) {\n        var levels = propertyChain.split('.');\n        parent = this;\n        for (var i = 0; i &lt; levels.length; i++) {\n            if (!parent[levels[i]])\n                return undefined;\n            parent = parent[levels[i]];\n        }\n        return parent;\n    }\n});\n</code></pre>\n<p>And changed <strong>_dynamicSort</strong>'s <em>return</em> function:</p>\n<pre><code>return function (a, b) {\n    var result = ((a.deepVal(property) &gt; b.deepVal(property)) - (a.deepVal(property) &lt; b.deepVal(property)));\n    return result * sortOrder;\n}\n</code></pre>\n<p>And now you can sort by <strong>a.a.</strong> this way:</p>\n<pre><code>obj.sortBy('a.a');\n</code></pre>\n<p>See the complete script in <a href=\"http://jsfiddle.net/Gigapedia/ofd0a1nd/1/\" rel=\"nofollow noreferrer\">a JSFiddle</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11484531,
+          "reputation": 1538,
+          "user_id": 8417618,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7ecfc3f7cfa8a60353b9d86f9fe7a096?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Marco Barbero",
+          "link": "https://stackoverflow.com/users/8417618/marco-barbero"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1651769893,
+        "last_edit_date": 1651769893,
+        "creation_date": 1518508103,
+        "answer_id": 48761843,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Starting from the example proposed over the <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round\" rel=\"nofollow noreferrer\"><strong>precisionRound</strong></a> that I found on <a href=\"https://developer.mozilla.org/en-US/\" rel=\"nofollow noreferrer\">MDN</a> (that event for 1.005 returns 1 and not 1.01), I write a custom <strong>precisionRound</strong> that manage a random precision number and for 1.005 returns 1.01.</p>\n<p>This is the function:</p>\n<pre><code>function precisionRound(number, precision)\n{\n  if(precision &lt; 0)\n  {\n    var factor = Math.pow(10, precision);\n    return Math.round(number * factor) / factor;\n  }\n  else\n    return +(Math.round(number + &quot;e+&quot;+precision)  + &quot;e-&quot;+precision);\n}\n\nconsole.log(precisionRound(1234.5678, 1));  // output: 1234.6\nconsole.log(precisionRound(1234.5678, -1)); // output: 1230\nconsole.log(precisionRound(1.005, 2));      // output: 1.01\nconsole.log(precisionRound(1.0005, 2));     // output: 1\nconsole.log(precisionRound(1.0005, 3));     // output: 1.001\nconsole.log(precisionRound(1.0005, 4));     // output: 1.0005\n</code></pre>\n<p>For TypeScript:</p>\n<pre><code>public static precisionRound(number: number, precision: number)\n{\n  if (precision &lt; 0)\n  {\n    let factor = Math.pow(10, precision);\n    return Math.round(number * factor) / factor;\n  }\n  else\n    return +(Math.round(Number(number + &quot;e+&quot; + precision)) +\n      &quot;e-&quot; + precision);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 374785,
+          "reputation": 475,
+          "user_id": 725192,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6f4f987119e2cf2e4e0f9200f3d9f83a?s=256&d=identicon&r=PG",
+          "display_name": "malamut",
+          "link": "https://stackoverflow.com/users/725192/malamut"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1552846491,
+        "last_edit_date": 1552846491,
+        "creation_date": 1552769609,
+        "answer_id": 55201388,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The big challenge on this seemingly simple task is that we want it to yield psychologically expected results even if the input contains minimal rounding errors to start with (not mentioning the errors which will happen within our calculation). If we know that the real result is exactly 1.005, we expect that rounding to two digits yields 1.01, even if the 1.005 is the result of a large computation with loads of rounding errors on the way.</p>\n\n<p>The problem becomes even more obvious when dealing with <code>floor()</code> instead of <code>round()</code>. For example, when cutting everything away after the last two digits behind the dot of 33.3, we would certainly <em>not</em> expect to get 33.29 as a result, but that is what happens:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>console.log(Math.floor(33.3 * 100) / 100)</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p>In simple cases, the solution is to perform calculation on strings instead of floating point numbers, and thus avoid rounding errors completely. However, this option fails at the first non-trivial mathematical operation (including most divsions), and it is slow.</p>\n\n<p>When operating on floating point numbers, the solution is to introduce a parameter which names the amount by which we are willing to deviate from the actual computation result, in order to output the psychologically expected result.</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var round = function(num, digits = 2, compensateErrors = 2) {\r\n  if (num &lt; 0) {\r\n    return -this.round(-num, digits, compensateErrors);\r\n  }\r\n  const pow = Math.pow(10, digits);\r\n  return (Math.round(num * pow * (1 + compensateErrors * Number.EPSILON)) / pow);\r\n}\r\n\r\n/* --- testing --- */\r\n\r\nconsole.log(\"Edge cases mentioned in this thread:\")\r\nvar values = [ 0.015, 1.005, 5.555, 156893.145, 362.42499999999995, 1.275, 1.27499, 1.2345678e+2, 2.175, 5.015, 58.9 * 0.15 ];\r\nvalues.forEach((n) =&gt; {\r\n  console.log(n + \" -&gt; \" + round(n));\r\n  console.log(-n + \" -&gt; \" + round(-n));\r\n});\r\n\r\nconsole.log(\"\\nFor numbers which are so large that rounding cannot be performed anyway within computation precision, only string-based computation can help.\")\r\nconsole.log(\"Standard: \" + round(1e+19));\r\nconsole.log(\"Compensation = 1: \" + round(1e+19, 2, 1));\r\nconsole.log(\"Effectively no compensation: \" + round(1e+19, 2, 0.4));</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p>Note: Internet Explorer does not know <code>Number.EPSILON</code>. If you are in the unhappy position of still having to support it, you can use a shim, or just define the constant yourself for that specific browser family.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1677570,
+          "reputation": 19012,
+          "user_id": 1542723,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d8a969ba62fc77da0a20654caffbe234?s=256&d=identicon&r=PG",
+          "display_name": "Ferrybig",
+          "link": "https://stackoverflow.com/users/1542723/ferrybig"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1557236312,
+        "creation_date": 1557236312,
+        "answer_id": 56023953,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is also possible to make a dynamic sorting function when programming in <em>TypeScript</em>, but the types become more tricky in this case.</p>\n\n\n\n<pre><code>function sortByKey&lt;O&gt;(key: keyof O, decending: boolean = false): (a: O, b: O) =&gt; number {\n    const order = decending ? -1 : 1;\n    return (a, b): number =&gt; {\n        const valA = a[key];\n        const valB = b[key];\n        if (valA &lt; valB) {\n            return -order;\n        } else if (valA &gt; valB) {\n            return order;\n        } else {\n            return 0;\n        }\n    }\n}\n</code></pre>\n\n<p>This can be used in TypeScript as the following:</p>\n\n\n\n<pre><code>const test = [\n    {\n        id: 0,\n    },\n    {\n        id: 2,\n    }\n]\n\ntest.sort(sortByKey('id')) // OK\ntest.sort(sortByKey('id1')) // ERROR\ntest.sort(sortByKey('')) // ERROR\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1656284,
+          "reputation": 2388,
+          "user_id": 1525751,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/b932ab599cea323ae457de5c8559af53?s=256&d=identicon&r=PG",
+          "display_name": "Ibraheem",
+          "link": "https://stackoverflow.com/users/1525751/ibraheem"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1564447506,
+        "creation_date": 1564447506,
+        "answer_id": 57262915,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A slight variation on this is if you need to format a currency amount as either being a whole amount of currency or an amount with fractional currency parts.</p>\n\n<p>For example:</p>\n\n<p>1 should output $1</p>\n\n<p>1.1 should output $1.10</p>\n\n<p>1.01 should output $1.01</p>\n\n<p>Assuming amount is a number:</p>\n\n<p><code>const formatAmount = (amount) =&gt; amount % 1 === 0 ? amount : amount.toFixed(2);</code></p>\n\n<p>If amount is not a number then use parseFloat(amount) to convert it to a number.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1683581,
+          "reputation": 948,
+          "user_id": 1547297,
+          "user_type": "registered",
+          "accept_rate": 30,
+          "profile_image": "https://www.gravatar.com/avatar/3d9acf914a70b0cb920bbac30eccf5ec?s=256&d=identicon&r=PG",
+          "display_name": "Lakmal",
+          "link": "https://stackoverflow.com/users/1547297/lakmal"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1659710203,
+        "last_edit_date": 1659710203,
+        "creation_date": 1572379009,
+        "answer_id": 58614524,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To cast your JavaScript variables to Boolean,</p>\n<pre><code>var firstname = &quot;test&quot;;\n// Type of firstname is string\n\nvar firstNameNotEmpty = !!firstname;\n// Type of firstNameNotEmpty is Boolean\n</code></pre>\n<p>JavaScript <strong>false</strong> for <em>&quot;&quot;</em>, <em>0</em>, <em>undefined</em>, and <em>null</em>.</p>\n<p>JavaScript is <strong>true</strong> for number other than <em>zero</em>, <em>not empty strings</em>, <em>{}</em>, <em>[]</em> and <em>new Date()</em> so,</p>\n<pre><code>!!(&quot;test&quot;) /* Is true */\n!!(&quot;&quot;) /* Is false */\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3224960,
+          "reputation": 860,
+          "user_id": 3742502,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/lembo.png?s=256",
+          "display_name": "Jadli",
+          "link": "https://stackoverflow.com/users/3742502/jadli"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1670706464,
+        "last_edit_date": 1670706464,
+        "creation_date": 1574162133,
+        "answer_id": 58932795,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This sorting function can be used for all object sorting:</p>\n<ul>\n<li>object</li>\n<li>deepObject</li>\n<li>numeric array</li>\n</ul>\n<p>You can also do ascending or descending sort by passing 1, -1 as the parameter.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>Object.defineProperty(Object.prototype, 'deepVal', {\n    enumerable: false,\n    writable: true,\n    value: function (propertyChain) {\n        var levels = propertyChain.split('.');\n        parent = this;\n        for (var i = 0; i &lt; levels.length; i++) {\n            if (!parent[levels[i]])\n                return undefined;\n            parent = parent[levels[i]];\n        }\n        return parent;\n    }\n});\n\nfunction dynamicSortAll(property, sortOrders=1) {\n\n    /** The default sorting will be ascending order. If\n        you need descending order sorting you have to\n        pass -1 as the parameter **/\n\n    var sortOrder = sortOrders;\n\n    return function (a, b) {\n\n        var result = (property? ((a.deepVal(property) &gt; b.deepVal(property)) ? 1 : (a.deepVal(property) &lt; b.deepVal(property)) ? -1 : 0) : ((a &gt; b) ? 1 : (a &lt; b) ? -1 : 0))\n\n        return result * sortOrder;\n    }\n}\n\ndeepObj = [\n    {\n        a: { a: 1, b: 2, c: 3 },\n        b: { a: 4, b: 5, c: 6 }\n    },\n    {\n        a: { a: 3, b: 2, c: 1 },\n        b: { a: 6, b: 5, c: 4 }\n}];\n\nlet deepobjResult = deepObj.sort(dynamicSortAll('a.a', 1))\nconsole.log('deepobjResult: ' + JSON.stringify(deepobjResult))\nvar obj = [\n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\nlet objResult = obj.sort(dynamicSortAll('last_nom', 1))\nconsole.log('objResult: ' + JSON.stringify(objResult))\n\nvar numericObj = [1, 2, 3, 4, 5, 6]\n\nlet numResult = numericObj.sort(dynamicSortAll(null, -1))\nconsole.log('numResult: ' + JSON.stringify(numResult))\n\nlet stringSortResult = 'helloworld'.split('').sort(dynamicSortAll(null, 1))\n\nconsole.log('stringSortResult: ' + JSON.stringify(stringSortResult))\n\nlet uniqueStringOrger=[...new Set(stringSortResult)];\nconsole.log('uniqueStringOrger: ' + JSON.stringify(uniqueStringOrger))</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 48486,
+          "reputation": 34737,
+          "user_id": 144088,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/275e84b46c74904dd0b376d89d6968ef?s=256&d=identicon&r=PG",
+          "display_name": "Crashalot",
+          "link": "https://stackoverflow.com/users/144088/crashalot"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1651772723,
+        "last_edit_date": 1651772723,
+        "creation_date": 1576113865,
+        "answer_id": 59296425,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A slight modification of <a href=\"https://stackoverflow.com/a/34591063/144088\">this answer</a> that seems to work well.</p>\n<p><strong>Function</strong></p>\n<pre><code>function roundToStep(value, stepParam) {\n   var step = stepParam || 1.0;\n   var inv = 1.0 / step;\n   return Math.round(value * inv) / inv;\n}\n</code></pre>\n<p><strong>Usage</strong></p>\n<pre><code>roundToStep(2.55) = 3\nroundToStep(2.55, 0.1) = 2.6\nroundToStep(2.55, 0.01) = 2.55\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1515786,
+          "reputation": 2810,
+          "user_id": 1416821,
+          "user_type": "registered",
+          "accept_rate": 43,
+          "profile_image": "https://www.gravatar.com/avatar/94ac13f9b87aeec586f45678ee3ee908?s=256&d=identicon&r=PG",
+          "display_name": "ramya",
+          "link": "https://stackoverflow.com/users/1416821/ramya"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1651772985,
+        "last_edit_date": 1651772985,
+        "creation_date": 1582469495,
+        "answer_id": 60363414,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As per the answer already given in comments with the link to <a href=\"http://jsfiddle.net/AsRqx/\" rel=\"nofollow noreferrer\">http://jsfiddle.net/AsRqx/</a>, the following one worked perfectly for me.</p>\n<pre><code>function C(num)\n{\n    return +(Math.round(num + &quot;e+2&quot;) + &quot;e-2&quot;);\n}\n\nfunction N(num, places)\n{\n    return +(Math.round(num + &quot;e+&quot; + places) + &quot;e-&quot; + places);\n}\n\nC(1.005);\n\nN(1.005, 0);\nN(1.005, 1); // Up to 1 decimal places\nN(1.005, 2); // Up to 2 decimal places\nN(1.005, 3); // Up to 3 decimal places\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1292258,
+          "reputation": 11910,
+          "user_id": 1244127,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/7S9Fd.png?s=256",
+          "display_name": "JSON C11",
+          "link": "https://stackoverflow.com/users/1244127/json-c11"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1583112294,
+        "creation_date": 1583112294,
+        "answer_id": 60481419,
+        "question_id": 2669690,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n  <p>After authentication is in place, JSON hijacking protection can take a\n  variety of forms. Google appends <strong>while(1)</strong> into their JSON data, so\n  that if any malicious script evaluates it, the malicious script enters\n  an infinite loop.</p>\n</blockquote>\n\n<p>Reference: <a href=\"https://books.google.co.nz/books?id=VmrSJ3V-s_MC&amp;lpg=PA214&amp;ots=cXaR_XGXSH&amp;dq=google%20while(1)&amp;pg=PA214#v=onepage&amp;q=google%20while(1)&amp;f=false\" rel=\"nofollow noreferrer\">Web Security Testing Cookbook: Systematic Techniques to Find Problems Fast</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 459552,
+          "reputation": 94165,
+          "user_id": 860099,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/WfG1n.jpg?s=256",
+          "display_name": "Kamil Kiełczewski",
+          "link": "https://stackoverflow.com/users/860099/kamil-kie%c5%82czewski"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1670700897,
+        "last_edit_date": 1670700897,
+        "creation_date": 1591812295,
+        "answer_id": 62310182,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Deep</h1>\n<p>Based on <a href=\"https://javascript.info/string#comparing-strings\" rel=\"nofollow noreferrer\">this excellent tutorial</a>, I would like to develop <a href=\"https://stackoverflow.com/a/35092754/860099\">Vlad Bezden's answer</a> and explain why <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare\" rel=\"nofollow noreferrer\"><code>localeCompare</code></a> is better than the standard comparison methods, like <code>strA &gt; strB</code>. Let’s run this example:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>console.log( 'Österreich' &gt; 'Zealand' );  // We expect false\nconsole.log( 'a' &gt; 'Z' );                 // We expect false</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>The reason is that in JavaScript all strings are encoded using <a href=\"https://en.wikipedia.org/wiki/UTF-16\" rel=\"nofollow noreferrer\">UTF-16</a> and</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let str = '';\n\n// Order of characters in JavaScript\nfor (let i = 65; i &lt;= 220; i++) {\n  str += String.fromCodePoint(i); // Code to character\n}\n\nconsole.log(str);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>Capital letters go first (have small codes) and then go small letters and then go character <code>Ö</code> (after <code>z</code>). This is the reason why we get true in the first snippet - because operator <code>&gt;</code> compares characters codes.</p>\n<p>As you can see, compare characters in different languages is a nontrivial task - but luckily, modern browsers support the internationalization standard <a href=\"http://www.ecma-international.org/ecma-402/1.0/ECMA-402.pdf\" rel=\"nofollow noreferrer\">ECMA-402</a>. So in JavaScript we have <code>strA.localeCompare(strB)</code> which does the job (<code>-1</code> means <code>strA</code> is less than <code>strB</code>; 1 means the opposite; 0 means equal)</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>console.log( 'Österreich'.localeCompare('Zealand') ); // We expect -1\nconsole.log( 'a'.localeCompare('Z') );                // We expect -1</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>I would like to add that <code>localeCompare</code> supports two parameters: language and <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/Collator\" rel=\"nofollow noreferrer\">additional rules</a>:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var objs = [\n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' },\n    { first_nom: 'Test',   last_nom: 'jamf'     }\n];\n\nobjs.sort((a,b)=&gt; a.last_nom.localeCompare(b.last_nom,'en',{sensitivity:'case'}))\n\nconsole.log(objs);\n\n// in '&gt;' comparison 'Jamf' will NOT be next to 'jamf'</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1034090,
+          "reputation": 1955,
+          "user_id": 1041827,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1377b46606f57ea54a9ba683e7e5713b?s=256&d=identicon&r=PG",
+          "display_name": "Buzzy",
+          "link": "https://stackoverflow.com/users/1041827/buzzy"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1651773680,
+        "last_edit_date": 1651773680,
+        "creation_date": 1629928149,
+        "answer_id": 68930234,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This works correctly with positive, negative and large numbers:</p>\n<pre><code>function Round(value) {\n    const neat = +(Math.abs(value).toPrecision(15));\n    const rounded = Math.round(neat * 100) / 100;\n\n    return rounded * Math.sign(value);\n}\n\n//0.244 -&gt; 0.24\n//0.245 -&gt; 0.25\n//0.246 -&gt; 0.25\n\n//-0.244 -&gt; -0.24\n//-0.245 -&gt; -0.25\n//-0.246 -&gt; -0.25\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1801314,
+          "reputation": 13502,
+          "user_id": 1639594,
+          "user_type": "registered",
+          "accept_rate": 53,
+          "profile_image": "https://www.gravatar.com/avatar/81743cdfed553ba8ef2524664481c36b?s=256&d=identicon&r=PG",
+          "display_name": "Cybernetic",
+          "link": "https://stackoverflow.com/users/1639594/cybernetic"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1666145334,
+        "last_edit_date": 1666145334,
+        "creation_date": 1657248139,
+        "answer_id": 72906124,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A <strong>function</strong> with readable options is much more intuitive:</p>\n<pre><code>function round_number(options) {\n    const places = 10**options.decimal_places;\n    const res = Math.round(options.number * places)/places;\n    return(res)\n}\n</code></pre>\n<p><strong>Usage</strong>:</p>\n<pre><code>round_number({\n    number : 0.5555555555555556,\n    decimal_places : 3\n})\n\n0.556\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7426710,
+          "reputation": 51740,
+          "user_id": 5648954,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/2noo3.jpg?s=256",
+          "display_name": "Nick Parsons",
+          "link": "https://stackoverflow.com/users/5648954/nick-parsons"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1762047935,
+        "last_edit_date": 1762047935,
+        "creation_date": 1685878937,
+        "answer_id": 76400221,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to keep the original array untouched, but return a new array with the element inserted into a particular index, you can use the new <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSpliced\" rel=\"nofollow noreferrer\"><code>.toSpliced()</code></a> method:</p>\n<p>This avoids mutating the array <a href=\"https://en.wikipedia.org/wiki/In-place_algorithm\" rel=\"nofollow noreferrer\">in place</a>:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>//                0    1    2\nconst letters = [\"A\", \"B\", \"D\"];\nconst insertIndex = 2; // Position in the array to insert\nconst correctLetters = letters.toSpliced(insertIndex, 0, \"C\"); // 0 means don't delete any items, just insert. \"C\" is the item you want to insert.\nconsole.log(correctLetters); // [\"A\", \"B\", \"C\", \"D\"] (the new array contains a new character)\nconsole.log(letters); // [\"A\", \"B\", \"D\"] (unmodified)</code></pre>\n</div>\n</div>\n</p>\n<p>If you need to insert multiple items into the array, just like its sibling <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice\" rel=\"nofollow noreferrer\"><code>.splice()</code></a>, you can use <code>.toSpliced()</code> with multiple arguments:</p>\n<pre><code>.toSpliced(insertIndex, 0, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;);\n</code></pre>\n<p>The above, for example, will insert <code>&quot;C&quot;</code>, <code>&quot;D&quot;</code>, and <code>&quot;E&quot;</code> at <code>insertIndex</code> into the array without modifying it, returning a new array instead.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1960454,
+          "reputation": 49293,
+          "user_id": 1762224,
+          "user_type": "registered",
+          "accept_rate": 61,
+          "profile_image": "https://www.gravatar.com/avatar/20969bd926bb6a29ee19a07a25f7fea8?s=256&d=identicon&r=PG",
+          "display_name": "Mr. Polywhirl",
+          "link": "https://stackoverflow.com/users/1762224/mr-polywhirl"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1786018524,
+        "last_edit_date": 1786018524,
+        "creation_date": 1694196263,
+        "answer_id": 77069029,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It looks like there is a bug in JavaScript, because 10.075 rounds to 10.07 with a precision of 2. I introduced added <code>Number.EPSILON</code>, but that number is way too small to make a difference. This may be related to how JavaScript implements <a href=\"https://en.wikipedia.org/wiki/IEEE_754\" rel=\"nofollow noreferrer\">IEEE-754</a>.</p>\n<p>After messing with the input number, I noticed that as long as a minimum of 1e-15 is added, the value will round.</p>\n<div class=\"s-table-container\"><table class=\"s-table\">\n<thead>\n<tr>\n<th>Value</th>\n<th>Epsilon</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>10.075</td>\n<td>0</td>\n<td>10.07</td>\n</tr>\n<tr>\n<td>10.0750000000000001</td>\n<td>1e-16</td>\n<td>10.07</td>\n</tr>\n<tr>\n<td>10.075000000000001</td>\n<td>1e-15</td>\n<td>10.08</td>\n</tr>\n<tr>\n<td>10.07500000000001</td>\n<td>1e-14</td>\n<td>10.08</td>\n</tr>\n</tbody>\n</table></div>\n<p>Apparently the trick is to nudge by half an <a href=\"https://en.wikipedia.org/wiki/Unit_in_the_last_place\" rel=\"nofollow noreferrer\">ULP</a> of the scaled value before rounding.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>// Spacing between adjacent doubles near x (Unit in the Last Place)\nconst ulp = (x) =&gt; {\n  if (!isFinite(x)) return NaN;\n  x = Math.abs(x);\n  if (x === 0) return Number.MIN_VALUE; // Smallest positive subnormal\n  const exp = Math.floor(Math.log2(x));\n  return 2 ** (exp - 52); // Double: 52 fraction bits\n};\n\nconst round = (n, p = 2) =&gt; {\n  const e = 10 ** p;\n  const x = n * e;\n  // Nudge by half an ulp at the scale you're rounding\n  return Math.round(x + 0.5 * ulp(x)) / e;\n};\n\n// Begin unit tests\nmocha.setup('bdd');\n\nconst { expect } = chai;\n\nconst testCases = [\n  // Default precision (2)\n  { input: [0.111], output: 0.11 },\n  { input: [0.66666666], output: 0.67 },\n  // Precision of 0\n  { input: [0.5, 0], output: 1 },\n  { input: [0.11111111, 0], output: 0 },\n  // Precision of 1\n  { input: [0.45, 1], output: 0.5 },\n  { input: [0.11111111, 1], output: 0.1 },\n  { input: [0.19, 1], output: 0.2 },\n  // Precision of 2\n  { input: [10.075, 2], output: 10.08 },\n  // Precision of 5\n  { input: [0.012345, 5], output: 0.01235 }\n];\n\ndescribe('Round numbers', () =&gt; {\n  it('are all equal', () =&gt; {\n    for (let { input, output } of testCases) {\n      expect(round(...input)).to.equal(output);\n    }\n  });\n});\n\nmocha.run();</code></pre>\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;link href=\"https://cdnjs.cloudflare.com/ajax/libs/mocha/2.3.4/mocha.css\" rel=\"stylesheet\"/&gt;\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/chai/3.4.1/chai.js\"&gt;&lt;/script&gt;\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/mocha/2.3.4/mocha.js\"&gt;&lt;/script&gt;\n&lt;div id=\"mocha\"&gt;&lt;/div&gt;</code></pre>\n</div>\n</div>\n</p>\n<h2>Not considering the bug</h2>\n<p>Here is a simple round function that takes a number <em><code>n</code></em> and a precision <em><code>p</code></em> and rounds the number to the nearest precision. I also included various unit tests.</p>\n<p><strong>Note:</strong> I added test cases for <code>10.075</code>. See the updated response above.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let round = (n, p = 2) =&gt;\n  (e =&gt; Math.round((n + Number.EPSILON) * e) / e)\n  (Math.pow(10, p));\n\n// Begin unit tests\nmocha.setup('bdd');\n\nconst { expect } = chai;\n\nconst testCases = [\n  // Default precision (2)\n  { input: [0.111], output: 0.11 },\n  { input: [0.66666666], output: 0.67 },\n  // Precision of 0\n  { input: [0.5, 0], output: 1 },\n  { input: [0.11111111, 0], output: 0 },\n  // Precision of 1\n  { input: [0.45, 1], output: 0.5 },\n  { input: [0.11111111, 1], output: 0.1 },\n  { input: [0.19, 1], output: 0.2 },\n  // Precision of 2\n  { input: [10.075, 2], output: 10.07 },\n  { input: [10.0750000000000001, 2], output: 10.07 },\n  { input: [10.075000000000001, 2], output: 10.08 },\n  // Precision of 2 /w custom epsilon added\n  { input: [10.075 + 1e-16, 2], output: 10.07 },\n  { input: [10.075 + 1e-15, 2], output: 10.08 }, // Min of 1e-15\n  { input: [10.075 + 1e-14, 2], output: 10.08 },\n  // Precision of 5\n  { input: [0.012345, 5], output: 0.01235 }\n];\n\ndescribe('Round numbers', () =&gt; {\n  it('are all equal', () =&gt; {\n    for (let { input, output } of testCases) {\n      expect(round(...input)).to.equal(output);\n    }\n  });\n});\n\nmocha.run();</code></pre>\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;link href=\"https://cdnjs.cloudflare.com/ajax/libs/mocha/2.3.4/mocha.css\" rel=\"stylesheet\"/&gt;\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/chai/3.4.1/chai.js\"&gt;&lt;/script&gt;\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/mocha/2.3.4/mocha.js\"&gt;&lt;/script&gt;\n&lt;div id=\"mocha\"&gt;&lt;/div&gt;</code></pre>\n</div>\n</div>\n</p>\n<h2>Code golf</h2>\n<p>Here is the code golf version of the function above:</p>\n<pre class=\"lang-js prettyprint-override\"><code>r=(n,p=2)=&gt;(e=&gt;((n*e)+.5|0)/e)(10**p) // 37 bytes\n</code></pre>\n<h3>Explanation</h3>\n<p>The following expressions have been simplified:</p>\n<ul>\n<li><code>Math.round(n)</code> → <code>n+.5|0</code> <em>(-7 bytes)</em></li>\n<li><code>Math.pow(n,m)</code> → <code>n**m</code> <em>(-9 bytes)</em></li>\n</ul>\n<p>Please note that the <code>Math</code> library functions are more efficient. If you are interested in code golfing in JavaScript, should check out: <em><a href=\"https://getbutterfly.com/code-golfing-tips-tricks-how-to-minify-your-javascript-code/#use-a--05--0-instead-of-mathround-for-positive-numbers\" rel=\"nofollow noreferrer\">&quot;Code Golfing Tips &amp; Tricks: How to Minify your JavaScript Code&quot;</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2679982,
+          "reputation": 354,
+          "user_id": 2315552,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/sAL7c.png?s=256",
+          "display_name": "Jai Sandhu",
+          "link": "https://stackoverflow.com/users/2315552/jai-sandhu"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1762048816,
+        "last_edit_date": 1762048816,
+        "creation_date": 1712161349,
+        "answer_id": 78269092,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There's now the <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSpliced\" rel=\"nofollow noreferrer\">ToSpliced</a> method.</p>\n<pre><code>const months = [&quot;Jan&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;];\n\n// Inserting an element at index 1\nconst months2 = months.toSpliced(1, 0, &quot;Feb&quot;);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 58478,
+          "reputation": 56184,
+          "user_id": 175071,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://www.gravatar.com/avatar/7bc87b3954485f9d53ef80d1329d5425?s=256&d=identicon&r=PG",
+          "display_name": "Timo Huovinen",
+          "link": "https://stackoverflow.com/users/175071/timo-huovinen"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1331804617,
+        "score": 2,
+        "last_activity_date": 1684658795,
+        "last_edit_date": 1684658795,
+        "creation_date": 1331804617,
+        "answer_id": 9717217,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is one more option for completeness sake, that prevents the link from doing anything even if JavaScript is disabled, and it's short :)</p>\n<pre><code>&lt;a href=&quot;#void&quot; onclick=&quot;myJsFunc()&quot;&gt;Run JavaScript function&lt;/a&gt;\n</code></pre>\n<p>If the id is not on the page, the link will do nothing.</p>\n<p>Generally, I agree with Aaron Wagner's answer, the JavaScript link should be injected with JavaScript code into the document.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3180542,
+          "reputation": 177,
+          "user_id": 2687375,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/a269c30611104983e9b139097ef70c78?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "jmwierzbicki",
+          "link": "https://stackoverflow.com/users/2687375/jmwierzbicki"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1670709640,
+        "last_edit_date": 1670709640,
+        "creation_date": 1458136915,
+        "answer_id": 36037915,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I came into the problem of sorting array of objects, with changing the priority of values. Basically I want to sort an array of peoples by their <em>age</em>, and then by surname - or just by surname, name.</p>\n<p>I think that this is simplest solution compared to other answers.</p>\n<p>It’s is used by calling <code>sortPeoples(['array', 'of', 'properties'], reverse=false)</code>.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"false\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>/////////////////////// Example array of peoples ///////////////////////\n\nvar peoples = [\n    {name: \"Zach\", surname: \"Emergency\", age: 1},\n    {name: \"Nancy\", surname: \"Nurse\", age: 1},\n    {name: \"Ethel\", surname: \"Emergency\", age: 1},\n    {name: \"Nina\", surname: \"Nurse\", age: 42},\n    {name: \"Anthony\", surname: \"Emergency\", age: 42},\n    {name: \"Nina\", surname: \"Nurse\", age: 32},\n    {name: \"Ed\", surname: \"Emergency\", age: 28},\n    {name: \"Peter\", surname: \"Physician\", age: 58},\n    {name: \"Al\", surname: \"Emergency\", age: 58},\n    {name: \"Ruth\", surname: \"Registration\", age: 62},\n    {name: \"Ed\", surname: \"Emergency\", age: 38},\n    {name: \"Tammy\", surname: \"Triage\", age: 29},\n    {name: \"Alan\", surname: \"Emergency\", age: 60},\n    {name: \"Nina\", surname: \"Nurse\", age: 58}\n];\n\n\n//////////////////////// Sorting function /////////////////////\nfunction sortPeoples(propertyArr, reverse) {\n    function compare(a, b) {\n        var i = 0;\n        while (propertyArr[i]) {\n            if (a[propertyArr[i]] &lt; b[propertyArr[i]])\n                return -1;\n            if (a[propertyArr[i]] &gt; b[propertyArr[i]])\n                return 1;\n            i++;\n        }\n        return 0;\n    }\n    peoples.sort(compare);\n\n    if (reverse) {\n        peoples.reverse();\n    }\n};\n\n//////////////// End of sorting method ///////////////\nfunction printPeoples() {\n    $('#output').html('');\n    peoples.forEach(function(person) {\n        $('#output').append(person.surname + \" \" + person.name + \" \" + person.age + \"&lt;br&gt;\");\n    })\n}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;head&gt;\n    &lt;script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js\"&gt;&lt;/script&gt;\n&lt;/head&gt;\n\n&lt;html&gt;\n\n    &lt;body&gt;\n\n        &lt;button onclick=\"sortPeoples(['surname']); printPeoples()\"&gt;sort by ONLY by surname ASC results in mess with same name cases&lt;/button&gt;&lt;br&gt;\n        &lt;button onclick=\"sortPeoples(['surname', 'name'], true); printPeoples()\"&gt;sort by surname then name DESC&lt;/button&gt;&lt;br&gt;\n        &lt;button onclick=\"sortPeoples(['age']); printPeoples()\"&gt;sort by AGE ASC. Same issue as in first case&lt;/button&gt;&lt;br&gt;\n        &lt;button onclick=\"sortPeoples(['age', 'surname']); printPeoples()\"&gt;sort by AGE and Surname ASC. Adding second field fixed it.&lt;/button&gt;&lt;br&gt;\n\n        &lt;div id=\"output\"&gt;&lt;/div&gt;\n    &lt;/body&gt;\n\n&lt;/html&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3933288,
+          "reputation": 819,
+          "user_id": 3474412,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://www.gravatar.com/avatar/7b412fb57c89408e7360bccddeefb43b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "depiction",
+          "link": "https://stackoverflow.com/users/3474412/depiction"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1670708236,
+        "last_edit_date": 1670708236,
+        "creation_date": 1473385726,
+        "answer_id": 39402627,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This will sort a two-level nested array by the property passed to it in alphanumeric order.</p>\n<pre><code>function sortArrayObjectsByPropAlphaNum(property) {\n    return function (a,b) {\n        var reA = /[^a-zA-Z]/g;\n        var reN = /[^0-9]/g;\n        var aA = a[property].replace(reA, '');\n        var bA = b[property].replace(reA, '');\n\n        if(aA === bA) {\n            var aN = parseInt(a[property].replace(reN, ''), 10);\n            var bN = parseInt(b[property].replace(reN, ''), 10);\n            return aN === bN ? 0 : aN &gt; bN ? 1 : -1;\n        } else {\n            return a[property] &gt; b[property] ? 1 : -1;\n        }\n    };\n}\n</code></pre>\n<p>Usage:</p>\n<pre><code>objs.sort(utils.sortArrayObjectsByPropAlphaNum('last_nom'));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7634980,
+          "reputation": 1625,
+          "user_id": 5788789,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/kCupt.jpg?s=256",
+          "display_name": "Partha Roy",
+          "link": "https://stackoverflow.com/users/5788789/partha-roy"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1670707880,
+        "last_edit_date": 1670707880,
+        "creation_date": 1481295333,
+        "answer_id": 41063136,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>So here is one sorting algorithm which can sort in any order, throughout array of any kind of objects, without the restriction of datatype comparison (i.e., Number, String, etc.):</p>\n<pre><code>function smoothSort(items,prop,reverse) {\n    var length = items.length;\n    for (var i = (length - 1); i &gt;= 0; i--) {\n        //Number of passes\n        for (var j = (length - i); j &gt; 0; j--) {\n            //Compare the adjacent positions\n            if(reverse){\n              if (items[j][prop] &gt; items[j - 1][prop]) {\n                //Swap the numbers\n                var tmp = items[j];\n                items[j] = items[j - 1];\n                items[j - 1] = tmp;\n            }\n            }\n\n            if(!reverse){\n              if (items[j][prop] &lt; items[j - 1][prop]) {\n                  //Swap the numbers\n                  var tmp = items[j];\n                  items[j] = items[j - 1];\n                  items[j - 1] = tmp;\n              }\n            }\n        }\n    }\n\n    return items;\n}\n</code></pre>\n<ul>\n<li><p>the first argument <em>items</em> is the array of objects,</p>\n</li>\n<li><p><em>prop</em> is the key of the object on which you want to sort,</p>\n</li>\n<li><p><em>reverse</em> is a Boolean parameter which on being true results in <em>ascending</em> order and in false it returns <em>descending</em> order.</p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9131215,
+          "reputation": 325,
+          "user_id": 6792753,
+          "user_type": "registered",
+          "accept_rate": 44,
+          "profile_image": "https://www.gravatar.com/avatar/15cbc1c852f84cd597bb0fae9a3c3f81?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Martin",
+          "link": "https://stackoverflow.com/users/6792753/martin"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1486574011,
+        "creation_date": 1486574011,
+        "answer_id": 42119521,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Just for the record, the scaling method could theoretically return Infinity if the number and the digits you want to round to are big enough. In JavaScript that shouldn't be a problem since the maximum number is 1.7976931348623157e+308, but if you're working with really big numbers or a lot of decimal places you could try this function instead:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>Number.prototype.roundTo = function(digits)\r\n{\r\n    var str = this.toString();\r\n    var split = this.toString().split('e');\r\n    var scientific = split.length &gt; 1;\r\n    var index;\r\n    if (scientific)\r\n    {\r\n        str = split[0];\r\n        var decimal = str.split('.');\r\n        if (decimal.length &lt; 2)\r\n            return this;\r\n        index = decimal[0].length + 1 + digits;\r\n    }\r\n    else\r\n        index = Math.floor(this).toString().length + 1 + digits;\r\n    if (str.length &lt;= index)\r\n        return this;\r\n    var digit = str[index + 1];\r\n    var num = Number.parseFloat(str.substring(0, index));\r\n    if (digit &gt;= 5)\r\n    {\r\n        var extra = Math.pow(10, -digits);\r\n        return this &lt; 0 ? num - extra : num + extra;\r\n    }\r\n    if (scientific)\r\n        num += \"e\" + split[1];\r\n    return num;\r\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 450817,
+          "reputation": 7510,
+          "user_id": 846348,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/t6DQL.jpg?s=256",
+          "display_name": "OZZIE",
+          "link": "https://stackoverflow.com/users/846348/ozzie"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1527056510,
+        "creation_date": 1527056510,
+        "answer_id": 50481139,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From the existing answers I found another solution which seems to work great, which also works with sending in a string and eliminates trailing zeros.</p>\n\n<pre><code>function roundToDecimal(string, decimals) {\n    return parseFloat(parseFloat(string).toFixed(decimals));\n}\n</code></pre>\n\n<p>It doesn't take in to account if you send in some bull.. like \"apa\" though. Or it will probably throw an error which I think is the proper way anyway, it's never good to hide errors that should be fixed (by the calling function). </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9104263,
+          "reputation": 143,
+          "user_id": 6775340,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/wL9al.jpg?s=256",
+          "display_name": "thecoolestname36",
+          "link": "https://stackoverflow.com/users/6775340/thecoolestname36"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1536255303,
+        "creation_date": 1536255303,
+        "answer_id": 52209469,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This worked pretty well for me when wanting to always round up to a certain decimal.  The key here is that we will always be rounding up with the Math.ceil function.</p>\n\n<p>You could conditionally select ceil or floor if needed.</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>     /**\r\n     * Possibility to lose precision at large numbers\r\n     * @param number\r\n     * @returns Number number\r\n     */\r\n    var roundUpToNearestHundredth = function(number) {\r\n\r\n        // Ensure that we use high precision Number\r\n        number = Number(number);\r\n\r\n        // Save the original number so when we extract the Hundredth decimal place we don't bit switch or lose precision\r\n        var numberSave = Number(number.toFixed(0));\r\n\r\n        // Remove the \"integer\" values off the top of the number\r\n        number = number - numberSave;\r\n\r\n        // Get the Hundredth decimal places\r\n        number *= 100;\r\n\r\n        // Ceil the decimals.  Therefore .15000001 will equal .151, etc.\r\n        number = Math.ceil(number);\r\n\r\n        // Put the decimals back into their correct spot\r\n        number /= 100;\r\n\r\n        // Add the \"integer\" back onto the number\r\n        return number + numberSave;\r\n\r\n    };\r\n\r\nconsole.log(roundUpToNearestHundredth(6132423.1200000000001))</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7375150,
+          "reputation": 94,
+          "user_id": 5614060,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/616cff7bac51fba31a185ba38935638c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "caliche2000",
+          "link": "https://stackoverflow.com/users/5614060/caliche2000"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1666144196,
+        "last_edit_date": 1666144196,
+        "creation_date": 1556131850,
+        "answer_id": 55836745,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's my solution to this problem:</p>\n<pre><code>function roundNumber(number, precision = 0) {\n    var num = number.toString().replace(&quot;,&quot;, &quot;&quot;);\n    var integer, decimal, significantDigit;\n\n    if (num.indexOf(&quot;.&quot;) &gt; 0 &amp;&amp; num.substring(num.indexOf(&quot;.&quot;) + 1).length &gt; precision &amp;&amp; precision &gt; 0) {\n        integer = parseInt(num).toString();\n        decimal = num.substring(num.indexOf(&quot;.&quot;) + 1);\n        significantDigit = Number(decimal.substr(precision, 1));\n\n        if (significantDigit &gt;= 5) {\n            decimal = (Number(decimal.substr(0, precision)) + 1).toString();\n            return integer + &quot;.&quot; + decimal;\n        } else {\n            decimal = (Number(decimal.substr(0, precision)) + 1).toString();\n            return integer + &quot;.&quot; + decimal;\n        }\n    }\n    else if (num.indexOf(&quot;.&quot;) &gt; 0) {\n        integer = parseInt(num).toString();\n        decimal = num.substring(num.indexOf(&quot;.&quot;) + 1);\n        significantDigit = num.substring(num.length - 1, 1);\n\n        if (significantDigit &gt;= 5) {\n            decimal = (Number(decimal) + 1).toString();\n            return integer + &quot;.&quot; + decimal;\n        } else {\n            return integer + &quot;.&quot; + decimal;\n        }\n    }\n\n    return number;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11178690,
+          "reputation": 9127,
+          "user_id": 8203357,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/c7WIdDgY.jpg?s=256",
+          "display_name": "Kiran Maniya",
+          "link": "https://stackoverflow.com/users/8203357/kiran-maniya"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1674538177,
+        "last_edit_date": 1674538177,
+        "creation_date": 1569348255,
+        "answer_id": 58085923,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is a solution working for all numbers. Give it a try. The expression is given below.</p>\n<pre class=\"lang-js prettyprint-override\"><code>Math.round((num + 0.00001) * 100) / 100. \n\nTry Below Ex:\n\nMath.round((1.005 + 0.00001) * 100) / 100 \nMath.round((1.0049 + 0.00001) * 100) / 100\n</code></pre>\n<p>I recently tested every possible solution and finally arrived at the output after trying almost 10 times.</p>\n<p>Here is a screenshot of issue arose during calculations,</p>\n<p><a href=\"https://i.sstatic.net/hpBPs.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/hpBPs.png\" alt=\"Screen capture\" /></a>.</p>\n<p>Head over to the <code>amount</code> field. It's returning almost infinite. I gave it a try for the <code>toFixed()</code> method, but it's not working for some cases (i.e., try with <a href=\"https://en.wikipedia.org/wiki/Pi\" rel=\"nofollow noreferrer\">pi</a>) and finally derived a solution given above.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15488860,
+          "reputation": 117,
+          "user_id": 11191788,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-TlZfklJs6Oc/AAAAAAAAAAI/AAAAAAAAABE/n1Xqy_jMxtU/s256-rj/photo.jpg",
+          "display_name": "SwiftNinjaPro",
+          "link": "https://stackoverflow.com/users/11191788/swiftninjapro"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1670705931,
+        "last_edit_date": 1670705931,
+        "creation_date": 1574647418,
+        "answer_id": 59024310,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here’s a function you can use to sort the list by multiple objects, where if the first object is equal, the second order will be used as a fallback. Empty values should also be ignored to fallback order, if possible.</p>\n<pre><code>function sortObjects(list, orderBy){\n    list.sort(function(a, b){\n        let byIndex = 0;\n        let order = orderBy[byIndex];\n        while(!a[order.by] || !b[order.by] || a[order.by] === b[order.by]){\n            byIndex++;\n            if(byIndex &gt;= orderBy.length){break;}\n            order = orderBy[byIndex];\n        }\n        if(!a[order.by] || !b[order.by] || a[order.by] === b[order.by]){\n            return false;\n        }\n        if(order.desc){\n            return a[order.by] &lt; b[order.by];\n        }\n        return a[order.by] &gt; b[order.by];\n    });\n    return list;\n}\n</code></pre>\n<p>Usage:</p>\n<pre><code>var objs = [\n    {a: 10, b: 20, c: 30},\n    {a: 30, b: 10, c: 20},\n    {a: 20, b: 10, c: 30},\n];\n\nsortObjectList(objs, [{by: 'a'}]);\n[\n    {a: 10, b: 20, c: 30},\n    {a: 20, b: 10, c: 30},\n    {a: 30, b: 10, c: 20},\n]\n\nsortObjectList(objs, [{by: 'a', desc: true}]);\n[\n    {a: 30, b: 10, c: 20},\n    {a: 20, b: 10, c: 30},\n    {a: 10, b: 20, c: 30},\n]\n\nsortObjectList(objs, [{by: 'b', desc: true}, {by: 'c'}]);\n[\n    {a: 10, b: 20, c: 30},\n    {a: 30, b: 10, c: 20},\n    {a: 20, b: 10, c: 30},\n]\n</code></pre>\n<p>Another example:</p>\n<pre><code>var objs = [\n    {a: 5, b: 5},\n    {a: 10, b: 15},\n    {a: 15, b: 25},\n    {b: 10},\n    {b: 20},\n    {a: 10, b: 30},\n    {a: 10, b: 12},\n];\n\nsortObjectList(objs, [{by: 'a'}, {by: 'b'}]);\n[\n    {a: 5, b: 5},\n    {b: 10},\n    {a: 10, b: 12},\n    {a: 10, b: 15},\n    {b: 20},\n    {a: 10, b: 30},\n    {a: 15, b: 25},\n]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15303377,
+          "reputation": 41,
+          "user_id": 11040978,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2053313924763752/picture?type=large",
+          "display_name": "Omar Odeh",
+          "link": "https://stackoverflow.com/users/11040978/omar-odeh"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1607084143,
+        "creation_date": 1607084143,
+        "answer_id": 65143380,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can do this if you have the id to check it</p>\n<p><code>document.getElementById('ElementId').checked = false</code></p>\n<p>And this to uncheck</p>\n<p><code>document.getElementById('ElementId').checked = true</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1693760,
+          "reputation": 11336,
+          "user_id": 1555615,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/BwrUZ.jpg?s=256",
+          "display_name": "Marinos An",
+          "link": "https://stackoverflow.com/users/1555615/marinos-an"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1670700152,
+        "last_edit_date": 1670700152,
+        "creation_date": 1611782893,
+        "answer_id": 65927668,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For <a href=\"https://en.wikipedia.org/wiki/Functional_programming\" rel=\"nofollow noreferrer\">fp</a>-holics:</p>\n<pre class=\"lang-js prettyprint-override\"><code>const objectSorter = (p) =&gt; (a, b) =&gt; ((a, b) =&gt; a&gt;b ? 1 : a&lt;b ? -1 : 0)(a[p], b[p]);\nobjs.sort(objectSorter('first_nom'));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11157384,
+          "reputation": 1823,
+          "user_id": 8188682,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a675f6188e7725034a2f9f68f38c2195?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "samnoon",
+          "link": "https://stackoverflow.com/users/8188682/samnoon"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1732015665,
+        "last_edit_date": 1732015665,
+        "creation_date": 1657262813,
+        "answer_id": 72907634,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here I used a ternary operator to check if the number has fractional values. If it doesn't then I simply return the number.</p>\n<p>Otherwise, I use the <a href=\"https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat\" rel=\"nofollow noreferrer\"><code>Intl.NumberFormat</code></a> constructor to get the desired value.</p>\n<p><strong><a href=\"https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat\" rel=\"nofollow noreferrer\"><code>Intl.NumberFormat</code></a></strong>  is part of the <a href=\"https://402.ecma-international.org/2.0/#sec-intl-numberformat-constructor\" rel=\"nofollow noreferrer\">ECMAScript Internationalization API Specification</a> (ECMA402). It has <a href=\"https://caniuse.com/#search=NumberFormat\" rel=\"nofollow noreferrer\">pretty good browser support</a>, including even IE11, and it is <a href=\"https://nodejs.org/api/intl.html\" rel=\"nofollow noreferrer\">fully supported in Node.js</a>.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const numberFormatter = new Intl.NumberFormat('en-US', {\n  minimumFractionDigits: 2,\n  maximumFractionDigits: 2,\n});\n\nfunction getRoundedNumber(number) {\n  return number.toString().indexOf(\".\") == -1 ? number : numberFormatter.format(number);\n}\n\n\nconsole.log(getRoundedNumber(10));\nconsole.log(getRoundedNumber(1.7777777));\nconsole.log(getRoundedNumber(9.1));\nconsole.log(getRoundedNumber(2.345));\nconsole.log(getRoundedNumber(2.2095));\nconsole.log(getRoundedNumber(2.995));</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23382730,
+          "reputation": 43,
+          "user_id": 17448628,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GgbqeCeaBL6VVQunVbkId9YNo0WhkQRwaq32vpA=k-s256",
+          "display_name": "Tarik Al Mashni",
+          "link": "https://stackoverflow.com/users/17448628/tarik-al-mashni"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1670699545,
+        "last_edit_date": 1670699545,
+        "creation_date": 1669979969,
+        "answer_id": 74654951,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I would do it like this:</p>\n<pre><code>[...objs].sort((a, b) =&gt; a.last_nom.localeCompare(b.last_nom))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12244316,
+          "reputation": 725,
+          "user_id": 8936389,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/P3nEp.jpg?s=256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/8936389/zia"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1681787025,
+        "creation_date": 1681787025,
+        "answer_id": 76040777,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I do like below.</p>\n<pre><code>var objs = [ \n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\n\nobjs.sort(function(a, b) {\n  const nameA = a.name.toUpperCase(); // ignore upper and lowercase\n  const nameB = b.name.toUpperCase(); // ignore upper and lowercase\n  if (nameA &lt; nameB) {\n    return -1;\n  }\n  if (nameA &gt; nameB) {\n    return 1;\n  }\n  // names must be equal\n  return 0;\n});\n\nconsole.log(arr);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 29153064,
+          "reputation": 31,
+          "user_id": 22333499,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/y64Wx.jpg?s=256",
+          "display_name": "Shashintha Janadari",
+          "link": "https://stackoverflow.com/users/22333499/shashintha-janadari"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1762048298,
+        "last_edit_date": 1762048298,
+        "creation_date": 1691248160,
+        "answer_id": 76842253,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>// Suppose we have an array\nlet myArray = [2, 4, 6, 8, 10];\n\n// Index where we want to insert the item\nlet indexToInsert = 3;\n\n// The item we want to insert\nlet itemToInsert = 174;\n\n// Now we are using the splice() method to insert the item at the specified index\nmyArray.splice(indexToInsert, 0, itemToInsert);\n\n// Output with the new value\nconsole.log(myArray);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3079259,
+          "reputation": 2118,
+          "user_id": 2607891,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/d7b6fc62233c5bc765979be52b6954d3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "mdcq",
+          "link": "https://stackoverflow.com/users/2607891/mdcq"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1706689118,
+        "last_edit_date": 1706689118,
+        "creation_date": 1706688787,
+        "answer_id": 77911741,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With the upcoming Temporal API (stage 3), you can use the <code>epoch*</code> properties on <a href=\"https://tc39.es/proposal-temporal/docs/instant.html\" rel=\"nofollow noreferrer\"><code>Temporal.Instant</code></a>.</p>\n<p>For example, for the current timestamp in milliseconds you can use <a href=\"https://tc39.es/proposal-temporal/docs/now.html\" rel=\"nofollow noreferrer\"><code>Temporal.Now</code></a></p>\n<pre class=\"lang-js prettyprint-override\"><code>const instant = Temporal.Now.instant();\nconst timestamp = instant.epochMilliseconds;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2498510,
+          "reputation": 4378,
+          "user_id": 2174320,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/18a299ae37941adfa4a59fefe69bb2e6?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Saucier",
+          "link": "https://stackoverflow.com/users/2174320/saucier"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1418746123,
+        "last_edit_date": 1418746123,
+        "creation_date": 1400792420,
+        "answer_id": 23816968,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is another solution to generate a timestamp in JavaScript - including a padding method for single numbers - using day, month, year, hour, minute and seconds in its result (working example at <a href=\"http://jsfiddle.net/AcLzd/9/\" rel=\"nofollow\">jsfiddle</a>):</p>\n\n<pre><code>var pad = function(int) { return int &lt; 10 ? 0 + int : int; };\nvar timestamp = new Date();\n\n    timestamp.day = [\n        pad(timestamp.getDate()),\n        pad(timestamp.getMonth() + 1), // getMonth() returns 0 to 11.\n        timestamp.getFullYear()\n    ];\n\n    timestamp.time = [\n        pad(timestamp.getHours()),\n        pad(timestamp.getMinutes()),\n        pad(timestamp.getSeconds())\n    ];\n\ntimestamp.now = parseInt(timestamp.day.join(\"\") + timestamp.time.join(\"\"));\nalert(timestamp.now);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 288512,
+          "reputation": 3679,
+          "user_id": 588973,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/v2U4U.png?s=256",
+          "display_name": "Deele",
+          "link": "https://stackoverflow.com/users/588973/deele"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1495828055,
+        "last_edit_date": 1495828055,
+        "creation_date": 1412587789,
+        "answer_id": 26213408,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I just wanted to share my approach, based on previously mentioned answers:</p>\n\n<p>Let's create a function that rounds any given numeric value to a given amount of decimal places:</p>\n\n<pre><code>function roundWDecimals(n, decimals) {\n    if (!isNaN(parseFloat(n)) &amp;&amp; isFinite(n)) {\n        if (typeof(decimals) == typeof(undefined)) {\n            decimals = 0;\n        }\n        var decimalPower = Math.pow(10, decimals);\n        return Math.round(parseFloat(n) * decimalPower) / decimalPower;\n    }\n    return NaN;\n}\n</code></pre>\n\n<p>And introduce a new \"round\" method for numbers prototype:</p>\n\n<pre><code>Object.defineProperty(Number.prototype, 'round', {\n    enumerable: false,\n    value: function(decimals) {\n        return roundWDecimals(this, decimals);\n    }\n});\n</code></pre>\n\n<p>And you can test it:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"false\" data-babel=\"false\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function roundWDecimals(n, decimals) {\r\n    if (!isNaN(parseFloat(n)) &amp;&amp; isFinite(n)) {\r\n        if (typeof(decimals) == typeof(undefined)) {\r\n            decimals = 0;\r\n        }\r\n        var decimalPower = Math.pow(10, decimals);\r\n        return Math.round(parseFloat(n) * decimalPower) / decimalPower;\r\n    }\r\n    return NaN;\r\n}\r\nObject.defineProperty(Number.prototype, 'round', {\r\n    enumerable: false,\r\n    value: function(decimals) {\r\n        return roundWDecimals(this, decimals);\r\n    }\r\n});\r\n\r\nvar roundables = [\r\n    {num: 10, decimals: 2},\r\n    {num: 1.7777777, decimals: 2},\r\n    {num: 9.1, decimals: 2},\r\n    {num: 55.55, decimals: 1},\r\n    {num: 55.549, decimals: 1},\r\n    {num: 55, decimals: 0},\r\n    {num: 54.9, decimals: 0},\r\n    {num: -55.55, decimals: 1},\r\n    {num: -55.551, decimals: 1},\r\n    {num: -55, decimals: 0},\r\n    {num: 1.005, decimals: 2},\r\n    {num: 1.005, decimals: 2},\r\n    {num: 19.8000000007, decimals: 2},\r\n  ],\r\n  table = '&lt;table border=\"1\"&gt;&lt;tr&gt;&lt;th&gt;Num&lt;/th&gt;&lt;th&gt;Decimals&lt;/th&gt;&lt;th&gt;Result&lt;/th&gt;&lt;/tr&gt;';\r\n$.each(roundables, function() {\r\n  table +=\r\n    '&lt;tr&gt;'+\r\n      '&lt;td&gt;'+this.num+'&lt;/td&gt;'+\r\n      '&lt;td&gt;'+this.decimals+'&lt;/td&gt;'+\r\n      '&lt;td&gt;'+this.num.round(this.decimals)+'&lt;/td&gt;'+\r\n    '&lt;/tr&gt;'\r\n  ;\r\n});\r\ntable += '&lt;/table&gt;';\r\n$('.results').append(table);</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js\"&gt;&lt;/script&gt;\r\n&lt;div class=\"results\"&gt;&lt;/div&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 304898,
+          "reputation": 2082,
+          "user_id": 614695,
+          "user_type": "registered",
+          "accept_rate": 88,
+          "profile_image": "https://i.sstatic.net/2kD80.jpg?s=256",
+          "display_name": "RBZ",
+          "link": "https://stackoverflow.com/users/614695/rbz"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651769528,
+        "last_edit_date": 1651769528,
+        "creation_date": 1496245428,
+        "answer_id": 44289206,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A <em>generic answer</em> for all browsers and precisions:</p>\n<pre><code>function round(num, places) {\n    if(!places) {\n        return Math.round(num);\n    }\n\n    var val = Math.pow(10, places);\n    return Math.round(num * val) / val;\n}\n\nround(num, 2);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4203282,
+          "reputation": 1407,
+          "user_id": 3442874,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://i.sstatic.net/j51Vy.png?s=256",
+          "display_name": "sg28",
+          "link": "https://stackoverflow.com/users/3442874/sg28"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1670707581,
+        "last_edit_date": 1670707581,
+        "creation_date": 1503829602,
+        "answer_id": 45903957,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I will give you a solution implementing a <a href=\"https://en.wikipedia.org/wiki/Selection_sort\" rel=\"nofollow noreferrer\">selection sort</a> algorithm. It is simple and effective.</p>\n<pre><code>var objs = [\n  { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n  { first_nom: 'Pig',    last_nom: 'Bodine'   },\n  { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\n\n\nfunction selection_Sort(num) {\n  //console.log(num);\n  var temp, index;\n  for (var i = 0; i &lt;= num.length - 1; i++) {\n    index = i;\n\n    for (var j = i + 1; j &lt;= num.length - 1; j++) {\n      // You can use first_nom/last_nom, any way you choose to sort\n\n      if (num[j].last_nom &lt; num[index].last_nom) {\n        index = j;\n      }\n    }\n\n    // Below is the swapping part\n    temp = num[i].last_nom;\n    num[i].last_nom = num[index].last_nom;\n    num[index].last_nom = temp;\n  };\n  console.log(num);\n  return num;\n}\n\nselection_Sort(objs);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4160855,
+          "reputation": 4153,
+          "user_id": 5338708,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c5c01e6bd561bf506595368d2d3a303b?s=256&d=identicon&r=PG",
+          "display_name": "Simon Prickett",
+          "link": "https://stackoverflow.com/users/5338708/simon-prickett"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651770190,
+        "last_edit_date": 1651770190,
+        "creation_date": 1518554690,
+        "answer_id": 48775329,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In the <a href=\"https://en.wikipedia.org/wiki/Node.js\" rel=\"nofollow noreferrer\">Node.js</a> environment I just use the <a href=\"https://www.npmjs.com/package/round-to\" rel=\"nofollow noreferrer\">roundTo</a> module:</p>\n<pre><code>const roundTo = require('round-to');\n...\nroundTo(123.4567, 2);\n\n// 123.46\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1281348,
+          "reputation": 8579,
+          "user_id": 1235390,
+          "user_type": "registered",
+          "accept_rate": 68,
+          "profile_image": "https://i.sstatic.net/Cw0Uu.png?s=256",
+          "display_name": "aleha_84",
+          "link": "https://stackoverflow.com/users/1235390/aleha-84"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1534845529,
+        "creation_date": 1534845529,
+        "answer_id": 51946155,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This answer is more about speed. </p>\n\n<pre><code>var precalculatedPrecisions = [1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10];\n\nfunction round(num, _prec) {\n    _precision = precalculatedPrecisions[_prec]\n    return Math.round(num * _precision + 1e-14) / _precision ;\n}\n</code></pre>\n\n<p><a href=\"https://jsperf.com/round-with-precisions-diffs\" rel=\"nofollow noreferrer\">jsPerf</a> about this.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1468722,
+          "reputation": 1317,
+          "user_id": 1380845,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/vviSn.jpg?s=256",
+          "display_name": "Mas",
+          "link": "https://stackoverflow.com/users/1380845/mas"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1552759935,
+        "creation_date": 1552759935,
+        "answer_id": 55200000,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In case you have nested objects</p>\n\n<pre><code>const objs = [{\n        first_nom: 'Lazslo',\n        last_nom: 'Jamf',\n        moreDetails: {\n            age: 20\n        }\n    }, {\n        first_nom: 'Pig',\n        last_nom: 'Bodine',\n        moreDetails: {\n            age: 21\n        }\n    }, {\n        first_nom: 'Pirate',\n        last_nom: 'Prentice',\n        moreDetails: {\n            age: 22\n        }\n    }];\n\nnestedSort = (prop1, prop2 = null, direction = 'asc') =&gt; (e1, e2) =&gt; {\n        const a = prop2 ? e1[prop1][prop2] : e1[prop1],\n            b = prop2 ? e2[prop1][prop2] : e2[prop1],\n            sortOrder = direction === \"asc\" ? 1 : -1\n        return (a &lt; b) ? -sortOrder : (a &gt; b) ? sortOrder : 0;\n    }\n</code></pre>\n\n<p>and call it like</p>\n\n<pre><code>objs.sort(nestedSort(\"last_nom\"));\nobjs.sort(nestedSort(\"last_nom\", null, \"desc\"));\nobjs.sort(nestedSort(\"moreDetails\", \"age\"));\nobjs.sort(nestedSort(\"moreDetails\", \"age\", \"desc\"));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4317742,
+          "reputation": 465,
+          "user_id": 3527054,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/fSEvO.png?s=256",
+          "display_name": "SchoolforDesign",
+          "link": "https://stackoverflow.com/users/3527054/schoolfordesign"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1557841251,
+        "score": 1,
+        "last_activity_date": 1684658742,
+        "last_edit_date": 1684658742,
+        "creation_date": 1557841251,
+        "answer_id": 56131904,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>• <code>Javascript: void(0);</code> is void to null value <strong>[Not assigned]</strong>, which means your browser is going to <code>NULL</code> click to <strong>DOM</strong>, and the window return to false.<br />\n• The <code>'#'</code> does not follow the DOM or Window in javascript. which that mean the '#' sign inside anchor href is a <strong>LINK</strong>. Link to the same current direction.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 294891,
+          "reputation": 7018,
+          "user_id": 599020,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/535e9456eb83b70ae4570e03458f49e3?s=256&d=identicon&r=PG",
+          "display_name": "Rob Evans",
+          "link": "https://stackoverflow.com/users/599020/rob-evans"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651772073,
+        "last_edit_date": 1651772073,
+        "creation_date": 1558646854,
+        "answer_id": 56283137,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have found this works for all my use cases:</p>\n<pre><code>const round = (value, decimalPlaces = 0) =&gt; {\n    const multiplier = Math.pow(10, decimalPlaces);\n    return Math.round(value * multiplier + Number.EPSILON) / multiplier;\n};\n</code></pre>\n<p>Keep in mind that is <a href=\"https://en.wikipedia.org/wiki/ECMAScript#6th_Edition_%E2%80%93_ECMAScript_2015\" rel=\"nofollow noreferrer\">ES6</a>. An <a href=\"https://en.wikipedia.org/wiki/ECMAScript#5th_Edition\" rel=\"nofollow noreferrer\">ES5</a> equivalent would be very easy to code though, so I'm not is going to add it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 272760,
+          "reputation": 193,
+          "user_id": 564015,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/D7jxy.png?s=256",
+          "display_name": "Ajsti.pl - Maciej Szewczyk",
+          "link": "https://stackoverflow.com/users/564015/ajsti-pl-maciej-szewczyk"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651772280,
+        "last_edit_date": 1651772280,
+        "creation_date": 1566389887,
+        "answer_id": 57591474,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A helper function where <code>rounging</code> is your default rounding:</p>\n<pre><code>let rounding = 4;\n\nlet round = (number) =&gt; { let multiply = Math.pow(10,rounding);  return Math.round(number*multiply)/multiply};\n\nconsole.log(round(0.040579431));\n</code></pre>\n<p>=&gt; 0.0406</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 459552,
+          "reputation": 94165,
+          "user_id": 860099,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/WfG1n.jpg?s=256",
+          "display_name": "Kamil Kiełczewski",
+          "link": "https://stackoverflow.com/users/860099/kamil-kie%c5%82czewski"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1583708994,
+        "last_edit_date": 1583708994,
+        "creation_date": 1577483586,
+        "answer_id": 59506360,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A JavaScript solution can be also simple and with less overhead:</p>\n\n<pre><code>document.querySelectorAll('.myCheckBox').forEach(x=&gt; x.checked=1)\n</code></pre>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>document.querySelectorAll('.myCheckBox').forEach(x=&gt; x.checked=1)</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>checked A: &lt;input type=\"checkbox\" class=\"myCheckBox\"&gt;&lt;br/&gt;\r\nunchecked: &lt;input type=\"checkbox\"&gt;&lt;br/&gt;\r\nchecked B: &lt;input type=\"checkbox\" class=\"myCheckBox\"&gt;&lt;br/&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 405836,
+          "reputation": 4316,
+          "user_id": 774986,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EyoUb.png?s=256",
+          "display_name": "Mos&#232; Bottacini",
+          "link": "https://stackoverflow.com/users/774986/mos%c3%a8-bottacini"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651773123,
+        "last_edit_date": 1651773123,
+        "creation_date": 1584443042,
+        "answer_id": 60721066,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The proposed answers, while generally correct, don't consider the precision of the passed in number, which is not expressed as requirement in the original question, but it may be a requirement in case of scientific application where 3 is different from 3.00 (for example) as the number of decimal digits represents the precision of the instrument that have acquired the value or the accuracy of a calculation.</p>\n<p>In fact, the proposed answers rounds 3.001 to 3 while by keeping the information about the precision of the number should be 3.00.</p>\n<p>Below is a function that takes that in account:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function roundTo(value, decimal) {\n\n    let absValue = Math.abs(value);\n    let int = Math.floor(absValue).toString().length;\n    let dec = absValue.toString().length - int;\n    dec -= (Number.isInteger(absValue) ? 0 : 1);\n    return value.toPrecision(int + Math.min(dec, decimal));\n\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21059612,
+          "reputation": 1261,
+          "user_id": 15478252,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EkQkd.png?s=256",
+          "display_name": "Force Bolt",
+          "link": "https://stackoverflow.com/users/15478252/force-bolt"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1670712178,
+        "last_edit_date": 1670712178,
+        "creation_date": 1622300510,
+        "answer_id": 67752827,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this way:</p>\n<pre><code>let objs = [\n        { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n        { first_nom: 'Pig',    last_nom: 'Bodine'   },\n        { first_nom: 'Pirate', last_nom: 'Prentice' }\n    ];\n\nconst compareBylastNom = (a, b) =&gt; {\n    // Converting to uppercase to have case-insensitive comparison\n    const name1 = a.last_nom.toUpperCase();\n    const name2 = b.last_nom.toUpperCase();\n\n    let comparison = 0;\n\n    if (name1 &gt; name2) {\n        comparison = 1;\n    } else if (name1 &lt; name2) {\n        comparison = -1;\n    }\n    return comparison;\n}\n\nconsole.log(objs.sort(compareBylastNom));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18184959,
+          "reputation": 669,
+          "user_id": 13231898,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8b224532ddc6d83437912e6ce7acde83?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "vnapastiuk",
+          "link": "https://stackoverflow.com/users/13231898/vnapastiuk"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1627542722,
+        "last_edit_date": 1627542722,
+        "creation_date": 1627542405,
+        "answer_id": 68571537,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you consider using vanilla js instead of jquery there is a solution:</p>\n<pre><code>//for one element: \ndocument.querySelector('.myCheckBox').checked = true /* or false */ //will select the first matched element\n//for multiple elements:\nfor (const checkbox of document.querySelectorAll('.myCheckBox')) {\ncheckbox.checked = true //or false\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 163024,
+          "reputation": 3767,
+          "user_id": 384884,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/I2HOF.jpg?s=256",
+          "display_name": "Deejers",
+          "link": "https://stackoverflow.com/users/384884/deejers"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651773966,
+        "last_edit_date": 1651773966,
+        "creation_date": 1637245772,
+        "answer_id": 70021618,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a modified version of <a href=\"https://stackoverflow.com/questions/11832914/how-to-round-to-at-most-2-decimal-places-if-necessary/21323513#21323513\">astorije's answer</a> that better supports rounding negative values.</p>\n<pre><code>// https://stackoverflow.com/a/21323513/384884\n// Modified answer from astorije\nfunction round(value, precision) {\n    // Ensure precision exists\n    if (typeof precision === &quot;undefined&quot; || +precision === 0) {\n        // Just do a regular Math.round\n        return Math.round(value);\n    }\n\n    // Convert the value and precision variables both to numbers\n    value = +value;\n    precision = +precision;\n\n    // Ensure the value is a number and that precision is usable\n    if (isNaN(value) || !(typeof precision === &quot;number&quot; &amp;&amp; precision % 1 === 0)) {\n        // Return NaN\n        return NaN;\n    }\n\n    // Get the sign of value\n    var signValue = Math.sign(value);\n\n    // Get the absolute value of value\n    value = Math.abs(value);\n\n    // Shift\n    value = value.toString().split(&quot;e&quot;);\n    value = Math.round(+(value[0] + &quot;e&quot; + (value[1] ? (+value[1] + precision) : precision)));\n\n    // Shift back\n    value = value.toString().split(&quot;e&quot;);\n    value = +(value[0] + &quot;e&quot; + (value[1] ? (+value[1] - precision) : -precision));\n\n    // Apply the sign\n    value = value * signValue;\n\n    // Return rounded value\n    return value;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7434948,
+          "reputation": 2820,
+          "user_id": 5654715,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://graph.facebook.com/10153295750512607/picture?type=large",
+          "display_name": "Baptiste Arnaud",
+          "link": "https://stackoverflow.com/users/5654715/baptiste-arnaud"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1639391953,
+        "creation_date": 1639391953,
+        "answer_id": 70333308,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is the modern (Typescript functional) way:</p>\n<pre><code>export const insertItemInList = &lt;T&gt;(\n  arr: T[],\n  index: number,\n  newItem: T\n): T[] =&gt; [...arr.slice(0, index), newItem, ...arr.slice(index)]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 413448,
+          "reputation": 2977,
+          "user_id": 787098,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5c96f305fa1015679a0dad0b293659ab?s=256&d=identicon&r=PG",
+          "display_name": "bmaggi",
+          "link": "https://stackoverflow.com/users/787098/bmaggi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1642124540,
+        "creation_date": 1642124540,
+        "answer_id": 70705145,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I do it like so:</p>\n<pre><code>const insert = (what, where, index) =&gt; \n  ([...where.slice(0, index), what , ...where.slice(index, where.length)]);\n</code></pre>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const insert = (what, where, index) =&gt;\n  ([...where.slice(0, index), what , ...where.slice(index, where.length)]);\n  \nconst list = [1, 2, 3, 4, 5, 6];\nconst newList = insert('a', list, 2);\n\nconsole.log(newList.indexOf('a') === 2);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8401911,
+          "reputation": 3865,
+          "user_id": 6306782,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/MetvO.png?s=256",
+          "display_name": "z32a7ul",
+          "link": "https://stackoverflow.com/users/6306782/z32a7ul"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1643128659,
+        "creation_date": 1643128659,
+        "answer_id": 70852367,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My solution considers the input as a string and uses the algorithm of &quot;mathematical rounding&quot; to n digits: take n digits, and add one if digit n+1 is 5 or more. It also allows specifying negative digits, for example rounding 123.45 to -1 digits is 120. It works with scientific notation (e.g. 1.2e-3), as well. I did not measure its speed and I don't think it was the best performance-wise.</p>\n<pre><code>function safeRound( numInput, numPrecision ) {\n    const strNumber = numInput.toString().replace( 'E', 'e' );\n    const bSign = '+-'.indexOf( strNumber[ 0 ] ) !== -1;\n    const strSign = bSign  ?  strNumber[ 0 ]  :  '';\n    const numSign = strSign !== '-'  ?  +1  :  -1;\n    const ixExponent = ( ixFound =&gt; ixFound !== -1  ?  ixFound  :  strNumber.length )( strNumber.indexOf( 'e' ) );\n    const strExponent = strNumber.substr( ixExponent + 1 );\n    const numExponent = ixExponent !== strNumber.length  ?  Number.parseInt( strExponent )  :  0;\n    const ixDecimal = ( ixFound =&gt; ixFound !== -1  ?  ixFound  :  ixExponent )( strNumber.indexOf( '.' ) );\n    const strInteger = strNumber.substring( !bSign  ?  0  :  1, ixDecimal );\n    const strFraction = strNumber.substring( ixDecimal + 1, ixExponent );\n    \n    const numPrecisionAdjusted = numPrecision + numExponent;\n    const strIntegerKeep = strInteger.substring( 0, strInteger.length + Math.min( 0, numPrecisionAdjusted ) ) + '0'.repeat( -Math.min( 0, numPrecisionAdjusted ) );\n    const strFractionKeep = strFraction.substring( 0, Math.max( 0, numPrecisionAdjusted ) );\n    const strRoundedDown = strSign + ( strIntegerKeep === ''  ?  '0'  :  strIntegerKeep ) + ( strFractionKeep === ''  ?  ''  :  '.' + strFractionKeep ) + ( strExponent === ''  ?  ''  :  'e' + strExponent );\n    \n    const chRoundUp = 0 &lt;= numPrecisionAdjusted  ?  strFraction.substr( numPrecisionAdjusted, 1 )  :  ( '0' + strInteger ).substr( numPrecisionAdjusted, 1 );\n    const bRoundUp = '5' &lt;= chRoundUp &amp;&amp; chRoundUp &lt;= '9';\n    const numRoundUp = bRoundUp  ?  numSign * Math.pow( 10, -numPrecision )  :  0;\n    \n    return Number.parseFloat( strRoundedDown ) + numRoundUp;\n}\n\nfunction safeRoundTest( numInput, numPrecision, strExpected ) {\n    const strActual = safeRound( numInput, numPrecision ).toString();\n    const bPassed = strActual === strExpected;\n    console.log( 'numInput', numInput, 'numPrecision', numPrecision, 'strExpected', strExpected, 'strActual', strActual, 'bPassed', bPassed );\n    return bPassed  ?  0  :  1;\n}\n\nfunction safeRoundTests() {\n    let numFailed = 0;\n    numFailed += safeRoundTest( 0, 0, '0' );\n    numFailed += safeRoundTest( '0', 0, '0' );\n    numFailed += safeRoundTest( '0.1', 0, '0' );\n    numFailed += safeRoundTest( '+0.1', 0, '0' );\n    numFailed += safeRoundTest( '-0.1', 0, '0' );\n    numFailed += safeRoundTest( '0.1', 1, '0.1' );\n    numFailed += safeRoundTest( '+0.1', 1, '0.1' );\n    numFailed += safeRoundTest( '-0.1', 1, '-0.1' );\n    numFailed += safeRoundTest( '0.9', 0, '1' );\n    numFailed += safeRoundTest( '+0.9', 0, '1' );\n    numFailed += safeRoundTest( '-0.9', 0, '-1' );\n    numFailed += safeRoundTest( '0.9', 1, '0.9' );\n    numFailed += safeRoundTest( '+0.9', 1, '0.9' );\n    numFailed += safeRoundTest( '-0.9', 1, '-0.9' );\n    numFailed += safeRoundTest( '0.5', 0, '1' );\n    numFailed += safeRoundTest( '+0.5', 0, '1' );\n    numFailed += safeRoundTest( '-0.5', 0, '-1' );\n    numFailed += safeRoundTest( '0.4999', 0, '0' );\n    numFailed += safeRoundTest( '+0.4999', 0, '0' );\n    numFailed += safeRoundTest( '-0.4999', 0, '0' );\n    numFailed += safeRoundTest( '1.005', 2, '1.01' );\n    numFailed += safeRoundTest( '1.00499999999', 2, '1' );\n    numFailed += safeRoundTest( '012.3456', -4, '0' );\n    numFailed += safeRoundTest( '012.3456', -3, '0' );\n    numFailed += safeRoundTest( '012.3456', -2, '0' );\n    numFailed += safeRoundTest( '012.3456', -1, '10' );\n    numFailed += safeRoundTest( '012.3456', 0, '12' );\n    numFailed += safeRoundTest( '012.3456', 1, '12.3' );\n    numFailed += safeRoundTest( '012.3456', 2, '12.35' );\n    numFailed += safeRoundTest( '012.3456', 3, '12.346' );\n    numFailed += safeRoundTest( '012.3456', 4, '12.3456' );\n    numFailed += safeRoundTest( '012.3456', 5, '12.3456' );\n    numFailed += safeRoundTest( '12.', 0, '12' );\n    numFailed += safeRoundTest( '.12', 2, '0.12' );\n    numFailed += safeRoundTest( '0e0', 0, '0' );\n    numFailed += safeRoundTest( '1.2e3', 0, '1200' );\n    numFailed += safeRoundTest( '1.2e+3', 0, '1200' );\n    numFailed += safeRoundTest( '1.2e-3', 0, '0' );\n    numFailed += safeRoundTest( '1.2e-3', 3, '0.001' );\n    numFailed += safeRoundTest( '1.2e-3', 4, '0.0012' );\n    numFailed += safeRoundTest( '1.2e-3', 5, '0.0012' );\n    numFailed += safeRoundTest( '+12.', 0, '12' );\n    numFailed += safeRoundTest( '+.12', 2, '0.12' );\n    numFailed += safeRoundTest( '+0e0', 0, '0' );\n    numFailed += safeRoundTest( '+1.2e3', 0, '1200' );\n    numFailed += safeRoundTest( '+1.2e+3', 0, '1200' );\n    numFailed += safeRoundTest( '+1.2e-3', 0, '0' );\n    numFailed += safeRoundTest( '+1.2e-3', 3, '0.001' );\n    numFailed += safeRoundTest( '+1.2e-3', 4, '0.0012' );\n    numFailed += safeRoundTest( '+1.2e-3', 5, '0.0012' );\n    numFailed += safeRoundTest( '-12.', 0, '-12' );\n    numFailed += safeRoundTest( '-.12', 2, '-0.12' );\n    numFailed += safeRoundTest( '-0e0', 0, '0' );\n    numFailed += safeRoundTest( '-1.2e3', 0, '-1200' );\n    numFailed += safeRoundTest( '-1.2e+3', 0, '-1200' );\n    numFailed += safeRoundTest( '-1.2e-3', 0, '0' );\n    numFailed += safeRoundTest( '-1.2e-3', 3, '-0.001' );\n    numFailed += safeRoundTest( '-1.2e-3', 4, '-0.0012' );\n    numFailed += safeRoundTest( '-1.2e-3', 5, '-0.0012' );\n    numFailed += safeRoundTest( '9876.543e210', 0, '9.876543e+213' );\n    numFailed += safeRoundTest( '9876.543e210', -210, '9.877e+213' );\n    numFailed += safeRoundTest( '9876.543e210', -209, '9.8765e+213' );\n    numFailed += safeRoundTest( '9876.543e+210', 0, '9.876543e+213' );\n    numFailed += safeRoundTest( '9876.543e+210', -210, '9.877e+213' );\n    numFailed += safeRoundTest( '9876.543e+210', -209, '9.8765e+213' );\n    numFailed += safeRoundTest( '9876.543e-210', 213, '9.876543e-207' );\n    numFailed += safeRoundTest( '9876.543e-210', 210, '9.877e-207' );\n    numFailed += safeRoundTest( '9876.543e-210', 211, '9.8765e-207' );\n    console.log( 'numFailed', numFailed );\n}\n\nsafeRoundTests();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1932173,
+          "reputation": 8470,
+          "user_id": 1741346,
+          "user_type": "registered",
+          "accept_rate": 54,
+          "profile_image": "https://i.sstatic.net/5iv4J.png?s=256",
+          "display_name": "Pikamander2",
+          "link": "https://stackoverflow.com/users/1741346/pikamander2"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1647160484,
+        "last_edit_date": 1647160484,
+        "creation_date": 1647160169,
+        "answer_id": 71455056,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a simple function that supports inserting multiple values at the same time:</p>\n<pre><code>function add_items_to_array_at_position(array, index, new_items)\n{\n    return [...array.slice(0, index), ...new_items, ...array.slice(index)];\n}\n</code></pre>\n<p>Usage example:</p>\n<pre><code>let old_array = [1,2,5];\n\nlet new_array = add_items_to_array_at_position(old_array, 2, [3,4]);\n\nconsole.log(new_array);\n\n//Output: [1,2,3,4,5]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25192398,
+          "reputation": 45,
+          "user_id": 19032438,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/85624673370f5938f564feb7a80f2000?s=256&d=identicon&r=PG",
+          "display_name": "Steve purpose",
+          "link": "https://stackoverflow.com/users/19032438/steve-purpose"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1658804644,
+        "last_edit_date": 1658804644,
+        "creation_date": 1658636359,
+        "answer_id": 73095755,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>var array= [10,20,30,40]\n\nvar i;\n\nvar pos=2; //pos=index + 1\n/*pos is position which we want to insert at which is index + 1.position two in an array is index 1.*/\n\nvar value=5 \n//value to insert\n\n//Initialize from last array element\n\nfor(i=array.length-1;i&gt;=pos-1;i--){\n\narray[i+1]=array[i]\n\n}\n\narray[pos-1]=value\n\nconsole.log(array)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 476539,
+          "reputation": 3496,
+          "user_id": 887512,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/8e5b24ba54bc3fcb9fdab90410039c62?s=256&d=identicon&r=PG",
+          "display_name": "daniel.gindi",
+          "link": "https://stackoverflow.com/users/887512/daniel-gindi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1674324870,
+        "last_edit_date": 1674324870,
+        "creation_date": 1670505454,
+        "answer_id": 74730891,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A proper way to avoid the binary issues with rounding to an arbitrary number of places would be:</p>\n<pre class=\"lang-js prettyprint-override\"><code>function roundToDigits(number, digits) {\n  return Number(Math.round(Number(number + 'e' + digits)) + 'e-' + digits);\n}\n</code></pre>\n<p>A way to fix the <code>toFixed()</code> function would be:</p>\n<pre class=\"lang-js prettyprint-override\"><code>Number.prototype.toFixed = (prototype =&gt; {\n    const toFixed = prototype.toFixed;\n\n    // noinspection JSVoidFunctionReturnValueUsed\n    return function (fractionDigits) {\n        if (!fractionDigits) {\n            return toFixed.call(this);\n        } else {\n            // Avoid binary rounding issues\n            fractionDigits = Math.floor(fractionDigits);\n            const n = Number(Math.round(Number(+this + 'e' + fractionDigits)) + 'e-' + fractionDigits);\n            return toFixed.call(n, fractionDigits);\n        }\n    };\n})(Number.prototype);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5965079,
+          "reputation": 4843,
+          "user_id": 4689036,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/jzUG2.jpg?s=256",
+          "display_name": "GMKHussain",
+          "link": "https://stackoverflow.com/users/4689036/gmkhussain"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1762047845,
+        "last_edit_date": 1762047845,
+        "creation_date": 1670747768,
+        "answer_id": 74759373,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A multi-purpose reusable approach for an array and array of objects:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let arr = [0,1,2];\nlet obj = [{ name: \"abc\"},{ name: \"xyz\"},{ name: \"ijk\"} ];\n\nconst addArrayItemAtIndex = ( array, index, newItem ) =&gt; {\n    return [...array.slice(0, index), newItem, ...array.slice(index)];\n}\n\n// For an array\nconsole.log( addArrayItemAtIndex(arr, 2,  159 ) );\n\n// For an array of objects\nconsole.log( addArrayItemAtIndex(obj, 0, { name: \"AMOOS\"} ) );</code></pre>\n</div>\n</div>\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9962009,
+          "reputation": 214,
+          "user_id": 7370993,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nQ0MP.jpg?s=256",
+          "display_name": "Muhammad Shoaib Riaz",
+          "link": "https://stackoverflow.com/users/7370993/muhammad-shoaib-riaz"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1692353031,
+        "creation_date": 1692353031,
+        "answer_id": 76928319,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also add a generic function for sorting strings and numbers in ascending or descending order for example:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function sortArray({ data, key, sortingOrder }) {\n    return data.sort((a, b) =&gt; {\n      const firstValue = typeof a[key] === 'string' ? a[key]?.toLowerCase() : a[key];\n      const secondValue = typeof b[key] === 'string' ? b[key]?.toLowerCase() : b[key];\n\n      if (firstValue &lt; secondValue) {\n        return sortingOrder === SORT_ORDER.ASC ? -1 : 1;\n      }\n      if (firstValue &gt; secondValue) {\n        return sortingOrder === SORT_ORDER.ASC ? 1 : -1;\n      }\n      return 0;\n    });\n  }\n\n\n\nconst SORT_ORDER={\nDES: 'Z-A',\nASC: 'A-Z'\n};\n\nvar objs = [ \n    { first_nom: 'Lazslo', last_nom: 'Zwalle'     },\n    { first_nom: 'Pig',    last_nom: 'Podine'   },\n    { first_nom: 'Pirate', last_nom: 'Antun' }\n];\n\nconst sortedArray = sortArray({\ndata: objs,\nkey: 'last_nom',\nsortingOrder: SORT_ORDER.ASC\n});\n\nconsole.log('sorted array', sortedArray);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3028878,
+          "reputation": 333,
+          "user_id": 2568309,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8e9a520251d91e3f01ba89b702ff71fb?s=256&d=identicon&r=PG",
+          "display_name": "DanCZ",
+          "link": "https://stackoverflow.com/users/2568309/dancz"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1694779408,
+        "creation_date": 1694779408,
+        "answer_id": 77112213,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>function compareProperty({ key, direction }) {\n    return function (a, b) {\n        const ap = a[key] || ''\n        const bp = b[key] || ''\n\n        return (direction === &quot;desc&quot; ? -1 : 1) * ((typeof ap === &quot;string&quot; &amp;&amp; typeof bp === &quot;string&quot;) ? ap.localeCompare(bp) : ap - bp)\n    }\n}\n</code></pre>\n<p>works with null, undefined keys. numeric, date, string, characters with diacritics are sorted as you expect.</p>\n<p>use:</p>\n<pre><code>const sort = {\n    key: &quot;name&quot;,\n    direction: &quot;asc&quot;\n}\n\nresults.toSorted(compareProperty(sort))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6210774,
+          "reputation": 599,
+          "user_id": 5309115,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/w3Iy3.jpg?s=256",
+          "display_name": "Mohit Singh",
+          "link": "https://stackoverflow.com/users/5309115/mohit-singh"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1709802985,
+        "last_edit_date": 1709802985,
+        "creation_date": 1709193869,
+        "answer_id": 78079744,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>First of all, it is worth mentioning that the double-negation is not a  JavaScript operator but simply two negations in a sequence.</p>\n<p>Let’s try to break down a simple example.</p>\n<p><code>!!myVariable</code></p>\n<p>In other words, the double-NOT converts myVariablein our example to a boolean. The value of the resulting boolean depends on the original value of myVariable.</p>\n<p>But what if the initial value is not a boolean true or false?</p>\n<p>We need to introduce the concept of truthy and falsy.</p>\n<h2>Truthy and Falsy</h2>\n<p>A falsy value is</p>\n<ul>\n<li><code>null</code></li>\n<li><code>NaN</code></li>\n<li><code>0</code></li>\n<li>empty string (&quot;&quot; or '' or ``)</li>\n<li><code>undefined</code></li>\n</ul>\n<p>JavaScript interprets these values as false. Check the link for a complete list of falsy values.</p>\n<p>Whatever is not falsy is interpreted as true.</p>\n<p>Enter <code>!!</code></p>\n<p>Now we know that the NOT operator in front of a variable, like <code>!myVariable</code>, converts <code>myVariable</code> to a boolean based on the original value of <code>myVariable</code>.</p>\n<p>JavaScript follows the following steps when interpreting <code>!myVariable</code>:</p>\n<ol>\n<li>Converts myVariable to a boolean.</li>\n<li>Apply ! in front of the resulting boolean.</li>\n<li>Convert it to the opposite.</li>\n</ol>\n<p>What if we add another NOT operator?\nIn brief, it converts it again!</p>\n<p>Following the steps above, we repeat steps 2 and 3!</p>\n<ol>\n<li>Converts myVariable to a boolean.</li>\n<li>Apply ! in front of the resulting boolean.</li>\n<li>Convert it to the opposite.</li>\n<li>Apply ! in front of the resulting boolean.</li>\n<li>Convert it to the opposite.</li>\n</ol>\n<p>For this reason, <code>!!</code> is often used to return the boolean value of truthy, falsy, or expressions.</p>\n<p>It is like saying: “Give me the boolean value of this expression”, whatever the expression is. It could be a function, the result of a function, an object, etc.</p>\n<pre class=\"lang-js prettyprint-override\"><code>if([]) {\n  console.log(&quot;true&quot;);\n} else {\n  console.log(&quot;false&quot;);\n}\ntrue\nundefined\nif(![]) {\n  console.log(&quot;true&quot;);\n} else {\n  console.log(&quot;false&quot;);\n}\nfalse\nundefined\nif(!![]) {\n  console.log(&quot;true&quot;);\n} else {\n  console.log(&quot;false&quot;);\n}\ntrue\nundefined\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2636708,
+          "reputation": 360,
+          "user_id": 2281159,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OWdlS.jpg?s=256",
+          "display_name": "Mark_Sagecy",
+          "link": "https://stackoverflow.com/users/2281159/mark-sagecy"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1723403998,
+        "creation_date": 1723403998,
+        "answer_id": 78859219,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I found the following to be a reliable and efficient way to round to any # of fractional digits.  Many of the other solutions seem very verbose, and some still end up with inaccuracies due to JavaScript math.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function roundNearest(n, fractDigits) {\n  const intDigits = Math.trunc(Math.log10(n))+1\n  return parseFloat(n.toPrecision(intDigits + fractDigits))\n}\n\nconsole.log(roundNearest(1.04554,0)) // 1\nconsole.log(roundNearest(1.04554,1)) // 1\nconsole.log(roundNearest(1.04554,2)) // 1.05\nconsole.log(roundNearest(1.04554,3)) // 1.046\nconsole.log(roundNearest(1.04554,4)) // 1.0455\nconsole.log(roundNearest(1.04554,5)) // 1.04554</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2355741,
+          "reputation": 3700,
+          "user_id": 2063564,
+          "user_type": "registered",
+          "accept_rate": 19,
+          "profile_image": "https://i.sstatic.net/R7K7H.jpg?s=256",
+          "display_name": "Nimesh",
+          "link": "https://stackoverflow.com/users/2063564/nimesh"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1495828311,
+        "last_edit_date": 1495828311,
+        "creation_date": 1461058397,
+        "answer_id": 36714349,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Please use the below function if you don't want to round off.</p>\n\n<pre><code>function ConvertToDecimal(num) {\n  num = num.toString(); // If it's not already a String\n  num = num.slice(0, (num.indexOf(\".\")) + 3); // With 3 exposing the hundredths place    \nalert('M : ' + Number(num)); // If you need it back as a Number     \n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4803668,
+          "reputation": 5146,
+          "user_id": 3879497,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/PGDfx.jpg?s=256",
+          "display_name": "Suganth G",
+          "link": "https://stackoverflow.com/users/3879497/suganth-g"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1651769691,
+        "last_edit_date": 1651769691,
+        "creation_date": 1505592222,
+        "answer_id": 46257984,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I tried my very own code. Try this:</p>\n<pre><code>function AmountDispalyFormat(value) {\n    value = value.toFixed(3);\n    var amount = value.toString().split('.');\n    var result = 0;\n    if (amount.length &gt; 1) {\n        var secondValue = parseInt(amount[1].toString().slice(0, 2));\n        if (amount[1].toString().length &gt; 2) {\n            if (parseInt(amount[1].toString().slice(2, 3)) &gt; 4) {\n                secondValue++;\n                if (secondValue == 100) {\n                    amount[0] = parseInt(amount[0]) + 1;\n                    secondValue = 0;\n                }\n            }\n        }\n\n        if (secondValue.toString().length == 1) {\n            secondValue = &quot;0&quot; + secondValue;\n        }\n        result = parseFloat(amount[0] + &quot;.&quot; + secondValue);\n    } else {\n        result = parseFloat(amount);\n    }\n    return result;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11578257,
+          "reputation": 121,
+          "user_id": 8482939,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-f4l1y_MFKAY/AAAAAAAAAAI/AAAAAAAAADM/h-WRIp7XMnU/s256-rj/photo.jpg",
+          "display_name": "Elid Garazlic",
+          "link": "https://stackoverflow.com/users/8482939/elid-garazlic"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1513696218,
+        "last_edit_date": 1513696218,
+        "creation_date": 1513693385,
+        "answer_id": 47889029,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>number=(parseInt((number +0.005)*100))/100;     \n</code></pre>\n\n<p>add 0.005 if you want to normal round (2 decimals)     </p>\n\n<pre><code>8.123 +0.005=&gt; 8.128*100=&gt;812/100=&gt;8.12   \n\n8.126 +0.005=&gt; 8.131*100=&gt;813/100=&gt;8.13   \n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1632052,
+          "reputation": 348,
+          "user_id": 1506394,
+          "user_type": "registered",
+          "accept_rate": 7,
+          "profile_image": "https://i.sstatic.net/UOJAZ.png?s=256",
+          "display_name": "chriscrossweb",
+          "link": "https://stackoverflow.com/users/1506394/chriscrossweb"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1564127010,
+        "creation_date": 1564127010,
+        "answer_id": 57215366,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I created this function, for rounding a number. The value can be a string (ex. '1.005') or a number 1.005 that will be 1 by default and if you specify the decimal to be 2, the result will be 1.01 </p>\n\n<pre><code>round(value: string | number, decimals: number | string = \"0\"): number | null {\n    return +( Math.round(Number(value + \"e+\"+decimals)) + \"e-\" + decimals);\n}\n</code></pre>\n\n<p>Usage: round(1.005, 2) // 1.01\nor \nUsage: round('1.005', 2) //1.01   </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16529749,
+          "reputation": 143,
+          "user_id": 11943388,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-kdF56JBtTjA/AAAAAAAAAAI/AAAAAAAAAAA/ACHi3rdXdOeYBIvAH_7TNgPGL3o_497Kbg/s256-rj/photo.jpg",
+          "display_name": "Nedim AKAR",
+          "link": "https://stackoverflow.com/users/11943388/nedim-akar"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1624789060,
+        "score": 0,
+        "last_activity_date": 1624789060,
+        "creation_date": 1624789060,
+        "answer_id": 68150105,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>javascript:void(0)</code> will deprecate in future, therefore you should use <code>#</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2167804,
+          "reputation": 168,
+          "user_id": 1920504,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/bae34cfd55ce76157efbfa10c1b5b536?s=256&d=identicon&r=PG",
+          "display_name": "shahroz butt",
+          "link": "https://stackoverflow.com/users/1920504/shahroz-butt"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1651773890,
+        "last_edit_date": 1651773890,
+        "creation_date": 1631977260,
+        "answer_id": 69235803,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use something like this to round up:</p>\n<pre><code>num = 519.805;\ndp = Math.pow(10, 2);\nnum = parseFloat(num.toString().concat(&quot;1&quot;));\nrounded = Math.round((num + Number.EPSILON)* dp)/dp;\n</code></pre>\n<p>As it would deal with numbers falling short where there is only one decimal place to round at the end.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11495707,
+          "reputation": 123,
+          "user_id": 8425144,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/000c95f5e322c8b0bbfadc58dccf58f4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rustam",
+          "link": "https://stackoverflow.com/users/8425144/rustam"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1670699798,
+        "last_edit_date": 1670699798,
+        "creation_date": 1642252470,
+        "answer_id": 70721778,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I know there are already plenty of answers, including those with localeCompare ones, but if you don't want to/can't use localeCompare for some reason, I would suggest you to use this solution instead of the <a href=\"https://en.wikipedia.org/wiki/%3F:\" rel=\"nofollow noreferrer\">ternary operator</a> solution:</p>\n<pre><code>objects.sort((a, b) =&gt; (a.name &gt; b.name) - (a.name &lt; b.name));\n</code></pre>\n<p>Someone could say that it's not obvious what this code is doing, but in my opinion the ternary operator is worse. If one ternary operator is readable enough, two ternary operators one embedded into another — really hard to read and ugly. One-line code with just two comparison operators and one minus operator is very simple to read and thus to reason about.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1297236,
+          "reputation": 1371,
+          "user_id": 1247977,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/2f5e593b4ed3bdb8aa8059804d4da37d?s=256&d=identicon&r=PG",
+          "display_name": "tatactic",
+          "link": "https://stackoverflow.com/users/1247977/tatactic"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1666145139,
+        "last_edit_date": 1666145139,
+        "creation_date": 1663954031,
+        "answer_id": 73831129,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Only if necessary you said?</p>\n<p>If you care about negatives numbers too, I suggest you this...</p>\n<p>Some answers don't work well with negative numbers...</p>\n<pre class=\"lang-html prettyprint-override\"><code>&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=&quot;UTF-8&quot;&gt;\n&lt;title&gt;roundPrecision&lt;/title&gt;\n    &lt;script&gt;\n        class MyMath{\n            static roundPrecision(number, precision, fillZeros) {\n                // Number you want to round\n                // precision nb of decimals\n                // fillZeros the number of 0 You want to add IF necessary!\n                // 0 = no fill with zeros.\n                let num = number;\n                let prec = precision;\n                let exp = Math.pow(10, prec);\n                let round = Math.round(number * exp)/exp\n                if (fillZeros&gt;0) {\n                    return round.toFixed(fillZeros)\n                }\n                return round;\n            }\n        }\n    &lt;/script&gt;\n&lt;/head&gt;\n\n&lt;body&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field1&quot;&gt;&lt;/p&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field2&quot;&gt;&lt;/p&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field3&quot;&gt;&lt;/p&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field4&quot;&gt;&lt;/p&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field5&quot;&gt;&lt;/p&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field6&quot;&gt;&lt;/p&gt;\n    &lt;p class=&quot;myMath&quot; id=&quot;field7&quot;&gt;&lt;/p&gt;\n    &lt;script&gt;\n        document.getElementById(&quot;field1&quot;).innerHTML = MyMath.roundPrecision(5, 0, 3); // 5.000\n        document.getElementById(&quot;field2&quot;).innerHTML = MyMath.roundPrecision(Math.PI, 2, 4); // 3.1400\n        document.getElementById(&quot;field3&quot;).innerHTML = MyMath.roundPrecision(2.4, 1, 2); // 2.40\n        document.getElementById(&quot;field4&quot;).innerHTML = MyMath.roundPrecision(2.9, 0, 2);   // 3.00\n        document.getElementById(&quot;field5&quot;).innerHTML = MyMath.roundPrecision(10, 0, 2); // 10.00\n        document.getElementById(&quot;field6&quot;).innerHTML = MyMath.roundPrecision(-10.5, 1, 2); // 10.00\n        document.getElementById(&quot;field7&quot;).innerHTML = MyMath.roundPrecision(-1.006, 2, 0); // 10.00\n    &lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16596962,
+          "reputation": 1314,
+          "user_id": 11993616,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KgFJT.jpg?s=256",
+          "display_name": "Hamza Dahmoun",
+          "link": "https://stackoverflow.com/users/11993616/hamza-dahmoun"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1664990989,
+        "creation_date": 1664990989,
+        "answer_id": 73964191,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>const formattedNumber = Math.round(number * 100) / 100;</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1168142,
+          "reputation": 3324,
+          "user_id": 1434116,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://www.gravatar.com/avatar/2f36ad2bc52839b98ad453e9f4bcfc38?s=256&d=identicon&r=PG",
+          "display_name": "Dmitry Shvedov",
+          "link": "https://stackoverflow.com/users/1434116/dmitry-shvedov"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1762045970,
+        "last_edit_date": 1762045970,
+        "creation_date": 1686864328,
+        "answer_id": 76485619,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a lot of answers, but nobody mentions that <code>splice</code> can't insert past the last element of the array.</p>\n<pre class=\"lang-js prettyprint-override\"><code>const insertIntoArray = (array, index, ...values) =&gt; {\n  while (index &gt; array.length) {\n    array.push(undefined);\n  }\n  array.splice(index, 0, ...values);\n};\n</code></pre>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 230
+  }
+}

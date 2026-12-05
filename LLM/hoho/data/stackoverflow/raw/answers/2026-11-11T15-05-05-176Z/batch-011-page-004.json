@@ -1,0 +1,214 @@
+{
+  "fetched_at": "2026-11-11T15:05:36.006Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/28329382;28889826;37949981;32553158;29810914;34641582;58123398;34570758;35352638;54069253/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 4,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 6979256,
+          "reputation": 2054,
+          "user_id": 5352831,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7eebac0bc579b4164723b36240f02636?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Joee",
+          "link": "https://stackoverflow.com/users/5352831/joee"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1754642617,
+        "creation_date": 1754642617,
+        "answer_id": 79729529,
+        "question_id": 54069253,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Alternate solution is to use &quot;useRef&quot; instead.</p>\n<pre><code>import { useRef } from &quot;react&quot;;\nconst movies = useRef();\nconsole.log(&quot;movies =&quot;, movies.current);\nmovies.current = &quot;Avatar&quot;\nconsole.log(&quot;movies =&quot;, movies.current);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3982265,
+          "reputation": 308,
+          "user_id": 3283899,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/1IVPQs3L.png?s=256",
+          "display_name": "Rogod",
+          "link": "https://stackoverflow.com/users/3283899/rogod"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1573724553,
+        "creation_date": 1573724553,
+        "answer_id": 58853649,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Bit late to the party, but I was having issues getting any of these to work with a React.Select dropdown as the option clicked would no longer be contained within the parent I was looking to click out of by the time onClick was fired.</p>\n\n<p>I got round this issue by using:</p>\n\n<pre><code>componentDidMount() {\n    document.addEventListener('mousedown', this.onClick );\n}\n\ncomponentWillUnmount() {\n    document.removeEventListener('mousedown', this.onClick );\n}\n\nonClick = (event) =&gt; {\n    if(!event.path.includes(this.detectOutsideClicksDiv)) {\n        // Do stuff here\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8068266,
+          "reputation": 692,
+          "user_id": 6081749,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/YcZct.jpg?s=256",
+          "display_name": "Nikita Malyschkin",
+          "link": "https://stackoverflow.com/users/6081749/nikita-malyschkin"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1589784562,
+        "creation_date": 1589784562,
+        "answer_id": 61863883,
+        "question_id": 54069253,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>// replace\nreturn &lt;p&gt;hello&lt;/p&gt;;\n// with\nreturn &lt;p&gt;{JSON.stringify(movies)}&lt;/p&gt;;\n</code></pre>\n\n<p>Now you should see, that your code actually <strong>does</strong> work. What does not work is the <code>console.log(movies)</code>. This is because <code>movies</code> points to the <em>old state</em>. If you move your <code>console.log(movies)</code> outside of <code>useEffect</code>, right above the return, you will see the updated movies object.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18427594,
+          "reputation": 1,
+          "user_id": 13423507,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Gjl7gAnBqOLyv3S-HVWnkM7O_cas2FE2vsze0ZHDA=k-s256",
+          "display_name": "Anjan Poudel",
+          "link": "https://stackoverflow.com/users/13423507/anjan-poudel"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1595427395,
+        "last_edit_date": 1595427395,
+        "creation_date": 1595417418,
+        "answer_id": 63033178,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is the method that suits me the best to make a dropdown menu:</p>\n<pre><code>handleClick = () =&gt; {\n    document.getElementById(&quot;myDrop&quot;).classList.toggle(&quot;showing&quot;);\n}\n\nrender() {\n\n    return (\n        &lt;div className=&quot;courses&quot;&gt;\n            &lt;div class=&quot;dropdownBody&quot;&gt;\n                &lt;button onClick={this.handleClick} onBlur={this.handleClick} class=&quot;dropbtn&quot;&gt;Dropdown&lt;/button&gt;\n                &lt;div id=&quot;myDrop&quot; class=&quot;dropdown-content&quot;&gt;\n                    &lt;a href=&quot;#home&quot;&gt;Home&lt;/a&gt;\n                    &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;\n                    &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;\n                &lt;/div&gt;\n            &lt;/div&gt;\n        &lt;/div&gt;\n    )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11388900,
+          "reputation": 631,
+          "user_id": 8349677,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-JiBtC4aoPwA/AAAAAAAAAAI/AAAAAAAAACY/7kADlBBnrLk/s256-rj/photo.jpg",
+          "display_name": "fatemeh kazemi",
+          "link": "https://stackoverflow.com/users/8349677/fatemeh-kazemi"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1554991734,
+        "last_edit_date": 1554991734,
+        "creation_date": 1554991655,
+        "answer_id": 55634507,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>let data = new FormData();\ndata.append('file', values.file);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2934730,
+          "reputation": 325,
+          "user_id": 2513972,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/79dcb0a9d7241ae89d5b59562c42d0c6?s=256&d=identicon&r=PG",
+          "display_name": "Romel Gomez",
+          "link": "https://stackoverflow.com/users/2513972/romel-gomez"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1581628766,
+        "creation_date": 1581628766,
+        "answer_id": 60216631,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use a <strong>closure</strong>, it result in a clean solution: </p>\n\n<p><code>&lt;th onClick={this.handleSort(column)} &gt;{column}&lt;/th&gt;</code></p>\n\n<p>handleSort function will return a function that have the value <strong>column</strong> already set.    </p>\n\n<pre><code>handleSort: function(value) { \n    return () =&gt; {\n        console.log(value);\n    }\n}\n</code></pre>\n\n<p>The anonymous function will be called with the correct value when the user click on the th.</p>\n\n<p>Example: <a href=\"https://stackblitz.com/edit/react-pass-parameters-example\" rel=\"nofollow noreferrer\">https://stackblitz.com/edit/react-pass-parameters-example</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15189867,
+          "reputation": 1,
+          "user_id": 10960803,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/27f86be1ca1a744df5ac34547663c0bc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Al Amin Shaon",
+          "link": "https://stackoverflow.com/users/10960803/al-amin-shaon"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1579177548,
+        "creation_date": 1579177548,
+        "answer_id": 59769691,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple changed is required: </p>\n\n<p>Use \n<code>&lt;th value={column} onClick={that.handleSort} &gt;{column}&lt;/th&gt;</code></p>\n\n<p>instead of\n<code>&lt;th value={column} onClick={that.handleSort} &gt;{column}&lt;/th&gt;</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19143634,
+          "reputation": 55,
+          "user_id": 13983103,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CqBAT.jpg?s=256",
+          "display_name": "A K M Intisar Islam",
+          "link": "https://stackoverflow.com/users/13983103/a-k-m-intisar-islam"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1627310973,
+        "creation_date": 1627310973,
+        "answer_id": 68532008,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I faced a similar problem but not exact. Tried every possible solution and couldn't get rid of that error</p>\n<blockquote>\n<p>Each child in an array should have a unique &quot;key&quot; prop.</p>\n</blockquote>\n<p>Then I tried opening it in a different local host. I don't know how, but it worked!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3142160,
+          "reputation": 708,
+          "user_id": 2657424,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/463104d53d129997a034bb5d5fc80106?s=256&d=identicon&r=PG",
+          "display_name": "MiF",
+          "link": "https://stackoverflow.com/users/2657424/mif"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1471275822,
+        "creation_date": 1471275822,
+        "answer_id": 38958329,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I think, <code>.bind(this, arg1, arg2, ...)</code> in React's map - is bad code, because it is slow! 10-50 of <code>.bind(this)</code> in single render method - very slow code.<br/>\nI fix it like this:<br/>\n<em>Render method</em><br/>\n<code>&lt;tbody onClick={this.handleClickRow}&gt;</code><br/>\nmap of <code>&lt;tr data-id={listItem.id}&gt;</code><br/>\n<em>Handler</em><br/>\n<code>var id = $(ev.target).closest('tr').data().id</code></p>\n\n<p>Full code below:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"true\" data-console=\"true\" data-babel=\"true\">\r\n<div class=\"snippet-code snippet-currently-hidden\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>class MyGrid extends React.Component {\r\n  // In real, I get this from props setted by connect in Redux\r\n  state = {\r\n    list: [\r\n      {id:1, name:'Mike'},\r\n      {id:2, name:'Bob'},\r\n      {id:3, name:'Fred'}\r\n    ],\r\n    selectedItemId: 3\r\n  }\r\n  \r\n  render () {\r\n    const { list, selectedItemId }  = this.state\r\n    const { handleClickRow } = this\r\n\r\n    return (\r\n      &lt;table&gt;\r\n        &lt;tbody onClick={handleClickRow}&gt;\r\n          {list.map(listItem =&gt;(\r\n            &lt;tr key={listItem.id} data-id={listItem.id} className={selectedItemId===listItem.id ? 'selected' : ''}&gt;\r\n              &lt;td&gt;{listItem.id}&lt;/td&gt;\r\n              &lt;td&gt;{listItem.name}&lt;/td&gt;\r\n            &lt;/tr&gt;\r\n          ))}\r\n        &lt;/tbody&gt;\r\n      &lt;/table&gt;\r\n    )\r\n  }\r\n  \r\n  handleClickRow = (ev) =&gt; {\r\n    const target = ev.target\r\n    // You can use what you want to find TR with ID, I use jQuery\r\n    const dataset = $(target).closest('tr').data()\r\n    if (!dataset || !dataset.id) return\r\n    this.setState({selectedItemId:+dataset.id})\r\n    alert(dataset.id) // Have fun!\r\n  }\r\n}\r\n\r\nReactDOM.render(&lt;MyGrid/&gt;, document.getElementById(\"react-dom\"))</code></pre>\r\n<pre class=\"snippet-code-css lang-css prettyprint-override\"><code>table {\r\n  border-collapse: collapse;\r\n}\r\n\r\n.selected td {\r\n  background-color: rgba(0, 0, 255, 0.3);\r\n}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/react/15.0.2/react.min.js\"&gt;&lt;/script&gt;\r\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/react/15.0.2/react-dom.min.js\"&gt;&lt;/script&gt;\r\n&lt;script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js\"&gt;&lt;/script&gt;\r\n\r\n&lt;div id=\"react-dom\"&gt;&lt;/div&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6996606,
+          "reputation": 139,
+          "user_id": 5364085,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-qMslVvcFKbs/AAAAAAAAAAI/AAAAAAAAFP8/eimC0fzbBoQ/s256-rj/photo.jpg",
+          "display_name": "A.J",
+          "link": "https://stackoverflow.com/users/5364085/a-j"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1527402866,
+        "creation_date": 1527402866,
+        "answer_id": 50549639,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<hr>\n\n<p>most simple solution!</p>\n\n<p>in routing :</p>\n\n<pre><code>   &lt;Route path=\"/app/someUrl/:id\" exact component={binder} /&gt;\n</code></pre>\n\n<p>in react code :</p>\n\n<pre><code>componentDidMount() {\n    var id = window.location.href.split('/')[window.location.href.split('/').length - 1];\n    var queryString = \"http://url/api/controller/\" + id\n    $.getJSON(queryString)\n      .then(res =&gt; {\n        this.setState({ data: res });\n      });\n  }\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 145
+  }
+}

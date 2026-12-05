@@ -1,0 +1,2001 @@
+{
+  "fetched_at": "2026-11-11T15:00:44.586Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/28329382;28889826;37949981;32553158;29810914;34641582;58123398;34570758;35352638;54069253/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 5274129,
+          "reputation": 166,
+          "user_id": 4211516,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VVrdR.jpg?s=256",
+          "display_name": "Nischith",
+          "link": "https://stackoverflow.com/users/4211516/nischith"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1765566755,
+        "last_edit_date": 1765566755,
+        "creation_date": 1488458776,
+        "answer_id": 42555935,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React is a JavaScript Library where you can develop and run faster web applications.</p>\n<p>React Native lets you build mobile apps using only JavaScript. It is used for mobile application development. More information is on <em><a href=\"https://facebook.github.io/react-native/docs/getting-started.html\" rel=\"nofollow noreferrer\">React Native, Introduction</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 432975,
+          "reputation": 188,
+          "user_id": 4471457,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-GbLD3GECBj8/AAAAAAAAAAI/AAAAAAAAAVY/4y84DQyNO_U/s256-rj/photo.jpg",
+          "display_name": "Scott Blanch",
+          "link": "https://stackoverflow.com/users/4471457/scott-blanch"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1765575800,
+        "last_edit_date": 1765575800,
+        "creation_date": 1501013527,
+        "answer_id": 45312661,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In regards to a component lifecycle and all the other bells and whistles, it is mostly the same.</p>\n<p>The difference mostly is the <a href=\"https://en.wikipedia.org/wiki/React_(web_framework)#JSX\" rel=\"nofollow noreferrer\">JSX</a> markup used. React uses one that resembles HTML. The other is markup that is used by React Native to display the view.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 108569,
+          "reputation": 7762,
+          "user_id": 288096,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/L9kAT.jpg?s=256",
+          "display_name": "windmaomao",
+          "link": "https://stackoverflow.com/users/288096/windmaomao"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1765935570,
+        "last_edit_date": 1765935570,
+        "creation_date": 1625803795,
+        "answer_id": 68311173,
+        "question_id": 54069253,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The closure is not the only reason.</p>\n<p>Based on the source code of <code>useState</code> (simplified below), it seems to me the value is never assigned right away.</p>\n<p>An update action is queued when you invoke <code>setValue</code>. And after the schedule kicks in and only when you get to the next render, this update action then is applied to that state.</p>\n<p>Which means even if we don't have a closure issue, the React version of <code>useState</code> is not going to give you the new value right away. The new value doesn't even exist until next render.</p>\n<pre><code>  function useState(initialState) {\n    let hook;\n    ...\n\n    let baseState = hook.memoizedState;\n    if (hook.queue.pending) {\n      let firstUpdate = hook.queue.pending.next;\n\n      do {\n        const action = firstUpdate.action;\n        baseState = action(baseState);            // setValue HERE\n        firstUpdate = firstUpdate.next;\n      } while (firstUpdate !== hook.queue.pending);\n\n      hook.queue.pending = null;\n    }\n    hook.memoizedState = baseState;\n\n    return [baseState, dispatchAction.bind(null, hook.queue)];\n  }\n\nfunction dispatchAction(queue, action) {\n  const update = {\n    action,\n    next: null\n  };\n  if (queue.pending === null) {\n    update.next = update;\n  } else {\n    update.next = queue.pending.next;\n    queue.pending.next = update;\n  }\n  queue.pending = update;\n\n  isMount = false;\n  workInProgressHook = fiber.memoizedState;\n  schedule();\n}\n</code></pre>\n<p>There's also an article explaining the above in the similar way, <em><a href=\"https://dev.to/adamklein/we-don-t-know-how-react-state-hook-works-1lp8\" rel=\"nofollow noreferrer\">We don't know how React state hook works</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8458865,
+          "reputation": 4549,
+          "user_id": 6345261,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://i.sstatic.net/D7XUk.jpg?s=256",
+          "display_name": "S.Yadav",
+          "link": "https://stackoverflow.com/users/6345261/s-yadav"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1542967156,
+        "last_edit_date": 1542967156,
+        "creation_date": 1542966144,
+        "answer_id": 53444105,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can use refs in another way as-</p>\n\n<p>We are going to create a Parent element, it will render a <code>&lt;Child/&gt;</code> component.   As you can see, the component that will be rendered, you need to add the <em>ref</em> attribute and provide a name for it.<br>\nThen, the <code>triggerChildAlert</code> function, located in the parent class will access the refs property of the this context (when the <code>triggerChildAlert</code> function is triggered will access the child reference and it will has all the functions of the child element).  </p>\n\n<pre><code>class Parent extends React.Component {\n    triggerChildAlert(){\n        this.refs.child.callChildMethod();\n        // to get child parent returned  value-\n        // this.value = this.refs.child.callChildMethod();\n        // alert('Returned value- '+this.value);\n    }\n\n    render() {\n        return (\n            &lt;div&gt;\n                {/* Note that you need to give a value to the ref parameter, in this case child*/}\n                &lt;Child ref=\"child\" /&gt;\n                &lt;button onClick={this.triggerChildAlert}&gt;Click&lt;/button&gt;\n            &lt;/div&gt;\n        );\n    }\n}  \n</code></pre>\n\n<p>Now, the child component, as theoretically designed previously, will look like:  </p>\n\n<pre><code>class Child extends React.Component {\n    callChildMethod() {\n        alert('Hello World');\n        // to return some value\n        // return this.state.someValue;\n    }\n\n    render() {\n        return (\n            &lt;h1&gt;Hello&lt;/h1&gt;\n        );\n    }\n}\n</code></pre>\n\n<p>Here is the <a href=\"https://ourcodeworld.com/articles/read/327/how-to-execute-child-component-function-from-the-parent-component-in-react\" rel=\"noreferrer\">source code-</a><br>\nHope will help you !</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11901859,
+          "reputation": 4940,
+          "user_id": 8709603,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Hs2yu.jpg?s=256",
+          "display_name": "Charith Jayasanka",
+          "link": "https://stackoverflow.com/users/8709603/charith-jayasanka"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1608452491,
+        "last_edit_date": 1608452491,
+        "creation_date": 1579676695,
+        "answer_id": 59854304,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simply create a function like this</p>\n<pre><code>  function methodName(params) {\n    //the thing  you wanna do\n  }\n</code></pre>\n<p>and call it in the place you need</p>\n<pre><code> &lt;Icon onClick = {() =&gt; { methodName(theParamsYouwantToPass);} }/&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16513108,
+          "reputation": 151,
+          "user_id": 11931314,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-9Nd3r6Elf9M/AAAAAAAAAAI/AAAAAAAAAAA/ACHi3rcqekDZrkMas1IZoOlM8rNiyjI1bA/s256-rj/photo.jpg",
+          "display_name": "Basurp Patil",
+          "link": "https://stackoverflow.com/users/11931314/basurp-patil"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1652607997,
+        "creation_date": 1652607997,
+        "answer_id": 72247160,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here are the React docs that explain well using the Key property, the key should be defined at the parent component it should not be used inside the child component.<a href=\"https://reactjs.org/docs/lists-and-keys.html#extracting-components-with-keys\" rel=\"noreferrer\">React Docs</a></p>\n<p><a href=\"https://i.sstatic.net/B0UWZ.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/B0UWZ.png\" alt=\"enter image description here\" /></a></p>\n<p><a href=\"https://i.sstatic.net/WbMzO.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/WbMzO.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8069357,
+          "reputation": 411,
+          "user_id": 6082577,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-k7YbdRCXsYg/AAAAAAAAAAI/AAAAAAAADJA/I4-CqtJ1RX0/s256-rj/photo.jpg",
+          "display_name": "Pavel Tashev",
+          "link": "https://stackoverflow.com/users/6082577/pavel-tashev"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1674307092,
+        "creation_date": 1674307092,
+        "answer_id": 75193631,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>That one worked for me:</p>\n<pre><code>&lt;input autoFocus={true} /&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7086416,
+          "reputation": 105696,
+          "user_id": 5423108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WtfBG.png?s=256",
+          "display_name": "Alireza",
+          "link": "https://stackoverflow.com/users/5423108/alireza"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1522884956,
+        "last_edit_date": 1522884956,
+        "creation_date": 1497025103,
+        "answer_id": 44462495,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You don't need <code>getInputDOMNode</code>?? in this case... </p>\n\n<p>Just simply get the <code>ref</code> and <code>focus()</code> it when component gets mounted -- <strong>componentDidMount</strong>...</p>\n\n<pre><code>import React from 'react';\nimport { render } from 'react-dom';\n\nclass myApp extends React.Component {\n\n  componentDidMount() {\n    this.nameInput.focus();\n  }\n\n  render() {\n    return(\n      &lt;div&gt;\n        &lt;input ref={input =&gt; { this.nameInput = input; }} /&gt;\n      &lt;/div&gt;\n    );\n  }\n\n}\n\nReactDOM.render(&lt;myApp /&gt;, document.getElementById('root'));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13922784,
+          "reputation": 384,
+          "user_id": 10052820,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5bea3e05aad55225087d17d5fe0dec91?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Uzama Zaid",
+          "link": "https://stackoverflow.com/users/10052820/uzama-zaid"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1765582455,
+        "last_edit_date": 1765582455,
+        "creation_date": 1555528955,
+        "answer_id": 55734637,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React is manipulating the with HTML <a href=\"https://en.wikipedia.org/wiki/Document_Object_Model\" rel=\"nofollow noreferrer\">DOM</a>.</p>\n<p>But React Native is manipulating with mobile (<a href=\"https://en.wikipedia.org/wiki/IOS\" rel=\"nofollow noreferrer\">iOS</a> and Android) native UI_ components.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7116051,
+          "reputation": 8966,
+          "user_id": 5442308,
+          "user_type": "registered",
+          "accept_rate": 43,
+          "profile_image": "https://www.gravatar.com/avatar/32f461e58c34af6900d7da807934c861?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Matt Aft",
+          "link": "https://stackoverflow.com/users/5442308/matt-aft"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1765584697,
+        "last_edit_date": 1765584697,
+        "creation_date": 1572239561,
+        "answer_id": 58586035,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a more comprehensive answer with examples:</p>\n<h3>React</h3>\n<p>React is a component-based UI library that uses a &quot;shadow DOM&quot; to efficiently update the DOM with what has changed, instead of rebuilding the entire DOM tree for every change. It was initially built for web applications, but it can now be used for mobile and 3D/<a href=\"https://en.wikipedia.org/wiki/Virtual_reality\" rel=\"nofollow noreferrer\">VR</a> as well.</p>\n<p>Components between React and React Native cannot be interchanged, because React Native maps to native mobile UI elements, but business logic and non-render related code can be reused.</p>\n<h3>ReactDOM</h3>\n<p>It was initially included with the React library, but it was split out, once React was being used for other platforms than just web. It serves as the entry point to the DOM and is used in union with React.</p>\n<p>Example:</p>\n<pre><code>import React from 'react';\nimport ReactDOM from 'react-dom';\n\nclass App extends Component {\n    state = {\n        data: [],\n    }\n\n    componentDidMount() {\n        const data = API.getData(); // Fetch some data\n        this.setState({ data })\n    }\n\n    clearData = () =&gt; {\n        this.setState({\n            data: [],\n        });\n    }\n\n    render() {\n        return (\n            &lt;div&gt;\n                {this.state.data.map((data) =&gt; (\n                    &lt;p key={data.id}&gt;{data.label}&lt;/p&gt;\n                ))}\n                &lt;button onClick={this.clearData}&gt;\n                    Clear list\n                &lt;/button&gt;\n            &lt;/div&gt;\n        );\n    }\n}\n\nReactDOM.render(App, document.getElementById('app'));\n</code></pre>\n<h3>React Native</h3>\n<p>React Native is a cross-platform mobile framework that uses React and communicates between Javascript and its native counterpart via a &quot;bridge&quot;. Due to this, a lot of UI structuring has to be different when using React Native. For example: when building a list, you will run into major performance issues if you try to use <code>map</code> to build out the list instead of React Native's <code>FlatList</code>. React Native can be used to build out iOS/Android mobile apps, as well as for smart watches and TV's.</p>\n<h4>Expo</h4>\n<p><a href=\"https://github.com/expo/expo\" rel=\"nofollow noreferrer\">Expo</a> is the go-to when starting a new React Native app.</p>\n<blockquote>\n<p>Expo is a framework and a platform for universal React applications. It is a set of tools and services built around React Native and native platforms that help you develop, build, deploy, and quickly iterate on iOS, Android, and web apps</p>\n</blockquote>\n<p><strong>Note:</strong> When using Expo, you can only use the Native APIs they provide. All additional libraries you include will need to be pure JavaScript code or you will need to eject Expo.</p>\n<p>Same example using React Native:</p>\n<pre><code>import React, { Component } from 'react';\nimport { Flatlist, View, Text, StyleSheet } from 'react-native';\n\nexport default class App extends Component {\n    state = {\n        data: [],\n    }\n\n    componentDidMount() {\n        const data = API.getData(); // Fetch some data\n        this.setState({ data })\n    }\n\n    clearData = () =&gt; {\n        this.setState({\n            data: [],\n        });\n    }\n\n    render() {\n        return (\n            &lt;View style={styles.container}&gt;\n                &lt;FlatList\n                    data={this.state.data}\n                    renderItem={({ item }) =&gt; &lt;Text key={item.id}&gt;{item.label}&lt;/Text&gt;}\n                /&gt;\n                &lt;Button title=&quot;Clear list&quot; onPress={this.clearData}&gt;&lt;/Button&gt;\n            &lt;/View&gt;\n        );\n    }\n\n}\n\nconst styles = StyleSheet.create({\n    container: {\n        flex: 1,\n    },\n});\n</code></pre>\n<h3>Differences:</h3>\n<ul>\n<li><p>Notice that everything outside of render can remain the same, this is why business logic/lifecycle logic code can be reused across React and React Native</p>\n</li>\n<li><p>In React Native, all components need to be imported from <em>react-native</em> or another UI library</p>\n</li>\n<li><p>Using certain APIs that map to native components are usually going to be more performant than trying to handle everything on the JavaScript side. For example, mapping components to build a list vs. using flatlist</p>\n</li>\n<li><p>Subtle differences: things like <code>onClick</code> turn into <code>onPress</code>, React Native uses style sheets to define styles in a more performant way, and React Native uses <a href=\"https://en.wikipedia.org/wiki/CSS_Flexible_Box_Layout\" rel=\"nofollow noreferrer\">Flexbox</a> as the default layout structure to keep things responsive.</p>\n</li>\n<li><p>Since there is there isn’t any traditional &quot;DOM&quot; in React Native, only pure JavaScript libraries can be used across both React and React Native</p>\n</li>\n</ul>\n<h3>React360</h3>\n<p>It's also worth mentioning that React can also be used to develop 3D/VR applications, using <a href=\"https://facebook.github.io/react-360/\" rel=\"nofollow noreferrer\">React360</a>. The component structure is very similar to React Native.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 449693,
+          "reputation": 960,
+          "user_id": 844628,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/09713975499984ff684c47f8d35e7c76?s=256&d=identicon&r=PG",
+          "display_name": "Melounek",
+          "link": "https://stackoverflow.com/users/844628/melounek"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1589176225,
+        "last_edit_date": 1589176225,
+        "creation_date": 1589144386,
+        "answer_id": 61718664,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import { useClickAway } from \"react-use\";\n\nuseClickAway(ref, () =&gt; console.log('OUTSIDE CLICKED'));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 403699,
+          "reputation": 1222,
+          "user_id": 771600,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://www.gravatar.com/avatar/731cb66cfc1440bf854021a8c894e9ce?s=256&d=identicon&r=PG",
+          "display_name": "Raza",
+          "link": "https://stackoverflow.com/users/771600/raza"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1425600874,
+        "creation_date": 1425600874,
+        "answer_id": 28890286,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can put that method call inside the render function. Or inside the life cycle method, <code>componentDidUpdate</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1796782,
+          "reputation": 1152,
+          "user_id": 1636026,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/iW3cB.png?s=256",
+          "display_name": "Vladimirs Matusevics",
+          "link": "https://stackoverflow.com/users/1636026/vladimirs-matusevics"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1459249083,
+        "creation_date": 1459249083,
+        "answer_id": 36282368,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>class extends React.Component {\n    onClickDiv = (column) =&gt; {\n        // do stuff\n    }\n    render() {\n        return &lt;div onClick={() =&gt; this.onClickDiv('123')} /&gt;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6542394,
+          "reputation": 632,
+          "user_id": 5059407,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/83gMg.jpg?s=256",
+          "display_name": "Anthony Garant",
+          "link": "https://stackoverflow.com/users/5059407/anthony-garant"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1496447483,
+        "last_edit_date": 1496447483,
+        "creation_date": 1487100825,
+        "answer_id": 42234674,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For those who need absolute positioning, a simple option I opted for is to add a wrapper component that is styled to cover the whole page with a transparent background. Then you can add an onClick on this element to close your inside component. </p>\n\n<pre><code>&lt;div style={{\n        position: 'fixed',\n        top: '0', right: '0', bottom: '0', left: '0',\n        zIndex: '1000',\n      }} onClick={() =&gt; handleOutsideClick()} &gt;\n    &lt;Content style={{position: 'absolute'}}/&gt;\n&lt;/div&gt;\n</code></pre>\n\n<p>As it is right now if you add a click handler on content, the event will also be propagated to the upper div and therefore trigger the handlerOutsideClick. If this is not your desired behavior, simply stop the event progation on your handler.</p>\n\n<pre><code>&lt;Content style={{position: 'absolute'}} onClick={e =&gt; {\n                                          e.stopPropagation();\n                                          desiredFunctionCall();\n                                        }}/&gt;\n</code></pre>\n\n<p>`</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 35249,
+          "reputation": 31749,
+          "user_id": 99777,
+          "user_type": "registered",
+          "accept_rate": 32,
+          "profile_image": "https://www.gravatar.com/avatar/851524689a35bd68e0ccd953997c99db?s=256&d=identicon&r=PG",
+          "display_name": "joeytwiddle",
+          "link": "https://stackoverflow.com/users/99777/joeytwiddle"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1597743560,
+        "last_edit_date": 1597743560,
+        "creation_date": 1534751962,
+        "answer_id": 51926374,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are doing this simply because you want the Child to provide a re-usable trait to its parents, then you might consider doing that <a href=\"https://reactjs.org/docs/render-props.html\" rel=\"nofollow noreferrer\">using render-props</a> instead.</p>\n<p>That technique actually turns the structure upside down.  The <code>Child</code> now wraps the parent, so I have renamed it to <code>AlertTrait</code> below.  I kept the name <code>Parent</code> for continuity, although it is not really a parent now.</p>\n<pre class=\"lang-js prettyprint-override\"><code>// Use it like this:\n\n  &lt;AlertTrait renderComponent={Parent}/&gt;\n\n\nclass AlertTrait extends Component {\n  // You will need to bind this function, if it uses 'this'\n  doAlert() {\n    alert('clicked');\n  }\n  render() {\n    return this.props.renderComponent({ doAlert: this.doAlert });\n  }\n}\n\nclass Parent extends Component {\n  render() {\n    return (\n      &lt;button onClick={this.props.doAlert}&gt;Click&lt;/button&gt;\n    );\n  }\n}\n</code></pre>\n<p>In this case, the AlertTrait provides one or more traits which it passes down as props to whatever component it was given in its <code>renderComponent</code> prop.</p>\n<p>The Parent receives <code>doAlert</code> as a prop, and can call it when needed.</p>\n<p>(For clarity, I called the prop <code>renderComponent</code> in the above example.  But in the React docs linked above, they just call it <code>render</code>.)</p>\n<p>The Trait component can render stuff surrounding the Parent, in its render function, but it does not render anything inside the parent.  Actually it could render things inside the Parent, if it passed another prop (e.g. <code>renderChild</code>) to the parent, which the parent could then use during its render method.</p>\n<p>This is somewhat different from what the OP asked for, but some people might end up here (like we did) because they wanted to create a reusable trait, and thought that a child component was a good way to do that.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23966033,
+          "reputation": 311,
+          "user_id": 18567274,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d5066136d85e63728f94911e5b2d0ef6?s=256&d=identicon&r=PG",
+          "display_name": "Taras Shevchenko",
+          "link": "https://stackoverflow.com/users/18567274/taras-shevchenko"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1693981102,
+        "last_edit_date": 1693981102,
+        "creation_date": 1666272695,
+        "answer_id": 74140747,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import { RefObject, useEffect } from 'react';\n\nconst useClickOutside = &lt;T extends HTMLElement&gt;(ref: RefObject&lt;T&gt;, fn: () =&gt; void) =&gt; {\n    useEffect(() =&gt; {\n        const element = ref?.current;\n        function handleClickOutside(event: Event) {\n            if (element &amp;&amp; !element.contains(event.target as Node | null)) {\n                fn();\n            }\n        }\n        document.addEventListener('mousedown', handleClickOutside);\n        return () =&gt; {\n            document.removeEventListener('mousedown', handleClickOutside);\n        };\n    }, [ref, fn]);\n};\n\nexport default useClickOutside;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11364630,
+          "reputation": 396,
+          "user_id": 8331896,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fed32240067b75a07d3d3b18297c17a4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "CsAlkemy",
+          "link": "https://stackoverflow.com/users/8331896/csalkemy"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1736309712,
+        "last_edit_date": 1736309712,
+        "creation_date": 1684821002,
+        "answer_id": 76311614,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This one works fine for me</p>\n<pre><code>const urlParams = new URLSearchParams(window.location.search);\nconst lang = urlParams.get('lang');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 942071,
+          "reputation": 4102,
+          "user_id": 969984,
+          "user_type": "registered",
+          "accept_rate": 43,
+          "profile_image": "https://www.gravatar.com/avatar/7652344b8dfa55e29f7e4ec91118bb72?s=256&d=identicon&r=PG",
+          "display_name": "nizam.sp",
+          "link": "https://stackoverflow.com/users/969984/nizam-sp"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1455521434,
+        "creation_date": 1455521434,
+        "answer_id": 35403713,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>this.props.params.your_param_name</code> will work.</p>\n\n<p>This is the way to get the params from your query string.<br/>\nPlease do <code>console.log(this.props);</code> to explore all the possibilities.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7841989,
+          "reputation": 284305,
+          "user_id": 5928186,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://i.sstatic.net/9j9hj.jpg?s=256",
+          "display_name": "Shubham Khatri",
+          "link": "https://stackoverflow.com/users/5928186/shubham-khatri"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1524637680,
+        "creation_date": 1524637680,
+        "answer_id": 50015390,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>React router</code> from v4 onwards no longer gives you the <code>query params</code> directly in its <code>location</code> object. The reason being</p>\n\n<blockquote>\n  <p>There are a number of popular packages that do query string\n  parsing/stringifying slightly differently, and each of these\n  differences might be the \"correct\" way for some users and \"incorrect\"\n  for others. If React Router picked the \"right\" one, it would only be\n  right for some people. Then, it would need to add a way for other\n  users to substitute in their preferred query parsing package. There is\n  no internal use of the search string by React Router that requires it\n  to parse the key-value pairs, so it doesn't have a need to pick which\n  one of these should be \"right\".</p>\n</blockquote>\n\n<p>Having included that, It would just make more sense to just parse location.search in your view components that are expecting a query object.</p>\n\n<p>You can do this generically by overriding the <code>withRouter</code> from <code>react-router</code> like</p>\n\n<p>customWithRouter.js</p>\n\n<pre><code>import { compose, withPropsOnChange } from 'recompose';\nimport { withRouter } from 'react-router';\nimport queryString from 'query-string';\n\nconst propsWithQuery = withPropsOnChange(\n    ['location', 'match'],\n    ({ location, match }) =&gt; {\n        return {\n            location: {\n                ...location,\n                query: queryString.parse(location.search)\n            },\n            match\n        };\n    }\n);\n\nexport default compose(withRouter, propsWithQuery)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9017619,
+          "reputation": 15807,
+          "user_id": 6719819,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://i.sstatic.net/HmF9I.jpg?s=256",
+          "display_name": "Daniel",
+          "link": "https://stackoverflow.com/users/6719819/daniel"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1550710028,
+        "creation_date": 1550710028,
+        "answer_id": 54797529,
+        "question_id": 34570758,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are synchronous action creators and then there are asynchronous action creators.</p>\n\n<p>A synchronous action creator is one that when we call it, it immediately returns an Action object with all the relevant data attached to that object and its ready to be processed by our reducers.</p>\n\n<p>Asynchronous action creators is one in which it will require a little bit of time before it is ready to eventually dispatch an action.</p>\n\n<p>By definition, anytime you have an action creator that makes a network request, it is always going to qualify as an async action creator.</p>\n\n<p>If you want to have asynchronous action creators inside of a Redux application you have to install something called a middleware that is going to allow you to deal with those asynchronous action creators.</p>\n\n<p>You can verify this in the error message that tells us use custom middleware for async actions.</p>\n\n<p>So what is a middleware and why do we need it for async flow in Redux?</p>\n\n<p>In the context of redux middleware such as redux-thunk, a middleware helps us deal with asynchronous action creators as that is something that Redux cannot handle out of the box.</p>\n\n<p>With a middleware integrated into the Redux cycle, we are still calling action creators, that is going to return an action that will be dispatched but now when we dispatch an action, rather than sending it directly off to all of our reducers, we are going to say that an action will be sent through all the different middleware inside the application.</p>\n\n<p>Inside of a single Redux app, we can have as many or as few middleware as we want. For the most part, in the projects we work on we will have one or two middleware hooked up to our Redux store.</p>\n\n<p>A middleware is a plain JavaScript function that will be called with every single action that we dispatch. Inside of that function a middleware has the opportunity to stop an action from being dispatched to any of the reducers, it can modify an action or just mess around with an action in any way you which for example, we could create a middleware that console logs every action you dispatch just for your viewing pleasure.</p>\n\n<p>There are a tremendous number of open source middleware you can install as dependencies into your project.</p>\n\n<p>You are not limited to only making use of open source middleware or installing them as dependencies. You can write your own custom middleware and use it inside of your Redux store.</p>\n\n<p>One of the more popular uses of middleware (and getting to your answer) is for dealing with asynchronous action creators, probably the most popular middleware out there is redux-thunk and it is about helping you deal with asynchronous action creators.</p>\n\n<p>There are many other types of middleware that also help you in dealing with asynchronous action creators.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15416318,
+          "reputation": 535,
+          "user_id": 11121681,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-1Kkg6WLbPmk/AAAAAAAAAAI/AAAAAAAAA3M/AI8LZa-ZLvw/s256-rj/photo.jpg",
+          "display_name": "Raj D",
+          "link": "https://stackoverflow.com/users/11121681/raj-d"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1765580364,
+        "last_edit_date": 1765580364,
+        "creation_date": 1552722223,
+        "answer_id": 55194561,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In simple terms:</p>\n<p>React is the parent library which returns something to render as per the host environment (browser, mobile, server, desktop, etc.).\nApart from rendering, it also provides other methods, like lifecycle hooks, etc.</p>\n<p>In the browser, it uses another library, <a href=\"https://en.wikipedia.org/wiki/React_(software)#Components\" rel=\"nofollow noreferrer\">React DOM</a>, to render DOM elements.\nIn mobile, it uses React Native components to render platform-specific (both iOS and Android) native UI components.</p>\n<p>So,</p>\n<p>React + React DOM = web development</p>\n<p>React + React Native = mobile development</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5577567,
+          "reputation": 3705,
+          "user_id": 4420543,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://www.gravatar.com/avatar/ca230dc7bf527bf7908a5390a7ed912b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "andras",
+          "link": "https://stackoverflow.com/users/4420543/andras"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1645739457,
+        "last_edit_date": 1645739457,
+        "creation_date": 1623653545,
+        "answer_id": 67965934,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use the following react hook:</p>\n<ol>\n<li>Hook state updates if the url changes</li>\n<li><code>SSR</code>: <code>typeof window === &quot;undefined&quot;</code>, just checking <code>window</code> causes errors (try it out)</li>\n<li><code>Proxy</code> object hides implementation, so <code>undefined</code> is returned instead of <code>null</code></li>\n</ol>\n<p>So this is the function to get the search param as object:</p>\n<pre><code>const getSearchParams = &lt;T extends object&gt;(): Partial&lt;T&gt; =&gt; {\n    // server side rendering\n    if (typeof window === &quot;undefined&quot;) {\n        return {}\n    }\n\n    const params = new URLSearchParams(window.location.search) \n\n    return new Proxy(params, {\n        get(target, prop, receiver) {\n            return target.get(prop as string) || undefined\n        },\n    }) as T\n}\n</code></pre>\n<p>And then use it as hook like that:</p>\n<pre><code>const useSearchParams = &lt;T extends object = any&gt;(): Partial&lt;T&gt; =&gt; {\n    const [searchParams, setSearchParams] = useState(getSearchParams())\n\n    useEffect(() =&gt; {\n        setSearchParams(getSearchParams())\n    }, [typeof window === &quot;undefined&quot; ? &quot;once&quot; : window.location.search])\n\n    return searchParams\n}\n\n</code></pre>\n<p>If your url looks like this:</p>\n<p><code>/app?page=2&amp;count=10</code></p>\n<p>You can just read it like this:</p>\n<pre><code>const { page, count } = useQueryParams();\n\nconsole.log(page, count)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7401183,
+          "reputation": 484,
+          "user_id": 5631578,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/HHtvn.jpg?s=256",
+          "display_name": "Foyez",
+          "link": "https://stackoverflow.com/users/5631578/foyez"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1623690481,
+        "last_edit_date": 1623690481,
+        "creation_date": 1623690176,
+        "answer_id": 67974404,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You should use a unique value for each children key of <code>tbody</code> where</p>\n<ul>\n<li>the value cannot not be <strong>identical (same)</strong> to its sibling</li>\n<li>should not change between renders</li>\n</ul>\n<p>For example, the key value can be <strong>database id</strong> or <strong><a href=\"https://en.wikipedia.org/wiki/Universally_unique_identifier\" rel=\"noreferrer\">UUID (Universal Unique Identifier)</a></strong>.</p>\n<p>Here the keys are handling manually:</p>\n<pre><code>&lt;tbody&gt;\n  {rows.map((row) =&gt; &lt;ObjectRow key={row.uuid} /&gt;)}\n&lt;/tbody&gt;\n</code></pre>\n<p>You can also let React handle the keys using <a href=\"https://reactjs.org/docs/react-api.html#reactchildrentoarray\" rel=\"noreferrer\">React.Children.toArray</a></p>\n<pre><code>&lt;tbody&gt;\n  {React.Children.toArray(rows.map((row) =&gt; &lt;ObjectRow /&gt;))}\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7866567,
+          "reputation": 766,
+          "user_id": 5945222,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/lzcde.jpg?s=256",
+          "display_name": "Chilaxathor",
+          "link": "https://stackoverflow.com/users/5945222/chilaxathor"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1637937988,
+        "last_edit_date": 1637937988,
+        "creation_date": 1637933177,
+        "answer_id": 70125147,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>React Router v6</strong></p>\n<p>Source: <a href=\"https://ultimatecourses.com/blog/query-strings-search-params-react-router\" rel=\"noreferrer\">Getting Query Strings (Search Params) in React Router</a></p>\n<p>Use the new <code>useSearchParams</code> hook and the <code>.get()</code> method:</p>\n<pre><code>const Users = () =&gt; {\n  const [searchParams] = useSearchParams();\n  console.log(searchParams.get('sort')); // 'name'\n\n  return &lt;div&gt;Users&lt;/div&gt;;\n};\n</code></pre>\n<p>With this approach, you can read one or a few params.</p>\n<p><strong>BONUS Get params as an object:</strong></p>\n<p>If you need to get all query string params at once, then we can use <code>Object.fromEntries</code> like this:</p>\n<pre><code>const Users = () =&gt; {\n  const [searchParams] = useSearchParams();\n  console.log(Object.fromEntries([...searchParams])); // ▶ { sort: 'name', order: 'asecnding' }\n  return &lt;div&gt;Users&lt;/div&gt;;\n};\n</code></pre>\n<p>Read <a href=\"https://reactrouter.com/docs/en/v6/examples/search-params\" rel=\"noreferrer\">more</a> and live demo: <a href=\"https://ultimatecourses.com/blog/query-strings-search-params-react-router\" rel=\"noreferrer\">Getting Query Strings (Search Params) in React Router</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2849266,
+          "reputation": 12944,
+          "user_id": 2446799,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://www.gravatar.com/avatar/a1d0a6ebd3b81136dff81a2294cbc953?s=256&d=identicon&r=PG",
+          "display_name": "pie6k",
+          "link": "https://stackoverflow.com/users/2446799/pie6k"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1484414908,
+        "last_edit_date": 1484414908,
+        "creation_date": 1484414305,
+        "answer_id": 41652791,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is my approach (demo - <a href=\"https://jsfiddle.net/agymay93/4/\" rel=\"noreferrer\">https://jsfiddle.net/agymay93/4/</a>):</p>\n\n<p>I've created special component called <code>WatchClickOutside</code> and it can be used like (I assume <code>JSX</code> syntax):</p>\n\n<pre><code>&lt;WatchClickOutside onClickOutside={this.handleClose}&gt;\n  &lt;SomeDropdownEtc&gt;\n&lt;/WatchClickOutside&gt;\n</code></pre>\n\n<p>Here is code of <code>WatchClickOutside</code> component:</p>\n\n<pre><code>import React, { Component } from 'react';\n\nexport default class WatchClickOutside extends Component {\n  constructor(props) {\n    super(props);\n    this.handleClick = this.handleClick.bind(this);\n  }\n\n  componentWillMount() {\n    document.body.addEventListener('click', this.handleClick);\n  }\n\n  componentWillUnmount() {\n    // remember to remove all events to avoid memory leaks\n    document.body.removeEventListener('click', this.handleClick);\n  }\n\n  handleClick(event) {\n    const {container} = this.refs; // get container that we'll wait to be clicked outside\n    const {onClickOutside} = this.props; // get click outside callback\n    const {target} = event; // get direct click event target\n\n    // if there is no proper callback - no point of checking\n    if (typeof onClickOutside !== 'function') {\n      return;\n    }\n\n    // if target is container - container was not clicked outside\n    // if container contains clicked target - click was not outside of it\n    if (target !== container &amp;&amp; !container.contains(target)) {\n      onClickOutside(event); // clicked outside - fire callback\n    }\n  }\n\n  render() {\n    return (\n      &lt;div ref=\"container\"&gt;\n        {this.props.children}\n      &lt;/div&gt;\n    );\n  }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2366884,
+          "reputation": 1473,
+          "user_id": 2072416,
+          "user_type": "registered",
+          "accept_rate": 74,
+          "profile_image": "https://www.gravatar.com/avatar/f9289d6edbee09a200dcd377a26a6ba7?s=256&d=identicon&r=PG",
+          "display_name": "Ashish P",
+          "link": "https://stackoverflow.com/users/2072416/ashish-p"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1765577006,
+        "last_edit_date": 1765577006,
+        "creation_date": 1521091393,
+        "answer_id": 49292117,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React is a JavaScript library which is used to build web interfaces. You would need a bundler, like <a href=\"https://en.wikipedia.org/wiki/Webpack\" rel=\"nofollow noreferrer\">Webpack</a>, and try to install modules you would need to build your website.</p>\n<p>React Native is a JavaScript framework, and it comes with everything you need to write multi-platform apps (like iOS or Android). You would need <a href=\"https://en.wikipedia.org/wiki/Xcode\" rel=\"nofollow noreferrer\">Xcode</a> and <a href=\"https://en.wikipedia.org/wiki/Android_Studio\" rel=\"nofollow noreferrer\">Android Studio</a> installed to build and deploy your app.</p>\n<p>Unlike React, React Native doesn't use HTML, but similar components that you can use across <a href=\"https://en.wikipedia.org/wiki/IOS\" rel=\"nofollow noreferrer\">iOS</a> and <a href=\"https://en.wikipedia.org/wiki/Android_%28operating_system%29\" rel=\"nofollow noreferrer\">Android</a> to build your app. These components use real native components to build the iOS and Android apps. Due to this, React Native apps feel real unlike other hybrid development platforms. Components also increase reusability of your code, as you don't need to create the same user interface again on iOS and Android.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8788168,
+          "reputation": 19161,
+          "user_id": 6569224,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VNg6V.jpg?s=256",
+          "display_name": "Mahdi Bashirpour",
+          "link": "https://stackoverflow.com/users/6569224/mahdi-bashirpour"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1527419812,
+        "creation_date": 1527419812,
+        "answer_id": 50551566,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just add the <strong>unique key</strong> to the your Components </p>\n\n<pre><code>data.map((marker)=&gt;{\n    return(\n        &lt;YourComponents \n            key={data.id}     // &lt;----- unique key\n        /&gt;\n    );\n})\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6130455,
+          "reputation": 520,
+          "user_id": 4780827,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zcrbb.jpg?s=256",
+          "display_name": "Anas Alpure",
+          "link": "https://stackoverflow.com/users/4780827/anas-alpure"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1548412534,
+        "last_edit_date": 1548412534,
+        "creation_date": 1533277870,
+        "answer_id": 51666551,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>componentDidMount(){\n    //http://localhost:3000/service/anas\n    //&lt;Route path=\"/service/:serviceName\" component={Service} /&gt;\n    const {params} =this.props.match;\n    this.setState({ \n        title: params.serviceName ,\n        content: data.Content\n    })\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 900772,
+          "reputation": 469,
+          "user_id": 984352,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/57ba579d59c5ab6b19388ab13ef4ea8a?s=256&d=identicon&r=PG",
+          "display_name": "jhchnc",
+          "link": "https://stackoverflow.com/users/984352/jhchnc"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1554486085,
+        "last_edit_date": 1554486085,
+        "creation_date": 1552076502,
+        "answer_id": 55070481,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I realize this is pretty late to the party, but I think a much simpler solution could satisfy many use cases:</p>\n\n<pre><code>    handleEdit(event) {\n        let value = event.target.value;\n    }\n\n    ...\n\n    &lt;button\n        value={post.id}\n        onClick={this.handleEdit} &gt;Edit&lt;/button&gt;\n</code></pre>\n\n<p>I presume you could also use a <code>data-</code> attribute.</p>\n\n<p>Simple, semantic.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3220974,
+          "reputation": 618,
+          "user_id": 2718451,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/631af72c45788d15820e625ef8558296?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rudy Huynh",
+          "link": "https://stackoverflow.com/users/2718451/rudy-huynh"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1561195814,
+        "creation_date": 1561195814,
+        "answer_id": 56714289,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Maybe a bit late but this react hook can help you get/set values in URL query: <a href=\"https://github.com/rudyhuynh/use-url-search-params\" rel=\"noreferrer\">https://github.com/rudyhuynh/use-url-search-params</a> (written by me).</p>\n\n<p>It works with or without <code>react-router</code>.\nBelow is code sample in your case:</p>\n\n<pre><code>import React from \"react\";\nimport { useUrlSearchParams } from \"use-url-search-params\";\n\nconst MyComponent = () =&gt; {\n  const [params, setParams] = useUrlSearchParams()\n  return (\n    &lt;div&gt;\n      __firebase_request_key: {params.__firebase_request_key}\n    &lt;/div&gt;\n  )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10119902,
+          "reputation": 6202,
+          "user_id": 7477198,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5633be6e6da8fe3533ea314ae104f82a?s=256&d=identicon&r=PG",
+          "display_name": "Haseeb A",
+          "link": "https://stackoverflow.com/users/7477198/haseeb-a"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1626671283,
+        "last_edit_date": 1626671283,
+        "creation_date": 1614700358,
+        "answer_id": 66442653,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The logic is simple.</p>\n<p><code>Create a function in parent using child or use ref.</code></p>\n<p>I prefer the creating function in parent using child. There are multiple ways to do it.</p>\n<p>When using functional components</p>\n<h3 id=\"in-parent-qlzg\">In Parent</h3>\n<pre class=\"lang-js prettyprint-override\"><code>function Parent(){\n  const [functionToCall, createFunctionToCall] = useState(()=&gt;()=&gt;{})\n\n  return (\n   &lt;Child createFunctionToCall={createFunctionToCall} /&gt;\n  )\n}\n</code></pre>\n<h3 id=\"in-child-r993\">In Child</h3>\n<pre class=\"lang-js prettyprint-override\"><code>function Child({createFunctionToCall}){\n  useEffect(()=&gt;{\n    function theFunctionToCall(){\n      // do something like setting something\n      // don't forget to set dependancies properly.\n    }\n    createFunctionToCall(()=&gt;theFunctionToCall)\n  },[createFunctionToCall])\n}\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2782601,
+          "reputation": 1528,
+          "user_id": 2394837,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/ZFKGVvmS.jpg?s=256",
+          "display_name": "AmirHossein Rezaei",
+          "link": "https://stackoverflow.com/users/2394837/amirhossein-rezaei"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1644128162,
+        "last_edit_date": 1644128162,
+        "creation_date": 1640020868,
+        "answer_id": 70425631,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This pattern is similar to @brickingup <a href=\"https://stackoverflow.com/a/45582558/2394837\">answer</a>. But in this version you can set as many child actions you want.</p>\n<pre><code>import { useEffect } from &quot;react&quot;;\n\nexport const Parent = () =&gt; {\n  const childEvents = { click: () =&gt; {} };\n\n  return (\n    &lt;div onClick={() =&gt; childEvents.click()}&gt;\n      &lt;Child events={childEvents}&gt;&lt;/Child&gt;\n    &lt;/div&gt;\n  );\n};\n\nexport const Child = (props) =&gt; {\n  const click = () =&gt; {\n    alert(&quot;click from child&quot;);\n  };\n\n  useEffect(() =&gt; {\n    if (props.events) {\n      props.events.click = click;\n    }\n  }, []);\n\n  return &lt;span&gt;Child Component&lt;/span&gt;;\n};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9585668,
+          "reputation": 4309,
+          "user_id": 7123519,
+          "user_type": "registered",
+          "accept_rate": 95,
+          "profile_image": "https://i.sstatic.net/fnNPT.png?s=256",
+          "display_name": "Sebastian Nielsen",
+          "link": "https://stackoverflow.com/users/7123519/sebastian-nielsen"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1648992094,
+        "creation_date": 1648992094,
+        "answer_id": 71726310,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Typescript + simplified version of @ford04's proposal:</p>\n<h3><code>useOuterClick</code> API</h3>\n<pre><code>const Client = () =&gt; {\n  const ref = useOuterClick&lt;HTMLDivElement&gt;(e =&gt; { /* Custom-event-handler */ });\n  return &lt;div ref={ref}&gt; Inside &lt;/div&gt; \n};\n</code></pre>\n<h3>Implementation</h3>\n<pre><code>export default function useOuterClick&lt;T extends HTMLElement&gt;(callback: Function) {\n  const callbackRef = useRef&lt;Function&gt;(); // initialize mutable ref, which stores callback\n  const innerRef = useRef&lt;T&gt;(null); // returned to client, who marks &quot;border&quot; element\n\n  // update cb on each render, so second useEffect has access to current value\n  useEffect(() =&gt; { callbackRef.current = callback; });\n\n  useEffect(() =&gt; {\n    document.addEventListener(&quot;click&quot;, _onClick);\n    return () =&gt; document.removeEventListener(&quot;click&quot;, _onClick);\n    function _onClick(e: any): void {\n      const clickedOutside = !(innerRef.current?.contains(e.target));\n      if (clickedOutside)\n        callbackRef.current?.(e);\n    }\n  }, []); // no dependencies -&gt; stable click listener\n\n  return innerRef; // convenience for client (doesn't need to init ref himself)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20899320,
+          "reputation": 79,
+          "user_id": 15352775,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/639bd90f5ee2f4cde7da471a2fdfa2fc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Mohamad",
+          "link": "https://stackoverflow.com/users/15352775/mohamad"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1649679611,
+        "creation_date": 1649679611,
+        "answer_id": 71827745,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simply with ClickAwayListener from mui (material-ui):</p>\n<pre><code>&lt;ClickAwayListener onClickAway={handleClickAway}&gt;\n    {children}\n&lt;ClickAwayListener &gt;\n</code></pre>\n<p>for more info you can check:<a href=\"https://mui.com/base/react-click-away-listener/\" rel=\"noreferrer\">https://mui.com/base/react-click-away-listener/</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3821354,
+          "reputation": 121,
+          "user_id": 3169389,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f438b4fb7c877afcdb2f048480afb0a8?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "SHI1485",
+          "link": "https://stackoverflow.com/users/3169389/shi1485"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1504693233,
+        "creation_date": 1504693233,
+        "answer_id": 46072722,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I have same problem but I have some animation too, so my colleague suggest to use window.requestAnimationFrame</p>\n\n<p>this is ref attribute of my element:</p>\n\n<pre><code>ref={(input) =&gt; {input &amp;&amp; window.requestAnimationFrame(()=&gt;{input.focus()})}}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7260980,
+          "reputation": 549,
+          "user_id": 5976298,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/PMKcJ.png?s=256",
+          "display_name": "Po Rith",
+          "link": "https://stackoverflow.com/users/5976298/po-rith"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1507308538,
+        "creation_date": 1507308538,
+        "answer_id": 46610455,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Making alternate attempt to answer OP's question including e.preventDefault() calls:</p>\n\n<p>Rendered link (<strong>ES6</strong>)</p>\n\n<pre><code>&lt;a href=\"#link\" onClick={(e) =&gt; this.handleSort(e, 'myParam')}&gt;\n</code></pre>\n\n<p>Component Function</p>\n\n<pre><code>handleSort = (e, param) =&gt; {\n  e.preventDefault();\n  console.log('Sorting by: ' + param)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12648803,
+          "reputation": 341,
+          "user_id": 9193689,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/011f58aeae247c024dfdc30744c5bb09?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "SM Chinna",
+          "link": "https://stackoverflow.com/users/9193689/sm-chinna"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1518177786,
+        "creation_date": 1518177786,
+        "answer_id": 48705392,
+        "question_id": 34570758,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>To use Redux-saga is the best middleware in React-redux implementation.</p>\n\n<p>Ex:\n     store.js</p>\n\n<pre><code>  import createSagaMiddleware from 'redux-saga';\n  import { createStore, applyMiddleware } from 'redux';\n  import allReducer from '../reducer/allReducer';\n  import rootSaga from '../saga';\n\n  const sagaMiddleware = createSagaMiddleware();\n  const store = createStore(\n     allReducer,\n     applyMiddleware(sagaMiddleware)\n   )\n\n   sagaMiddleware.run(rootSaga);\n\n export default store;\n</code></pre>\n\n<p>And then saga.js</p>\n\n<pre><code>import {takeLatest,delay} from 'redux-saga';\nimport {call, put, take, select} from 'redux-saga/effects';\nimport { push } from 'react-router-redux';\nimport data from './data.json';\n\nexport function* updateLesson(){\n   try{\n       yield put({type:'INITIAL_DATA',payload:data}) // initial data from json\n       yield* takeLatest('UPDATE_DETAIL',updateDetail) // listen to your action.js \n   }\n   catch(e){\n      console.log(\"error\",e)\n     }\n  }\n\nexport function* updateDetail(action) {\n  try{\n       //To write store update details\n   }  \n    catch(e){\n       console.log(\"error\",e)\n    } \n }\n\nexport default function* rootSaga(){\n    yield [\n        updateLesson()\n       ]\n    }\n</code></pre>\n\n<p>And then action.js</p>\n\n<pre><code> export default function updateFruit(props,fruit) {\n    return (\n       {\n         type:\"UPDATE_DETAIL\",\n         payload:fruit,\n         props:props\n       }\n     )\n  }\n</code></pre>\n\n<p>And then reducer.js</p>\n\n<pre><code>import {combineReducers} from 'redux';\n\nconst fetchInitialData = (state=[],action) =&gt; {\n    switch(action.type){\n      case \"INITIAL_DATA\":\n          return ({type:action.type, payload:action.payload});\n          break;\n      }\n     return state;\n  }\n const updateDetailsData = (state=[],action) =&gt; {\n    switch(action.type){\n      case \"INITIAL_DATA\":\n          return ({type:action.type, payload:action.payload});\n          break;\n      }\n     return state;\n  }\nconst allReducers =combineReducers({\n   data:fetchInitialData,\n   updateDetailsData\n })\nexport default allReducers; \n</code></pre>\n\n<p>And then main.js</p>\n\n<pre><code>import React from 'react';\nimport ReactDOM from 'react-dom';\nimport App from './app/components/App.jsx';\nimport {Provider} from 'react-redux';\nimport store from './app/store';\nimport createRoutes from './app/routes';\n\nconst initialState = {};\nconst store = configureStore(initialState, browserHistory);\n\nReactDOM.render(\n       &lt;Provider store={store}&gt;\n          &lt;App /&gt;  /*is your Component*/\n       &lt;/Provider&gt;, \ndocument.getElementById('app'));\n</code></pre>\n\n<p>try this.. is working </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10854323,
+          "reputation": 1892,
+          "user_id": 7981162,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/ARVQ8.jpg?s=256",
+          "display_name": "Ragav Y",
+          "link": "https://stackoverflow.com/users/7981162/ragav-y"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1595883766,
+        "last_edit_date": 1595883766,
+        "creation_date": 1524567622,
+        "answer_id": 50000011,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I did this partly by following <a href=\"https://medium.com/@pitipatdop/little-neat-trick-to-capture-click-outside-react-component-5604830beb7f\" rel=\"nofollow noreferrer\">this</a> and by following the React official docs on handling refs which requires react ^16.3. This is the only thing that worked for me after trying some of the other suggestions here...</p>\n<pre><code>class App extends Component {\n  constructor(props) {\n    super(props);\n    this.inputRef = React.createRef();\n  }\n  componentWillMount() {\n    document.addEventListener(&quot;mousedown&quot;, this.handleClick, false);\n  }\n  componentWillUnmount() {\n    document.removeEventListener(&quot;mousedown&quot;, this.handleClick, false);\n  }\n  handleClick = e =&gt; {\n    /*Validating click is made inside a component*/\n    if ( this.inputRef.current === e.target ) {\n      return;\n    }\n    this.handleclickOutside();\n  };\n  handleClickOutside(){\n    /*code to handle what to do when clicked outside*/\n  }\n  render(){\n    return(\n      &lt;div&gt;\n        &lt;span ref={this.inputRef} /&gt;\n      &lt;/div&gt;\n    )\n  }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1206207,
+          "reputation": 320,
+          "user_id": 1175798,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7ed20d3a867254bf0c71f5d623865a23?s=256&d=identicon&r=PG",
+          "display_name": "Richard Herries",
+          "link": "https://stackoverflow.com/users/1175798/richard-herries"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1532500097,
+        "last_edit_date": 1532500097,
+        "creation_date": 1531331837,
+        "answer_id": 51291670,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This already has many answers but they don't address <code>e.stopPropagation()</code> and preventing clicking on react links outside of the element you wish to close.</p>\n\n<p>Due to the fact that React has it's own artificial event handler you aren't able to use document as the base for event listeners. You need to <code>e.stopPropagation()</code> before this as React uses document itself. If you use for example <code>document.querySelector('body')</code> instead. You are able to prevent the click from the React link. Following is an example of how I implement click outside and close.<br>\nThis uses <strong>ES6</strong> and <strong>React 16.3</strong>.</p>\n\n<pre><code>import React, { Component } from 'react';\n\nclass App extends Component {\n  constructor(props) {\n    super(props);\n\n    this.state = {\n      isOpen: false,\n    };\n\n    this.insideContainer = React.createRef();\n  }\n\n  componentWillMount() {\n    document.querySelector('body').addEventListener(\"click\", this.handleClick, false);\n  }\n\n  componentWillUnmount() {\n    document.querySelector('body').removeEventListener(\"click\", this.handleClick, false);\n  }\n\n  handleClick(e) {\n    /* Check that we've clicked outside of the container and that it is open */\n    if (!this.insideContainer.current.contains(e.target) &amp;&amp; this.state.isOpen === true) {\n      e.preventDefault();\n      e.stopPropagation();\n      this.setState({\n        isOpen: false,\n      })\n    }\n  };\n\n  togggleOpenHandler(e) {\n    e.preventDefault();\n\n    this.setState({\n      isOpen: !this.state.isOpen,\n    })\n  }\n\n  render(){\n    return(\n      &lt;div&gt;\n        &lt;span ref={this.insideContainer}&gt;\n          &lt;a href=\"#open-container\" onClick={(e) =&gt; this.togggleOpenHandler(e)}&gt;Open me&lt;/a&gt;\n        &lt;/span&gt;\n        &lt;a href=\"/\" onClick({/* clickHandler */})&gt;\n          Will not trigger a click when inside is open.\n        &lt;/a&gt;\n      &lt;/div&gt;\n    );\n  }\n}\n\nexport default App;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10361466,
+          "reputation": 383,
+          "user_id": 7641811,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7a188dd1ff582905e46c487be244f8c9?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "GOVINDARAJ",
+          "link": "https://stackoverflow.com/users/7641811/govindaraj"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1765585997,
+        "last_edit_date": 1765585997,
+        "creation_date": 1577524136,
+        "answer_id": 59509513,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><a href=\"https://i.sstatic.net/j3TPA.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/j3TPA.png\" alt=\"React vs React Native\" /></a></p>\n<p><strong>React</strong></p>\n<ul>\n<li>React is used for creating websites, web apps, <a href=\"https://en.wikipedia.org/wiki/Single-page_application\" rel=\"nofollow noreferrer\">SPAs</a>, etc.</li>\n<li>React is a JavaScript library used for creating UI hierarchy.</li>\n<li>It is responsible for rendering of UI components. It is considered as the V part of an <a href=\"https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller\" rel=\"nofollow noreferrer\">MVC</a> framework.</li>\n<li>React’s virtual DOM is faster than the conventional full refresh model, since the virtual DOM refreshes only parts of the page, thus decreasing the page refresh time.</li>\n<li>React uses components as the basic unit of the UI, which can be reused, and this saves coding time.\nIt is simple and easy to learn.</li>\n</ul>\n<p><strong>React Native</strong></p>\n<ul>\n<li><p>React Native is a framework that is used to create cross-platform Native apps. It means you can create native apps and the same app will run on Android and iOS.</p>\n</li>\n<li><p>React Native has all the benefits of React</p>\n</li>\n<li><p>React Native allows developers to create native apps in a web-style approach.</p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14124007,
+          "reputation": 407,
+          "user_id": 10203847,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/qGLYs.jpg?s=256",
+          "display_name": "Luk&#225;š Nov&#225;k",
+          "link": "https://stackoverflow.com/users/10203847/luk%c3%a1%c5%a1-nov%c3%a1k"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1636544934,
+        "creation_date": 1636544934,
+        "answer_id": 69912772,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Parent component</p>\n<pre><code>import Child from './Child'\n\nexport default function Parent(props) {\n    const [childRefreshFunction, setChildRefreshFunction] = useState(null);\n\n    return (\n        &lt;div&gt;\n            &lt;button type=&quot;button&quot; onClick={() =&gt; {\n                childRefreshFunction();\n            }}&gt;Refresh child&lt;/button&gt;\n            &lt;Child setRefreshFunction={(f) =&gt; {\n                setChildRefreshFunction(f);\n            }} /&gt;\n        &lt;/div&gt;\n    )\n}\n</code></pre>\n<p>Child component</p>\n<pre><code>export default function Child(props) {\n\n    useEffect(() =&gt; {\n        props.setRefreshFunction(() =&gt; refreshMe);\n    }, []);\n\n    function refreshMe() {\n        fetch('http://example.com/data.json')....\n    };\n\n    return (\n        &lt;div&gt;\n            child\n        &lt;/div&gt;\n    )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 195602,
+          "reputation": 63475,
+          "user_id": 438581,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/15a0033698497951faf2992ff3e1825c?s=256&d=identicon&r=PG",
+          "display_name": "Brett DeWoody",
+          "link": "https://stackoverflow.com/users/438581/brett-dewoody"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1463722584,
+        "creation_date": 1463722584,
+        "answer_id": 37338650,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>One more option not involving <code>.bind</code> or ES6 is to use a child component with a handler to call the parent handler with the necessary props. Here's an example (and a link to working example is below):</p>\n\n<pre><code>var HeaderRows = React.createClass({\n  handleSort:  function(value) {\n     console.log(value);\n  },\n  render: function () {\n      var that = this;\n      return(\n          &lt;tr&gt;\n              {this.props.defaultColumns.map(function (column) {\n                  return (\n                      &lt;TableHeader value={column} onClick={that.handleSort} &gt;\n                        {column}\n                      &lt;/TableHeader&gt;\n                  );\n              })}\n              {this.props.externalColumns.map(function (column) {\n                  // Multi dimension array - 0 is column name\n                  var externalColumnName = column[0];\n                  return ( &lt;th&gt;{externalColumnName}&lt;/th&gt;\n                  );\n              })}\n          &lt;/tr&gt;);\n      )\n  }\n});\n\n// A child component to pass the props back to the parent handler\nvar TableHeader = React.createClass({\n  propTypes: {\n    value: React.PropTypes.string,\n    onClick: React.PropTypes.func\n  },\n  render: function () {\n    return (\n      &lt;th value={this.props.value} onClick={this._handleClick}\n        {this.props.children}\n      &lt;/th&gt;\n    )        \n  },\n  _handleClick: function () {\n    if (this.props.onClick) {\n      this.props.onClick(this.props.value);\n    }\n  }\n});\n</code></pre>\n\n<p>The basic idea is for the parent component to pass the <code>onClick</code> function to a child component. The child component calls the <code>onClick</code> function and can access any <code>props</code> passed to it (and the <code>event</code>), allowing you to use any <code>event</code> value or other props within the parent's <code>onClick</code> function. </p>\n\n<p>Here's a <a href=\"https://codepen.io/brettdewoody/pen/XdLVOO\" rel=\"noreferrer\">CodePen demo</a> showing this method in action. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2488600,
+          "reputation": 313,
+          "user_id": 2166574,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/yBDrM.jpg?s=256",
+          "display_name": "Rocco Ghielmini",
+          "link": "https://stackoverflow.com/users/2166574/rocco-ghielmini"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1490735987,
+        "creation_date": 1490735987,
+        "answer_id": 43080162,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In the component where you need to access the parameters you can use</p>\n\n<p><code>this.props.location.state.from.search</code></p>\n\n<p>which will reveal the whole query string (everything after the <code>?</code> sign)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6697618,
+          "reputation": 704,
+          "user_id": 5453464,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SfMRW.jpg?s=256",
+          "display_name": "Luke Watts",
+          "link": "https://stackoverflow.com/users/5453464/luke-watts"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1514730162,
+        "creation_date": 1514730162,
+        "answer_id": 48043225,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>AutoFocus worked best for me. I needed to change some text to an input with that text on double click so this is what I ended up with:</p>\n\n<pre><code>&lt;input autoFocus onFocus={this.setCaretToEnd} value={this.state.editTodo.value} onDoubleClick={this.updateTodoItem} /&gt;\n</code></pre>\n\n<p>NOTE: To fix the issue where React places the caret at the beginning of the text use this method:</p>\n\n<pre><code>setCaretToEnd(event) {\n    var originalText = event.target.value;\n    event.target.value = '';\n    event.target.value = originalText;\n}\n</code></pre>\n\n<p>Found here:\n<a href=\"https://coderwall.com/p/0iz_zq/how-to-put-focus-at-the-end-of-an-input-with-react-js\" rel=\"noreferrer\">https://coderwall.com/p/0iz_zq/how-to-put-focus-at-the-end-of-an-input-with-react-js</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12930635,
+          "reputation": 59,
+          "user_id": 9349772,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ff87b2c31689de2ae1aaa73a50bd7d8f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Louis Alonzo",
+          "link": "https://stackoverflow.com/users/9349772/louis-alonzo"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1519213742,
+        "last_edit_date": 1519213742,
+        "creation_date": 1518437252,
+        "answer_id": 48746162,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can simply do it if you are using <code>ES6</code>.</p>\n\n<pre><code>export default class Container extends Component {\n  state = {\n    data: [\n        // ...\n    ]\n  }\n\n  handleItemChange = (e, data) =&gt; {\n      // here the data is available \n      // ....\n  }\n  render () {\n     return (\n        &lt;div&gt;\n        {\n           this.state.data.map((item, index) =&gt; (\n              &lt;div key={index}&gt;\n                  &lt;Input onChange={(event) =&gt; this.handItemChange(event, \n                         item)} value={item.value}/&gt;\n              &lt;/div&gt;\n           ))\n        }\n        &lt;/div&gt;\n     );\n   }\n }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11468526,
+          "reputation": 765,
+          "user_id": 8406046,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-ClSzY-qD0sA/AAAAAAAAAAI/AAAAAAAAE1k/CMoL7lPtgzA/s256-rj/photo.jpg",
+          "display_name": "Shashank Malviya",
+          "link": "https://stackoverflow.com/users/8406046/shashank-malviya"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1524888514,
+        "last_edit_date": 1524888514,
+        "creation_date": 1524887248,
+        "answer_id": 50072646,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Warning: Each child in an array or iterator should have a unique \"key\" prop.</p>\n\n<p>This is a warning as for array items which we are going to iterate over will need a unique resemblance.</p>\n\n<p>React handles iterating component rendering as arrays.</p>\n\n<p>Better way to resolve this is provide index on the array items you are going to iterate over.for example: </p>\n\n<pre><code>class UsersState extends Component\n    {\n        state = {\n            users: [\n                {name:\"shashank\", age:20},\n                {name:\"vardan\", age:30},\n                {name:\"somya\", age:40}\n            ]\n        }\n    render()\n        {\n            return(\n                    &lt;div&gt;\n                        {\n                            this.state.users.map((user, index)=&gt;{\n                                return &lt;UserState key={index} age={user.age}&gt;{user.name}&lt;/UserState&gt;\n                            })\n                        }\n                    &lt;/div&gt;\n                )\n        }\n</code></pre>\n\n<p>index is React built-in props.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12488692,
+          "reputation": 1335,
+          "user_id": 9091039,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e60d880638a32dacd7c79d64f03017a8?s=256&d=identicon&r=PG",
+          "display_name": "Mselmi Ali",
+          "link": "https://stackoverflow.com/users/9091039/mselmi-ali"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1565699051,
+        "creation_date": 1565699051,
+        "answer_id": 57477688,
+        "question_id": 34570758,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To Answer the question:</p>\n\n<blockquote>\n  <p>Why can't the container component call the async API, and then\n  dispatch the actions?</p>\n</blockquote>\n\n<p>I would say for at least two reasons:</p>\n\n<p>The first reason is the separation of concerns, it's not the job of the <code>action creator</code> to call the <code>api</code> and get data back, you have to have to pass two argument to your <code>action creator function</code>, the <code>action type</code> and a <code>payload</code>.</p>\n\n<p>The second reason is because the <code>redux store</code> is waiting for a plain object with mandatory action type and optionally a <code>payload</code> (but here you have to pass the payload too).</p>\n\n<p>The action creator should be a plain object like below:</p>\n\n<pre><code>function addTodo(text) {\n  return {\n    type: ADD_TODO,\n    text\n  }\n}\n</code></pre>\n\n<p>And the job of <code>Redux-Thunk midleware</code> to <code>dispache</code> the result of your <code>api call</code> to the appropriate <code>action</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6433919,
+          "reputation": 8847,
+          "user_id": 4986081,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://lh4.googleusercontent.com/-jEUEX7mkZQs/AAAAAAAAAAI/AAAAAAAAANQ/mMnEFDSBExQ/s256-rj/photo.jpg",
+          "display_name": "Umair Ahmed",
+          "link": "https://stackoverflow.com/users/4986081/umair-ahmed"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1587899102,
+        "last_edit_date": 1587899102,
+        "creation_date": 1567174316,
+        "answer_id": 57728385,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>There are couple of ways to pass parameter in event handlers, some are following.</strong></p>\n\n<p>You can use an arrow function to wrap around an event handler and pass parameters:</p>\n\n<pre><code>&lt;button onClick={() =&gt; this.handleClick(id)} /&gt;\n</code></pre>\n\n<p>above example is equivalent to calling <code>.bind</code> or you can explicitly call bind.</p>\n\n<pre><code>&lt;button onClick={this.handleClick.bind(this, id)} /&gt;\n</code></pre>\n\n<p>Apart from these two approaches, you can also pass arguments to a function that is defined as a curry function.</p>\n\n<pre><code>handleClick = (id) =&gt; () =&gt; {\n    console.log(\"Hello, your ticket number is\", id)\n};\n\n&lt;button onClick={this.handleClick(id)} /&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18664625,
+          "reputation": 594,
+          "user_id": 13604932,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/15e6bbe1d1a6a4a7a95fa463ceccdf5c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "kajkal",
+          "link": "https://stackoverflow.com/users/13604932/kajkal"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1591744966,
+        "creation_date": 1591744966,
+        "answer_id": 62293457,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You could create simple hook for extracting search params from current location:</p>\n\n<pre><code>import React from 'react';\nimport { useLocation } from 'react-router-dom';\n\nexport function useSearchParams&lt;ParamNames extends string[]&gt;(...parameterNames: ParamNames): Record&lt;ParamNames[number], string | null&gt; {\n    const { search } = useLocation();\n    return React.useMemo(() =&gt; { // recalculate only when 'search' or arguments changed\n        const searchParams = new URLSearchParams(search);\n        return parameterNames.reduce((accumulator, parameterName: ParamNames[number]) =&gt; {\n            accumulator[ parameterName ] = searchParams.get(parameterName);\n            return accumulator;\n        }, {} as Record&lt;ParamNames[number], string | null&gt;);\n    }, [ search, parameterNames.join(',') ]); // join for sake of reducing array of strings to simple, comparable string\n}\n</code></pre>\n\n<p>then you could use it inside your functional component like this:</p>\n\n<pre><code>// current url: http://localhost:8000/#/signin?_k=v9ifuf&amp;__firebase_request_key=blablabla\nconst { __firebase_request_key } = useSearchParams('__firebase_request_key');\n</code></pre>\n\n<pre><code>// current url: http://localhost:3000/home?b=value\nconst searchParams = useSearchParameters('a', 'b'); // {a: null, b: 'value'}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1612478,
+          "reputation": 2603,
+          "user_id": 1491045,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/5c03b537e6c07b14f6617372cc2b174e?s=256&d=identicon&r=PG",
+          "display_name": "sigmapi13",
+          "link": "https://stackoverflow.com/users/1491045/sigmapi13"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1593509750,
+        "creation_date": 1593509750,
+        "answer_id": 62654460,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Maybe someone can help clarify why but if you're attempting to hit props to find location from a fresh install of Create React App on the App.js page you get:</p>\n<blockquote>\n<p>TypeError: Cannot read property 'search' of undefined</p>\n</blockquote>\n<p>Even though I have App.js as the home route:</p>\n<pre><code>&lt;Route exact path='/' render={props =&gt; (\n</code></pre>\n<p>On App.js only, using window.location worked for me:</p>\n<pre><code>import queryString from 'query-string';\n...\nconst queryStringParams = queryString.parse(window.location.search);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19043069,
+          "reputation": 51,
+          "user_id": 13902756,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/177b4f31ca10a143e922f91b1ecf1e83?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Brendt",
+          "link": "https://stackoverflow.com/users/13902756/brendt"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1594476639,
+        "creation_date": 1594476639,
+        "answer_id": 62850221,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Typescript with Hooks</p>\n<p>Note: I'm using React version 16.3, with React.createRef.  For other versions use the ref callback.</p>\n<p>Dropdown component:</p>\n<pre><code>interface DropdownProps {\n ...\n};\n\nexport const Dropdown: React.FC&lt;DropdownProps&gt; () {\n  const ref: React.RefObject&lt;HTMLDivElement&gt; = React.createRef();\n  \n  const handleClickOutside = (event: MouseEvent) =&gt; {\n    if (ref &amp;&amp; ref !== null) {\n      const cur = ref.current;\n      if (cur &amp;&amp; !cur.contains(event.target as Node)) {\n        // close all dropdowns\n      }\n    }\n  }\n\n  useEffect(() =&gt; {\n    // Bind the event listener\n    document.addEventListener(&quot;mousedown&quot;, handleClickOutside);\n    return () =&gt; {\n      // Unbind the event listener on clean up\n      document.removeEventListener(&quot;mousedown&quot;, handleClickOutside);\n    };\n  });\n\n  return (\n    &lt;div ref={ref}&gt;\n        ...\n    &lt;/div&gt;\n  );\n}\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18820462,
+          "reputation": 181,
+          "user_id": 13726588,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/NShDY.jpg?s=256",
+          "display_name": "Robert Kaločai",
+          "link": "https://stackoverflow.com/users/13726588/robert-kalo%c4%8dai"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1773436368,
+        "last_edit_date": 1773436368,
+        "creation_date": 1607085653,
+        "answer_id": 65143752,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is a very nice explanation:</p>\n<blockquote>\n<p><strong>React</strong> is a JavaScript library that supports both front-end and server. Furthermore, it can be used to create user interfaces for mobile apps and websites.</p>\n</blockquote>\n<blockquote>\n<p><strong>React Native</strong> is a cross-platform mobile framework that uses React for building apps and websites. React Native compiles to native app components enables the programmer to build mobile applications that can run on different platforms such as Windows, Android, iOS in JavaScript.</p>\n</blockquote>\n<ul>\n<li><p>React serves as a foundational derivative of React DOM, designed for the web platform, whereas React Native is an independent derivative, maintaining consistent syntax and workflow while adapting components.</p>\n</li>\n<li><p>React, eventually, is a JavaScript library, which enables the programmer to create an engaging and high performing UI Layer while React Native is an entire framework for building cross-platform apps, be it web, iOS or Android.</p>\n</li>\n<li><p>In React, virtual DOM is used to render browser code in React while in React Native, native APIs are used to render components in mobile.</p>\n</li>\n<li><p>The apps developed with React renders HTML in UI while React Native uses JSX for rendering UI, which is nothing but JavaScript.</p>\n</li>\n<li><p>CSS is used for creating styling in React while a style sheet is used for styling in React Native.</p>\n</li>\n<li><p>In React, animations are achieved using CSS, similar to traditional web development practices. Conversely, in React Native, animations are facilitated through an animated API, enabling animation effects across various components within the React Native application.</p>\n</li>\n<li><p>If the need is to build a high performing, dynamic, and responsive UI for web interfaces, then React is the best option while if the need is to give mobile apps a truly native feeling, then React Native is the best option.</p>\n</li>\n</ul>\n<p>More here: <em><a href=\"https://www.excellentwebworld.com/react-vs-react-native/\" rel=\"nofollow noreferrer\">React vs. React Native: Which one should I choose for app development?</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 907691,
+          "reputation": 1772,
+          "user_id": 942239,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/3gOqE.jpg?s=256",
+          "display_name": "Nasreen Ustad",
+          "link": "https://stackoverflow.com/users/942239/nasreen-ustad"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1613126576,
+        "creation_date": 1613126576,
+        "answer_id": 66170364,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When you don’t have stable IDs for rendered items, you may use the item index as a key as a last resort:</p>\n<pre><code>const todoItems = todos.map((todo, index) =&gt;\n// Only do this if items have no stable IDs\n   &lt;li key={index}&gt;\n      {todo.text}\n   &lt;/li&gt;\n);\n</code></pre>\n<p>Please refer to <a href=\"https://reactjs.org/docs/lists-and-keys.html#keys\" rel=\"noreferrer\">List and Keys - React</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16096449,
+          "reputation": 363,
+          "user_id": 11618485,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2316178058472658/picture?type=large",
+          "display_name": "Abhishek Sharma",
+          "link": "https://stackoverflow.com/users/11618485/abhishek-sharma"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1631902682,
+        "last_edit_date": 1631902682,
+        "creation_date": 1616668691,
+        "answer_id": 66797722,
+        "question_id": 54069253,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I found this to be good. Instead of defining state (approach 1) as, example,</p>\n<pre><code>const initialValue = 1;\n</code></pre>\n<pre><code>const [state,setState] = useState(initialValue)\n\n</code></pre>\n<p>Try this approach (approach 2),</p>\n<pre><code>const [state = initialValue,setState] = useState()\n\n</code></pre>\n<p>This resolved the rerender issue without using useEffect since we are not concerned with its internal closure approach with this case.</p>\n<p>P.S.: If you are concerned with using old state for any use case then useState with useEffect needs to be used since it will need to have that state, so approach 1 shall be used in this situation.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2815020,
+          "reputation": 670,
+          "user_id": 2420346,
+          "user_type": "registered",
+          "accept_rate": 36,
+          "profile_image": "https://i.sstatic.net/0cm0Y.jpg?s=256",
+          "display_name": "Rafał Gołubowicz",
+          "link": "https://stackoverflow.com/users/2420346/rafa%c5%82-go%c5%82ubowicz"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1773436096,
+        "last_edit_date": 1773436096,
+        "creation_date": 1617174906,
+        "answer_id": 66883299,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The difference is quite simple.</p>\n<blockquote>\n<p>We use React for web apps, and React Native to develop mobile apps.</p>\n</blockquote>\n<p>Where React focuses more on improved UI (user interface), React Native is sharing a common logic layer for all OS. That provides solutions to problems which were being dealt for quite a while now, such as development inefficiency, slower time to deployment and less developer productivity.</p>\n<p>It is important to note that React is a library used for web development, whereas React Native is a platform.</p>\n<p>Another interesting thing is that when you want to use React Native, you have everything you need to start a project. On the other hand, creating a new project with React means you have chosen only one of many libraries you will have to use to build a web application.</p>\n<p>More useful information you can find in that article:\n<em><a href=\"https://pagepro.co/blog/react-native-faq-all-you-need-to-know\" rel=\"nofollow noreferrer\">React Native FAQ for 2021: All <em>you need to know</em></a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19205676,
+          "reputation": 57,
+          "user_id": 14032603,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1059024767854908/picture?type=large",
+          "display_name": "Abdelfatah Ashour",
+          "link": "https://stackoverflow.com/users/14032603/abdelfatah-ashour"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1707169574,
+        "last_edit_date": 1707169574,
+        "creation_date": 1653478573,
+        "answer_id": 72376902,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>in React-Router-Dom V5</p>\n<pre><code>function useQuery() {\n  const [query, setQuery] = useState({});\n  const search = useLocation().search.slice(1);\n\n  useEffect(() =&gt; {\n    setQuery(() =&gt; {\n      const query = new URLSearchParams(search);\n      const result = {};\n      for (let [key, value] of query.entries()) {\n        result[key] = value;\n      }\n      setQuery(result);\n    }, [search]);\n  }, [search, setQuery]);\n\n  return { ...query };\n}\n\n// you can destruct query search like:\nconst {page, search} = useQuery()\n\n// result\n// {page : 1 , Search: &quot;ABC&quot;}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19794973,
+          "reputation": 101,
+          "user_id": 14497109,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/82fe77a6d35517cfa31005d29e763e91?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "tyler_flx",
+          "link": "https://stackoverflow.com/users/14497109/tyler-flx"
+        },
+        "is_accepted": false,
+        "score": 5,
+        "last_activity_date": 1683403375,
+        "last_edit_date": 1683403375,
+        "creation_date": 1683133285,
+        "answer_id": 76166393,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Easy way</p>\n<pre><code>&lt;IconButton aria-label=&quot;delete&quot; color=&quot;error&quot; size=&quot;small&quot;&gt;\n  &lt;DeleteIcon onClick={() =&gt; handleFilterDelete(id)} /&gt;\n&lt;/IconButton&gt;\n</code></pre>\n<p>And add new function</p>\n<pre><code>function handleFilterDelete(id){\n  console.log(&quot;FilterDelete&quot;,id);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1461647,
+          "reputation": 606,
+          "user_id": 1375807,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/63b73ae16852473eba72d0c4174d5daf?s=256&d=identicon&r=PG",
+          "display_name": "SlimSim",
+          "link": "https://stackoverflow.com/users/1375807/slimsim"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1629219665,
+        "last_edit_date": 1629219665,
+        "creation_date": 1503165826,
+        "answer_id": 45774805,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I wrote a wrapper component that can be reused for this purpose that builds on the accepted answers here. If all you need to do is pass a string however, then just add a data-attribute and read it from e.target.dataset (like some others have suggested).  By default my wrapper will bind to any prop that is a function and starts with 'on' and automatically pass the data prop back to the caller after all the other event arguments.  Although I haven't tested it for performance, it will give you the opportunity to avoid creating the class yourself, and it can be used like this:</p>\n<p><code>const DataButton = withData('button')</code></p>\n<p><code>const DataInput = withData('input');</code></p>\n<p>or for Components and functions</p>\n<p><code>const DataInput = withData(SomeComponent);</code></p>\n<p>or if you prefer</p>\n<p><code>const DataButton = withData(&lt;button/&gt;)</code></p>\n<p>declare that Outside your container (near your imports)</p>\n<p>Here is usage in a container:</p>\n<pre><code>import withData from './withData';\nconst DataInput = withData('input');\n\nexport default class Container extends Component {\n    state = {\n         data: [\n             // ...\n         ]\n    }\n\n    handleItemChange = (e, data) =&gt; {\n        // here the data is available \n        // ....\n    }\n\n    render () {\n        return (\n            &lt;div&gt;\n                {\n                    this.state.data.map((item, index) =&gt; (\n                        &lt;div key={index}&gt;\n                            &lt;DataInput data={item} onChange={this.handleItemChange} value={item.value}/&gt;\n                        &lt;/div&gt;\n                    ))\n                }\n            &lt;/div&gt;\n        );\n    }\n}\n</code></pre>\n<p>Here is the wrapper code 'withData.js:</p>\n<pre><code>import React, { Component } from 'react';\n\nconst defaultOptions = {\n    events: undefined,\n}\n\nexport default (Target, options) =&gt; {\n    Target = React.isValidElement(Target) ? Target.type : Target;\n    options = { ...defaultOptions, ...options }\n\n    class WithData extends Component {\n        constructor(props, context){\n            super(props, context);\n            this.handlers = getHandlers(options.events, this);        \n        }\n\n        render() {\n            const { data, children, ...props } = this.props;\n            return &lt;Target {...props} {...this.handlers} &gt;{children}&lt;/Target&gt;;\n        }\n\n        static displayName = `withData(${Target.displayName || Target.name || 'Component'})`\n    }\n\n    return WithData;\n}\n\nfunction getHandlers(events, thisContext) {\n    if(!events)\n        events = Object.keys(thisContext.props).filter(prop =&gt; prop.startsWith('on') &amp;&amp; typeof thisContext.props[prop] === 'function')\n    else if (typeof events === 'string')\n        events = [events];\n\n    return events.reduce((result, eventType) =&gt; {\n        result[eventType] = (...args) =&gt; thisContext.props[eventType](...args, thisContext.props.data);\n        return result;\n    }, {});\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8963764,
+          "reputation": 400,
+          "user_id": 6685322,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9c1deef14e02419a3dfbbe03103cc70e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "anand",
+          "link": "https://stackoverflow.com/users/6685322/anand"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1519496967,
+        "creation_date": 1519496967,
+        "answer_id": 48966249,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Implementing show total count from an object by passing count as a parameter from main to sub components as described below.</p>\n\n<p>Here is MainComponent.js    </p>\n\n<pre><code>import React, { Component } from \"react\";\n\nimport SubComp from \"./subcomponent\";\n\nclass App extends Component {\n\n  getTotalCount = (count) =&gt; {\n    this.setState({\n      total: this.state.total + count\n    })\n  };\n\n  state = {\n    total: 0\n  };\n\n  render() {\n    const someData = [\n      { name: \"one\", count: 200 },\n      { name: \"two\", count: 100 },\n      { name: \"three\", count: 50 }\n    ];\n    return (\n      &lt;div className=\"App\"&gt;\n        {someData.map((nameAndCount, i) =&gt; {\n          return (\n            &lt;SubComp\n              getTotal={this.getTotalCount}\n              name={nameAndCount.name}\n              count={nameAndCount.count}\n              key={i}\n            /&gt;\n          );\n        })}\n        &lt;h1&gt;Total Count: {this.state.total}&lt;/h1&gt;\n      &lt;/div&gt;\n    );\n  }\n}\n\nexport default App;\n</code></pre>\n\n<p>And Here is <code>SubComp.js</code></p>\n\n<pre><code>import React, { Component } from 'react';\nexport default class SubComp extends Component {\n\n  calculateTotal = () =&gt;{\n    this.props.getTotal(this.props.count);\n  }\n\n  render() {\n    return (\n      &lt;div&gt;\n        &lt;p onClick={this.calculateTotal}&gt; Name: {this.props.name} || Count: {this.props.count}&lt;/p&gt;\n      &lt;/div&gt;\n    )\n  }\n};\n</code></pre>\n\n<p>Try to implement above and you will get exact scenario that how pass parameters works in reactjs on any DOM method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10698576,
+          "reputation": 349,
+          "user_id": 7874779,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-FLfNCvRyOBU/AAAAAAAAAAI/AAAAAAAAAGc/ucg0amTZCmE/s256-rj/photo.jpg",
+          "display_name": "Daniel Agus Sidabutar",
+          "link": "https://stackoverflow.com/users/7874779/daniel-agus-sidabutar"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1765577358,
+        "last_edit_date": 1765577358,
+        "creation_date": 1522086612,
+        "answer_id": 49497607,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><a href=\"https://reactjs.org/tutorial/tutorial.html\" rel=\"nofollow noreferrer\">React</a> is a JavaScript library to build large/small interface web applications, like Facebook.</p>\n<p><a href=\"https://facebook.github.io/react-native/\" rel=\"nofollow noreferrer\">React Native</a> is a JavaScript framework to develop native mobile applications on Android, <a href=\"https://en.wikipedia.org/wiki/IOS\" rel=\"nofollow noreferrer\">iOS</a>, and <a href=\"https://en.wikipedia.org/wiki/Windows_Phone\" rel=\"nofollow noreferrer\">Windows Phone</a>.</p>\n<p>Both are open sourced by Facebook.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13853892,
+          "reputation": 49,
+          "user_id": 10001159,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EGeHe.png?s=256",
+          "display_name": "Flatlinediver",
+          "link": "https://stackoverflow.com/users/10001159/flatlinediver"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1530758202,
+        "creation_date": 1530758202,
+        "answer_id": 51182696,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To extend on the accepted answer made by <a href=\"https://stackoverflow.com/users/1212039/ben-bud\">Ben Bud</a>, if you are using styled-components, passing refs that way will give you an error such as \"this.wrapperRef.contains is not a function\".</p>\n\n<p>The suggested fix, in the comments, to wrap the styled component with a div and pass the ref there, works.\nHaving said that, in their <a href=\"https://www.styled-components.com/docs/advanced#refs\" rel=\"noreferrer\">docs</a> they already explain the reason for this and the proper use of refs within styled-components:</p>\n\n<blockquote>\n  <p>Passing a ref prop to a styled component will give you an instance of the StyledComponent wrapper, but not to the underlying DOM node. This is due to how refs work. It's not possible to call DOM methods, like focus, on our wrappers directly.\n  To get a ref to the actual, wrapped DOM node, pass the callback to the innerRef prop instead.</p>\n</blockquote>\n\n<p>Like so:</p>\n\n<pre><code>&lt;StyledDiv innerRef={el =&gt; { this.el = el }} /&gt;\n</code></pre>\n\n<p>Then you can access it directly within the \"handleClickOutside\" function:</p>\n\n<pre><code>handleClickOutside = e =&gt; {\n    if (this.el &amp;&amp; !this.el.contains(e.target)) {\n        console.log('clicked outside')\n    }\n}\n</code></pre>\n\n<p>This also applies for the \"onBlur\" approach:</p>\n\n<pre><code>componentDidMount(){\n    this.el.focus()\n}\nblurHandler = () =&gt; {\n    console.log('clicked outside')\n}\nrender(){\n    return(\n        &lt;StyledDiv\n            onBlur={this.blurHandler}\n            tabIndex=\"0\"\n            innerRef={el =&gt; { this.el = el }}\n        /&gt;\n    )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7567477,
+          "reputation": 361,
+          "user_id": 5742450,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Za8iL.jpg?s=256",
+          "display_name": "Naveen Tiwari",
+          "link": "https://stackoverflow.com/users/5742450/naveen-tiwari"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1765583398,
+        "last_edit_date": 1765583398,
+        "creation_date": 1570558309,
+        "answer_id": 58291895,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Some differences are as follows:</p>\n<ol>\n<li><p>React Native is a framework which used to create mobile apps, where React is a JavaScript library you can use for your website.</p>\n</li>\n<li><p>React Native doesn’t use HTML to render the app while React uses it.</p>\n</li>\n<li><p>React Native is used for developing only mobile apps, while React is used for website and mobile.</p>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17328163,
+          "reputation": 693,
+          "user_id": 12551925,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/sQ8qa.jpg?s=256",
+          "display_name": "Khadim H.",
+          "link": "https://stackoverflow.com/users/12551925/khadim-h"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1579261573,
+        "creation_date": 1579261573,
+        "answer_id": 59786738,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Best solution of define unique key in react:\ninside the map you initialized the name post then key define by key={post.id} or in my code you see i define the name item then i define key by key={item.id}:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>&lt;div className=\"container\"&gt;\r\n                {posts.map(item =&gt;(\r\n\r\n                    &lt;div className=\"card border-primary mb-3\" key={item.id}&gt;\r\n                        &lt;div className=\"card-header\"&gt;{item.name}&lt;/div&gt;\r\n                    &lt;div className=\"card-body\" &gt;\r\n                &lt;h4 className=\"card-title\"&gt;{item.username}&lt;/h4&gt;\r\n                &lt;p className=\"card-text\"&gt;{item.email}&lt;/p&gt;\r\n                    &lt;/div&gt;\r\n                  &lt;/div&gt;\r\n                ))}\r\n            &lt;/div&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 51136,
+          "reputation": 7565,
+          "user_id": 152711,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://www.gravatar.com/avatar/c7564ed5b848eda69e4fea42ab2323b5?s=256&d=identicon&r=PG",
+          "display_name": "Freewalker",
+          "link": "https://stackoverflow.com/users/152711/freewalker"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1583513714,
+        "creation_date": 1583513714,
+        "answer_id": 60568459,
+        "question_id": 37949981,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We're happy with a custom hook we call <code>useCounterKey</code>.  It just sets up a counterKey, or a key that counts up from zero.  The function it returns resets the key (i.e. increment).  (I believe this is <a href=\"https://kentcdodds.com/blog/understanding-reacts-key-prop\" rel=\"nofollow noreferrer\">the most idiomatic way in React</a> to reset a component - just bump the key.)</p>\n\n<p>However this hook also works in any situation where you want to send a one-time message to the client to do something.  E.g. we use it to focus a control in the child on a certain parent event - it just autofocuses anytime the key is updated.  (If more props are needed they could be set prior to resetting the key so they're available when the event happens.)</p>\n\n<p>This method has a bit of a learning curve b/c it's not as straightforward as a typical event handler, but it seems the most idiomatic way to handle this in React that we've found (since keys already function this way).  Def open to feedback on this method but it is working well!</p>\n\n<pre><code>// Main helper hook:\nexport function useCounterKey() {\n  const [key, setKey] = useState(0);\n  return [key, () =&gt; setKey(prev =&gt; prev + 1)] as const;\n}\n</code></pre>\n\n<p>Sample usages:</p>\n\n<pre><code>// Sample 1 - normal React, just reset a control by changing Key on demand\nfunction Sample1() {\n  const [inputLineCounterKey, resetInputLine] = useCounterKey();\n\n  return &lt;&gt;\n    &lt;InputLine key={inputLineCounterKey} /&gt;\n    &lt;button onClick={() =&gt; resetInputLine()} /&gt;\n  &lt;&gt;;\n}\n\n// Second sample - anytime the counterKey is incremented, child calls focus() on the input\nfunction Sample2() {\n  const [amountFocusCounterKey, focusAmountInput] = useCounterKey();\n\n  // ... call focusAmountInput in some hook or event handler as needed\n\n  return &lt;WorkoutAmountInput focusCounterKey={amountFocusCounterKey} /&gt;\n}\n\nfunction WorkoutAmountInput(props) {\n  useEffect(() =&gt; {\n    if (counterKey &gt; 0) {\n      // Don't focus initially\n      focusAmount();\n    }\n  }, [counterKey]);\n\n  // ...\n}\n</code></pre>\n\n<p>(Credit to Kent Dodds for the <a href=\"https://kentcdodds.com/blog/understanding-reacts-key-prop\" rel=\"nofollow noreferrer\">counterKey concept</a>.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 422591,
+          "reputation": 3200,
+          "user_id": 801448,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ka1C0.png?s=256",
+          "display_name": "Supun Praneeth",
+          "link": "https://stackoverflow.com/users/801448/supun-praneeth"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1603800452,
+        "last_edit_date": 1603800452,
+        "creation_date": 1603800121,
+        "answer_id": 64554032,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In ReactJS if you are rendering an array of elements you should have a unique key for each those elements. Normally those kinda situations are creating a list.</p>\n<p>Example:</p>\n<pre><code>function List() {\n  const numbers = [0,1,2,3];\n \n  return (\n    &lt;ul&gt;{numbers.map((n) =&gt; &lt;li&gt; {n} &lt;/li&gt;)}&lt;/ul&gt;\n  );\n}\n\n ReactDOM.render(\n  &lt;List /&gt;,\n  document.getElementById('root')\n);\n</code></pre>\n<p>In the above example, it creates a dynamic list using <code>li</code> tag, so since <code>li</code> tag does not have a unique key it shows an error.</p>\n<p>After fixed:</p>\n<pre><code>function List() {\n  const numbers = [0,1,2,3];\n \n  return (\n    &lt;ul&gt;{numbers.map((n) =&gt; &lt;li key={n}&gt; {n} &lt;/li&gt;)}&lt;/ul&gt;\n  );\n}\n\n ReactDOM.render(\n  &lt;List /&gt;,\n  document.getElementById('root')\n);\n</code></pre>\n<p>Alternative solution when use map when you don't have a unique key (this is not recommended by react <a href=\"https://github.com/yannickcr/eslint-plugin-react/blob/master/docs/rules/no-array-index-key.md\" rel=\"nofollow noreferrer\">eslint</a> ):</p>\n<pre><code>function List() {\n  const numbers = [0,1,2,3,4,4];\n \n  return (\n    &lt;ul&gt;{numbers.map((n,i) =&gt; &lt;li key={i}&gt; {n} &lt;/li&gt;)}&lt;/ul&gt;\n  );\n}\n\n ReactDOM.render(\n  &lt;List /&gt;,\n  document.getElementById('root')\n);\n</code></pre>\n<p>Live example: <a href=\"https://codepen.io/spmsupun/pen/wvWdGwG\" rel=\"nofollow noreferrer\">https://codepen.io/spmsupun/pen/wvWdGwG</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14115161,
+          "reputation": 499,
+          "user_id": 10197093,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/t9ovW.jpg?s=256",
+          "display_name": "Sid009",
+          "link": "https://stackoverflow.com/users/10197093/sid009"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1773436739,
+        "last_edit_date": 1773436739,
+        "creation_date": 1604159305,
+        "answer_id": 64623556,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>React Native</strong> is a <em>JavaScript framework</em>, and it comes with everything you need to write multi-platform apps <em>(like iOS or Android)</em>.</p>\n<p><strong>React</strong> is a <em>JavaScript library</em> which is used to build web interfaces and build your website.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16272054,
+          "reputation": 155,
+          "user_id": 11750336,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2337964099627517/picture?type=large",
+          "display_name": "Guilherme Ramos",
+          "link": "https://stackoverflow.com/users/11750336/guilherme-ramos"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1612579142,
+        "creation_date": 1612579142,
+        "answer_id": 66073061,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Ben Carp solution in typescript</p>\n<p><strong>React 16.8 + Functional component - useFocus hook</strong></p>\n<pre><code>export const useFocus = (): [React.MutableRefObject&lt;HTMLInputElement&gt;, VoidFunction] =&gt; {\n  const htmlElRef = React.useRef&lt;HTMLInputElement&gt;(null);\n  const setFocus = React.useCallback(() =&gt; {\n    if (htmlElRef.current) htmlElRef.current.focus();\n  }, [htmlElRef]);\n\n  return React.useMemo(() =&gt; [htmlElRef, setFocus], [htmlElRef, setFocus]);\n};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16290776,
+          "reputation": 952,
+          "user_id": 11764298,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-YBoDnLk-rXQ/AAAAAAAAAAI/AAAAAAAAAAA/ACHi3rdP5ktv5wXYftD30AUCkoWdW_5TKw/s256-rj/photo.jpg",
+          "display_name": "Zak",
+          "link": "https://stackoverflow.com/users/11764298/zak"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1643990198,
+        "creation_date": 1643990198,
+        "answer_id": 70989261,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>So I faced a similar problem but in my case the selected answer here wasn't working because I had a button for the dropdown which is, well, a part of the document. So clicking the button also triggered the <code>handleClickOutside</code> function. To stop that from triggering, I had to add a new <code>ref</code> to the button and this <code>!menuBtnRef.current.contains(e.target)</code> to the conditional. I'm leaving it here if someone is facing the same issue like me.</p>\n<p>Here's how the component looks like now:</p>\n<pre><code>\nconst Component = () =&gt; {\n\n    const [isDropdownOpen, setIsDropdownOpen] = useState(false);\n    const menuRef     = useRef(null);\n    const menuBtnRef  = useRef(null);\n\n    const handleDropdown = (e) =&gt; {\n        setIsDropdownOpen(!isDropdownOpen);\n    }\n\n    const handleClickOutside = (e) =&gt; {\n        if (menuRef.current &amp;&amp; !menuRef.current.contains(e.target) &amp;&amp; !menuBtnRef.current.contains(e.target)) {\n            setIsDropdownOpen(false);\n        }\n    }\n\n    useEffect(() =&gt; {\n        document.addEventListener('mousedown', handleClickOutside, true);\n        return () =&gt; {\n            document.removeEventListener('mousedown', handleClickOutside, true);\n        };\n    }, []);\n\n    return (\n\n           &lt;button ref={menuBtnRef} onClick={handleDropdown}&gt;&lt;/button&gt;\n\n           &lt;div ref={menuRef} className={`${isDropdownOpen ? styles.dropdownMenuOpen : ''}`}&gt;\n                // ...dropdown items\n           &lt;/div&gt;\n    )\n}\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11881752,
+          "reputation": 61,
+          "user_id": 8695284,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/utCOX.jpg?s=256",
+          "display_name": "Abdelatif D.",
+          "link": "https://stackoverflow.com/users/8695284/abdelatif-d"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1648146686,
+        "creation_date": 1648146686,
+        "answer_id": 71607728,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>This is my way of solving the problem</strong></p>\n<p>I return a boolean value from my custom hook, and when this value changes (true if the click was outside of the ref that I passed as an arg), this way i can catch this change with an useEffect hook, i hope it's clear for you.</p>\n<p>Here's a live example:\n<a href=\"https://codesandbox.io/s/autumn-river-2qkdf6\" rel=\"noreferrer\">Live Example on codesandbox</a></p>\n<pre><code>import { useEffect, useRef, useState } from &quot;react&quot;;\n\nconst useOutsideClick = (ref) =&gt; {\n  const [outsieClick, setOutsideClick] = useState(null);\n\n  useEffect(() =&gt; {\n    const handleClickOutside = (e) =&gt; {\n      if (!ref.current.contains(e.target)) {\n        setOutsideClick(true);\n      } else {\n        setOutsideClick(false);\n      }\n\n      setOutsideClick(null);\n    };\n\n    document.addEventListener(&quot;mousedown&quot;, handleClickOutside);\n\n    return () =&gt; {\n      document.removeEventListener(&quot;mousedown&quot;, handleClickOutside);\n    };\n  }, [ref]);\n\n  return outsieClick;\n};\n\nexport const App = () =&gt; {\n  const buttonRef = useRef(null);\n  const buttonClickedOutside = useOutsideClick(buttonRef);\n\n  useEffect(() =&gt; {\n    // if the the click was outside of the button\n    // do whatever you want\n    if (buttonClickedOutside) {\n      alert(&quot;hey you clicked outside of the button&quot;);\n    }\n  }, [buttonClickedOutside]);\n\n  return (\n    &lt;div className=&quot;App&quot;&gt;\n      &lt;button ref={buttonRef}&gt;click outside me&lt;/button&gt;\n    &lt;/div&gt;\n  );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 959866,
+          "reputation": 28053,
+          "user_id": 984471,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zAexx.png?s=256",
+          "display_name": "Manohar Reddy Poreddy",
+          "link": "https://stackoverflow.com/users/984471/manohar-reddy-poreddy"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1663988709,
+        "creation_date": 1663988709,
+        "answer_id": 73834476,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Easy destructuring assignment of <code>URLSearchParams</code></h2>\n<p>Test try below:</p>\n<p>1\nGoto: <a href=\"https://www.google.com/?param1=apple&amp;param2=banana\" rel=\"nofollow noreferrer\">https://www.google.com/?param1=apple&amp;param2=banana</a></p>\n<p>2\n<code>Right click</code> the page &gt; click <code>Inspect</code> &gt; goto <code>Console</code> tab<br />\nthen Paste the below code:</p>\n<pre><code>const { param1, param2 } = Object.fromEntries(new URLSearchParams(location.search));\nconsole.log(&quot;YES!!!&quot;, param1, param2 );\n</code></pre>\n<p>Output:</p>\n<pre><code>YES!!! apple banana\n</code></pre>\n<p>You can extend the params like <code>param1</code>, <code>param2</code> to as many as we like.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14803310,
+          "reputation": 371,
+          "user_id": 10690992,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-bLGntBC8bEw/AAAAAAAAAAI/AAAAAAAABnc/mLHcegAbLJY/s256-rj/photo.jpg",
+          "display_name": "Sundar Gautam",
+          "link": "https://stackoverflow.com/users/10690992/sundar-gautam"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1674667467,
+        "creation_date": 1674667467,
+        "answer_id": 75237666,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you need typescript version:</p>\n<pre><code>import React, { useRef, useEffect } from &quot;react&quot;;\n\ninterface Props {\n  ref: React.MutableRefObject&lt;any&gt;;\n\n}\n\nexport const useOutsideAlerter = ({ ref }: Props) =&gt; {\n  useEffect(() =&gt; {\n    const handleClickOutside = (event: MouseEvent) =&gt; {\n      if (ref.current &amp;&amp; !ref.current.contains(event.target as Node)) {\n       //do what ever you want\n      }\n    };\n    // Bind the event listener\n    document.addEventListener(&quot;mousedown&quot;, handleClickOutside);\n    return () =&gt; {\n      // Unbind the event listener on clean up\n      document.removeEventListener(&quot;mousedown&quot;, handleClickOutside);\n    };\n  }, [ref]);\n};\nexport default useOutsideAlerter;\n\n</code></pre>\n<p>If you want to extend this to close a modal or hide something you can also do:</p>\n<pre><code>import React, { useRef, useEffect } from &quot;react&quot;;\n\ninterface Props {\n  ref: React.MutableRefObject&lt;any&gt;;\n  setter: React.Dispatch&lt;React.SetStateAction&lt;boolean&gt;&gt;;\n}\n\nexport const useOutsideAlerter = ({ ref, setter }: Props) =&gt; {\n  useEffect(() =&gt; {\n    const handleClickOutside = (event: MouseEvent) =&gt; {\n      if (ref.current &amp;&amp; !ref.current.contains(event.target as Node)) {\n        setter(false);\n      }\n    };\n    // Bind the event listener\n    document.addEventListener(&quot;mousedown&quot;, handleClickOutside);\n    return () =&gt; {\n      // Unbind the event listener on clean up\n      document.removeEventListener(&quot;mousedown&quot;, handleClickOutside);\n    };\n  }, [ref, setter]);\n};\nexport default useOutsideAlerter;\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20404313,
+          "reputation": 71,
+          "user_id": 14969280,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/3a2yq.jpg?s=256",
+          "display_name": "Rabah Ali Shah",
+          "link": "https://stackoverflow.com/users/14969280/rabah-ali-shah"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1690055368,
+        "creation_date": 1690055368,
+        "answer_id": 76745541,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is an <a href=\"https://www.npmjs.com/package/react-outside-click-handler\" rel=\"nofollow noreferrer\">npm module</a> which will make your life easier to handle the clicks outside a specific component.\nFor Example:\nYou make states as true and false. On dropdown a menu list your state is true and on clicking on close button your state converts to false and dropdown menu component gets disappear. But you want to close this drop down menu also clicking on outside of the drop down menu on the window. To deal with such scenario follow the below steps:</p>\n<pre><code> npm i react-outside-click-handler\n</code></pre>\n<p>Now Import this module in your React File:</p>\n<pre><code>import OutsideClickHandler from 'react-outside-click-handler';\n</code></pre>\n<p>Now You have imported a component from this module. This component takes a component outside of which you want to detect a click event</p>\n<pre><code>function MyComponent() {\n  return (\n    &lt;OutsideClickHandler\n      onOutsideClick={() =&gt; {\n        alert(&quot;You clicked outside of this component!!!&quot;);\n        //Or any logic you want\n      }} &gt;\n      &lt;yourComponent /&gt;\n    &lt;/OutsideClickHandler&gt;\n  );\n}\n</code></pre>\n<p>Now Simply replace you Own component with . I hope this find you helpful :)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 256941,
+          "reputation": 18859,
+          "user_id": 537998,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/7d0a55cd0bbfbb4c9b3cb96ead1a114e?s=256&d=identicon&r=PG",
+          "display_name": "Kirk Strobeck",
+          "link": "https://stackoverflow.com/users/537998/kirk-strobeck"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1460242561,
+        "creation_date": 1460242561,
+        "answer_id": 36523713,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<blockquote>\n  <p>Warning: ReactDOMComponent: Do not access .getDOMNode() of a DOM node; instead, use the node directly. This DOM node was rendered by <code>App</code>.</p>\n</blockquote>\n\n<p>Should be </p>\n\n<pre><code>componentDidMount: function () {\n  this.refs.nameInput.focus();\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10415359,
+          "reputation": 41,
+          "user_id": 7679617,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-uCG0t3w3SX0/AAAAAAAAAAI/AAAAAAAAEOU/rcZhsYG-Gmo/s256-rj/photo.jpg",
+          "display_name": "Reetesh Agrawal",
+          "link": "https://stackoverflow.com/users/7679617/reetesh-agrawal"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1489095114,
+        "last_edit_date": 1489095114,
+        "creation_date": 1489081797,
+        "answer_id": 42702165,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I have below 3 suggestion to this on JSX onClick Events - </p>\n\n<ol>\n<li><p>Actually, we don't need to use .bind() or Arrow function in our code. You can simple use  in your code.</p></li>\n<li><p>You can also move onClick event from th(or ul) to tr(or li) to improve the performance. Basically you will have n number of \"Event Listeners\" for your n li element.</p>\n\n<pre><code>So finally code will look like this:\n&lt;ul onClick={this.onItemClick}&gt;\n    {this.props.items.map(item =&gt;\n           &lt;li key={item.id} data-itemid={item.id}&gt;\n               ...\n           &lt;/li&gt;\n      )}\n&lt;/ul&gt;\n</code></pre>\n\n<p>// And you can access <code>item.id</code> in <code>onItemClick</code> method as shown below: </p>\n\n<pre><code>onItemClick = (event) =&gt; {\n   console.log(e.target.getAttribute(\"item.id\"));\n}\n</code></pre></li>\n<li><p>I agree with the approach mention above for creating separate React Component for ListItem and List. This make code looks good however if you have 1000 of li then 1000 Event Listeners will be created. Please make sure you should not have much event listener.</p>\n\n<pre><code>import React from \"react\";\nimport ListItem from \"./ListItem\";\nexport default class List extends React.Component {\n\n    /**\n    * This List react component is generic component which take props as list of items and also provide onlick\n    * callback name handleItemClick\n    * @param {String} item - item object passed to caller\n    */\n    handleItemClick = (item) =&gt; {\n        if (this.props.onItemClick) {\n            this.props.onItemClick(item);\n        }\n    }\n\n    /**\n    * render method will take list of items as a props and include ListItem component\n    * @returns {string} - return the list of items\n    */\n    render() {\n        return (\n            &lt;div&gt;\n              {this.props.items.map(item =&gt;\n                  &lt;ListItem key={item.id} item={item} onItemClick={this.handleItemClick}/&gt;\n              )}\n            &lt;/div&gt;\n        );\n    }\n\n}\n\n\nimport React from \"react\";\n\nexport default class ListItem extends React.Component {\n    /**\n    * This List react component is generic component which take props as item and also provide onlick\n    * callback name handleItemClick\n    * @param {String} item - item object passed to caller\n    */\n    handleItemClick = () =&gt; {\n        if (this.props.item &amp;&amp; this.props.onItemClick) {\n            this.props.onItemClick(this.props.item);\n        }\n    }\n    /**\n    * render method will take item as a props and print in li\n    * @returns {string} - return the list of items\n    */\n    render() {\n        return (\n            &lt;li key={this.props.item.id} onClick={this.handleItemClick}&gt;{this.props.item.text}&lt;/li&gt;\n        );\n    }\n}\n</code></pre></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7874104,
+          "reputation": 911,
+          "user_id": 5950431,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-bQ7sWbji4Ds/AAAAAAAAAAI/AAAAAAAAAD8/mOl6foU9uOI/s256-rj/photo.jpg",
+          "display_name": "Merugu Prashanth",
+          "link": "https://stackoverflow.com/users/5950431/merugu-prashanth"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1505207942,
+        "last_edit_date": 1505207942,
+        "creation_date": 1505207220,
+        "answer_id": 46172273,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I have added code for onclick event value pass to the method in two ways . 1 . using bind method 2. using arrow(=>) method .     see the methods handlesort1 and handlesort</p>\n\n<pre><code>var HeaderRows  = React.createClass({\n    getInitialState : function() {\n      return ({\n        defaultColumns : [\"col1\",\"col2\",\"col2\",\"col3\",\"col4\",\"col5\" ],\n        externalColumns : [\"ecol1\",\"ecol2\",\"ecol2\",\"ecol3\",\"ecol4\",\"ecol5\" ],\n\n      })\n    },\n    handleSort:  function(column,that) {\n       console.log(column);\n       alert(\"\"+JSON.stringify(column));\n    },\n    handleSort1:  function(column) {\n       console.log(column);\n       alert(\"\"+JSON.stringify(column));\n    },\n    render: function () {\n        var that = this;\n        return(\n        &lt;div&gt;\n            &lt;div&gt;Using bind method&lt;/div&gt;\n            {this.state.defaultColumns.map(function (column) {\n                return (\n                    &lt;div value={column} style={{height : '40' }}onClick={that.handleSort.bind(that,column)} &gt;{column}&lt;/div&gt;\n                );\n            })}\n            &lt;div&gt;Using Arrow method&lt;/div&gt;\n\n            {this.state.defaultColumns.map(function (column) {\n                return (\n                    &lt;div value={column} style={{height : 40}} onClick={() =&gt; that.handleSort1(column)} &gt;{column}&lt;/div&gt;\n\n                );\n            })}\n            {this.state.externalColumns.map(function (column) {\n                // Multi dimension array - 0 is column name\n                var externalColumnName = column;\n                return (&lt;div&gt;&lt;span&gt;{externalColumnName}&lt;/span&gt;&lt;/div&gt;\n                );\n            })}\n\n        &lt;/div&gt;);\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5571916,
+          "reputation": 31,
+          "user_id": 4738372,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-bhSFCJrNU7o/AAAAAAAAAAI/AAAAAAAAABA/jyIp5-WKGFE/s256-rj/photo.jpg",
+          "display_name": "Karan Singh",
+          "link": "https://stackoverflow.com/users/4738372/karan-singh"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1520590346,
+        "last_edit_date": 1520590346,
+        "creation_date": 1520590236,
+        "answer_id": 49191325,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Below is the example which passes value on onClick event.</p>\n\n<p>I used es6 syntax. remember in class component arrow function does not bind automatically, so explicitly binding in constructor. </p>\n\n<pre><code>class HeaderRows extends React.Component {\n\n    constructor(props) {\n        super(props);\n        this.handleSort = this.handleSort.bind(this);\n    }\n\n    handleSort(value) {\n        console.log(value);\n    }\n\n    render() {\n        return(\n            &lt;tr&gt;\n                {this.props.defaultColumns.map( (column, index) =&gt;\n                    &lt;th value={ column } \n                        key={ index } \n                        onClick={ () =&gt; this.handleSort(event.target.value) }&gt;\n                        { column }\n                    &lt;/th&gt;\n                )}\n\n                {this.props.externalColumns.map((column, index)  =&gt;\n                    &lt;th value ={ column[0] }\n                        key={ index }&gt;\n                        {column[0]}\n                    &lt;/th&gt;\n                )}\n            &lt;/tr&gt;\n         );\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11216351,
+          "reputation": 31,
+          "user_id": 8228854,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1ad3e516d7967c390bed6d42d1d4d909?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Joe",
+          "link": "https://stackoverflow.com/users/8228854/joe"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1521067101,
+        "creation_date": 1521067101,
+        "answer_id": 49288746,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I used an external package called query-string to parse url parameter like so.</p>\n\n<pre><code>import React, {Component} from 'react'\nimport { parse } from 'query-string';\n\nresetPass() {\n    const {password} = this.state;\n    this.setState({fetching: true, error: undefined});\n    const query = parse(location.search);\n    return fetch(settings.urls.update_password, {\n        method: 'POST',\n        headers: {'Content-Type': 'application/json', 'Authorization': query.token},\n        mode: 'cors',\n        body: JSON.stringify({password})\n    })\n        .then(response=&gt;response.json())\n        .then(json=&gt;{\n            if (json.error)\n                throw Error(json.error.message || 'Unknown fetch error');\n            this.setState({fetching: false, error: undefined, changePassword: true});\n        })\n        .catch(error=&gt;this.setState({fetching: false, error: error.message}));\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13331597,
+          "reputation": 37,
+          "user_id": 9622686,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/8Bi81.jpg?s=256",
+          "display_name": "Andysenclave",
+          "link": "https://stackoverflow.com/users/9622686/andysenclave"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1523333204,
+        "creation_date": 1523333204,
+        "answer_id": 49745144,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I guess you will have to bind the method to the React’s class instance. It’s safer to use a constructor to bind all methods in React. In your case when you pass the parameter to the method, the first parameter is used to bind the ‘this’ context of the method, thus you cannot access the value inside the method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1950722,
+          "reputation": 944,
+          "user_id": 1754869,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/11e86b437ac3b64a58630b05475daeb6?s=256&d=identicon&r=PG",
+          "display_name": "Juan David Arce",
+          "link": "https://stackoverflow.com/users/1754869/juan-david-arce"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1523393840,
+        "creation_date": 1523393840,
+        "answer_id": 49762743,
+        "question_id": 29810914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>1. You just have to use an arrow function in the Onclick event like this: \n\n&lt;th value={column} onClick={() =&gt; that.handleSort(theValue)} &gt;{column}&lt;/th&gt;\n\n2.Then bind this in the constructor method:\n    this.handleSort = this.handleSort.bind(this);\n\n3.And finally get the value in the function:\n  handleSort(theValue){\n     console.log(theValue);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5862154,
+          "reputation": 384,
+          "user_id": 4617469,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/f8a0501c4cbd8e89cffb3934c5dfcb4c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Dusty",
+          "link": "https://stackoverflow.com/users/4617469/dusty"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1765577596,
+        "last_edit_date": 1765577596,
+        "creation_date": 1526502072,
+        "answer_id": 50379307,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here are the differences that I know about:</p>\n<ol>\n<li><p>They have different HTML tags: React Native is using &lt;Text&gt; for handling text and &lt;View&gt; instead of <a href=\"https://en.wikipedia.org/wiki/HTML_element#Other_block_elements\" rel=\"nofollow noreferrer\">&lt;div&gt;</a> in React.</p>\n</li>\n<li><p>React Native is using Touchable components instead of a regular button element.</p>\n</li>\n<li><p>React Native has ScrollView and FlatList components for rendering lists.</p>\n</li>\n<li><p>React Native is using AsyncStorage, while React is using local storage.</p>\n</li>\n<li><p>In React Native, routers function as a stack, while in React, we use Route components for mapping navigation.</p>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13077623,
+          "reputation": 529,
+          "user_id": 9449177,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/45ccdb0cbbd2c09af6a49c0cc0aad00b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Albert A",
+          "link": "https://stackoverflow.com/users/9449177/albert-a"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1765579807,
+        "last_edit_date": 1765579807,
+        "creation_date": 1551451394,
+        "answer_id": 54946892,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In summary: React is for Web development, while React Native is for mobile app development.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25438,
+          "reputation": 285759,
+          "user_id": 65387,
+          "user_type": "registered",
+          "accept_rate": 66,
+          "profile_image": "https://i.sstatic.net/TMBb4wtJ.png?s=256",
+          "display_name": "mpen",
+          "link": "https://stackoverflow.com/users/65387/mpen"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1554691430,
+        "creation_date": 1554691430,
+        "answer_id": 55565576,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To move focus to a newly created element, you can store the element's ID in the state and use it to set <code>autoFocus</code>. e.g.</p>\n\n<pre><code>export default class DefaultRolesPage extends React.Component {\n\n    addRole = ev =&gt; {\n        ev.preventDefault();\n        const roleKey = this.roleKey++;\n        this::updateState({\n            focus: {$set: roleKey},\n            formData: {\n                roles: {\n                    $push: [{\n                        id: null,\n                        name: '',\n                        permissions: new Set(),\n                        key: roleKey,\n                    }]\n                }\n            }\n        })\n    }\n\n    render() {\n        const {formData} = this.state;\n\n        return (\n            &lt;GridForm onSubmit={this.submit}&gt;\n                {formData.roles.map((role, idx) =&gt; (\n                    &lt;GridSection key={role.key}&gt;\n                        &lt;GridRow&gt;\n                            &lt;GridCol&gt;\n                                &lt;label&gt;Role&lt;/label&gt;\n                                &lt;TextBox value={role.name} onChange={this.roleName(idx)} autoFocus={role.key === this.state.focus}/&gt;\n                            &lt;/GridCol&gt;\n                        &lt;/GridRow&gt;\n                    &lt;/GridSection&gt;\n                ))}\n            &lt;/GridForm&gt;\n        )\n    }\n}\n</code></pre>\n\n<p>This way none of the textboxes get focus on page load (like I want), but when you press the \"Add\" button to create a new record, then that new record gets focus.</p>\n\n<p>Since <code>autoFocus</code> doesn't \"run\" again unless the component gets remounted, I don't have to bother unsetting <code>this.state.focus</code> (i.e. it won't keep stealing focus back as I update other states).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9743812,
+          "reputation": 27000,
+          "user_id": 7224430,
+          "user_type": "registered",
+          "accept_rate": 45,
+          "profile_image": "https://lh6.googleusercontent.com/-1_ktQ-Cjhr4/AAAAAAAAAAI/AAAAAAAAAAA/Ne8jKTCsVP0/s256-rj/photo.jpg",
+          "display_name": "Ben Carp",
+          "link": "https://stackoverflow.com/users/7224430/ben-carp"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1560845252,
+        "creation_date": 1560845252,
+        "answer_id": 56644506,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>UseOnClickOutside Hook - React 16.8 +</h1>\n\n<p>Create a general useOnOutsideClick function</p>\n\n<pre><code>export const useOnOutsideClick = handleOutsideClick =&gt; {\n  const innerBorderRef = useRef();\n\n  const onClick = event =&gt; {\n    if (\n      innerBorderRef.current &amp;&amp;\n      !innerBorderRef.current.contains(event.target)\n    ) {\n      handleOutsideClick();\n    }\n  };\n\n  useMountEffect(() =&gt; {\n    document.addEventListener(\"click\", onClick, true);\n    return () =&gt; {\n      document.removeEventListener(\"click\", onClick, true);\n    };\n  });\n\n  return { innerBorderRef };\n};\n\nconst useMountEffect = fun =&gt; useEffect(fun, []);\n</code></pre>\n\n<p>Then use the hook in any functional component. </p>\n\n<pre><code>const OutsideClickDemo = ({ currentMode, changeContactAppMode }) =&gt; {\n\n  const [open, setOpen] = useState(false);\n  const { innerBorderRef } = useOnOutsideClick(() =&gt; setOpen(false));\n\n  return (\n    &lt;div&gt;\n      &lt;button onClick={() =&gt; setOpen(true)}&gt;open&lt;/button&gt;\n      {open &amp;&amp; (\n        &lt;div ref={innerBorderRef}&gt;\n           &lt;SomeChild/&gt;\n        &lt;/div&gt;\n      )}\n    &lt;/div&gt;\n  );\n\n};\n</code></pre>\n\n<p><a href=\"https://codesandbox.io/embed/eloquent-mountain-961lk\" rel=\"nofollow noreferrer\">Link to demo</a></p>\n\n<p>Partially inspired by @pau1fitzgerald answer. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3756743,
+          "reputation": 111,
+          "user_id": 3122938,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/qZ4dK.png?s=256",
+          "display_name": "Pankaj Gadhiya",
+          "link": "https://stackoverflow.com/users/3122938/pankaj-gadhiya"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1765582589,
+        "last_edit_date": 1765582589,
+        "creation_date": 1562326742,
+        "answer_id": 56902362,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>React</strong>: - React is a front-end JavaScript library. It's a large library, not a framework</p>\n<ul>\n<li>It follows the component-based approach which helps in building\nreusable UI components\n<ul>\n<li>It is used for developing complex and interactive web and mobile UIs</li>\n<li>Even though it was open-sourced only in 2015, it has one of the largest communities supporting it.</li>\n</ul>\n</li>\n</ul>\n<p><strong>React Native</strong> - React Native is an open-source mobile application framework.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4123287,
+          "reputation": 1597,
+          "user_id": 3383065,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/fTj0q.jpg?s=256",
+          "display_name": "Jayant Patil",
+          "link": "https://stackoverflow.com/users/3383065/jayant-patil"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1578758316,
+        "creation_date": 1578758316,
+        "answer_id": 59696040,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When you work with react route dom then will empty object with for match but if you do the following code then it will for es6 component as well as it works directly for function component</p>\n\n<pre><code>import { Switch, Route, Link } from \"react-router-dom\";\n\n&lt;Route path=\"/profile\" exact component={SelectProfile} /&gt;\n&lt;Route\n  path=\"/profile/:profileId\"\n  render={props =&gt; {\n    return &lt;Profile {...props} loading={this.state.loading} /&gt;;\n  }}\n/&gt;\n&lt;/Switch&gt;\n&lt;/div&gt;\n</code></pre>\n\n<p>This way you can get props and match params and profile id </p>\n\n<p>This worked for me after a lot of research on es6 component. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 412554,
+          "reputation": 2778,
+          "user_id": 785673,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/70de1b3e8e3383a6b9d783c2a4628c52?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "0xFK",
+          "link": "https://stackoverflow.com/users/785673/0xfk"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1589612042,
+        "creation_date": 1589612042,
+        "answer_id": 61833033,
+        "question_id": 34570758,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When working in an enterprise project, there are many requirements available in middle-ware such as (saga) not available in simple asynchronous flow, below are some:</p>\n\n<ul>\n<li>Running request in <strong>parallel</strong> </li>\n<li>Pulling future actions without the need to wait </li>\n<li>Non-blocking calls Race effect, example pickup first</li>\n<li>response to initiate the process Sequencing your tasks (first in first call) </li>\n<li>Composing </li>\n<li>Task cancellation Dynamically forking the task.</li>\n<li>Support Concurrency Running Saga outside the redux middleware. </li>\n<li>Using channels</li>\n</ul>\n\n<p>The list is long just review the advanced section in <a href=\"https://redux-saga.js.org/docs/advanced/Channels.html\" rel=\"nofollow noreferrer\">saga documentation</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 169864,
+          "reputation": 5093,
+          "user_id": 396200,
+          "user_type": "registered",
+          "accept_rate": 87,
+          "profile_image": "https://i.sstatic.net/4Txhg.jpg?s=256",
+          "display_name": "Guilherme de Jesus Santos",
+          "link": "https://stackoverflow.com/users/396200/guilherme-de-jesus-santos"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1773441883,
+        "last_edit_date": 1773441883,
+        "creation_date": 1591294118,
+        "answer_id": 62201382,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple comparison should be</p>\n<p><strong>React</strong></p>\n<pre><code>return(\n    &lt;div&gt;\n      &lt;p&gt;Hello, World!&lt;/p&gt;\n    &lt;/div&gt;\n)\n</code></pre>\n<p><strong>React Native</strong></p>\n<pre><code>return(\n    &lt;View&gt;\n      &lt;Text&gt;Hello, World!&lt;/Text&gt;\n    &lt;/View&gt;\n)\n</code></pre>\n<p>React Native doesn’t have <a href=\"https://en.wikipedia.org/wiki/HTML_element\" rel=\"nofollow noreferrer\">HTML elements</a>, like <a href=\"https://en.wikipedia.org/wiki/HTML_element#Other_block_elements\" rel=\"nofollow noreferrer\"><code>div</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/p\" rel=\"nofollow noreferrer\"><code>p</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h1\" rel=\"nofollow noreferrer\"><code>h1</code></a>, etc. Instead, it has components that make sense for mobile.</p>\n<p>More details are on <em><a href=\"https://reactnative.dev/docs/components-and-apis\" rel=\"nofollow noreferrer\">Core Components and APIs</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1827196,
+          "reputation": 5474,
+          "user_id": 1659569,
+          "user_type": "registered",
+          "accept_rate": 68,
+          "profile_image": "https://www.gravatar.com/avatar/846e12ff0dc4140f7312e675f6e23ba5?s=256&d=identicon&r=PG",
+          "display_name": "John",
+          "link": "https://stackoverflow.com/users/1659569/john"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1596104491,
+        "last_edit_date": 1596104491,
+        "creation_date": 1596104129,
+        "answer_id": 63171023,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>in typescript, see snippet below for example:</p>\n<pre><code>const getQueryParams = (s?: string): Map&lt;string, string&gt; =&gt; {\n  if (!s || typeof s !== 'string' || s.length &lt; 2) {\n    return new Map();\n  }\n\n  const a: [string, string][] = s\n    .substr(1) // remove `?`\n    .split('&amp;') // split by `&amp;`\n    .map(x =&gt; {\n      const a = x.split('=');\n      return [a[0], a[1]];\n    }); // split by `=`\n\n  return new Map(a);\n};\n</code></pre>\n<p>in react with <code>react-router-dom</code>, you can do</p>\n<pre><code>const {useLocation} from 'react-router-dom';\nconst s = useLocation().search;\nconst m = getQueryParams(s);\n</code></pre>\n<p>see example below</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"true\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>// below is the transpiled and minified ts functions from above\nconst getQueryParams=t=&gt;{if(!t||\"string\"!=typeof t||t.length&lt;2)return new Map;const r=t.substr(1).split(\"&amp;\").map(t=&gt;{const r=t.split(\"=\");return[r[0],r[1]]});return new Map(r)};\n   \n// an example query string\nconst s = '?arg1=value1&amp;arg2=value2'\n\nconst m = getQueryParams(s)\nconsole.log(m.get('arg1'))\nconsole.log(m.get('arg2'))\nconsole.log(m.get('arg3')) // does not exist, returns undefined</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18350132,
+          "reputation": 51,
+          "user_id": 13364493,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OZtbm.png?s=256",
+          "display_name": "Malik_usman",
+          "link": "https://stackoverflow.com/users/13364493/malik-usman"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1773437466,
+        "last_edit_date": 1773437466,
+        "creation_date": 1602229817,
+        "answer_id": 64276004,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is a <em>hybrid</em> tool for app development for both OS and Android.</p>\n<p>You don't have to write the code two times. It uses native components along with React.</p>\n<p>It also provides you the access to the server (<a href=\"https://en.wikipedia.org/wiki/Firebase\" rel=\"nofollow noreferrer\">Firebase</a>).</p>\n<p>For further help, follow the links:</p>\n<ul>\n<li><p><a href=\"https://reactnative.dev/\" rel=\"nofollow noreferrer\">React Native</a></p>\n</li>\n<li><p><a href=\"https://nativebase.io/\" rel=\"nofollow noreferrer\">NativeBase</a></p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1341815,
+          "reputation": 6909,
+          "user_id": 1283345,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/Cj3BZtrk.png?s=256",
+          "display_name": "Nooruddin Lakhani",
+          "link": "https://stackoverflow.com/users/1283345/nooruddin-lakhani"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1773437165,
+        "last_edit_date": 1773437165,
+        "creation_date": 1603289164,
+        "answer_id": 64465355,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React is a framework for building applications using JavaScript. React Native is an entire platform allowing you to build native, cross-platform mobile apps, and React is a JavaScript library you use for constructing a high performing UI layer.</p>\n<p>React is the heart of React Native, and it embodies all React’s principles and syntax, so the learning curve is easy. The platform is what gave rise to their technical differences. Like the browser code in React is rendered through Virtual DOM while React Native uses native APIs to render components on mobile.</p>\n<p>React uses HTML and with React Native, you need to familiarize yourself with React Native syntax. React Native doesn’t use CSS either. This means you’ll have to use the animated API which comes with React Native to animate different components of your application.</p>\n<p>Bottom line, React is ideal for building dynamic, high performing, responsive UI for your web interfaces, while React Native is meant to give your mobile apps a truly native feel.</p>\n<p>Reference: <em><a href=\"https://www.cognitiveclouds.com/insights/what-is-the-difference-between-react-js-and-react-native/\" rel=\"nofollow noreferrer\">What is the difference between React and React Native?</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12060750,
+          "reputation": 2423,
+          "user_id": 14198287,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/sQNUX.jpg?s=256",
+          "display_name": "Harley Lang",
+          "link": "https://stackoverflow.com/users/14198287/harley-lang"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1606194847,
+        "creation_date": 1606194847,
+        "answer_id": 64980615,
+        "question_id": 28889826,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple solution without autofocus:</p>\n<pre><code>&lt;input ref={ref =&gt; ref &amp;&amp; ref.focus()}\n    onFocus={(e)=&gt;e.currentTarget.setSelectionRange(e.currentTarget.value.length, e.currentTarget.value.length)}\n    /&gt;\n</code></pre>\n<p><code>ref</code> triggers focus, and that triggers <code>onFocus</code> to calculate the end and set the cursor accordingly.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8923656,
+          "reputation": 51,
+          "user_id": 6659099,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-WCuhoI44XJM/AAAAAAAAAAI/AAAAAAAAAPw/iOpmeasNH6Y/s256-rj/photo.jpg",
+          "display_name": "A Tr&#226;̀n",
+          "link": "https://stackoverflow.com/users/6659099/a-tr%c3%a2%cc%80n"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1773436506,
+        "last_edit_date": 1773436506,
+        "creation_date": 1606276724,
+        "answer_id": 64998349,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li>React Native is an open-source mobile application framework.</li>\n<li>React is a front-end JavaScript library. It's a large library, not a framework.</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18284786,
+          "reputation": 579,
+          "user_id": 13312941,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/hz5aU.jpg?s=256",
+          "display_name": "Dingus45191",
+          "link": "https://stackoverflow.com/users/13312941/dingus45191"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1773436180,
+        "last_edit_date": 1773436180,
+        "creation_date": 1611125421,
+        "answer_id": 65804405,
+        "question_id": 34641582,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React Native is a framework to use React for building Android and iOS apps. React is a web framework used to build awesome websites.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22586853,
+          "reputation": 55,
+          "user_id": 16770666,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/85c906b82eee748701d84b43a9f5f7eb?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "amritanshu singh",
+          "link": "https://stackoverflow.com/users/16770666/amritanshu-singh"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1631903102,
+        "last_edit_date": 1631903102,
+        "creation_date": 1630107068,
+        "answer_id": 68960240,
+        "question_id": 54069253,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If we have to update state only, then a better way can be if we use the push method to do so.</p>\n<p>Here is my code. I want to store URLs from <a href=\"https://en.wikipedia.org/wiki/Firebase\" rel=\"nofollow noreferrer\">Firebase</a> in state.</p>\n<pre><code>const [imageUrl, setImageUrl] = useState([]);\nconst [reload, setReload] = useState(0);\n\nuseEffect(() =&gt; {\n    if (reload === 4) {\n        downloadUrl1();\n    }\n}, [reload]);\n\n\nconst downloadUrl = async () =&gt; {\n    setImages([]);\n    try {\n        for (let i = 0; i &lt; images.length; i++) {\n            let url = await storage().ref(urls[i].path).getDownloadURL();\n            imageUrl.push(url);\n            setImageUrl([...imageUrl]);\n\n            console.log(url, 'check', urls.length, 'length', imageUrl.length);\n        }\n    }\n    catch (e) {\n        console.log(e);\n    }\n};\n\nconst handleSubmit = async () =&gt; {\n    setReload(4);\n    await downloadUrl();\n    console.log(imageUrl);\n    console.log('post submitted');\n};\n</code></pre>\n<p>This code works to put URLs in state as an array. This might also work for you.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11781729,
+          "reputation": 49,
+          "user_id": 8621007,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-vXZ6W_tuvjE/AAAAAAAAAAI/AAAAAAAABL8/JwMdBRtORZo/s256-rj/photo.jpg",
+          "display_name": "Koushith B.R",
+          "link": "https://stackoverflow.com/users/8621007/koushith-b-r"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1649358287,
+        "creation_date": 1649358287,
+        "answer_id": 71787660,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had a similar use case where I had to develop a custom dropdown menu. it should close automatically when the user clicks outside. here is the recent React Hooks implementation-</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"true\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>import { useEffect, useRef, useState } from \"react\";\n\nexport const  App = () =&gt; {\n  \n  const ref = useRef();\n\n  const [isMenuOpen, setIsMenuOpen] = useState(false);\n\n  useEffect(() =&gt; {\n    const checkIfClickedOutside = (e) =&gt; {\n      // If the menu is open and the clicked target is not within the menu,\n      // then close the menu\n      if (isMenuOpen &amp;&amp; ref.current &amp;&amp; !ref.current.contains(e.target)) {\n        setIsMenuOpen(false);\n      }\n    };\n\n    document.addEventListener(\"mousedown\", checkIfClickedOutside);\n\n    return () =&gt; {\n      // Cleanup the event listener\n      document.removeEventListener(\"mousedown\", checkIfClickedOutside);\n    };\n  }, [isMenuOpen]);\n\n  return (\n    &lt;div className=\"wrapper\" ref={ref}&gt;\n      &lt;button\n        className=\"button\"\n        onClick={() =&gt; setIsMenuOpen((oldState) =&gt; !oldState)}\n      &gt;\n        Click Me\n      &lt;/button&gt;\n      {isMenuOpen &amp;&amp; (\n        &lt;ul className=\"list\"&gt;\n          &lt;li className=\"list-item\"&gt;dropdown option 1&lt;/li&gt;\n          &lt;li className=\"list-item\"&gt;dropdown option 2&lt;/li&gt;\n          &lt;li className=\"list-item\"&gt;dropdown option 3&lt;/li&gt;\n          &lt;li className=\"list-item\"&gt;dropdown option 4&lt;/li&gt;\n        &lt;/ul&gt;\n      )}\n    &lt;/div&gt;\n  );\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22843566,
+          "reputation": 31,
+          "user_id": 16990191,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fd0e9b2ca86a5d1647186c55cb53f4e1?s=256&d=identicon&r=PG",
+          "display_name": "Niloy dey",
+          "link": "https://stackoverflow.com/users/16990191/niloy-dey"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1664556398,
+        "last_edit_date": 1664556398,
+        "creation_date": 1651999912,
+        "answer_id": 72159419,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If we have array object data . then we map to show the data . and pass the unique id (key = {product.id} ) because browser can select the unique data.</p>\n<pre><code>example : [\n    {\n        &quot;id&quot;: &quot;1&quot;,\n        &quot;name&quot;: &quot;walton glass door&quot;,\n        &quot;suplier&quot;: &quot;walton group&quot;,\n        &quot;price&quot;: &quot;50000&quot;,\n        &quot;quantity&quot;: &quot;25&quot;,\n        &quot;description&quot;:&quot;Walton Refrigerator is the Best Refrigerator brand in bv \n         Bangladesh &quot;\n    },\n    {\n        \n        &quot;id&quot;: &quot;2&quot;,\n        &quot;name&quot;: &quot;walton glass door&quot;,\n        &quot;suplier&quot;: &quot;walton group&quot;,\n        &quot;price&quot;: &quot;40000&quot;,\n        &quot;quantity&quot;: &quot;5&quot;,\n        &quot;description&quot;:&quot;Walton Refrigerator is the Best Refrigerator brand in \n         Bangladesh &quot;\n    },\n}\n</code></pre>\n<p>now we are mapping the data and pass the unique id:</p>\n<pre><code>{\n    products.map(product =&gt; &lt;product product={product} key={product.id} \n    &lt;/product&gt;)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17038023,
+          "reputation": 521,
+          "user_id": 12326632,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10220504197217794/picture?type=large",
+          "display_name": "Luciano Corniglione",
+          "link": "https://stackoverflow.com/users/12326632/luciano-corniglione"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1661257366,
+        "creation_date": 1661257366,
+        "answer_id": 73458678,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Since for me the <code>!ref.current.contains(e.target)</code> wasn't working because the DOM elements contained inside the ref were changing, I came up with a slightly different solution:</p>\n<pre><code>function useClickOutside&lt;T extends HTMLElement&gt;(\n  element: T | null,\n  onClickOutside: () =&gt; void,\n) {\n  useEffect(() =&gt; {\n    function handleClickOutside(event: MouseEvent) {\n      const xCoord = event.clientX;\n      const yCoord = event.clientY;\n\n      if (element) {\n        const { right, x, bottom, y } = element.getBoundingClientRect();\n        if (xCoord &lt; right &amp;&amp; xCoord &gt; x &amp;&amp; yCoord &lt; bottom &amp;&amp; yCoord &gt; y) {\n          return;\n        }\n\n        onClickOutside();\n      }\n    }\n\n    document.addEventListener('click', handleClickOutside);\n    return () =&gt; {\n      document.removeEventListener('click', handleClickOutside);\n    };\n  }, [element, onClickOutside]);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19762470,
+          "reputation": 301,
+          "user_id": 14471263,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/7J2Jt.png?s=256",
+          "display_name": "rarara",
+          "link": "https://stackoverflow.com/users/14471263/rarara"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1663516738,
+        "creation_date": 1663516738,
+        "answer_id": 73764259,
+        "question_id": 35352638,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The link in the most accepted answer is dead, because SO won't let me comment, for ReactRouter v6.3.0  you can <a href=\"https://reactrouter.com/en/main/hooks/use-params\" rel=\"nofollow noreferrer\">useParams</a> hook</p>\n<pre><code>import * as React from 'react';\nimport { Routes, Route, useParams } from 'react-router-dom';\n\nfunction ProfilePage() {\n  // Get the userId param from the URL.\n  let { userId } = useParams();\n  // ...\n}\n\nfunction App() {\n  return (\n    &lt;Routes&gt;\n      &lt;Route path=&quot;users&quot;&gt;\n        &lt;Route path=&quot;:userId&quot; element={&lt;ProfilePage /&gt;} /&gt;\n        &lt;Route path=&quot;me&quot; element={...} /&gt;\n      &lt;/Route&gt;\n    &lt;/Routes&gt;\n  );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20130586,
+          "reputation": 479,
+          "user_id": 14762996,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pyKZX.png?s=256",
+          "display_name": "Labhansh Satpute",
+          "link": "https://stackoverflow.com/users/14762996/labhansh-satpute"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1681743834,
+        "creation_date": 1681743834,
+        "answer_id": 76036572,
+        "question_id": 32553158,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this it works perfectly</p>\n<pre><code>import React, { useState, useRef, useEffect } from &quot;react&quot;;\n\nconst Dropdown = () =&gt; {\n\n  const [state, setState] = useState(true);\n  const dropdownRef = useRef(null);\n\n  const handleToggleDropdown = () =&gt; {\n    if (state) setState(false);\n    else setState(true);\n  }\n\n  const handleClickOutside = (event) =&gt; {\n    if (dropdownRef.current &amp;&amp; !dropdownRef.current.contains(event.target)) {\n      setState(true);\n    }\n  }\n\n  useEffect(() =&gt; {\n    document.addEventListener('mousedown', handleClickOutside);\n    return () =&gt; {\n      document.removeEventListener('mousedown', handleClickOutside);\n    }\n  }, []);\n\n  return (\n    &lt;React.Fragment&gt;\n      &lt;div className=&quot;dropdown&quot; ref={dropdownRef}&gt;\n        &lt;button onClick={() =&gt; handleToggleDropdown()}&gt;\n          Options\n        &lt;/button&gt;\n        &lt;div className=&quot;dropdown-content&quot; hidden={state}&gt;\n\n\n        &lt;/div&gt;\n      &lt;/div&gt;\n    &lt;/React.Fragment&gt;\n  );\n}\n\n\nexport default Dropdown;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2883757,
+          "reputation": 1315,
+          "user_id": 2474068,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0359ccfbb2f690e5c97b525106b3bd96?s=256&d=identicon&r=PG",
+          "display_name": "leo",
+          "link": "https://stackoverflow.com/users/2474068/leo"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1703483892,
+        "creation_date": 1703483892,
+        "answer_id": 77712625,
+        "question_id": 28329382,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was puzzled by this until I looked <em>very</em> carefully at my code - so this is what I had - spot the bug:</p>\n<pre><code>{\n  items.map(\n    (item) =&gt; {\n      \n      return (&lt;&gt;\n         &lt;IonItem key={item.id}&gt;\n             &lt;p&gt;{ item.name }&lt;/p&gt;\n         &lt;/IonItem&gt;\n      &lt;/&gt;);\n    }\n  )\n}\n</code></pre>\n<p>So, I had a <code>key</code> attribute on my &quot;item&quot; component (<code>&lt;IonItem&gt;</code>) - still React complained about a lack of a unique key on my list items ...</p>\n<p>The bug of course was that I erroneously wrapped the whole thing in <code>&lt;&gt;</code> and <code>&lt;/&gt;</code> which do NOT have a <code>key</code> property ... once I removed this (unnecessary) <code>&lt;&gt;...&lt;/&gt;</code> wrapper, the error disappeared.</p>\n<p>Maybe this is obvious, but it's VERY easy to overlook ... it had me puzzled for a while.</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 221
+  }
+}

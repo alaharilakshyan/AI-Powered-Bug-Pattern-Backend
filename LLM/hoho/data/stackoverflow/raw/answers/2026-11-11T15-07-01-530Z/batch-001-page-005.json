@@ -1,0 +1,1167 @@
+{
+  "fetched_at": "2026-11-11T15:07:06.460Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/11227809;40480;6841333;309424;271526;40471;157944;363681;13375357;46898/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 5,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 963148,
+          "reputation": 880,
+          "user_id": 987044,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/7888fd6dae51beedfd9574f8b6ebd061?s=256&d=identicon&r=PG",
+          "display_name": "ledlogic",
+          "link": "https://stackoverflow.com/users/987044/ledlogic"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1512169307,
+        "creation_date": 1512169307,
+        "answer_id": 47602699,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There is a library at <a href=\"https://sourceforge.net/projects/stochunit/\" rel=\"nofollow noreferrer\">https://sourceforge.net/projects/stochunit/</a> for handling selection of ranges.</p>\n\n<pre><code>StochIntegerSelector randomIntegerSelector = new StochIntegerSelector();\nrandomIntegerSelector.setMin(-1);\nrandomIntegerSelector.setMax(1);\nInteger selectInteger = randomIntegerSelector.selectInteger();\n</code></pre>\n\n<p>It has edge inclusion/preclusion.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1133925,
+          "reputation": 277,
+          "user_id": 1119386,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2ddb3fd05edffe2933e97486aa431104?s=256&d=identicon&r=PG",
+          "display_name": "Binod Pant",
+          "link": "https://stackoverflow.com/users/1119386/binod-pant"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1514349317,
+        "score": 2,
+        "last_activity_date": 1514349317,
+        "creation_date": 1514349317,
+        "answer_id": 47986378,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>One Option you have</p>\n\n<ul>\n<li><p>Use <a href=\"https://checkerframework.org/api/org/checkerframework/checker/nullness/qual/RequiresNonNull.html\" rel=\"nofollow noreferrer\">checker framework</a>'s @RequiresNonNull on methods. for ex you get this if you call a method annotated as such, with a null argument. It will fail during compile, even before your code runs! since at runtime it will be NullPointerException</p>\n\n<pre><code>@RequiresNonNull(value = { \"#1\" })\nstatic void check( Boolean x) {\n    if (x) System.out.println(\"true\");\n    else System.out.println(\"false\");\n}\n\npublic static void main(String[] args) {\n\n\n    check(null);\n\n}\n</code></pre></li>\n</ul>\n\n<p>gets </p>\n\n<pre><code>[ERROR] found   : null\n[ERROR] required: @Initialized @NonNull Boolean\n[ERROR] -&gt; [Help 1]\n</code></pre>\n\n<p>There are other methods like Use Java 8's Optional, Guava Annotations, Null Object pattern etc. Does not matter as long as you obtain your goal of avoiding !=null</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10959307,
+          "reputation": 170,
+          "user_id": 8558398,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b21b5de77e28d84924b16a9b529e78be?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "13hola",
+          "link": "https://stackoverflow.com/users/8558398/13hola"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1567931212,
+        "last_edit_date": 1567931212,
+        "creation_date": 1530189951,
+        "answer_id": 51083322,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have created this code, and it works. There are no required external plug-ins.</p>\n\n<p>There is a converter <code>String</code> to <code>Stream</code> and <code>Stream</code> to <code>String</code>:</p>\n\n<pre><code>import java.io.ByteArrayInputStream;\nimport java.io.InputStream;\n\npublic class STRINGTOSTREAM {\n\n    public static void main(String[] args)\n    {\n        String text = \"Hello Bhola..!\\nMy Name Is Kishan \";\n\n        InputStream strm = new ByteArrayInputStream(text.getBytes());    // Convert String to Stream\n\n        String data = streamTostring(strm);\n\n        System.out.println(data);\n    }\n\n    static String streamTostring(InputStream stream)\n    {\n        String data = \"\";\n\n        try\n        {\n            StringBuilder stringbuld = new StringBuilder();\n            int i;\n            while ((i=stream.read())!=-1)\n            {\n                stringbuld.append((char)i);\n            }\n            data = stringbuld.toString();\n        }\n        catch(Exception e)\n        {\n            data = \"No data Streamed.\";\n        }\n        return data;\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15524669,
+          "reputation": 4006,
+          "user_id": 11199879,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CbYvXTsr.png?s=256",
+          "display_name": "Kaplan",
+          "link": "https://stackoverflow.com/users/11199879/kaplan"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1564725011,
+        "creation_date": 1564725011,
+        "answer_id": 57320610,
+        "question_id": 157944,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em>the lambda expression that generates a list of type</em> <code>ArrayList&lt;Element&gt;</code><br />\n(1) without an unchecked cast<br />\n(2) without creating a second list (with eg. <code>asList()</code>)</p>\n\n<p><code>ArrayList&lt;Element&gt; list = Stream.of( array ).collect( Collectors.toCollection( ArrayList::new ) );</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1449510,
+          "reputation": 52873,
+          "user_id": 1366871,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/b3ec9d9128a25ba6eae8a1d42c2eb04a?s=256&d=identicon&r=PG",
+          "display_name": "dreamcrash",
+          "link": "https://stackoverflow.com/users/1366871/dreamcrash"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1611770979,
+        "creation_date": 1611770979,
+        "answer_id": 65924896,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To avoid repeating what have been said multiple times, I am showing an alternative for those that need a cryptographically stronger pseudo-random number generator by using the <a href=\"https://docs.oracle.com/javase/8/docs/api/java/security/SecureRandom.html\" rel=\"nofollow noreferrer\">SecureRandom</a> class, which extends the class <code>Random</code>.  From <a href=\"https://docs.oracle.com/javase/8/docs/api/java/security/SecureRandom.html\" rel=\"nofollow noreferrer\">source</a> one can read:</p>\n<blockquote>\n<p><strong>This class provides a cryptographically strong random number generator\n(RNG).</strong> A cryptographically strong random number minimally complies\nwith the statistical random number generator tests specified in FIPS\n140-2, Security Requirements for Cryptographic Modules, section 4.9.1.\nAdditionally, SecureRandom must produce non-deterministic output.\nTherefore any seed material passed to a SecureRandom object must be\nunpredictable, and all SecureRandom output sequences must be\ncryptographically strong, as described in RFC 1750: Randomness\nRecommendations for Security.</p>\n<p>A caller obtains a SecureRandom instance via the no-argument\nconstructor or one of the getInstance methods:</p>\n<pre><code>  SecureRandom random = new SecureRandom();  \n</code></pre>\n<p>Many SecureRandom implementations are in the form of a pseudo-random number generator\n(PRNG), which means they use a deterministic algorithm to produce a\npseudo-random sequence from a true random seed. Other implementations\nmay produce true random numbers, and yet others may use a combination\nof both techniques.</p>\n</blockquote>\n<p>To generate a random number between a <code>min</code> and <code>max</code> values inclusive:</p>\n<pre><code>public static int generate(SecureRandom secureRandom, int min, int max) {\n        return min + secureRandom.nextInt((max - min) + 1);\n}\n</code></pre>\n<p>for a given a <code>min</code> (inclusive) and <code>max</code> (exclusive) values:</p>\n<pre><code>return min + secureRandom.nextInt((max - min));\n</code></pre>\n<p>A running code example:</p>\n<pre><code>public class Main {\n\n    public static int generate(SecureRandom secureRandom, int min, int max) {\n        return min + secureRandom.nextInt((max - min) + 1);\n    }\n\n    public static void main(String[] arg) {\n        SecureRandom random = new SecureRandom();\n        System.out.println(generate(random, 0, 2 ));\n    }\n}\n</code></pre>\n<p>Source such as <a href=\"https://stackoverflow.com/questions/11051205/difference-between-java-util-random-and-java-security-securerandom\">stackoverflow</a>, <a href=\"https://www.baeldung.com/java-secure-random\" rel=\"nofollow noreferrer\">baeldung</a>, <a href=\"https://www.geeksforgeeks.org/random-vs-secure-random-numbers-java/\" rel=\"nofollow noreferrer\">geeksforgeeks</a> provide comparisons between <code>Random</code> and <code>SecureRandom</code> classes.</p>\n<p>From <a href=\"https://www.baeldung.com/java-secure-random\" rel=\"nofollow noreferrer\">baeldung</a> one can read:</p>\n<blockquote>\n<p>The most common way of using SecureRandom is to generate int, long,\nfloat, double or boolean values:</p>\n<p>int randomInt = secureRandom.nextInt(); <br>\nlong randomLong = secureRandom.nextLong();  <br>\nfloat randomFloat = secureRandom.nextFloat();  <br>\ndouble randomDouble = secureRandom.nextDouble();  <br>\nboolean randomBoolean = secureRandom.nextBoolean();  <br></p>\n<p><strong>For generating int values we can pass an upper bound as a parameter:</strong></p>\n<p>int randomInt = secureRandom.nextInt(upperBound); <br></p>\n<p><strong>In addition, we can generate a stream of values for int, double and long:</strong></p>\n<p>IntStream randomIntStream = secureRandom.ints(); <br>\nLongStream randomLongStream = secureRandom.longs(); <br>\nDoubleStream randomDoubleStream = secureRandom.doubles(); <br></p>\n<p><strong>For all streams we can explicitly set the stream size:</strong></p>\n<p>IntStream intStream = secureRandom.ints(streamSize);</p>\n</blockquote>\n<p>This class offers several other options (<em>e.g.,</em> choosing the underlying random number generator) that are out of the scope of this question.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17244505,
+          "reputation": 285,
+          "user_id": 12486085,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3cb6ed29297387cd49cd222b24a47966?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Alex de Kruijff",
+          "link": "https://stackoverflow.com/users/12486085/alex-de-kruijff"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1615872298,
+        "score": 2,
+        "last_activity_date": 1615875128,
+        "last_edit_date": 1615875128,
+        "creation_date": 1615872298,
+        "answer_id": 66649532,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are only two versions:</p>\n<ul>\n<li>You can pass the value i.e. (4,5)</li>\n<li>You can pass an address i.e. 0xF43A</li>\n</ul>\n<p>Java passes primivates as values and objects as addresses. Those who say, &quot;address are values too&quot;, do not make a distinction between the two. Those who focus on the effect of the swap functions focus on what happens after the passing is done.</p>\n<p>In C++ you can do the following:</p>\n<pre><code>Point p = Point(4,5);\n</code></pre>\n<p>This reserves 8 bytes on the stack and stores (4,5) in it.</p>\n<pre><code>Point *x = &amp;p;\n</code></pre>\n<p>This reserves 4 bytes on the stack and stores 0xF43A in it.</p>\n<pre><code>Point &amp;y = p;\n</code></pre>\n<p>This reserves 4 bytes on the stack and stores 0xF43A in it.</p>\n<ol>\n<li><p>I think everyone will agree that a call to f(p) is a pass-by-value if the definition of f is f(Point p). In this case an additional 8 bytes being reserved and (4,5) being copied into it. When f changes p the the the original is guarantieed to be unchanged when f returns.</p>\n</li>\n<li><p>I think that everyone will agree that a call to f(p) is a pass-by-reference if the definition of f is f(Point &amp;p). In this case an additional 4 bytes being reserved and 0xF43A being copied into it. When f changes p the the original is guarantieed to be changed when f returns.</p>\n</li>\n<li><p>A call to f(&amp;p) is also pass-by-reference if the definition of f is f(Point *p). In this case an additional 4 bytes being reserved and 0xF43A being copied into it. When f changes *p the the original is guarantieed to be changed when f returns.</p>\n</li>\n<li><p>A call to f(x) is also pass-by-reference if the definition of f is f(Point *p). In this case an additional 4 bytes being reserved and 0xF43A being copied into it. When f changes *p the the original is guarantieed to be changed when f returns.</p>\n</li>\n<li><p>A call to f(y) is also pass-by-reference if the definition of f is f(Point &amp;p). In this case an additional 4 bytes being reserved and 0xF43A being copied into it. When f changes p the the original is guarantieed to be changed when f returns.</p>\n</li>\n</ol>\n<p>Sure what happens after the passing is done differs, but that is only a language construct. In the case of pointer you have to use -&gt; to access the members and in the case of references you have to use .. If you want to swap the values of the original then you can do tmp=a; a=b; b=tmp; in the case of references and tmp=*a; *b=tmp; *a=tmp for pointers. And in Java you would have do: tmp.set(a); a.set(b); b.set(tmp). Focussing on the assignment statement statement is silly. You can do the exact same thing in Java if you write a little bit of code.</p>\n<p>So Java passes primivates by values and objects by references. And Java copy values to achieve that, but so does C++.</p>\n<p>For completeness:</p>\n<pre><code>Point p = new Point(4,5);\n</code></pre>\n<p>This reserves 4 bytes on the stack and stores 0xF43A in it and reserves 8 bytes on the heap and stores (4,5) in it.</p>\n<p>If you want to swap the memory locations like so</p>\n<pre><code>void swap(int&amp; a, int&amp; b) {\n    int *tmp = &amp;a;\n    &amp;a = &amp;b;\n    &amp;b = tmp;\n}\n</code></pre>\n<p>Then you will find that you run into the limitations of your hardware.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11716557,
+          "reputation": 72,
+          "user_id": 8576876,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ef4dc40550bd181da2f60c354dedcd85?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Wellington Costa",
+          "link": "https://stackoverflow.com/users/8576876/wellington-costa"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1628782189,
+        "score": 2,
+        "last_activity_date": 1628782189,
+        "creation_date": 1628782189,
+        "answer_id": 68760297,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Java uses pass-by-value, but the effects differ whether you are using primitive or a reference type.</p>\n<p>When you pass a primitive type as an argument to a method, it's getting a copy of the primitive and any changes inside the block of the method won't change the original variable.</p>\n<p>When you pass a reference type as an argument to a method, it's still getting a copy but it's a copy of the reference to the object <strong>(in other words, you are getting a copy of the memory address in the heap where the object is located)</strong>, so any changes in the object inside the block of the method will affect the original object outside the block.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11712763,
+          "reputation": 877,
+          "user_id": 9437799,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d1cc59d70a60f0fd154bbf9a2c3d4087?s=256&d=identicon&r=PG",
+          "display_name": "Sam Ginrich",
+          "link": "https://stackoverflow.com/users/9437799/sam-ginrich"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1630846627,
+        "score": 2,
+        "last_activity_date": 1630847354,
+        "last_edit_date": 1630847354,
+        "creation_date": 1630846627,
+        "answer_id": 69063599,
+        "question_id": 40480,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Guess, the common canon is wrong based on inaccurate language</strong></p>\n<p>Authors of a programming language do not have the authority to rename established programming concept.</p>\n<p>Primitive Java types <code>byte, char, short, int, long float, double</code> are definitely passed by value.</p>\n<p>All other types are <code>Objects</code>: Object members and parameters technically <strong>are  references</strong>.</p>\n<p>So these &quot;references&quot; are passed &quot;by value&quot;, but there occurs no object construction on the stack. Any change of object members (or elements in case of an array) apply to the same original Object; such reference precisely meets the logic of pointer of an instance passed to some function in any C-dialect, where we used to call this <strong>passing an object by reference</strong></p>\n<p>Especially we do have this thing <strong>java.lang.NullPointerException</strong>, which makes no sense in a pure by-value-concept</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7388972,
+          "reputation": 125348,
+          "user_id": 5623035,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nSqZNxRP.png?s=256",
+          "display_name": "Mojtaba Hosseini",
+          "link": "https://stackoverflow.com/users/5623035/mojtaba-hosseini"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1699707681,
+        "creation_date": 1699707681,
+        "answer_id": 77465185,
+        "question_id": 6841333,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>💡Extra information</h3>\n<p>It's because of daylight saving as others mentioned in their answer. I want to point out other facts about the date and calendar to show you:</p>\n<h3>🧠 Why you must NEVER assume the date</h3>\n<p>In addition to many existing calendars and rules like leap years and daylight saving, Throughout history, many changes have happened to the calendar that do not follow any order.</p>\n<p>For example in 1752, the calendar used in England and its colonies was <strong>11 days out-of-sync</strong> with the Gregorian Calendar in use in most other parts of Europe. 🤷🏻‍♂️</p>\n<p>So they changed it in a series of steps:</p>\n<ul>\n<li>December 31, 1750 was followed by January 1, 1750 (under the &quot;Old Style&quot; calendar, December was the 10th month and January the 11th)</li>\n<li>March 24, 1750 was followed by March 25, 1751 (March 25 was the first day of the &quot;Old Style&quot; year)</li>\n<li>December 31, 1751 was followed by January 1, 1752 (the switch from March 25 to January 1 as the first day of the year)</li>\n<li>September 2, 1752 was followed by September 14, 1752 (drop of 11 days to conform to the Gregorian calendar)</li>\n<li><a href=\"https://libguides.ctstatelibrary.org/hg/colonialresearch/calendar\" rel=\"nofollow noreferrer\">More information here</a></li>\n</ul>\n<p>Another example is Moon-based calendars like the Hijri date which can be changed every year depending on the moon phase in every month.</p>\n<p>So there are even gaps in some calendars for more than 10 days and some inconsistency in some calendars from year to year! We should always pay attention to a lot of parameters when working with calendars, (like the timezone, locale, daylight saving, the calendar standard itself, etc.) and always try to use a tested and accurate date system.</p>\n<p><sub>⚠️ Preferred an online one, because some calendars like the Iranian Hijri Calendar are actively changing without the ability to forecast.</sub></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1482558,
+          "reputation": 2049,
+          "user_id": 1391568,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9035a5fc689e10936835cb3d7b1dd283?s=256&d=identicon&r=PG",
+          "display_name": "drzymala",
+          "link": "https://stackoverflow.com/users/1391568/drzymala"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1347461641,
+        "score": 1,
+        "last_activity_date": 1347461641,
+        "creation_date": 1347461641,
+        "answer_id": 12390983,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I prefer this</p>\n\n<pre><code>public void simpleFunc(SomeObject someObject){\n    someObject = someObject != null ? someObject : new SomeObject(null);\n    someObject.doSomething();\n}\n</code></pre>\n\n<p>Of course in my example SomeObject handles gracefully a null parameter. For example logging such event and doing nothing more.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 265665,
+          "reputation": 1972,
+          "user_id": 552782,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/7QCok.jpg?s=256",
+          "display_name": "iowatiger08",
+          "link": "https://stackoverflow.com/users/552782/iowatiger08"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1383247104,
+        "score": 1,
+        "last_activity_date": 1383250565,
+        "last_edit_date": 1383250565,
+        "creation_date": 1383247104,
+        "answer_id": 19714883,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>We have been using Apache libraries (Apache Commons) for this issue.</p>\n\n<pre><code>ObjectUtils.equals(object, null)\n</code></pre>\n\n<p>or</p>\n\n<pre><code>CollectionUtils.isEmpty(myCollection);\n</code></pre>\n\n<p>or </p>\n\n<pre><code>StringUtils.isEmpty(\"string\");\n</code></pre>\n\n<p>I like the previous answer before, as a practice, of providing initial default values or empty sets for collections to minimize the need.</p>\n\n<p>These can be simple uses that keep you from having NullPointerException or using an empty collection.  This doesnt answer the question for what to do with the null object, but these provide some checks for basic validations of the object or collection. </p>\n\n<p>Hope this helps. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3683805,
+          "reputation": 9400,
+          "user_id": 3950982,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7491f45ae073ed6bfe01b1e63fb06bf0?s=256&d=identicon&r=PG",
+          "display_name": "Luke Hutchison",
+          "link": "https://stackoverflow.com/users/3950982/luke-hutchison"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1410423745,
+        "creation_date": 1410423745,
+        "answer_id": 25782577,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The following doesn't address the original question, but rather some of the responses.</p>\n\n<p>Several responses suggest loops of the form</p>\n\n<pre><code>String line = null;\nwhile((line = reader.readLine()) != null) {\n  // ...\n}\n</code></pre>\n\n<p>or</p>\n\n<pre><code>for(String line = reader.readLine(); line != null; line = reader.readLine()) {\n    // ...\n}\n</code></pre>\n\n<p>The first form pollutes the namespace of the enclosing scope by declaring a variable \"read\" in the enclosing scope that will not be used for anything outside the for loop. The second form duplicates the readline() call.</p>\n\n<p>Here is a much cleaner way of writing this sort of loop in Java. It turns out that the first clause in a for-loop doesn't require an actual initializer value. This keeps the scope of the variable \"line\" to within the body of the for loop. Much more elegant! I haven't seen anybody using this form anywhere (I randomly discovered it one day years ago), but I use it all the time.</p>\n\n<pre><code>for (String line; (line = reader.readLine()) != null; ) {\n    //...\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 204515,
+          "reputation": 12223,
+          "user_id": 452775,
+          "user_type": "registered",
+          "accept_rate": 63,
+          "profile_image": "https://i.sstatic.net/XVJfe.jpg?s=256",
+          "display_name": "Lii",
+          "link": "https://stackoverflow.com/users/452775/lii"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1447781857,
+        "score": 1,
+        "last_activity_date": 1448021468,
+        "last_edit_date": 1448021468,
+        "creation_date": 1447781857,
+        "answer_id": 33763493,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>It is possible to define util methods which handles nested null-checks in an almost pretty way with Java 8 lambdas.</p>\n\n<pre><code>void example() {\n    Entry entry = new Entry();\n    // This is the same as H-MANs solution \n    Person person = getNullsafe(entry, e -&gt; e.getPerson());    \n    // Get object in several steps\n    String givenName = getNullsafe(entry, e -&gt; e.getPerson(), p -&gt; p.getName(), n -&gt; n.getGivenName());\n    // Call void methods\n    doNullsafe(entry, e -&gt; e.getPerson(), p -&gt; p.getName(), n -&gt; n.nameIt());        \n}\n\n/** Return result of call to f1 with o1 if it is non-null, otherwise return null. */\npublic static &lt;R, T1&gt; R getNullsafe(T1 o1, Function&lt;T1, R&gt; f1) {\n    if (o1 != null) return f1.apply(o1);\n    return null; \n}\n\npublic static &lt;R, T0, T1&gt; R getNullsafe(T0 o0, Function&lt;T0, T1&gt; f1, Function&lt;T1, R&gt; f2) {\n    return getNullsafe(getNullsafe(o0, f1), f2);\n}\n\npublic static &lt;R, T0, T1, T2&gt; R getNullsafe(T0 o0, Function&lt;T0, T1&gt; f1, Function&lt;T1, T2&gt; f2, Function&lt;T2, R&gt; f3) {\n    return getNullsafe(getNullsafe(o0, f1, f2), f3);\n}\n\n\n/** Call consumer f1 with o1 if it is non-null, otherwise do nothing. */\npublic static &lt;T1&gt; void doNullsafe(T1 o1, Consumer&lt;T1&gt; f1) {\n    if (o1 != null) f1.accept(o1);\n}\n\npublic static &lt;T0, T1&gt; void doNullsafe(T0 o0, Function&lt;T0, T1&gt; f1, Consumer&lt;T1&gt; f2) {\n    doNullsafe(getNullsafe(o0, f1), f2);\n}\n\npublic static &lt;T0, T1, T2&gt; void doNullsafe(T0 o0, Function&lt;T0, T1&gt; f1, Function&lt;T1, T2&gt; f2, Consumer&lt;T2&gt; f3) {\n    doNullsafe(getNullsafe(o0, f1, f2), f3);\n}\n\n\nclass Entry {\n    Person getPerson() { return null; }\n}\n\nclass Person {\n    Name getName() { return null; }\n}\n\nclass Name {\n    void nameIt() {}\n    String getGivenName() { return null; }\n}\n</code></pre>\n\n<p><i><sup>(This answer was first posted <a href=\"https://stackoverflow.com/questions/4390141/java-operator-for-checking-null-what-is-it-not-ternary/33711967#33711967\">here</a>.)</sup></i></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7556341,
+          "reputation": 204,
+          "user_id": 5735806,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3c20d05d4a8ef120b69bb75af08ba72e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Jitender Chahar",
+          "link": "https://stackoverflow.com/users/5735806/jitender-chahar"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1456766314,
+        "creation_date": 1456766314,
+        "answer_id": 35705517,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Method to convert inputStream to String</p>\n\n<pre><code>public static String getStringFromInputStream(InputStream inputStream) {\n\n    BufferedReader bufferedReader = null;\n    StringBuilder stringBuilder = new StringBuilder();\n    String line;\n\n    try {\n        bufferedReader = new BufferedReader(new InputStreamReader(\n                inputStream));\n        while ((line = bufferedReader.readLine()) != null) {\n            stringBuilder.append(line);\n        }\n    } catch (IOException e) {\n        logger.error(e.getMessage());\n    } finally {\n        if (bufferedReader != null) {\n            try {\n                bufferedReader.close();\n            } catch (IOException e) {\n                logger.error(e.getMessage());\n            }\n        }\n    }\n    return stringBuilder.toString();\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5295682,
+          "reputation": 385,
+          "user_id": 4226914,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3478fc49b81289bdf41eed1d5856b3d6?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "KIBOU Hassan",
+          "link": "https://stackoverflow.com/users/4226914/kibou-hassan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1492789315,
+        "creation_date": 1492789315,
+        "answer_id": 43546846,
+        "question_id": 40471,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The Hashtable class is synchronized, that is, it is designed to be used by applications that handle multiple or multithreaded process. Synchronized classes are less efficient in the classical case of an application to a process, so the Hashmap class is faster in general.\nThe HashTable class does not accept the Null value, either for keys or for values, while the HashMap class allows a single key with Null and as many as null as possible.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3242704,
+          "reputation": 14907,
+          "user_id": 2735286,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://www.gravatar.com/avatar/2707283a0cdbe4d6deb7fa4d291e8b47?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "gil.fernandes",
+          "link": "https://stackoverflow.com/users/2735286/gil-fernandes"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1700015870,
+        "last_edit_date": 1700015870,
+        "creation_date": 1508579173,
+        "answer_id": 46861979,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This solution to this question is not the simplest, but since <a href=\"https://en.wikipedia.org/wiki/Non-blocking_I/O_(Java)\" rel=\"nofollow noreferrer\">NIO</a> streams and channels have not been mentioned, here goes a version which uses NIO channels and a ByteBuffer to convert a stream into a string.</p>\n<pre><code>public static String streamToStringChannel(InputStream in, String encoding, int bufSize) throws IOException {\n    ReadableByteChannel channel = Channels.newChannel(in);\n    ByteBuffer byteBuffer = ByteBuffer.allocate(bufSize);\n    ByteArrayOutputStream bout = new ByteArrayOutputStream();\n    WritableByteChannel outChannel = Channels.newChannel(bout);\n    while (channel.read(byteBuffer) &gt; 0 || byteBuffer.position() &gt; 0) {\n        byteBuffer.flip();  //make buffer ready for write\n        outChannel.write(byteBuffer);\n        byteBuffer.compact(); //make buffer ready for reading\n    }\n    channel.close();\n    outChannel.close();\n    return bout.toString(encoding);\n}\n</code></pre>\n<p>Here is an example how to use it:</p>\n<pre><code>try (InputStream in = new FileInputStream(&quot;/tmp/large_file.xml&quot;)) {\n    String x = streamToStringChannel(in, &quot;UTF-8&quot;, 1);\n    System.out.println(x);\n}\n</code></pre>\n<p>The performance of this method should be good for large files.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6174988,
+          "reputation": 11539,
+          "user_id": 4812170,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://i.sstatic.net/6oHM1.jpg?s=256",
+          "display_name": "vaquar khan",
+          "link": "https://stackoverflow.com/users/4812170/vaquar-khan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1549600855,
+        "last_edit_date": 1549600855,
+        "creation_date": 1527779794,
+        "answer_id": 50627635,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>import java.util.Random;\n\npublic class RandomSSNTest {\n\n    public static void main(String args[]) {\n        generateDummySSNNumber();\n    }\n\n\n    //831-33-6049\n    public static void generateDummySSNNumber() {\n        Random random = new Random();\n\n        int id1 = random.nextInt(1000);//3\n        int id2 = random.nextInt(100);//2\n        int id3 = random.nextInt(10000);//4\n\n        System.out.print((id1+\"-\"+id2+\"-\"+id3));\n    }\n\n}\n</code></pre>\n\n<p>You can also use </p>\n\n<pre><code>import java.util.concurrent.ThreadLocalRandom;\nRandom random = ThreadLocalRandom.current();\n</code></pre>\n\n<p>However, this class doesn’t perform well in a multi-threaded environment.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5475193,
+          "reputation": 7164,
+          "user_id": 4353365,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-fOb7w8Ofk5E/AAAAAAAAAAI/AAAAAAAADmc/nymnI-_Ng9g/s256-rj/photo.jpg",
+          "display_name": "Francis",
+          "link": "https://stackoverflow.com/users/4353365/francis"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1534802753,
+        "score": 1,
+        "last_activity_date": 1534802753,
+        "creation_date": 1534802753,
+        "answer_id": 51939089,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><a href=\"https://kotlinlang.org\" rel=\"nofollow noreferrer\">Kotlin</a> with null safety is elegant alternative, but it means a larger change.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7459183,
+          "reputation": 95,
+          "user_id": 5671333,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/46b97e0c6a9e245f3bde46018512fb9f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Premakumar Tatireddy",
+          "link": "https://stackoverflow.com/users/5671333/premakumar-tatireddy"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1636975999,
+        "score": 1,
+        "last_activity_date": 1730223039,
+        "last_edit_date": 1730223039,
+        "creation_date": 1636975999,
+        "answer_id": 69973748,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>Objects.isNull(null)</code>\nIf you are using Java8 then you can try this code.</p>\n<pre><code>String value = null;\n    \n    if (Objects.isNull(value)) {\n        System.out.println(&quot;The value is null.&quot;);\n    } else {\n        System.out.println(&quot;The value is not null.&quot;);\n    }\n</code></pre>\n<blockquote>\n<p>Try using the below code if you are not using Java8</p>\n</blockquote>\n<pre><code>Object ob=null;\nif(ob==null){\n    //do something\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 50566,
+          "reputation": 10066,
+          "user_id": 150884,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/5vmQJ.jpg?s=256",
+          "display_name": "hertzsprung",
+          "link": "https://stackoverflow.com/users/150884/hertzsprung"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1650902175,
+        "creation_date": 1650902175,
+        "answer_id": 72002358,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're using AWS SDK v2, call <a href=\"https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/utils/IoUtils.html#toUtf8String-java.io.InputStream-\" rel=\"nofollow noreferrer\">IoUtils.toUtf8String()</a>:</p>\n<pre><code>public String convertStreamToString(InputStream is) {\n    return IoUtils.toUtf8String(is);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3504277,
+          "reputation": 51,
+          "user_id": 2930184,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/dySUm.jpg?s=256",
+          "display_name": "Edgar Civil",
+          "link": "https://stackoverflow.com/users/2930184/edgar-civil"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651867578,
+        "creation_date": 1651867578,
+        "answer_id": 72146838,
+        "question_id": 157944,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With Stream (since java 16)</p>\n<p><code>new ArrayList&lt;&gt;(Arrays.stream(array).toList());</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8306545,
+          "reputation": 60331,
+          "user_id": 6243352,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/193965abcb7230d85c6264e55e2f0bda?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "ggorlen",
+          "link": "https://stackoverflow.com/users/6243352/ggorlen"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1658373997,
+        "last_edit_date": 1658373997,
+        "creation_date": 1653888983,
+        "answer_id": 72429562,
+        "question_id": 157944,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I've used the following helper method on occasions when I'm creating a ton of ArrayLists and need terse syntax:</p>\n<pre class=\"lang-java prettyprint-override\"><code>import java.util.ArrayList;\nimport java.util.Arrays;\n\nclass Main {\n\n    @SafeVarargs\n    public static &lt;T&gt; ArrayList&lt;T&gt; AL(T ...a) {\n        return new ArrayList&lt;T&gt;(Arrays.asList(a));\n    }\n\n    public static void main(String[] args) {\n        var al = AL(AL(1, 2, 3, 4), AL(AL(5, 6, 7), AL(8, 9)));\n        System.out.println(al); // =&gt; [[1, 2, 3, 4], [[5, 6, 7], [8, 9]]]\n    }\n}\n</code></pre>\n<p><a href=\"https://github.com/google/guava/blob/593b5963269abc2b32ee7f4d0bbc96d1539a7afa/guava/src/com/google/common/collect/Lists.java#L102\" rel=\"nofollow noreferrer\">Guava uses the same approach</a> so <code>@SafeVarargs</code> appears to be safe here. See also <a href=\"https://stackoverflow.com/questions/14231037/java-safevarargs-annotation-does-a-standard-or-best-practice-exist\">Java SafeVarargs annotation, does a standard or best practice exist?</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9424381,
+          "reputation": 70,
+          "user_id": 7009850,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4e1e6c4822e289a22c3397b3e074a8b0?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "neha",
+          "link": "https://stackoverflow.com/users/7009850/neha"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1662703144,
+        "last_edit_date": 1662703144,
+        "creation_date": 1662382636,
+        "answer_id": 73609761,
+        "question_id": 157944,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>Element[] array = {new Element(1), new Element(2), new Element(3)};\n\nList&lt;Element&gt; list = List.of(array);\n</code></pre>\n<p><em>or</em></p>\n<pre><code>List&lt;Element&gt; list = Arrays.asList(array);\n</code></pre>\n<p>both ways we can convert it to a list.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18549439,
+          "reputation": 1326,
+          "user_id": 13515974,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GiSfdfHoPqrBjakaSHtgyl9Dy-B4-PCwyxxCpWtcQ=k-s256",
+          "display_name": "Zufar Sunagatov",
+          "link": "https://stackoverflow.com/users/13515974/zufar-sunagatov"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1682453566,
+        "creation_date": 1682453566,
+        "answer_id": 76105082,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>How do I read / convert an InputStream into a String in Java?</p>\n</blockquote>\n<p>You would provide one more possible solution where performance is the main concern, you can improve speed by using a BufferedReader to read the InputStream line by line, instead of reading the InputStream byte by byte.\nHere it is a code:</p>\n<pre><code>public String convertStreamToString(InputStream inputStream) throws IOException {\n    BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));\n    StringBuilder stringBuilder = new StringBuilder();\n    String line;\n    while ((line = reader.readLine()) != null) {\n        stringBuilder.append(line).append(&quot;\\n&quot;);\n    }\n    return stringBuilder.toString();\n}\n\n</code></pre>\n<p>When compared to reading the input byte by byte, this method buffers the information and reads it in chunks, which can greatly improve performance.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25772060,
+          "reputation": 17,
+          "user_id": 19520484,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/xB9eh.jpg?s=256",
+          "display_name": "Prabhat Kumar",
+          "link": "https://stackoverflow.com/users/19520484/prabhat-kumar"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1703879410,
+        "last_edit_date": 1703879410,
+        "creation_date": 1703877856,
+        "answer_id": 77733673,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use java.util.Scanner to read InputStream into a String:</p>\n<pre><code>String result = new BufferedReader(new InputStreamReader(inputStream))\n                    .lines().collect(Collectors.joining(&quot;\\n&quot;));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6225735,
+          "reputation": 570,
+          "user_id": 4844045,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/439741672864787/picture?type=large",
+          "display_name": "Paul Tofunmi",
+          "link": "https://stackoverflow.com/users/4844045/paul-tofunmi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1711668157,
+        "last_edit_date": 1711668157,
+        "creation_date": 1711667674,
+        "answer_id": 78241284,
+        "question_id": 46898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Past answers are ok but I feel an explanation of each solution and time complexity will go long one to anyone searching for this.</p>\n<ol>\n<li><p>Using entrySet() and for-each loop:</p>\n<pre><code> Map&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();\n myMap.put(&quot;Alice&quot;, 25);\n myMap.put(&quot;Bob&quot;, 30);\n myMap.put(&quot;Charlie&quot;, 20);\n\n // Using entrySet()\n for (Map.Entry&lt;String, Integer&gt; entry : myMap.entrySet()) {\n     String key = entry.getKey();\n     Integer value = entry.getValue();\n     System.out.println(key + &quot;: &quot; + value);\n }\n</code></pre>\n</li>\n</ol>\n<p><strong>Explanation:</strong></p>\n<ul>\n<li>myMap.entrySet() returns a set of key-value pairs (Map.Entry objects).</li>\n<li>The for-each loop iterates directly over these entries.\n<strong>Time Complexity:</strong></li>\n<li>Best/Average/Worst Case: O(n), where 'n' is the number of entries in the map. This is because it iterates through each entry once.</li>\n</ul>\n<p><strong>Overall Complexity:</strong></p>\n<ul>\n<li>Linear, making it very efficient.</li>\n</ul>\n<ol start=\"2\">\n<li>Using entrySet(), Iterator, and while loop:</li>\n</ol>\n<pre class=\"lang-java prettyprint-override\"><code>    Map&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();\n        myMap.put(&quot;Alice&quot;, 25);\n        myMap.put(&quot;Bob&quot;, 30);\n        myMap.put(&quot;Charlie&quot;, 20);\n    // Using Iterator\n    Iterator&lt;Map.Entry&lt;String, Integer&gt;&gt; iterator = myMap.entrySet().iterator();\n    while (iterator.hasNext()) {\n        Map.Entry&lt;String, Integer&gt; entry = iterator.next();\n        String key = entry.getKey();\n        Integer value = entry.getValue();\n        System.out.println(key + &quot;: &quot; + value);\n    }\n</code></pre>\n<p><strong>Explanation:</strong></p>\n<ul>\n<li>myMap.entrySet().iterator() gets an iterator for the entry set.</li>\n<li>iterator.hasNext() checks if there's another element.</li>\n<li>iterator.next() gets the next entry and moves the iterator forward.</li>\n</ul>\n<p><strong>Time Complexity:</strong></p>\n<ul>\n<li><p>Best/Average/Worst Case: O(n), same as the for-each loop.</p>\n</li>\n<li><p>Overall Complexity: Linear. Compared to the earlier code written, this solution gives you the flexibility of using an iterator if you need to remove elements during the iteration safely.</p>\n</li>\n</ul>\n<ol start=\"3\">\n<li>Using Java 8 Lambda function</li>\n</ol>\n<pre class=\"lang-java prettyprint-override\"><code> Map&lt;String, Integer&gt; myMap = new HashMap&lt;&gt;();\n myMap.put(&quot;Alice&quot;, 25);\n myMap.put(&quot;Bob&quot;, 30);\n myMap.put(&quot;Charlie&quot;, 20);\n// Using forEach()\nmyMap.forEach((key, value) -&gt; System.out.println(key + &quot;: &quot; + value));\n</code></pre>\n<p><strong>Explanation</strong></p>\n<ul>\n<li>myMap.forEach() takes a lambda expression (a concise function) that's applied to each entry. Here, we simply print the key-value pair.\n<strong>Time Complexity:</strong></li>\n<li>Best/Average/Worst Case: O(n), the same as the other methods.</li>\n<li>Overall Complexity: Linear. Provides a more concise syntax if you only need to process elements and don't require an iterator.</li>\n</ul>\n<p><strong>Conclusion</strong>\nAll of these methods are effectively equally efficient. In most cases, the choice comes down to readability and whether you need the flexibility of an iterator:</p>\n<ul>\n<li>For-each loop (entrySet): Clean syntax for simple iteration.</li>\n<li>Iterator: Useful if you might need to remove entries while iterating.</li>\n<li>forEach(): follows functional-style approach which is concise</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6225735,
+          "reputation": 570,
+          "user_id": 4844045,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/439741672864787/picture?type=large",
+          "display_name": "Paul Tofunmi",
+          "link": "https://stackoverflow.com/users/4844045/paul-tofunmi"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1711668449,
+        "score": 1,
+        "last_activity_date": 1711668449,
+        "creation_date": 1711668449,
+        "answer_id": 78241314,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I would recommend immutable objects. This practice is recommend in many coding practices and useful as industries such as financial services.</p>\n<p>With immutability, Immutable objects cannot be changed after creation. This means fields are set at construction and never modified. This naturally eliminates nulls for those fields.</p>\n<pre><code>public final class Person {\n    private final String name;\n    private final int age;\n\n    public Person(String name, int age) {\n        this.name = name;\n        this.age = age;\n    }\n\n    public String getName() { return name; }\n    public int getAge() { return age; }\n}\n</code></pre>\n<p><strong>Benefits:</strong></p>\n<ul>\n<li>Predictability: Once created, you're guaranteed the object's state won't change unexpectedly.</li>\n<li>Thread safety: Immutable objects are inherently thread-safe.</li>\n<li>Reduced Null Checks: No need to check if fields may have been changed to null.</li>\n</ul>\n<p>You can achieve the above solution using code generators like Lombok also.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 35684383,
+          "reputation": 135,
+          "user_id": 27344976,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/f5BgUml6.png?s=256",
+          "display_name": "CodeForFood",
+          "link": "https://stackoverflow.com/users/27344976/codeforfood"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1729945308,
+        "score": 1,
+        "last_activity_date": 1729945308,
+        "creation_date": 1729945308,
+        "answer_id": 79128519,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><p>For Java 8, you can use the <code>Optional class</code>. <code>Optional</code> provides lots of methods like <code>ifPresent()</code>, <code>isPresent()</code>, <code>orElse()</code>, <code>ofNullable()</code>, <code>orElseThrow()</code>, etc.</p>\n<pre><code>String value = &quot;Mr. Bean&quot;;\n\nOptional&lt;String&gt; optionalValue = Optional.ofNullable(value);\noptionalValue.ifPresent(value -&gt; System.out.println(value));\n\nOptional&lt;String&gt; optionalValue = Optional.ofNullable(value);\nString result = optionalValue.orElse(&quot;Not Found&quot;); // returns &quot;Not Found&quot; if value is null\n</code></pre>\n</li>\n<li><p>For Java 7 and later, you use <code>Objects Utility Class</code></p>\n<pre><code>String result = Objects.requireNonNull(value, &quot;Value can't be null&quot;);\n</code></pre>\n</li>\n</ul>\n<p>It throws a <code>NullPointerException</code> with a custom message.</p>\n<ul>\n<li><p>Also, you can use <code>Objects.nonNull</code></p>\n<pre><code>if (Objects.nonNull(value)) {\n   // logic\n}\n</code></pre>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 615478,
+          "reputation": 1,
+          "user_id": 346135,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/bb0aa8cbff961444b8a2455e0968574d?s=256&d=identicon&r=PG",
+          "display_name": "daniel",
+          "link": "https://stackoverflow.com/users/346135/daniel"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1319187757,
+        "score": 0,
+        "last_activity_date": 1442682274,
+        "last_edit_date": 1442682274,
+        "creation_date": 1274361407,
+        "answer_id": 2874026,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For utility classes, you can check that parameters are not null.</p>\n\n<p>In all other cases, you may not have to. Use encapsulation as much as possible, thus reducing the places you feel tempted to check for null.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1827965,
+          "reputation": 5770,
+          "user_id": 1660192,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://i.sstatic.net/0dkbX.jpg?s=256",
+          "display_name": "Aman",
+          "link": "https://stackoverflow.com/users/1660192/aman"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1375380435,
+        "last_edit_date": 1375380435,
+        "creation_date": 1370618059,
+        "answer_id": 16987468,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Try using <code>org.apache.commons.lang.RandomStringUtils</code> class. Yes, it sometimes give a  repeated number adjacently, but it will give the value between 5 and 15:</p>\n\n<pre><code>    while (true)\n    {\n        int abc = Integer.valueOf(RandomStringUtils.randomNumeric(1));\n        int cd = Integer.valueOf(RandomStringUtils.randomNumeric(2));\n        if ((cd-abc) &gt;= 5 &amp;&amp; (cd-abc) &lt;= 15)\n        {\n            System.out.println(cd-abc);\n            break;\n        }\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2879284,
+          "reputation": 13132,
+          "user_id": 2470524,
+          "user_type": "registered",
+          "accept_rate": 34,
+          "profile_image": "https://www.gravatar.com/avatar/30572a95a69e05b8c921c1ac6672cb63?s=256&d=identicon&r=PG",
+          "display_name": "Fred",
+          "link": "https://stackoverflow.com/users/2470524/fred"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1392910139,
+        "creation_date": 1392910139,
+        "answer_id": 21912248,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This snippet was found in \\sdk\\samples\\android-19\\connectivity\\NetworkConnect\\NetworkConnectSample\\src\\main\\java\\com\\example\\android\\networkconnect\\MainActivity.java which is licensed under Apache License, Version 2.0 and written by Google.</p>\n\n<pre><code>/** Reads an InputStream and converts it to a String.\n * @param stream InputStream containing HTML from targeted site.\n * @param len Length of string that this method returns.\n * @return String concatenated according to len parameter.\n * @throws java.io.IOException\n * @throws java.io.UnsupportedEncodingException\n */\nprivate String readIt(InputStream stream, int len) throws IOException, UnsupportedEncodingException {\n    Reader reader = null;\n    reader = new InputStreamReader(stream, \"UTF-8\");\n    char[] buffer = new char[len];\n    reader.read(buffer);\n    return new String(buffer);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1782478,
+          "reputation": 1556,
+          "user_id": 1624839,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/040196ed887e3633755f1c491fb8367b?s=256&d=identicon&r=PG",
+          "display_name": "Mehdi",
+          "link": "https://stackoverflow.com/users/1624839/mehdi"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1445263236,
+        "score": 0,
+        "last_activity_date": 1445263666,
+        "last_edit_date": 1445263666,
+        "creation_date": 1445263236,
+        "answer_id": 33216446,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can couple your Class with Unit Testing using a framework like JUnit.\nThis way your code will be clean (no useless checkings) and you will be sure your instances wont be null.</p>\n\n<p>This is one good reason (of many) to use Unit Testing.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10712746,
+          "reputation": 64,
+          "user_id": 7884494,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-yYL-IVed_qM/AAAAAAAAAAI/AAAAAAAAALU/ToMd6yWesy4/s256-rj/photo.jpg",
+          "display_name": "Jake O",
+          "link": "https://stackoverflow.com/users/7884494/jake-o"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1495365103,
+        "last_edit_date": 1495365103,
+        "creation_date": 1493209814,
+        "answer_id": 43634278,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Using Java 8 Streams,</p>\n\n<ul>\n<li>Pass the initialCapacity - How many numbers</li>\n<li>Pass the randomBound - from x to randomBound</li>\n<li>Pass true/false for sorted or not</li>\n<li>Pass an new Random() object</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<pre><code>public static List&lt;Integer&gt; generateNumbers(int initialCapacity, int randomBound, Boolean sorted, Random random) {\n\n    List&lt;Integer&gt; numbers = random.ints(initialCapacity, 1, randomBound).boxed().collect(Collectors.toList());\n\n    if (sorted)\n        numbers.sort(null);\n\n    return numbers;\n}\n</code></pre>\n\n<p>It generates numbers from 1-Randombound in this example.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9762174,
+          "reputation": 205,
+          "user_id": 7236932,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-K2H2MOiuyKg/AAAAAAAAAAI/AAAAAAAACVA/CBEarWwfjao/s256-rj/photo.jpg",
+          "display_name": "Ramprabhu",
+          "link": "https://stackoverflow.com/users/7236932/ramprabhu"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1546496486,
+        "score": 0,
+        "last_activity_date": 1546496486,
+        "creation_date": 1546496486,
+        "answer_id": 54017256,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Functional approach may help to wrap the repetitive null checks and execute anonymous code like the below sample.</p>\n\n<pre><code>    BiConsumer&lt;Object, Consumer&lt;Object&gt;&gt; consumeIfPresent  = (s,f) -&gt;{\n        if(s!=null) {\n            f.accept(s);\n        }\n    };\n\n    consumeIfPresent.accept(null, (s)-&gt; System.out.println(s) );\n    consumeIfPresent.accept(\"test\", (s)-&gt; System.out.println(s));\n\n    BiFunction&lt;Object, Function&lt;Object,Object&gt;,Object&gt; executeIfPresent  = (a,b) -&gt;{\n        if(a!=null) {\n            return b.apply(a);\n        }\n        return null;\n    };\n    executeIfPresent.apply(null, (s)-&gt; {System.out.println(s);return s;} );\n    executeIfPresent.apply(\"test\", (s)-&gt; {System.out.println(s);return s;} );\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10131694,
+          "reputation": 2021,
+          "user_id": 7484853,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ovXjJ.jpg?s=256",
+          "display_name": "Hasitha Amarathunga",
+          "link": "https://stackoverflow.com/users/7484853/hasitha-amarathunga"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1553762976,
+        "creation_date": 1553762976,
+        "answer_id": 55393395,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I suggest the <strong>StringWriter</strong> class for that problem.</p>\n\n<pre><code>StringWriter wt= new StringWriter();\nIOUtils.copy(inputStream, wt, encoding);\nString st= wt.toString();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13541520,
+          "reputation": 1006,
+          "user_id": 9769061,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/89ec8a220722a47e78f12d3e4f2d6d5a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Devratna",
+          "link": "https://stackoverflow.com/users/9769061/devratna"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1553773363,
+        "creation_date": 1553773363,
+        "answer_id": 55396755,
+        "question_id": 157944,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use below code</p>\n\n<pre><code>Element[] array = {new Element(1), new Element(2), new Element(3)};\nArrayList&lt;Element&gt; list = (ArrayList) Arrays.asList(array);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15524669,
+          "reputation": 4006,
+          "user_id": 11199879,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CbYvXTsr.png?s=256",
+          "display_name": "Kaplan",
+          "link": "https://stackoverflow.com/users/11199879/kaplan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1650294440,
+        "last_edit_date": 1650294440,
+        "creation_date": 1562403760,
+        "answer_id": 56912649,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em>Here's a function that returns exactly one integer random number in a range defined by</em> <code>lowerBoundIncluded</code> <em>and</em> <code>upperBoundIncluded</code><em>, as requested by</em> user42155</p>\n<p><code>SplittableRandom splittableRandom = new SplittableRandom();</code></p>\n<pre><code>BiFunction&lt;Integer,Integer,Integer&gt; randomInt = (lowerBoundIncluded, upperBoundIncluded)\n    -&gt; splittableRandom.nextInt(lowerBoundIncluded, upperBoundIncluded + 1);\n</code></pre>\n<p><code>randomInt.apply( …, … );  // gets the random number</code></p>\n<p><br /><em>…or shorter for the one-time generation of a random number</em></p>\n<pre><code>new SplittableRandom().nextInt(lowerBoundIncluded, upperBoundIncluded + 1);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16712867,
+          "reputation": 302,
+          "user_id": 12079719,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/xn2Kv.jpg?s=256",
+          "display_name": "Satish Hawalppagol",
+          "link": "https://stackoverflow.com/users/12079719/satish-hawalppagol"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1596967948,
+        "score": 0,
+        "last_activity_date": 1596967948,
+        "creation_date": 1596967948,
+        "answer_id": 63325067,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can make one generic Method for object and string so that you can use it through out in your application-\nThis could help you and your colleagues :\nCreate a class eg. StringUtilities and add the method eg. getNullString</p>\n<pre><code>public static String getNullString(Object someobject)\n{\n   if(null==someobject )\n        return null;\n\n   else if(someobject.getClass().isInstance(&quot;&quot;) &amp;&amp; \n          (((String)someobject).trim().equalsIgnoreCase(&quot;null&quot;)|| \n          ((String)someobject).trim().equalsIgnoreCase(&quot;&quot;)))\n        return null;\n\n   else if(someobject.getClass().isInstance(&quot;&quot;))\n        return (String)someobject;\n\n   else\n        return someobject.toString().trim();\n}\n</code></pre>\n<p>And simply call this method as,</p>\n<pre><code>if (StringUtilities.getNullString(someobject) != null)\n{ \n  //Do something\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1825464,
+          "reputation": 1062,
+          "user_id": 3152516,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://www.gravatar.com/avatar/d91dac842fe19a0929344beba1ba29ec?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Dan Chase",
+          "link": "https://stackoverflow.com/users/3152516/dan-chase"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1603162603,
+        "score": 0,
+        "last_activity_date": 1626416942,
+        "last_edit_date": 1626416942,
+        "creation_date": 1603162603,
+        "answer_id": 64437815,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The best way to avoid Null Checks in Java, is to properly handle and use exceptions. Null Checks in my experience have become more common and required as you move closer to the front-end, because it's closer to the user who may supply invalid information through the UI (such as, no value, being submitted for a field).</p>\n<p>One may argue that you should be able to control what the UI is doing, lest you forget most UI is done through a third party library of some kind, which for example, may return either NULL or an Empty String for a blank text box, depending on the situation or the library.</p>\n<p>You can combine the two like this:</p>\n<pre><code>try\n{\n  myvar = get_user_supplied_value(); \n  if (myvar == null || myvar.length() == 0) { alert_the_user_somehow(); return; };\n\n  process_user_input(myvar);\n} catch (Exception ex) {\n  handle_exception(ex);\n}\n</code></pre>\n<p>Another approach people take is to say:</p>\n<pre><code>if (myvar &amp;&amp; myvar.length() &gt; 0)  { };\n</code></pre>\n<p>You could also throw an exception (which is what I prefer)</p>\n<pre><code>if (myvar == null || myvar.length() == 0) {\n throw new Exception(&quot;You must supply a name!&quot;);\n};\n</code></pre>\n<p>But that's up to you.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11726648,
+          "reputation": 26901,
+          "user_id": 8583692,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Z3K8JJmS.png?s=256",
+          "display_name": "Mahozad",
+          "link": "https://stackoverflow.com/users/8583692/mahozad"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1669919984,
+        "creation_date": 1669919984,
+        "answer_id": 74646697,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Because the <a href=\"https://stackoverflow.com/q/6029495/8583692\">Android question</a> redirects here, this is how you would do it with Kotlin:</p>\n<pre class=\"lang-kotlin prettyprint-override\"><code>val r = (0..10).random() // A random integer between 0 and 10 inclusive\n</code></pre>\n<p>This works with Kotlin <em>1.3</em> and higher. Refer to <a href=\"https://stackoverflow.com/a/45687695/8583692\">this answer</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 51881,
+          "reputation": 39495,
+          "user_id": 155020,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://i.sstatic.net/fEqVo.png?s=256",
+          "display_name": "chubbsondubs",
+          "link": "https://stackoverflow.com/users/155020/chubbsondubs"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1678481719,
+        "last_edit_date": 1678481719,
+        "creation_date": 1677870944,
+        "answer_id": 75631044,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I see a lot of just snippets but zero explanations as to WHY this the snippet is a good way.  I'm going to limit myself to just plain Java.  What's key to understand about Java:</p>\n<ul>\n<li><code>java.io.InputStream</code> is for reading bytes.</li>\n<li><code>java.io.Reader</code> is for reading character data.</li>\n</ul>\n<p>You should NOT be reading InputStream and converting that to Strings yourself because the world we are in isn't single byte focused anymore.  And this is where <code>java.nio.charset.Charset</code> objects come into play.  <code>Charset</code> classes convert bytes -&gt; char.  They bridge <code>java.io.InputStream</code> and <code>java.io.Reader</code>.  You have to have <code>java.nio.charset.Charset</code> to convert InputStream into a Reader.</p>\n<p>I'm going to do this the low memory usage way (Well until you read the thing into a single string which will eat up the full memory, but dems the requirements ;-)</p>\n<p>Here's the code:</p>\n<pre><code>public String readString(InputStream inStream) {\n   char[] buffer = new char[2**16];\n   try( Reader reader = new InputStreamReader( inStream, &quot;UTF-8&quot;) ) {\n      int length = -1;\n      StringBuilder builder = new StringBuilder();\n      while( (length = reader.read( buffer, 0, buffer.length )) &gt;= 0 ) {\n          builder.append( buffer, 0, length );\n      }\n   }\n   return builder.toString();\n}\n</code></pre>\n<p>The key here is to use <code>InputStreamReader</code> to bridge between <code>InputStream</code> -&gt; <code>Reader</code> where you can read character data.  From there it's simple to build the string using a <code>StringBuilder</code>.  Another important part of <code>InputStreamReader</code> is specifying the character encoding.  In this case I used &quot;UTF-8&quot;, but it could be &quot;ISO-8859-1&quot; or &quot;UTF-16&quot;, etc.</p>\n<p>Word to the wise.  I didn't use BufferedInputStream or BufferedReader to wrap these.  Those classes are overused.  If you are calling <code>Reader.read( char[], int start, int len)</code> or other array read methods then you are providing a buffer.  Your usage is <em>mostly</em> optimized (the size of the buffer is what is in question)  There is no need to have BufferedInputStream create yet another buffer for you.  You've allocated your buffer so there is zero advantage added by wrapping your InputStream in a BufferedInputStream.  Now if you are calling <code>InputStream.read()</code> or <code>Reader.read()</code> then yes those classes are providing a speed boost by converting single byte/char reads into buffered reads.  But most of the time people don't read byte by byte.</p>\n<p>The only exception to that advice is if you want to use readLine in which case BufferedReader is your friend, and go right ahead and use it.  A word of caution is in order.  If you are reading a 1GB one line file it's going to take over 1GB of memory to read your file which is probably NOT what you want.</p>\n<p>That's the tightest loop with minimal memory usage for reading the actual data. And that's why reading the full data into a String might not always be the best approach, but this code can be adapted to other situations.  If you were write it out to a <code>java.io.Writer</code> that streamed it out to an external storage it'd be very tight.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16297526,
+          "reputation": 534,
+          "user_id": 11769408,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Snogr.png?s=256",
+          "display_name": "Geoffrey",
+          "link": "https://stackoverflow.com/users/11769408/geoffrey"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1697818459,
+        "score": 0,
+        "last_activity_date": 1748456350,
+        "last_edit_date": 1748456350,
+        "creation_date": 1697818459,
+        "answer_id": 77332398,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is a big question ans the only valid answer is: <strong>You cannot avoid to check for null in Java</strong>.</p>\n<p>The issue comes from the language syntax itself, an object can always be both typed or <code>null</code>. Even an <code>Optional</code> object can be null.</p>\n<p>All of the other proposals (annotations, optional ...) add just more boilerplate code around the issue but never really solve it. And even worse will add more and more complexity and corner cases to handle manually.</p>\n<p>The only viable solution is to <strong>not</strong> write the boilerplate yourself and let another tool do it for you. That is when you use Kotlin. null safety was a major concern when they designed the language.</p>\n<p>Also the Java syntax will never change so deeply because it will imply some major breaking changes, creating a new language in fact (what kotlin already did at the end).</p>\n<p>That is the major reason why so many companies moved to Kotlin recently. Check some articles about Facebook, Google android ...</p>\n<p>And one of the major issue in the Java world is that many people learned java so long ago that they are emotionally attached to it and don't want to change their habit. So they try to justify their weird and obsolete pattern instead of just using a meta language, like TypeScript for JavaScript in the frontend world.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6467614,
+          "reputation": 340,
+          "user_id": 6191695,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/769564053152808/picture?type=large",
+          "display_name": "Sahi Repswal",
+          "link": "https://stackoverflow.com/users/6191695/sahi-repswal"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1699450894,
+        "score": 0,
+        "last_activity_date": 1699450894,
+        "creation_date": 1699450894,
+        "answer_id": 77446048,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It can be handled by this:</p>\n<pre><code>import org.apache.commons.lang.ObjectUtils;\nif(!ObjectUtils.equals(x, null)){\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5136427,
+          "reputation": 116,
+          "user_id": 4115052,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-wy1DF4_Sh1I/AAAAAAAAAAI/AAAAAAAACbw/5hDpePluwJM/s256-rj/photo.jpg",
+          "display_name": "Larry Cable",
+          "link": "https://stackoverflow.com/users/4115052/larry-cable"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1712795277,
+        "score": 0,
+        "last_activity_date": 1712795277,
+        "creation_date": 1712795277,
+        "answer_id": 78307698,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>use the new pattern matching syntax of 'instanceof' ... since instanceof tests for null...</p>\n<p>if (obj instanceof SomeType st) {\n}</p>\n<p>although this is only really useful with a narrowing type cast...</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7086416,
+          "reputation": 105696,
+          "user_id": 5423108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WtfBG.png?s=256",
+          "display_name": "Alireza",
+          "link": "https://stackoverflow.com/users/5423108/alireza"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1734679345,
+        "creation_date": 1734679345,
+        "answer_id": 79296444,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In short, think of an <code>InputStream</code> like a conveyor belt of <em>raw materials</em>:</p>\n<p>The <code>InputStreamReader</code> is a machine that translates those raw materials into parts (<strong>characters</strong>).</p>\n<p>The <code>BufferedReader</code> is a storage area that batches parts for efficiency.\nThe Stream and <code>Collectors.joining()</code> assemble the parts into the final product (<strong>a String</strong>).</p>\n<p>This is how <strong>Java</strong> processes streams behind the scenes to give you a <strong>String</strong>!</p>\n<p>Here is an example of how we can do it:</p>\n<pre><code>import java.io.BufferedReader;\nimport java.io.InputStream;\nimport java.io.InputStreamReader;\nimport java.util.stream.Collectors;\n\npublic String convertStreamToString(InputStream is) {\n    if (is == null) return &quot;&quot;;\n    try (BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {\n        return reader.lines().collect(Collectors.joining(System.lineSeparator()));\n    } catch (Exception e) {\n        e.printStackTrace();\n        return &quot;&quot;;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21509436,
+          "reputation": 11,
+          "user_id": 15852366,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AATXAJwSjRWuleLerXdbhCOgl0eHiuJj74KGbTaGCijG=k-s256",
+          "display_name": "lalithBR",
+          "link": "https://stackoverflow.com/users/15852366/lalithbr"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1738499074,
+        "score": 0,
+        "last_activity_date": 1738499074,
+        "creation_date": 1738499074,
+        "answer_id": 79406573,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Handling null before processing is common approach. However if you can guarantee that incoming data is not null you can proceed without null checking(very risky).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 96552,
+          "reputation": 4333,
+          "user_id": 262379,
+          "user_type": "registered",
+          "accept_rate": 54,
+          "profile_image": "https://www.gravatar.com/avatar/b8bcd362d67c89dbb8dc7b0418109597?s=256&d=identicon&r=PG",
+          "display_name": "Dinis Cruz",
+          "link": "https://stackoverflow.com/users/262379/dinis-cruz"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1700014914,
+        "last_edit_date": 1700014914,
+        "creation_date": 1399917879,
+        "answer_id": 23615823,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had <a href=\"https://en.wikipedia.org/wiki/Log4j\" rel=\"nofollow noreferrer\">Log4j</a> available, so I was able to use the <em>org.apache.log4j.lf5.util.StreamUtils.getBytes</em> method to get the bytes, which I was able to convert into a string using the String constructor:</p>\n<pre><code>String result = new String(StreamUtils.getBytes(inputStream));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 311496,
+          "reputation": 691,
+          "user_id": 625114,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0b8f20d9c0c852472b8a82abdf9abeea?s=256&d=identicon&r=PG",
+          "display_name": "Ravi",
+          "link": "https://stackoverflow.com/users/625114/ravi"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1546735270,
+        "last_edit_date": 1546735270,
+        "creation_date": 1464239269,
+        "answer_id": 37452030,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Also you can get InputStream from a specified resource path:</p>\n\n<pre><code>public static InputStream getResourceAsStream(String path)\n{\n    InputStream myiInputStream = ClassName.class.getResourceAsStream(path);\n    if (null == myiInputStream)\n    {\n        mylogger.info(\"Can't find path = \", path);\n    }\n\n    return myiInputStream;\n}\n</code></pre>\n\n<p>To get InputStream from a specific path:</p>\n\n<pre><code>public static URL getResource(String path)\n{\n    URL myURL = ClassName.class.getResource(path);\n    if (null == myURL)\n    {\n        mylogger.info(\"Can't find resource path = \", path);\n    }\n    return myURL;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12609725,
+          "reputation": 251,
+          "user_id": 9169330,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4f83d16a59726d1ecb9f8154ed17a8fc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Alekya",
+          "link": "https://stackoverflow.com/users/9169330/alekya"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1549635091,
+        "last_edit_date": 1549635091,
+        "creation_date": 1534920392,
+        "answer_id": 51961141,
+        "question_id": 363681,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>public static void main(String[] args) {\n\n    Random ran = new Random();\n\n    int min, max;\n    Scanner sc = new Scanner(System.in);\n    System.out.println(\"Enter min range:\");\n    min = sc.nextInt();\n    System.out.println(\"Enter max range:\");\n    max = sc.nextInt();\n    int num = ran.nextInt(min);\n    int num1 = ran.nextInt(max);\n    System.out.println(\"Random Number between given range is \" + num1);\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25772060,
+          "reputation": 17,
+          "user_id": 19520484,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/xB9eh.jpg?s=256",
+          "display_name": "Prabhat Kumar",
+          "link": "https://stackoverflow.com/users/19520484/prabhat-kumar"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1703712838,
+        "score": -1,
+        "last_activity_date": 1703885448,
+        "last_edit_date": 1703885448,
+        "creation_date": 1703712838,
+        "answer_id": 77724099,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can use 'Objects.requireNonNull' to avoid explicit null checks.</p>\n<p>For Ex.</p>\n<pre><code>public class Main {\n\n    private String myString;\n\n    public Main(String myString) {\n        this.myString = Objects.requireNonNull(myString, &quot;myString must not be null&quot;);\n\n\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4583813,
+          "reputation": 832,
+          "user_id": 3719179,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VEtYE.jpg?s=256",
+          "display_name": "Vidura Mudalige",
+          "link": "https://stackoverflow.com/users/3719179/vidura-mudalige"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1475571466,
+        "score": -2,
+        "last_activity_date": 1475571466,
+        "creation_date": 1475571466,
+        "answer_id": 39848137,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Null object pattern can be used as a solution for this problem. For that, the class of the someObject should be modified. </p>\n\n<pre><code>public abstract class SomeObject {\n   public abstract boolean isNil();\n}\n\npublic class NullObject extends SomeObject {\n   @Override\n   public boolean isNil() {\n      return true;\n   }\n}\npublic class RealObject extends SomeObject {\n   @Override\n   public boolean isNil() {\n      return false;\n   }\n}\n</code></pre>\n\n<p>Now istead of checking,</p>\n\n<pre><code> if (someobject != null) {\n    someobject.doCalc();\n}\n</code></pre>\n\n<p>We can use,</p>\n\n<pre><code>if (!someObject.isNil()) {\n   someobject.doCalc();\n}\n</code></pre>\n\n<p>Reference : <a href=\"https://www.tutorialspoint.com/design_pattern/null_object_pattern.htm\" rel=\"nofollow\">https://www.tutorialspoint.com/design_pattern/null_object_pattern.htm</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6982783,
+          "reputation": 330,
+          "user_id": 5354987,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1618250361796067/picture?type=large",
+          "display_name": "Samuel Marchant",
+          "link": "https://stackoverflow.com/users/5354987/samuel-marchant"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1634971194,
+        "creation_date": 1634971194,
+        "answer_id": 69685761,
+        "question_id": 6841333,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It cannot ever be &quot;1&quot; as the result because <strong>getTime() returns long milliseconds not seconds</strong> (of which 353 milliseconds is a fair point but the epoch for Date is started at 1970 not the 1920's).\ncmmnt: The API section you are using is largely considered deprecated.\n<a href=\"http://windsolarhybridaustralia.x10.mx/httpoutputtools-tomcat-java.html\" rel=\"nofollow noreferrer\">http://windsolarhybridaustralia.x10.mx/httpoutputtools-tomcat-java.html</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2751669,
+          "reputation": 1,
+          "user_id": 2370932,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a30d1cf5f308365d64e8bae3e69f1ec9?s=256&d=identicon&r=PG",
+          "display_name": "FK386",
+          "link": "https://stackoverflow.com/users/2370932/fk386"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1368206715,
+        "creation_date": 1368206715,
+        "answer_id": 16487716,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>  InputStream IS=new URL(\"http://www.petrol.si/api/gas_prices.json\").openStream();   \n\n  ByteArrayOutputStream BAOS=new ByteArrayOutputStream();\n  IOUtils.copy(IS, BAOS);\n  String d= new String(BAOS.toByteArray(),\"UTF-8\");           \n\nSystem.out.println(d);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6195,
+          "reputation": 196,
+          "user_id": 10324,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c30a5161c695d10539f65b2f30284b7e?s=256&d=identicon&r=PG",
+          "display_name": "LarryN",
+          "link": "https://stackoverflow.com/users/10324/larryn"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1319187757,
+        "score": -4,
+        "last_activity_date": 1297898075,
+        "creation_date": 1297898075,
+        "answer_id": 5023357,
+        "question_id": 271526,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Another suggestion is to program defensively - where your classes/functions provide default values that are known and safe, and where null is reserved for true errors/exceptions.</p>\n\n<p>For example, instead of functions that return Strings returning null when there is a problem (say converting a number to a string), have them return an empty String (\"\"). You still have to test the return value before proceeding, but there would be no special cases for exceptions. An additional benefit of this style of programming is that your program will be able to differentiate and respond accordingly between normal operations and exceptions.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10839766,
+          "reputation": 5456,
+          "user_id": 8200485,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://i.sstatic.net/cWXZE06g.png?s=256",
+          "display_name": "hyperneutrino",
+          "link": "https://stackoverflow.com/users/8200485/hyperneutrino"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1631806783,
+        "last_edit_date": 1631806783,
+        "creation_date": 1447730582,
+        "answer_id": 33748600,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Note: This probably isn't a good idea. This method uses recursion and thus will hit a <code>StackOverflowError</code> very quickly:</p>\n<pre><code>public String read (InputStream is) {\n    byte next = is.read();\n    return next == -1 ? &quot;&quot; : next + read(is); // Recursive part: reads next byte recursively\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23191479,
+          "reputation": 64,
+          "user_id": 17287795,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GgepzdhLF30Ffgr_CYBfTIhvTNgcY2JbG1gvaTqZA=k-s256",
+          "display_name": "somayaj",
+          "link": "https://stackoverflow.com/users/17287795/somayaj"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1674234728,
+        "last_edit_date": 1674234728,
+        "creation_date": 1636216498,
+        "answer_id": 69865898,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The easiest way, a one-liner:</p>\n<pre><code>public static void main(String... args) throws IOException {\n    System.out.println(new String(Files.readAllBytes(Paths.get(&quot;csv.txt&quot;))));\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 404295,
+          "reputation": 449,
+          "user_id": 772549,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/f6ec07c16857a31a20fbea3dfc4a3816?s=256&d=identicon&r=PG",
+          "display_name": "soBinary",
+          "link": "https://stackoverflow.com/users/772549/sobinary"
+        },
+        "is_accepted": false,
+        "score": -9,
+        "last_activity_date": 1342719219,
+        "creation_date": 1342719219,
+        "answer_id": 11566262,
+        "question_id": 309424,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Quick and easy:</p>\n\n<pre><code>String result = (String)new ObjectInputStream( inputStream ).readObject();\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 120
+  }
+}

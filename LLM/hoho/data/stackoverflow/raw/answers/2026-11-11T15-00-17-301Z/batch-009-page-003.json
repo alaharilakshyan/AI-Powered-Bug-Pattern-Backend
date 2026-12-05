@@ -1,0 +1,2053 @@
+{
+  "fetched_at": "2026-11-11T15:00:39.750Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/221294;426258;2669690;14994391;134845;586182;400212;11832914;1129216;784929/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 262425,
+          "reputation": 1285,
+          "user_id": 547271,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/5191bffde8e40f0838fc0de1def37770?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Serhat Koroglu",
+          "link": "https://stackoverflow.com/users/547271/serhat-koroglu"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1425561051,
+        "creation_date": 1425561051,
+        "answer_id": 28878653,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>When you checked a checkbox like;</p>\n\n<pre><code>$('.className').attr('checked', 'checked')\n</code></pre>\n\n<p>it might not be enough. You should also call the function below;</p>\n\n<pre><code>$('.className').prop('checked', 'true')\n</code></pre>\n\n<p>Especially when you removed the checkbox checked attribute.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5863967,
+          "reputation": 18815,
+          "user_id": 4797603,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/65gTwCcB.png?s=256",
+          "display_name": "Ronnie Smith",
+          "link": "https://stackoverflow.com/users/4797603/ronnie-smith"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1444356205,
+        "creation_date": 1444356205,
+        "answer_id": 33028757,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This seems to work.</p>\n\n<pre><code>console.log(clock.now);\n// returns 1444356078076\n\nconsole.log(clock.format(clock.now));\n//returns 10/8/2015 21:02:16\n\nconsole.log(clock.format(clock.now + clock.add(10, 'minutes'))); \n//returns 10/8/2015 21:08:18\n\nvar clock = {\n    now:Date.now(),\n    add:function (qty, units) {\n            switch(units.toLowerCase()) {\n                case 'weeks'   :  val = qty * 1000 * 60 * 60 * 24 * 7;  break;\n                case 'days'    :  val = qty * 1000 * 60 * 60 * 24;  break;\n                case 'hours'   :  val = qty * 1000 * 60 * 60;  break;\n                case 'minutes' :  val = qty * 1000 * 60;  break;\n                case 'seconds' :  val = qty * 1000;  break;\n                default       :  val = undefined;  break;\n                }\n            return val;\n            },\n    format:function (timestamp){\n            var date = new Date(timestamp);\n            var year = date.getFullYear();\n            var month = date.getMonth() + 1;\n            var day = date.getDate();\n            var hours = date.getHours();\n            var minutes = \"0\" + date.getMinutes();\n            var seconds = \"0\" + date.getSeconds();\n            // Will display time in xx/xx/xxxx 00:00:00 format\n            return formattedTime = month + '/' + \n                                day + '/' + \n                                year + ' ' + \n                                hours + ':' + \n                                minutes.substr(-2) + \n                                ':' + seconds.substr(-2);\n            }\n};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3095780,
+          "reputation": 4694,
+          "user_id": 2738262,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/ead9263d3f0f0cc74f54d5d9fdbaa4cd?s=256&d=identicon&r=PG",
+          "display_name": "Damian Yerrick",
+          "link": "https://stackoverflow.com/users/2738262/damian-yerrick"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1457275610,
+        "creation_date": 1457275610,
+        "answer_id": 35828265,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The <code>if</code> and <code>while</code> statements and the <code>?</code> operator use truth values to determine which branch of code to run. For example, zero and NaN numbers and the empty string are false, but other numbers and strings are true. Objects are true, but the undefined value and <code>null</code> are both false.</p>\n\n<p>The double negation operator <code>!!</code> calculates the truth value of a value. It's actually two operators, where <code>!!x</code> means <code>!(!x)</code>, and behaves as follows:</p>\n\n<ul>\n<li>If <code>x</code> is a false value, <code>!x</code> is <code>true</code>, and <code>!!x</code> is <code>false</code>.</li>\n<li>If <code>x</code> is a true value, <code>!x</code> is <code>false</code>, and <code>!!x</code> is <code>true</code>.</li>\n</ul>\n\n<p>When used at the top level of a Boolean context (<code>if</code>, <code>while</code>, or <code>?</code>), the <code>!!</code> operator is behaviorally a no-op. For example, <code>if (x)</code> and <code>if (!!x)</code> mean the same thing.</p>\n\n<h2>Practical uses</h2>\n\n<p>However it has several practical uses.</p>\n\n<p>One use is to lossily compress an object to its truth value, so that your code isn't holding a reference to a big object and keeping it alive. Assigning <code>!!some_big_object</code> to a variable instead of <code>some_big_object</code> lets go of it for the garbage collector. This is useful for cases that produce either an object or a false value such as <code>null</code> or the undefined value, such as browser feature detection.</p>\n\n<p>Another use, which I mentioned in an <a href=\"https://stackoverflow.com/a/35525827/2738262\">answer about C's corresponding <code>!!</code> operator</a>, is with \"lint\" tools that look for common typos and print diagnostics. For example, in both C and JavaScript, a few common typos for Boolean operations produce other behaviors whose output isn't quite as Boolean:</p>\n\n<ul>\n<li><code>if (a = b)</code> is assignment followed by use of the truth value of <code>b</code>; <code>if (a == b)</code> is an equality comparison.</li>\n<li><code>if (a &amp; b)</code> is a bitwise AND; <code>if (a &amp;&amp; b)</code> is a logical AND. <code>2 &amp; 5</code> is <code>0</code> (a false value); <code>2 &amp;&amp; 5</code> is true.</li>\n</ul>\n\n<p>The <code>!!</code> operator reassures the lint tool that what you wrote is what you meant: do this operation, then take the truth value of the result.</p>\n\n<p>A third use is to produce logical XOR and logical XNOR. In both C and JavaScript, <code>a &amp;&amp; b</code> performs a logical AND (true if both sides are true), and <code>a &amp; b</code> performs a bitwise AND. <code>a || b</code> performs a logical OR (true if at least one are true), and <code>a | b</code> performs a bitwise OR. There's a bitwise XOR (exclusive OR) as <code>a ^ b</code>, but there's no built-in operator for logical XOR (true if exactly one side is true). You might, for example, want to allow the user to enter text in exactly one of two fields. What you can do is convert each to a truth value and compare them: <code>!!x !== !!y</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1714044,
+          "reputation": 748,
+          "user_id": 1571527,
+          "user_type": "registered",
+          "accept_rate": 40,
+          "profile_image": "https://www.gravatar.com/avatar/a988ffa9b684e82b27d452373e5b6196?s=256&d=identicon&r=PG",
+          "display_name": "ravshansbox",
+          "link": "https://stackoverflow.com/users/1571527/ravshansbox"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1670708383,
+        "last_edit_date": 1670708383,
+        "creation_date": 1466932205,
+        "answer_id": 38036912,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One more option:</p>\n<pre><code>var someArray = [...];\n\nfunction generateSortFn(prop, reverse) {\n    return function (a, b) {\n        if (a[prop] &lt; b[prop]) return reverse ? 1 : -1;\n        if (a[prop] &gt; b[prop]) return reverse ? -1 : 1;\n        return 0;\n    };\n}\n\nsomeArray.sort(generateSortFn('name', true));\n</code></pre>\n<p>It sorts ascending by default.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user6460587"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1477768216,
+        "score": 15,
+        "last_activity_date": 1487605597,
+        "last_edit_date": 1487605597,
+        "creation_date": 1477768216,
+        "answer_id": 40322672,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I tried both in google chrome with the developer tools, and the <code>id=\"#\"</code> took 0.32 seconds. While the <code>javascript:void(0)</code> method took only 0.18 seconds. So in google chrome, <code>javascript:void(0)</code> works better and faster.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2315442,
+          "reputation": 1420,
+          "user_id": 2032618,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/ALmCT.jpg?s=256",
+          "display_name": "TomDK",
+          "link": "https://stackoverflow.com/users/2032618/tomdk"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1490570855,
+        "score": 15,
+        "last_activity_date": 1549416733,
+        "last_edit_date": 1549416733,
+        "creation_date": 1490570855,
+        "answer_id": 43035799,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>On a modern website the use of href should be avoided if the element is only doing JavaScript functionality (not a real link).</p>\n\n<p>Why?\nThe presence of this element tells the browser that this is a link with a destination. \nWith that, the browser will show the Open In New Tab / Window function (also triggered when you use shift+click). \nDoing so will result in opening the same page without the desired function triggered (resulting in user frustration).</p>\n\n<p>In regards to IE:\nAs of IE8,  element styling (including hover) works if the doctype is set. Other versions of IE are not really to worry about anymore.</p>\n\n<p>Only Drawback:\nRemoving HREF removes the tabindex.\nTo overcome this, you can use a button that's styled as a link or add a tabindex attribute using JS.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8980546,
+          "reputation": 41996,
+          "user_id": 6695924,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/64c4833300de28102b4f96cd39b01b03?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "kind user",
+          "link": "https://stackoverflow.com/users/6695924/kind-user"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1628864152,
+        "last_edit_date": 1628864152,
+        "creation_date": 1491412018,
+        "answer_id": 43237482,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another possible solution, with usage of <code>Array.reduce</code>.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const arr = [\"apple\", \"orange\", \"raspberry\"];\nconst arr2 = [1, 2, 4];\n\nconst insert = (arr, item, index) =&gt;\n  arr.reduce(function(s, a, i) {\n    i === index ? s.push(item, a) : s.push(a);\n    return s;\n  }, []);\n\nconsole.log(insert(arr, \"banana\", 1));\nconsole.log(insert(arr2, 3, 2))</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3024844,
+          "reputation": 632,
+          "user_id": 8754098,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/100006187173660/picture?type=large",
+          "display_name": "KWallace",
+          "link": "https://stackoverflow.com/users/8754098/kwallace"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1659710053,
+        "last_edit_date": 1659710053,
+        "creation_date": 1552243406,
+        "answer_id": 55091089,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This question has been answered quite thoroughly, but I'd like to add an answer that I hope is as simplified as possible, making the meaning of !! as simple to grasp as can be.</p>\n<p>Because JavaScript has what are called &quot;truthy&quot; and &quot;falsy&quot; values, there are expressions that when evaluated in other expressions will result in a true or false condition, even though the value or expression being examined is not actually <code>true</code> or <code>false</code>.</p>\n<p>For instance:</p>\n<pre><code>if (document.getElementById('myElement')) {\n    // Code block\n}\n</code></pre>\n<p>If that element does in fact exist, the expression will evaluate as true, and the code block will be executed.</p>\n<p>However:</p>\n<pre><code>if (document.getElementById('myElement') == true) {\n    // Code block\n}\n</code></pre>\n<p>...will <em>not</em> result in a true condition, and the code block will not be executed, even if the element does exist.</p>\n<p>Why? Because <code>document.getElementById()</code> is a &quot;truthy&quot; expression that will evaluate as true in this <code>if()</code> statement, but it is not an actual Boolean value of <code>true</code>.</p>\n<p>The double &quot;not&quot; in this case is quite simple.  It is simply two <code>not</code>s back to back.</p>\n<p>The first one simply &quot;inverts&quot; the truthy or falsy value, resulting in an actual Boolean type, and then the second one &quot;inverts&quot; it back again to its original state, but now in an actual Boolean value.  That way you have consistency:</p>\n<pre><code>if (!!document.getElementById('myElement')) {}\n</code></pre>\n<p>and</p>\n<pre><code>if (!!document.getElementById('myElement') == true) {}\n</code></pre>\n<p>will <em>both</em> return true, as expected.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11481,
+          "reputation": 3049,
+          "user_id": 22152,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/cfde0e64f2b9f715850df69c1e41ba09?s=256&d=identicon&r=PG",
+          "display_name": "mmacaulay",
+          "link": "https://stackoverflow.com/users/22152/mmacaulay"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 14,
+        "last_activity_date": 1534325905,
+        "last_edit_date": 1534325905,
+        "creation_date": 1222368014,
+        "answer_id": 135139,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's nice to have your site be accessible by users with JavaScript disabled, in which case the href points to a page that performs the same action as the JavaScript being executed. Otherwise I use \"<strong>#</strong>\" with a \"<code>return false;</code>\" to prevent the default action (scroll to top of the page) as others have mentioned.</p>\n\n<p>Googling for \"<code>javascript:void(0)</code>\" provides a lot of information on this topic. Some of them, like <a href=\"https://web.archive.org/web/20090210041609/http://blog.reindel.com/2006/08/11/a-hrefjavascriptvoid0-avoid-the-void/\" rel=\"noreferrer\">this one</a> mention reasons to <strong>NOT use void(0)</strong>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1938642,
+          "reputation": 239,
+          "user_id": 1745435,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/561bb4a40925c42acea8902b3c4b657a?s=256&d=identicon&r=PG",
+          "display_name": "arielf",
+          "link": "https://stackoverflow.com/users/1745435/arielf"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1495827780,
+        "last_edit_date": 1495827780,
+        "creation_date": 1376332228,
+        "answer_id": 18194090,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is a prototype method:</p>\n\n<pre><code>Number.prototype.round = function(places){\n    places = Math.pow(10, places); \n    return Math.round(this * places)/places;\n}\n\nvar yournum = 10.55555;\nyournum = yournum.round(2);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 954960,
+          "reputation": 13825,
+          "user_id": 980442,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://i.sstatic.net/O6GeW.jpg?s=256",
+          "display_name": "Daniel De Le&#243;n",
+          "link": "https://stackoverflow.com/users/980442/daniel-de-le%c3%b3n"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1381504899,
+        "creation_date": 1381504899,
+        "answer_id": 19321705,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>To not deal with many 0s, use this variant:</p>\n\n<pre><code>Math.round(num * 1e2) / 1e2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 57710,
+          "reputation": 9918,
+          "user_id": 172870,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://lh6.googleusercontent.com/-RhzpeMeGoBc/AAAAAAAAAAI/AAAAAAAAATY/t9up0AgYHp8/s256-rj/photo.jpg",
+          "display_name": "Kevinleary.net",
+          "link": "https://stackoverflow.com/users/172870/kevinleary-net"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1432906852,
+        "creation_date": 1432906852,
+        "answer_id": 30531157,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If want a basic way to generate a timestamp in Node.js this works well.</p>\n\n<pre><code>var time = process.hrtime();\nvar timestamp = Math.round( time[ 0 ] * 1e3 + time[ 1 ] / 1e6 );\n</code></pre>\n\n<p>Our team is using this to bust cache in a localhost environment. The output is <code>/dist/css/global.css?v=245521377</code> where <code>245521377</code> is the timestamp generated by <code>hrtime()</code>. </p>\n\n<p>Hopefully this helps, the methods above can work as well but I found this to be the simplest approach for our needs in Node.js.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4313020,
+          "reputation": 189,
+          "user_id": 3523649,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/h2nkl.jpg?s=256",
+          "display_name": "Alexandru Sirbu",
+          "link": "https://stackoverflow.com/users/3523649/alexandru-sirbu"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1572200159,
+        "last_edit_date": 1572200159,
+        "creation_date": 1516920121,
+        "answer_id": 48453096,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Copy text from HTML input to the clipboard:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code> function myFunction() {\r\n   /* Get the text field */\r\n   var copyText = document.getElementById(\"myInput\");\r\n\r\n   /* Select the text field */\r\n   copyText.select();\r\n\r\n   /* Copy the text inside the text field */\r\n   document.execCommand(\"Copy\");\r\n\r\n   /* Alert the copied text */\r\n   alert(\"Copied the text: \" + copyText.value);\r\n }</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code> &lt;!-- The text field --&gt;\r\n &lt;input type=\"text\" value=\"Hello Friend\" id=\"myInput\"&gt;\r\n\r\n &lt;!-- The button used to copy the text --&gt;\r\n&lt;button onclick=\"myFunction()\"&gt;Copy text&lt;/button&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p><strong>Note:</strong> <em>The <code>document.execCommand()</code> method is not supported in Internet Explorer 9 and earlier.</em></p>\n\n<p><strong>Source</strong>: <a href=\"https://www.w3schools.com/howto/howto_js_copy_clipboard.asp\" rel=\"nofollow noreferrer\">W3Schools - <em>Copy Text to Clipboard</em></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20014985,
+          "reputation": 856,
+          "user_id": 14671221,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/MNau8.jpg?s=256",
+          "display_name": "Montresor",
+          "link": "https://stackoverflow.com/users/14671221/montresor"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1762628420,
+        "last_edit_date": 1762628420,
+        "creation_date": 1608810182,
+        "answer_id": 65437838,
+        "question_id": 2669690,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Slightly more undetermined to the original question and thus further background on a JSON Hijacking attack and its consequences:</p>\n<p>JSON Hijacking, as the name suggests, is an attack similar to <a href=\"https://en.wikipedia.org/wiki/Cross-site_request_forgery\" rel=\"nofollow noreferrer\">cross-site request forgery</a> (CSRF) where an attacker can access cross-domain sensitive JSON data from applications that return sensitive data as array literals to GET requests. An example of a JSON call returning an array literal is shown below:</p>\n<pre class=\"lang-javascript prettyprint-override\"><code>[{&quot;id&quot;:&quot;1001&quot;,&quot;ccnum&quot;:&quot;4111111111111111&quot;,&quot;balance&quot;:&quot;2345.15&quot;},\n{&quot;id&quot;:&quot;1002&quot;,&quot;ccnum&quot;:&quot;5555555555554444&quot;,&quot;balance&quot;:&quot;10345.00&quot;},\n{&quot;id&quot;:&quot;1003&quot;,&quot;ccnum&quot;:&quot;5105105105105100&quot;,&quot;balance&quot;:&quot;6250.50&quot;}]\n</code></pre>\n<p>This attack can be achieved in three major steps:</p>\n<p>Step 1: Get an authenticated user to visit a malicious page.</p>\n<p>Step 2: The malicious page will try and access sensitive data from the application that the user is logged into. This can be done by embedding a script tag in an HTML page since the same-origin policy does not apply to script tags.</p>\n<pre class=\"lang-html prettyprint-override\"><code>&lt;script src=&quot;http://&lt;jsonsite&gt;/json_server.php&quot;&gt;&lt;/script&gt;\n</code></pre>\n<p>The browser will make a GET request to <code>json_server.php</code> and any authentication cookies of the user will be sent along with the request.</p>\n<p>Step 3: At this point, while the malicious site has executed the script it does not have access to any sensitive data. Getting access to the data can be achieved by using an object prototype setter. In the code below an object prototypes property is being bound to the defined function when an attempt is being made to set the &quot;<code>ccnum</code>&quot; property.</p>\n<pre class=\"lang-php prettyprint-override\"><code>Object.prototype.__defineSetter__('ccnum', function(obj) {\n    secrets = secrets.concat(&quot; &quot;, obj);\n});\n</code></pre>\n<p>At this point, the malicious site has successfully hijacked the sensitive financial data <code>(ccnum)</code> returned <code>byjson_server.php</code>\nJSON.</p>\n<p>It should be noted that not all browsers support this method; the proof of concept was done on Firefox 3.x. This method has now been deprecated and replaced by the <code>useObject.defineProperty</code> There is also a variation of this attack that should work on all browsers where full-named JavaScript (e.g., <code>pi=3.14159</code>) is returned instead of a JSON array.</p>\n<p>There are several ways in which JSON Hijacking can be prevented:</p>\n<ul>\n<li><p>Since SCRIPT tags can only generate HTTP GET requests, they only return JSON objects to <a href=\"https://en.wikipedia.org/wiki/POST_%28HTTP%29\" rel=\"nofollow noreferrer\">POST</a> requests.</p>\n</li>\n<li><p>Prevent the web browser from interpreting the JSON object as valid JavaScript code.</p>\n</li>\n<li><p>Implement cross-site request forgery protection by requiring that a predefined random value be required for all JSON requests.</p>\n</li>\n</ul>\n<p>So, as you can see, <code>While(1)</code> comes under the last option. In the most simple terms, <code>while(1)</code> is an infinite loop that will run till a break statement is issued explicitly. And thus what would be described as a lock for the key to be applied (Google <code>break</code> statement). Therefore a JSON hijacking, in which the hacker doesn’t have any key will be consistently dismissed. Alas, <em>if</em> you read the JSON block with a parser, the while(1) loop is ignored.</p>\n<p>So in conclusion, the <code>while(1)</code> loop can more easily be visualized as a <em>simple</em> <code>break</code> statement cypher that Google can use to control the flow of data.</p>\n<p>However, the keyword in that statement is the word '<em>simple</em>'. The usage of authenticated infinite loops has been thankfully removed from basic practice in the years <strong>since 2010</strong> due to its absolute decimation of CPU usage when <em>isolated</em> (and the fact the Internet has moved away from forcing through crude 'quick-fixes'). Today, instead the codebase has embedded preventative measures, and the system is not crucial or effective anymore. (Part of this is the move away from JSON Hijacking to more fruitful data farming techniques that I won't go into at present.)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 68693,
+          "reputation": 404,
+          "user_id": 200292,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f4d43a7eaf8a2c8c9054e0ca38c2619b?s=256&d=identicon&r=PG",
+          "display_name": "Josh Simerman",
+          "link": "https://stackoverflow.com/users/200292/josh-simerman"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 13,
+        "last_activity_date": 1331458910,
+        "last_edit_date": 1331458910,
+        "creation_date": 1323900599,
+        "answer_id": 8512410,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I'm basically paraphrasing from <a href=\"http://www.matthidinger.com/archive/2011/02/22/Progressive-enhancement-tutorial-with-ASP-NET-MVC-3-and-jQuery.aspx\" rel=\"noreferrer\">this practical article using progressive enhancement</a>. <strong>The short answer is that you never use <code>javascript:void(0);</code> or <code>#</code> unless your user interface has already inferred that JavaScript is enabled, in which case you should use <code>javascript:void(0);</code></strong>. Also, do not use span as links, since that is semantically false to begin with.</p>\n\n<p>Using <a href=\"http://en.wikipedia.org/wiki/Search_engine_optimization\" rel=\"noreferrer\">SEO</a> friendly URL routes in your application, such as /Home/Action/Parameters is a good practice as well. If you have a link to a page that works without JavaScript first, you can enhance the experience afterward. Use a real link to a working page, then add an onlick event to enhance the presentation.</p>\n\n<p>Here is a sample. Home/ChangePicture is a working link to a form on a page complete with user interface and standard HTML submit buttons, but it looks nicer injected into a modal dialog with jQueryUI buttons. Either way works, depending on the browser, which satisfies mobile first development.</p>\n\n<pre><code>&lt;p&gt;&lt;a href=\"Home/ChangePicture\" onclick=\"return ChangePicture_onClick();\" title=\"Change Picture\"&gt;Change Picture&lt;/a&gt;&lt;/p&gt;\n\n&lt;script type=\"text/javascript\"&gt;\n    function ChangePicture_onClick() {\n        $.get('Home/ChangePicture',\n              function (htmlResult) {\n                  $(\"#ModalViewDiv\").remove(); //Prevent duplicate dialogs\n                  $(\"#modalContainer\").append(htmlResult);\n                  $(\"#ModalViewDiv\").dialog({\n                      width: 400,\n                      modal: true,\n                      buttons: {\n                          \"Upload\": function () {\n                              if(!ValidateUpload()) return false;\n                              $(\"#ModalViewDiv\").find(\"form\").submit();\n                          },\n                          Cancel: function () { $(this).dialog(\"close\"); }\n                      },\n                      close: function () { }\n                  });\n              }\n        );\n        return false;\n    }\n&lt;/script&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user1477929"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1361980150,
+        "creation_date": 1361980150,
+        "answer_id": 15116335,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>Here's the complete answer</strong>\nusing jQuery</p>\n\n<p>I test it and it works 100% :D</p>\n\n<pre><code>    // when the button (select_unit_button) is clicked it returns all the checed checkboxes values \n    $(\"#select_unit_button\").on(\"click\", function(e){\n\n             var arr = [];\n\n             $(':checkbox:checked').each(function(i){\n                 arr[i] = $(this).val(); // u can get id or anything else\n             });\n\n              //console.log(arr); // u can test it using this in google chrome\n    });\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1412334,
+          "reputation": 780,
+          "user_id": 1338683,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://graph.facebook.com/779407205/picture?type=large",
+          "display_name": "Anoop P S",
+          "link": "https://stackoverflow.com/users/1338683/anoop-p-s"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1372661279,
+        "creation_date": 1372661279,
+        "answer_id": 17398791,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This one has a solution : which converts unixtime stamp to tim in js try this</p>\n\n<pre><code>var a = new Date(UNIX_timestamp*1000);\nvar hour = a.getUTCHours();\nvar min = a.getUTCMinutes();\nvar sec = a.getUTCSeconds();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 67276,
+          "reputation": 37930,
+          "user_id": 196919,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://www.gravatar.com/avatar/f4f63b1cbaf53262345fadcc4eac11ee?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "NoWar",
+          "link": "https://stackoverflow.com/users/196919/nowar"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1416670551,
+        "last_edit_date": 1416670551,
+        "creation_date": 1404843776,
+        "answer_id": 24639060,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In case you use <a href=\"http://en.wikipedia.org/wiki/ASP.NET_MVC_Framework\" rel=\"noreferrer\">ASP.NET MVC</a>, generate many checkboxes and later have <strong><em>to select/unselect all</em></strong> using JavaScript you can do the following.</p>\n\n<p><strong>HTML</strong></p>\n\n<pre><code>@foreach (var item in Model)\n{\n    @Html.CheckBox(string.Format(\"ProductId_{0}\", @item.Id), @item.IsSelected)\n}\n</code></pre>\n\n<p><strong>JavaScript</strong></p>\n\n<pre><code>function SelectAll() {       \n        $('input[id^=\"ProductId_\"]').each(function () {          \n            $(this).prop('checked', true);\n        });\n    }\n\n    function UnselectAll() {\n        $('input[id^=\"ProductId_\"]').each(function () {\n            $(this).prop('checked', false);\n        });\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1527923,
+          "reputation": 733,
+          "user_id": 2113279,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/40e93c5b58d35ec646cfe3a0f62fa234?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "georgez",
+          "link": "https://stackoverflow.com/users/2113279/georgez"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1426067568,
+        "creation_date": 1426067568,
+        "answer_id": 28983302,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I learned a really cool way of converting a given Date object to a Unix timestamp from the source code of <a href=\"https://github.com/carhartl/jquery-cookie/blob/master/src/jquery.cookie.js\" rel=\"noreferrer\">JQuery Cookie</a> the other day.</p>\n\n<p>Here's an example:</p>\n\n<pre><code>var date = new Date();\nvar timestamp = +date;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4671451,
+          "reputation": 1327,
+          "user_id": 3783143,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4oC7r.jpg?s=256",
+          "display_name": "Caio Ladislau",
+          "link": "https://stackoverflow.com/users/3783143/caio-ladislau"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1452864777,
+        "creation_date": 1452864777,
+        "answer_id": 34812252,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A simple way:</p>\n\n<pre><code>objs.sort(function(a,b) {\n  return b.last_nom.toLowerCase() &lt; a.last_nom.toLowerCase();\n});\n</code></pre>\n\n<p>See that <code>'.toLowerCase()'</code> is necessary to prevent erros \nin comparing strings.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7179200,
+          "reputation": 343,
+          "user_id": 5483872,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/VKELs.jpg?s=256",
+          "display_name": "Roshni Bokade",
+          "link": "https://stackoverflow.com/users/5483872/roshni-bokade"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1607690552,
+        "last_edit_date": 1607690552,
+        "creation_date": 1457430696,
+        "answer_id": 35864082,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p><strong>Warning!</strong><br />\nUsing this solution is <strong>not recommended</strong> as it does not result in a sorted array. It is being left here for future reference, because the idea is not rare.</p>\n</blockquote>\n<pre><code>objs.sort(function(a,b){return b.last_nom&gt;a.last_nom})\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11739465,
+          "reputation": 32063,
+          "user_id": 10128619,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ffd7bb701adaeee78c030b13e177ab6e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "cbdeveloper",
+          "link": "https://stackoverflow.com/users/10128619/cbdeveloper"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1670705661,
+        "last_edit_date": 1670705661,
+        "creation_date": 1576835347,
+        "answer_id": 59423114,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is my take on this:</p>\n<p>The <code>order</code> parameter is optional and defaults to &quot;ASC&quot; for ascending order.</p>\n<p>It works on <em>accented</em> characters and it's case <em>insensitive</em>.</p>\n<p><em><strong>Note:</strong></em> It sorts and returns the <em><strong>original</strong></em> array.</p>\n<pre><code>function sanitizeToSort(str) {\n  return str\n    .normalize('NFD')                   // Remove accented and diacritics\n    .replace(/[\\u0300-\\u036f]/g, '')    // Remove accented and diacritics\n    .toLowerCase()                      // Sort will be case insensitive\n  ;\n}\n\nfunction sortByProperty(arr, property, order=&quot;ASC&quot;) {\n  arr.forEach((item) =&gt; item.tempProp = sanitizeToSort(item[property]));\n  arr.sort((a, b) =&gt; order === &quot;ASC&quot; ?\n      a.tempProp &gt; b.tempProp ?  1 : a.tempProp &lt; b.tempProp ? -1 : 0\n    : a.tempProp &gt; b.tempProp ? -1 : a.tempProp &lt; b.tempProp ?  1 : 0\n  );\n  arr.forEach((item) =&gt; delete item.tempProp);\n  return arr;\n}\n</code></pre>\n<p><em><strong>Snippet</strong></em></p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function sanitizeToSort(str) {\n  return str\n    .normalize('NFD')                   // Remove accented characters\n    .replace(/[\\u0300-\\u036f]/g, '')    // Remove diacritics\n    .toLowerCase()\n  ;\n}\n\nfunction sortByProperty(arr, property, order=\"ASC\") {\n  arr.forEach((item) =&gt; item.tempProp = sanitizeToSort(item[property]));\n  arr.sort((a, b) =&gt; order === \"ASC\" ?\n      a.tempProp &gt; b.tempProp ?  1 : a.tempProp &lt; b.tempProp ? -1 : 0\n    : a.tempProp &gt; b.tempProp ? -1 : a.tempProp &lt; b.tempProp ?  1 : 0\n  );\n  arr.forEach((item) =&gt; delete item.tempProp);\n  return arr;\n}\n\nconst rockStars = [\n  { name: \"Axl\",\n    lastname: \"Rose\" },\n  { name: \"Elthon\",\n    lastname: \"John\" },\n  { name: \"Paul\",\n    lastname: \"McCartney\" },\n  { name: \"Lou\",\n    lastname: \"Reed\" },\n  { name: \"freddie\",             // Works on lower/upper case\n    lastname: \"mercury\" },\n  { name: \"Ámy\",                 // Works on accented characters too\n    lastname: \"winehouse\"}\n\n];\n\nsortByProperty(rockStars, \"name\");\n\nconsole.log(\"Ordered by name A-Z:\");\nrockStars.forEach((item) =&gt; console.log(item.name + \" \" + item.lastname));\n\nsortByProperty(rockStars, \"lastname\", \"DESC\");\n\nconsole.log(\"\\nOrdered by lastname Z-A:\");\nrockStars.forEach((item) =&gt; console.log(item.lastname + \", \" + item.name));</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20669721,
+          "reputation": 779,
+          "user_id": 15175754,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GggIHPPOjbMvmr9_94A__X0HwpVmgY94Q2ZG_tH=k-s256",
+          "display_name": "Tauseef Arshad",
+          "link": "https://stackoverflow.com/users/15175754/tauseef-arshad"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1639937403,
+        "creation_date": 1639937403,
+        "answer_id": 70414099,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Best Way to Copy the text inside the text field.\nUse <strong>navigator.clipboard.writeText</strong>.</p>\n<pre><code>&lt;input type=&quot;text&quot; value=&quot;Hello World&quot; id=&quot;myId&quot;&gt;\n&lt;button onclick=&quot;myFunction()&quot; &gt;Copy text&lt;/button&gt;\n\n&lt;script&gt;\nfunction myFunction() {\n  var copyText = document.getElementById(&quot;myId&quot;);\n  copyText.select();\n  copyText.setSelectionRange(0, 99999);\n  navigator.clipboard.writeText(copyText.value);\n}\n\n&lt;/script&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12164,
+          "reputation": 31595,
+          "user_id": 23815,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/b79bbc8a593b79650ac7be8d44a9f4f3?s=256&d=identicon&r=PG",
+          "display_name": "Sergey Ilinsky",
+          "link": "https://stackoverflow.com/users/23815/sergey-ilinsky"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1659701022,
+        "last_edit_date": 1659701022,
+        "creation_date": 1291321274,
+        "answer_id": 4339463,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is double Boolean negation. It is often used to check if a value is not undefined.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 134190,
+          "reputation": 853,
+          "user_id": 336142,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/bf02314b46460954c9b21dc14fcd9c40?s=256&d=identicon&r=PG",
+          "display_name": "Behnam Shomali",
+          "link": "https://stackoverflow.com/users/336142/behnam-shomali"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1670711180,
+        "last_edit_date": 1670711180,
+        "creation_date": 1347826938,
+        "answer_id": 12450408,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Additional desc parameters for <a href=\"https://stackoverflow.com/questions/1129216/sort-array-of-objects-by-string-property-value/4760279#4760279\">Ege Özcan's code</a>:</p>\n<pre><code>function dynamicSort(property, desc) {\n    if (desc) {\n        return function (a, b) {\n            return (a[property] &gt; b[property]) ? -1 : (a[property] &lt; b[property]) ? 1 : 0;\n        }\n    }\n    return function (a, b) {\n        return (a[property] &lt; b[property]) ? -1 : (a[property] &gt; b[property]) ? 1 : 0;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1708880,
+          "reputation": 833,
+          "user_id": 1567340,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://i.sstatic.net/amsaC.png?s=256",
+          "display_name": "Huy Tran",
+          "link": "https://stackoverflow.com/users/1567340/huy-tran"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1416670883,
+        "last_edit_date": 1416670883,
+        "creation_date": 1409119483,
+        "answer_id": 25519985,
+        "question_id": 14994391,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Actually, if you're using AngularJS, you don't need jQuery anymore. AngularJS itself has the binding and directive, which is a very good \"replacement\" for most things you can do with jQuery.</p>\n\n<p>I usually develop mobile applications using AngularJS and <a href=\"http://en.wikipedia.org/wiki/PhoneGap\" rel=\"noreferrer\">Cordova</a>. The ONLY thing from jQuery I needed is the Selector.</p>\n\n<p>By googling, I see that there is a standalone jQuery selector module out there. It's Sizzle. </p>\n\n<p>And I decided to make a tiny code snippet that help me quickly start a website using AngularJS with the power of jQuery Selector (using Sizzle).</p>\n\n<p>I shared my code here: <a href=\"https://github.com/huytd/Sizzular\" rel=\"noreferrer\">https://github.com/huytd/Sizzular</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 461590,
+          "reputation": 27143,
+          "user_id": 863380,
+          "user_type": "registered",
+          "accept_rate": 87,
+          "profile_image": "https://i.sstatic.net/QwXKU.png?s=256",
+          "display_name": "Muhammad Reda",
+          "link": "https://stackoverflow.com/users/863380/muhammad-reda"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1427704823,
+        "creation_date": 1427704823,
+        "answer_id": 29341730,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For <a href=\"https://lodash.com/docs#now\">lodash</a> and <a href=\"http://underscorejs.org/#now\">underscore</a> users, use <code>_.now</code>.</p>\n\n<pre><code>var timestamp = _.now(); // in milliseconds\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 450207,
+          "reputation": 13775,
+          "user_id": 845413,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/F6eYZ.png?s=256",
+          "display_name": "Ryan Taylor",
+          "link": "https://stackoverflow.com/users/845413/ryan-taylor"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1639502372,
+        "last_edit_date": 1639502372,
+        "creation_date": 1476910836,
+        "answer_id": 40141457,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I just wanted to add that</p>\n<pre><code>if(variableThing){\n  // do something\n}\n</code></pre>\n<p>is the same as</p>\n<pre><code>if(!!variableThing){\n  // do something\n}\n</code></pre>\n<p>But this can be an issue when something is undefined.</p>\n<pre><code>// a === undefined, b is an empty object (eg. b.asdf === undefined)\nvar a, b = {};\n\n// Both of these give error a.foo is not defined etc.\n// you'd see the same behavior for !!a.foo and !!b.foo.bar\n\na.foo \nb.foo.bar\n\n// This works -- these return undefined\n\na &amp;&amp; a.foo\nb.foo &amp;&amp; b.foo.bar\nb &amp;&amp; b.foo &amp;&amp; b.foo.bar\n</code></pre>\n<p>The trick here is the chain of <code>&amp;&amp;</code>s will return <strong>the first falsey value</strong> it finds -- and this can be fed to an if statement etc.  So if b.foo is undefined, it will return undefined and skip the <code>b.foo.bar</code> statement, and we get no error.</p>\n<p>The above return undefined but if you have an empty string, false, null, 0, undefined those values will return and soon as we encounter them in the chain -- <code>[]</code> and <code>{}</code> are both &quot;truthy&quot; and we will continue down the so-called &quot;&amp;&amp; chain&quot; to the next value to the right.</p>\n<p><strong>P.S.</strong> Another way of doing the above (<code>b &amp;&amp; b.foo</code>) is <code>(b || {}).foo</code>.  Those are equivalent, because if b is undefined then <code>b || {}</code> will be <code>{}</code>, and you'll be accessing a value in an empty object (no error) instead of trying to access a value within &quot;undefined&quot; (causes an error).</p>\n<p>So, <code>(b || {}).foo</code> is the same as <code>b &amp;&amp; b.foo</code> and <code>((b || {}).foo || {}).bar</code> is the same as <code>b &amp;&amp; b.foo &amp;&amp; b.foo.bar</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 342698,
+          "reputation": 17578,
+          "user_id": 673991,
+          "user_type": "registered",
+          "accept_rate": 38,
+          "profile_image": "https://i.sstatic.net/ShtRG.jpg?s=256",
+          "display_name": "Bob Stein",
+          "link": "https://stackoverflow.com/users/673991/bob-stein"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1519433696,
+        "creation_date": 1519433696,
+        "answer_id": 48958250,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Given the original example:</p>\n\n<pre><code>var objs = [ \n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\n</code></pre>\n\n<p>Sort by multiple fields:</p>\n\n<pre><code>objs.sort(function(left, right) {\n    var last_nom_order = left.last_nom.localeCompare(right.last_nom);\n    var first_nom_order = left.first_nom.localeCompare(right.first_nom);\n    return last_nom_order || first_nom_order;\n});\n</code></pre>\n\n<p>Notes</p>\n\n<ul>\n<li><code>a.localeCompare(b)</code> is <a href=\"https://caniuse.com/#feat=localecompare\" rel=\"noreferrer\">universally supported</a> and returns -1,0,1 if <code>a&lt;b</code>,<code>a==b</code>,<code>a&gt;b</code> respectively.</li>\n<li><code>||</code> in the last line gives <code>last_nom</code> priority over <code>first_nom</code>.</li>\n<li>Subtraction works on numeric fields: <code>var age_order = left.age - right.age;</code></li>\n<li>Negate to reverse order, <code>return -last_nom_order || -first_nom_order || -age_order;</code></li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2418135,
+          "reputation": 358,
+          "user_id": 2111754,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/9841631a30aefb257416e6eae20d7e57?s=256&d=identicon&r=PG",
+          "display_name": "Francois Girard",
+          "link": "https://stackoverflow.com/users/2111754/francois-girard"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1670706767,
+        "last_edit_date": 1670706767,
+        "creation_date": 1527537289,
+        "answer_id": 50572784,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple function that sorts an array of object by a property:</p>\n<pre><code>function sortArray(array, property, direction) {\n    direction = direction || 1;\n    array.sort(function compare(a, b) {\n        let comparison = 0;\n        if (a[property] &gt; b[property]) {\n            comparison = 1 * direction;\n        } else if (a[property] &lt; b[property]) {\n            comparison = -1 * direction;\n        }\n        return comparison;\n    });\n    return array; // Chainable\n}\n</code></pre>\n<p>Usage:</p>\n<pre><code>var objs = [ \n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\n\nsortArray(objs, &quot;last_nom&quot;); // Asc\nsortArray(objs, &quot;last_nom&quot;, -1); // Desc\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10014035,
+          "reputation": 369,
+          "user_id": 7405996,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-74gJzzqIbvg/AAAAAAAAAAI/AAAAAAAALNI/KloUz5oWYqk/s256-rj/photo.jpg",
+          "display_name": "Carlos Lombardi",
+          "link": "https://stackoverflow.com/users/7405996/carlos-lombardi"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1651771286,
+        "last_edit_date": 1651771286,
+        "creation_date": 1551293942,
+        "answer_id": 54912665,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A different approach is to use a library. Use <a href=\"https://en.wikipedia.org/wiki/Lodash\" rel=\"nofollow noreferrer\">Lodash</a>:</p>\n<pre><code>const _ = require(&quot;lodash&quot;)\nconst roundedNumber = _.round(originalNumber, 2)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6998,
+          "reputation": 1145,
+          "user_id": 11947,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://www.gravatar.com/avatar/36fdc3b6659ce966694d384ef007c452?s=256&d=identicon&r=PG",
+          "display_name": "nathaniel",
+          "link": "https://stackoverflow.com/users/11947/nathaniel"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 11,
+        "last_activity_date": 1222365468,
+        "creation_date": 1222365468,
+        "answer_id": 134870,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Don't lose sight of the fact that your URL may be necessary -- onclick is fired before the reference is followed, so sometimes you will need to process something clientside before navigating off the page.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "Lukom"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 11,
+        "last_activity_date": 1331457243,
+        "last_edit_date": 1331457243,
+        "creation_date": 1235840791,
+        "answer_id": 598317,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can also write a hint in an anchor like this:</p>\n\n<pre><code>&lt;a href=\"javascript:void('open popup image')\" onclick=\"return f()\"&gt;...&lt;/a&gt;\n</code></pre>\n\n<p>so the user will know what this link does.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 282111,
+          "reputation": 119,
+          "user_id": 578815,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f5ce66dc5fffeb3c9b19573fdf0e6adf?s=256&d=identicon&r=PG",
+          "display_name": "xiniu",
+          "link": "https://stackoverflow.com/users/578815/xiniu"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1675235771,
+        "last_edit_date": 1675235771,
+        "creation_date": 1295284185,
+        "answer_id": 4715825,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had the same problem building a custom grid edit from (something like Excel) and compatibility with Excel. I had to support selecting multiple cells, copying and pasting.</p>\n<p>Solution: create a textarea where you will be inserting data for the user to copy (for me when the user is selecting cells), set focus on it (for example, when user press <kbd>Ctrl</kbd>) and select the whole text.</p>\n<p>So, when the user hit <kbd>Ctrl</kbd>+<kbd>C</kbd> he/she gets copied cells he/she selected. After testing just resizing the textarea to one pixel (I didn't test if it will be working on display:none). It works nicely on all browsers, and it is transparent to the user.</p>\n<p>Pasting - you could do same like this (differs on your target) - keep focus on textarea and catch paste events using onpaste (in my project I use textareas in cells to edit).</p>\n<p>I can't paste an example (commercial project), but you get the idea.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1621344,
+          "reputation": 515,
+          "user_id": 1497812,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://i.sstatic.net/7hCAV.jpg?s=256",
+          "display_name": "ijarlax",
+          "link": "https://stackoverflow.com/users/1497812/ijarlax"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1396560715,
+        "last_edit_date": 1396560715,
+        "creation_date": 1370870271,
+        "answer_id": 17024867,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In jQuery,</p>\n\n<pre><code>if($(\"#checkboxId\").is(':checked')){\n    alert(\"Checked\");\n}\n</code></pre>\n\n<p>or </p>\n\n<pre><code>if($(\"#checkboxId\").attr('checked')==true){\n    alert(\"Checked\");\n}\n</code></pre>\n\n<p>In JavaScript,</p>\n\n<pre><code>if (document.getElementById(\"checkboxID\").checked){\n    alert(\"Checked\");\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1225261,
+          "reputation": 953,
+          "user_id": 1190943,
+          "user_type": "registered",
+          "accept_rate": 47,
+          "profile_image": "https://i.sstatic.net/j3iKS.gif?s=256",
+          "display_name": "Burak Keceli",
+          "link": "https://stackoverflow.com/users/1190943/burak-keceli"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1670711058,
+        "last_edit_date": 1670711058,
+        "creation_date": 1376476810,
+        "answer_id": 18229527,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You may need to convert them to the lowercase form in order to prevent from confusion.</p>\n<pre><code>objs.sort(function (a, b) {\n\n    var nameA = a.last_nom.toLowerCase(), nameB = b.last_nom.toLowerCase()\n\n    if (nameA &lt; nameB)\n      return -1;\n    if (nameA &gt; nameB)\n      return 1;\n    return 0;  // No sorting\n})\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2481643,
+          "reputation": 333,
+          "user_id": 2161009,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ba5e99962a6f17b88c1309a9799f7544?s=256&d=identicon&r=PG",
+          "display_name": "Warren Davis",
+          "link": "https://stackoverflow.com/users/2161009/warren-davis"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1659701726,
+        "last_edit_date": 1659701726,
+        "creation_date": 1398344749,
+        "answer_id": 23269812,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are tons of great answers here, but if you've read down this far, this helped me to 'get it'. Open the console in Chrome (etc.), and start typing:</p>\n<pre><code>!(!(1))\n!(!(0))\n!(!('truthy')) \n!(!(null))\n!(!(''))\n!(!(undefined))\n!(!(new Object())\n!(!({}))\nwoo = 'hoo'\n!(!(woo))\n...etc., etc., until the light goes on ;)\n</code></pre>\n<p>Naturally, these are all the same as merely typing !!someThing, but the added parentheses might help make it more understandable.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1428064,
+          "reputation": 3485,
+          "user_id": 1351103,
+          "user_type": "registered",
+          "accept_rate": 91,
+          "profile_image": "https://lh4.googleusercontent.com/-CnOAitf9lAo/AAAAAAAAAAI/AAAAAAAAADQ/j5QE1jDtV7M/s256-rj/photo.jpg",
+          "display_name": "Evgenii",
+          "link": "https://stackoverflow.com/users/1351103/evgenii"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1446124188,
+        "creation_date": 1446124188,
+        "answer_id": 33415164,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>function compare(propName) {\n    return function(a,b) {\n        if (a[propName] &lt; b[propName])\n            return -1;\n        if (a[propName] &gt; b[propName])\n            return 1;\n        return 0;\n    };\n}\n\nobjs.sort(compare(\"last_nom\"));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 187629,
+          "reputation": 38979,
+          "user_id": 425823,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/00d813f85062c23d43043e6132278610?s=256&d=identicon&r=PG",
+          "display_name": "Greg Gum",
+          "link": "https://stackoverflow.com/users/425823/greg-gum"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1659708162,
+        "last_edit_date": 1659708162,
+        "creation_date": 1449233449,
+        "answer_id": 34088840,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>!!x</code> is shorthand for <code>Boolean(x)</code>.</p>\n<p>The first bang forces the JavaScript engine to run <code>Boolean(x)</code>, but it also has the side effect of inverting the value.  So the second bang undoes the side effect.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2819940,
+          "reputation": 14061,
+          "user_id": 2423906,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/rkpYv.jpg?s=256",
+          "display_name": "SedJ601",
+          "link": "https://stackoverflow.com/users/2423906/sedj601"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1475157354,
+        "creation_date": 1475157354,
+        "answer_id": 39772342,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This may help someone.</p>\n\n<p>HTML5</p>\n\n<pre><code> &lt;input id=\"check_box\" type=\"checkbox\" onclick=\"handleOnClick()\"&gt;\n</code></pre>\n\n<p>JavaScript.</p>\n\n<pre><code>  function handleOnClick(){\n\n      if($(\"#check_box\").prop('checked'))\n      {        \n          console.log(\"current state: checked\");\n      }\n      else\n      {         \n          console.log(\"current state: unchecked\");\n      }    \n }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9471410,
+          "reputation": 171,
+          "user_id": 7042153,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/k83jM.jpg?s=256",
+          "display_name": "David Arul",
+          "link": "https://stackoverflow.com/users/7042153/david-arul"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1509542392,
+        "creation_date": 1509542392,
+        "answer_id": 47055819,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>if($('jquery_selector').is(\":checked\")){\r\n  //somecode\r\n}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js\"&gt;&lt;/script&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3975337,
+          "reputation": 2151,
+          "user_id": 3278654,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KgiNq.jpg?s=256",
+          "display_name": "Olemak",
+          "link": "https://stackoverflow.com/users/3278654/olemak"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1513246195,
+        "creation_date": 1513246195,
+        "answer_id": 47810722,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As of writing this, the top answer is 9 years old, and a lot has changed since then - not least, we have near universal support for a non-hacky solution:</p>\n\n<pre><code>Date.now()\n</code></pre>\n\n<p>If you want to be absolutely certain that this won't break in some ancient (pre ie9) browser, you can put it behind a check, like so:</p>\n\n<pre><code>const currentTimestamp = (!Date.now ? +new Date() : Date.now());\n</code></pre>\n\n<p>This will return the milliseconds since epoch time, of course, not seconds.</p>\n\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now\" rel=\"noreferrer\" title=\"Date.now on MDN\">MDN Documentation on Date.now</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13380378,
+          "reputation": 5139,
+          "user_id": 9655839,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-9ihbdTh30uo/AAAAAAAAAAI/AAAAAAAADgI/_4YUEXSery0/s256-rj/photo.jpg",
+          "display_name": "Alex Montoya",
+          "link": "https://stackoverflow.com/users/9655839/alex-montoya"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1583709119,
+        "last_edit_date": 1583709119,
+        "creation_date": 1537034246,
+        "answer_id": 52347409,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using <code>.prop('checked', true|false)</code> and don’t have changed <strong>checkbox</strong>, you need to add <code>trigger('click')</code> like this:</p>\n\n<pre><code>// Check\n$('#checkboxF1').prop( \"checked\", true).trigger('click');\n\n\n// Uncheck\n$('#checkboxF1').prop( \"checked\", false).trigger('click');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8290790,
+          "reputation": 316,
+          "user_id": 6232518,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/LbEbp.png?s=256",
+          "display_name": "Alexandre ELIOT",
+          "link": "https://stackoverflow.com/users/6232518/alexandre-eliot"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1616767513,
+        "last_edit_date": 1616767513,
+        "creation_date": 1596124174,
+        "answer_id": 63176814,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I reviewed <strong>every answer</strong> of this post.\nHere is my take on the matter:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const nbRounds = 7;\nconst round = (x, n=2) =&gt; {\n  const precision = Math.pow(10, n)\n  return Math.round((x+Number.EPSILON) * precision ) / precision;\n}\nlet i = 0;\nwhile( nbRounds &gt; i++ ) {\n  console.log(\"round(1.00083899, \",i,\") &gt; \", round(1.00083899, i))\n  console.log(\"round(1.83999305, \",i,\") &gt; \", round(1.83999305, i))\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 431633,
+          "reputation": 121,
+          "user_id": 815833,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/11a421210a3c99301bc51be896989f09?s=256&d=identicon&r=PG",
+          "display_name": "Nahuel Ramos",
+          "link": "https://stackoverflow.com/users/815833/nahuel-ramos"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1666145069,
+        "last_edit_date": 1666145069,
+        "creation_date": 1657638800,
+        "answer_id": 72954602,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Instead of using <code>Math.round</code> as <a href=\"https://stackoverflow.com/questions/11832914/how-to-round-to-at-most-2-decimal-places-if-necessary/11832950#11832950\">Brian Ustas suggests</a>, I prefer the <code>Math.trunc</code> approach to fix the the following situation:</p>\n<pre><code>const twoDecimalRound = num =&gt; Math.round(num * 100) / 100;\nconst twoDecimalTrunc = num =&gt; Math.trunc(num * 100) / 100;\nconsole.info(twoDecimalRound(79.996)); // Not desired output: 80;\nconsole.info(twoDecimalTrunc(79.996)); // Desired output: 79.99;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 267103,
+          "reputation": 41,
+          "user_id": 555075,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/dd6673503d3a1afe38952cf355b657e8?s=256&d=identicon&r=PG",
+          "display_name": "rcof",
+          "link": "https://stackoverflow.com/users/555075/rcof"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 10,
+        "last_activity_date": 1331457014,
+        "last_edit_date": 1331457014,
+        "creation_date": 1293463022,
+        "answer_id": 4539617,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There is one more important thing to remember here. <a href=\"http://en.wikipedia.org/wiki/Section_508_Amendment_to_the_Rehabilitation_Act_of_1973\">Section 508</a> compliance.\nBecause of it, I feel it's necessary to point out that you need the anchor tag for screen readers such as <a href=\"http://en.wikipedia.org/wiki/JAWS_%28screen_reader%29\">JAWS</a> to be able to focus it through tabbing. So the solution \"just use JavaScript and forget the anchor to begin with\" is not an option for some of this. Firing the JavaScript inside the href is only necessary if you can't afford for the screen to jump back up to the top. You can use a settimeout for 0 seconds and have JavaScript fire to where you need focus but even the apage will jump to the top and then back. </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1168126,
+          "reputation": 450,
+          "user_id": 1145945,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5c8e667c3e1e8574fb13e86fc27da057?s=256&d=identicon&r=PG",
+          "display_name": "Vinny Fonseca",
+          "link": "https://stackoverflow.com/users/1145945/vinny-fonseca"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1394202484,
+        "score": 10,
+        "last_activity_date": 1414326789,
+        "last_edit_date": 1414326789,
+        "creation_date": 1394202484,
+        "answer_id": 22252785,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I use href=\"#\" for links that I want a dummy behaviour for. Then I use this code:</p>\n\n<pre><code>$(document).ready(function() {\n    $(\"a[href='#']\").click(function(event) {\n        event.preventDefault();\n    });\n});\n</code></pre>\n\n<p>Meaning if the href equals to a hash (*=\"#\") it prevents the default link behaviour, thus still allowing you to write functionality for it, and it doesn't affect anchor clicks.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 84908,
+          "reputation": 45176,
+          "user_id": 237091,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/c7354dad23e359484f626d72b7fa121f?s=256&d=identicon&r=PG",
+          "display_name": "Scott Stafford",
+          "link": "https://stackoverflow.com/users/237091/scott-stafford"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1651767106,
+        "last_edit_date": 1651767106,
+        "creation_date": 1403098504,
+        "answer_id": 24287014,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you happen to already be using the <a href=\"https://en.wikipedia.org/wiki/D3.js\" rel=\"nofollow noreferrer\">D3.js</a> library, they have <a href=\"https://github.com/mbostock/d3/wiki/Formatting\" rel=\"nofollow noreferrer\">a powerful number formatting library</a>.</p>\n<p>Rounding specifically is at <em><a href=\"https://github.com/mbostock/d3/wiki/Formatting#d3_round\" rel=\"nofollow noreferrer\">D3 round</a></em>.</p>\n<p>In your case, the answer is:</p>\n<pre class=\"lang-none prettyprint-override\"><code>&gt; d3.round(1.777777, 2)\n1.78\n\n&gt; d3.round(1.7, 2)\n1.7\n\n&gt; d3.round(1, 2)\n1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24964,
+          "reputation": 38812,
+          "user_id": 63810,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/8bf1c9d4005ec592ac518840559db996?s=256&d=identicon&r=PG",
+          "display_name": "Rimian",
+          "link": "https://stackoverflow.com/users/63810/rimian"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1425602016,
+        "creation_date": 1425602016,
+        "answer_id": 28890441,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><a href=\"http://momentjs.com\" rel=\"noreferrer\">Moment.js</a> can abstract away a lot of the pain in dealing with Javascript Dates. </p>\n\n<p>See: <a href=\"http://momentjs.com/docs/#/displaying/unix-timestamp/\" rel=\"noreferrer\">http://momentjs.com/docs/#/displaying/unix-timestamp/</a></p>\n\n<pre><code>moment().unix();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 45614,
+          "reputation": 4376,
+          "user_id": 134536,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://www.gravatar.com/avatar/6025d5720ca6261bd8d630cd40723d1d?s=256&d=identicon&r=PG",
+          "display_name": "Ville",
+          "link": "https://stackoverflow.com/users/134536/ville"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1628863785,
+        "last_edit_date": 1628863785,
+        "creation_date": 1449254165,
+        "answer_id": 34095198,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Even though this has been answered already, I'm adding this note for an alternative approach.</p>\n<p>I wanted to place a <strong>known number</strong> of items into an array, into specific positions, as they come off of an &quot;associative array&quot; (i.e. an object) which by definition is not guaranteed to be in a sorted order. I wanted the resulting array to be an array of objects, but the objects to be in a specific order in the array since an array guarantees their order. So I did this.</p>\n<p>First the source object, a <a href=\"https://stackoverflow.com/questions/22654170/explanation-of-jsonb-introduced-by-postgresql\">JSONB</a> string retrieved from PostgreSQL. I wanted to have it sorted by the &quot;order&quot; property in each child object.</p>\n<pre><code>var jsonb_str = '{&quot;one&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 3}, &quot;two&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 4}, &quot;three&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 5}, &quot;initialize&quot;: {&quot;abbr&quot;: &quot;init&quot;, &quot;order&quot;: 1}, &quot;start&quot;: {&quot;abbr&quot;: &quot;&quot;, &quot;order&quot;: 2}}';\n\nvar jsonb_obj = JSON.parse(jsonb_str);\n</code></pre>\n<p>Since the number of nodes in the object is known, I first create an array with the specified length:</p>\n<pre><code>var obj_length = Object.keys(jsonb_obj).length;\nvar sorted_array = new Array(obj_length);\n</code></pre>\n<p>And then iterate the object, placing the newly created temporary objects into the desired locations in the array without really any &quot;sorting&quot; taking place.</p>\n<pre><code>for (var key of Object.keys(jsonb_obj)) {\n  var tobj = {};\n  tobj[key] = jsonb_obj[key].abbr;\n\n  var position = jsonb_obj[key].order - 1;\n  sorted_array[position] = tobj;\n}\n\nconsole.dir(sorted_array);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4988331,
+          "reputation": 1636,
+          "user_id": 4011289,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/42cedc07e9338540c9e397e6158a4055?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sridhar Sg",
+          "link": "https://stackoverflow.com/users/4011289/sridhar-sg"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1499240635,
+        "creation_date": 1499240635,
+        "answer_id": 44919961,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Using Ramda,</p>\n\n<p><strong>npm install ramda</strong></p>\n\n<pre><code>import R from 'ramda'\nvar objs = [ \n    { first_nom: 'Lazslo', last_nom: 'Jamf'     },\n    { first_nom: 'Pig',    last_nom: 'Bodine'   },\n    { first_nom: 'Pirate', last_nom: 'Prentice' }\n];\nvar ascendingSortedObjs = R.sortBy(R.prop('last_nom'), objs)\nvar descendingSortedObjs = R.reverse(ascendingSortedObjs)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2091367,
+          "reputation": 319,
+          "user_id": 4835631,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cde675be3da57ad39170ee5d437fa3e1?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Adam A.",
+          "link": "https://stackoverflow.com/users/4835631/adam-a"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1588125941,
+        "last_edit_date": 1588125941,
+        "creation_date": 1508522376,
+        "answer_id": 46854785,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simpler ES6 way is</p>\n\n<pre><code>const round = (x, n) =&gt; \n  Number(parseFloat(Math.round(x * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n));\n</code></pre>\n\n<p>This pattern also returns the precision asked for.</p>\n\n<p>ex:</p>\n\n<pre><code>round(44.7826456, 4)  // yields 44.7826\nround(78.12, 4)       // yields 78.12\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1498758,
+          "reputation": 3536,
+          "user_id": 1404076,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://i.sstatic.net/d2FBO.jpg?s=256",
+          "display_name": "kabirbaidhya",
+          "link": "https://stackoverflow.com/users/1404076/kabirbaidhya"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1628865559,
+        "last_edit_date": 1628865559,
+        "creation_date": 1599892653,
+        "answer_id": 63857580,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>Immutable insertion</h3>\n<p>Using the <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice\" rel=\"nofollow noreferrer\"><code>splice</code></a> method is surely the best answer if you need to insert into an array in-place.</p>\n<p>However, if you are looking for an immutable function that returns a new updated array instead of mutating the original array on insert, you can use the following function.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function insert(array, index) {\n  const items = Array.prototype.slice.call(arguments, 2);\n\n  return [].concat(array.slice(0, index), items, array.slice(index));\n}\n\nconst list = ['one', 'two', 'three'];\n\nconst list1 = insert(list, 0, 'zero'); // Insert single item\nconst list2 = insert(list, 3, 'four', 'five', 'six'); // Insert multiple\n\nconsole.log('Original list: ', list);\nconsole.log('Inserted list1: ', list1);\nconsole.log('Inserted list2: ', list2);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p><strong>Note:</strong> This is a pre-<a href=\"https://en.wikipedia.org/wiki/ECMAScript#6th_Edition_%E2%80%93_ECMAScript_2015\" rel=\"nofollow noreferrer\">ES6</a> way of doing it, so it works for both older and newer browsers.</p>\n<p>If you're using ES6 then you can try out <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters\" rel=\"nofollow noreferrer\">rest parameters</a> too; see <a href=\"https://stackoverflow.com/questions/586182/how-to-insert-an-item-into-an-array-at-a-specific-index-javascript/586189#answer-38181008\">this answer</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18222621,
+          "reputation": 539,
+          "user_id": 14177243,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Gj73khpsb4x_afmg23uMLiDvYr0Mb7iH73AJE1UGA=k-s256",
+          "display_name": "Avnish Jayaswal",
+          "link": "https://stackoverflow.com/users/14177243/avnish-jayaswal"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1762681313,
+        "last_edit_date": 1762681313,
+        "creation_date": 1685805909,
+        "answer_id": 76396720,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>var objs = [ \n    { firstName: 'A', lastName: 'Mark'  }, // b\n    { firstName: 'E', lastName: 'askavy' }, // a\n    { firstName: 'C', lastName: 'peter' }\n];\n\nobjs.sort((a,b) =&gt; {\n    return a.firstName.localeCompare(b.firstName) // Sort Ascending \n}) \n\nobjs.sort((a,b) =&gt; {\n    return b.firstName.localeCompare(a.firstName) // Sort Decending\n}) \n\nconsole.log(objs)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3587,
+          "reputation": 909,
+          "user_id": 5185,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/44d661c66425cee237ee2a4408eff976?s=256&d=identicon&r=PG",
+          "display_name": "Matt Goddard",
+          "link": "https://stackoverflow.com/users/5185/matt-goddard"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 9,
+        "last_activity_date": 1548372265,
+        "last_edit_date": 1548372265,
+        "creation_date": 1224771753,
+        "answer_id": 229926,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just to pick up the point some of the other have mentioned.</p>\n\n<p>It's much better to bind the event 'onload'a or $('document').ready{}; then to put JavaScript directly into the click event.</p>\n\n<p>In the case that JavaScript isn't available, I would use a href to the current URL, and perhaps an anchor to the position of the link. The page is still be usable for the people without JavaScript those who have won't notice any difference.</p>\n\n<p>As I have it to hand, here is some jQuery which might help:</p>\n\n<pre><code>var [functionName] = function() {\n   // do something\n};\n\njQuery(\"[link id or other selector]\").bind(\"click\", [functionName]);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 90698,
+          "reputation": 5155,
+          "user_id": 249548,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/fe05a5a628c311668d3d4ea619835ff4?s=256&d=identicon&r=PG",
+          "display_name": "Oliver Bock",
+          "link": "https://stackoverflow.com/users/249548/oliver-bock"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1610516862,
+        "last_edit_date": 1610516862,
+        "creation_date": 1313137052,
+        "answer_id": 7037330,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is an expansion of <a href=\"https://stackoverflow.com/questions/400212/how-do-i-copy-to-the-clipboard-in-javascript/400403#400403\">Chase Seibert's answer</a>, with the advantage that it will work for IMAGE and TABLE elements, not just DIVs on Internet Explorer 9.</p>\n<pre><code>if (document.createRange) {\n    // Internet Explorer 9 and modern browsers\n    var r = document.createRange();\n    r.setStartBefore(to_copy);\n    r.setEndAfter(to_copy);\n    r.selectNode(to_copy);\n    var sel = window.getSelection();\n    sel.addRange(r);\n    document.execCommand('Copy');  // Does nothing on Firefox\n} else {\n    // Internet Explorer 8 and earlier. This stuff won't work\n    // on Internet Explorer 9.\n    // (unless forced into a backward compatibility mode,\n    // or selecting plain divs, not img or table).\n    var r = document.body.createTextRange();\n    r.moveToElementText(to_copy);\n    r.select()\n    r.execCommand('Copy');\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2646663,
+          "reputation": 193,
+          "user_id": 2289198,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0a095a07352d41cc95a08a96c93b2ff3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "tech savy",
+          "link": "https://stackoverflow.com/users/2289198/tech-savy"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1512559814,
+        "last_edit_date": 1512559814,
+        "creation_date": 1368438611,
+        "answer_id": 16519172,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>$(\".myCheckBox\").prop(\"checked\",\"checked\");\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1772604,
+          "reputation": 199,
+          "user_id": 1617103,
+          "user_type": "registered",
+          "accept_rate": 67,
+          "profile_image": "https://www.gravatar.com/avatar/0a0862cf7dbd783f7d40238ee138baff?s=256&d=identicon&r=PG",
+          "display_name": "Anders M.",
+          "link": "https://stackoverflow.com/users/1617103/anders-m"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1395312957,
+        "score": 9,
+        "last_activity_date": 1414326924,
+        "last_edit_date": 1414326924,
+        "creation_date": 1395312957,
+        "answer_id": 22530755,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I'd say the best way is to make an href anchor to an ID you'd never use, like #Do1Not2Use3This4Id5 or a similar ID, that you are 100% sure no one will use and won't offend people.</p>\n\n<ol>\n<li><code>Javascript:void(0)</code> is a bad idea and violates Content Security Policy on CSP-enabled HTTPS pages <a href=\"https://developer.mozilla.org/en/docs/Security/CSP\" rel=\"noreferrer\">https://developer.mozilla.org/en/docs/Security/CSP</a> (thanks to @jakub.g)</li>\n<li>Using just <code>#</code> will have the user jump back to the top when pressed</li>\n<li>Won't ruin the page if JavaScript isn't enabled (unless you have JavaScript  detecting code</li>\n<li>If JavaScript is enabled you can disable the default event</li>\n<li>You have to use href unless you know how to prevent your browser from selecting some text, (don't know if using 4 will remove the thing that stops the browser from selecting text)</li>\n</ol>\n\n<p>Basically no one mentioned 5 in this article which I think is important as your site comes off as unprofessional if it suddenly starts selecting things around the link.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5617173,
+          "reputation": 443,
+          "user_id": 4477305,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://lh5.googleusercontent.com/-qjiUcN1hMXI/AAAAAAAAAAI/AAAAAAAAAFk/u623SYPgLzE/s256-rj/photo.jpg",
+          "display_name": "CodecPM",
+          "link": "https://stackoverflow.com/users/4477305/codecpm"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1643169945,
+        "last_edit_date": 1643169945,
+        "creation_date": 1446031026,
+        "answer_id": 33389604,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have used clipboard.js.</p>\n<p>We can get it on npm:</p>\n<pre><code>npm install clipboard --save\n</code></pre>\n<p>And also on <a href=\"https://bower.io/\" rel=\"nofollow noreferrer\">Bower</a></p>\n<pre><code>bower install clipboard --save\n</code></pre>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>new ClipboardJS(\"#btn1\");\n\ndocument.querySelector(\"#btn2\").addEventListener(\"click\", () =&gt; document.querySelector(\"#btn1\").dataset.clipboardText = Math.random());</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://cdn.jsdelivr.net/npm/clipboard@2.0.8/dist/clipboard.min.js\"&gt;&lt;/script&gt;\n\n&lt;button id=\"btn1\" data-clipboard-text=\"Text to copy goes here\"&gt;\n    Copy to clipboard\n&lt;/button&gt;\n&lt;button id=\"btn2\"&gt;Click here to change data-clipboard-text&lt;/button&gt;\n\n&lt;br /&gt;&lt;br /&gt;\n\n&lt;input type=\"text\" placeholder=\"Paste here to see clipboard\" /&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>More usage &amp; examples are at <a href=\"https://zenorocha.github.io/clipboard.js/\" rel=\"nofollow noreferrer\">https://zenorocha.github.io/clipboard.js/</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12005380,
+          "reputation": 3983,
+          "user_id": 8783885,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/fvEUy.png?s=256",
+          "display_name": "Wiimm",
+          "link": "https://stackoverflow.com/users/8783885/wiimm"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1548495968,
+        "creation_date": 1548495968,
+        "answer_id": 54377260,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n  <p>parseFloat(\"1.555\").toFixed(2); // Returns 1.55 instead of 1.56.</p>\n</blockquote>\n\n<p>1.55 is the absolute correct result, because there exists no exact representation of 1.555 in the computer. If reading 1.555 it is rounded to the nearest possible value = 1.55499999999999994 (64 bit float). And rounding this number by toFixed(2) results in 1.55.</p>\n\n<p>All other functions provided here give fault result, if the input is 1.55499999999999.</p>\n\n<p>Solution: Append the digit \"5\" before scanning to rounding up (more exact: rounding away from 0) the number. Do this only, if the number is really a float (has a decimal point).</p>\n\n<pre><code>parseFloat(\"1.555\"+\"5\").toFixed(2); // Returns 1.56\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9675967,
+          "reputation": 356,
+          "user_id": 7179457,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/V6odj.png?s=256",
+          "display_name": "Dev pokhariya",
+          "link": "https://stackoverflow.com/users/7179457/dev-pokhariya"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1560512251,
+        "score": 9,
+        "last_activity_date": 1560512251,
+        "creation_date": 1560512251,
+        "answer_id": 56597389,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The most simple and used by everyone mostly is <strong>javascript:void(0)</strong> You can use it instead of using <strong>#</strong> to stop <strong> tag redirect to header section</strong>.</p>\n\n<pre><code>&lt;a href=\"javascript:void(0)\" onclick=\"testFunction();\"&gt;Click To check Function&lt;/a&gt;\n\nfunction testFunction() {\n    alert(\"hello world\");\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16269276,
+          "reputation": 2503,
+          "user_id": 12750399,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/FKpcueVo.jpg?s=256",
+          "display_name": "Nur",
+          "link": "https://stackoverflow.com/users/12750399/nur"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1670705183,
+        "last_edit_date": 1670705183,
+        "creation_date": 1586377748,
+        "answer_id": 61109479,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use a reusable sort function.</p>\n<pre class=\"lang-js prettyprint-override\"><code>Array.prototype.order = function (prop, methods = {}) {\n    if (prop?.constructor == Object) {\n        methods = prop;\n        prop = null;\n    }\n    const [orderType_a, orderType_b] = methods.reverse ? [1, -1] : [-1, 1];\n\n    const $ = x =&gt; prop\n        ? methods.insensitive\n            ? String(x[prop]).toLowerCase()\n            : x[prop]\n        : methods.insensitive\n            ? String(x).toLowerCase()\n            : x;\n\n    const fn = (a, b) =&gt; $(a) &lt; $(b) ? orderType_a : $(b) &lt; $(a) ? orderType_b : 0;\n    return this.sort(fn);\n};\n</code></pre>\n<p>It can be used to sort both <em>arrays</em> and <em>objects</em> in the array.</p>\n<pre class=\"lang-js prettyprint-override\"><code>let items = [{ x: &quot;Z&quot; }, 3, &quot;1&quot;, &quot;0&quot;, 2, { x: &quot;a&quot; }, { x: 0 }];\nitems\n    .order(&quot;x&quot;, { insensitive: 1 })\n    // [ { x: 0 }, { x: 'a' }, 3, '1', '0', 2, { x: 'Z' } ]\n    .order({ reverse: 1 })\n    // [ { x: 0 }, { x: 'a' }, 3, 2, { x: 'Z' }, '1', '0' ]\n    .sort(x =&gt; typeof x == &quot;string&quot; || typeof x == &quot;number&quot; ? -1 : 0)\n    // [ '0', '1', 2, 3, { x: 0 }, { x: 'a' }, { x: 'Z' } ]\n</code></pre>\n<p><em>1nd (optional)</em> &gt; to sort object contain  in array. <br />\n<em>2rd is method</em>  &gt; <code>{ reverse: any, insensitive: any }</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5460,
+          "reputation": 6380,
+          "user_id": 8792,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/94670849979d5cfa60a2f0a1138c2dbf?s=256&d=identicon&r=PG",
+          "display_name": "Peter",
+          "link": "https://stackoverflow.com/users/8792/peter"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 8,
+        "last_activity_date": 1222368638,
+        "creation_date": 1222368638,
+        "answer_id": 135200,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>Ideally you should have a real URL as fallback for non-JavaScript users.</p>\n\n<p>If this doesn't make sense, use <code>#</code> as the <code>href</code> attribute.  I don't like using the <code>onclick</code> attribute since it embeds JavaScript directly in the HTML.  A better idea would be to use an external JS file and then add the event handler to that link.  You can then prevent the default event so that the URL doesn't change to append the <code>#</code> after the user clicks it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7256,
+          "reputation": 5847,
+          "user_id": 12540,
+          "user_type": "registered",
+          "accept_rate": 78,
+          "profile_image": "https://www.gravatar.com/avatar/fddca7bd0ffafc07cf8dc2e533749335?s=256&d=identicon&r=PG",
+          "display_name": "Pablo Cabrera",
+          "link": "https://stackoverflow.com/users/12540/pablo-cabrera"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 8,
+        "last_activity_date": 1331457174,
+        "last_edit_date": 1331457174,
+        "creation_date": 1222429480,
+        "answer_id": 138934,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you are using an <code>&lt;a&gt;</code> element, just use this:</p>\n\n<pre><code>&lt;a href=\"javascript:myJSFunc();\" /&gt;myLink&lt;/a&gt;\n</code></pre>\n\n<p>Personally I'd attach an event handler with JavaScript later on instead (using <code>attachEvent</code> or <code>addEventListener</code> or maybe &lt;put your favorite JavaScript framework here &gt; also).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 460118,
+          "reputation": 7355,
+          "user_id": 861019,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/bfHCf.jpg?s=256",
+          "display_name": "Berker Y&#252;ceer",
+          "link": "https://stackoverflow.com/users/861019/berker-y%c3%bcceer"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 8,
+        "last_activity_date": 1331460218,
+        "last_edit_date": 1331460218,
+        "creation_date": 1323940895,
+        "answer_id": 8517735,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>What I understand from your words is that you want to create a link just to run JavaScript code.</p>\n\n<p>Then you should consider that there are people who blocks JavaScript out there in their browsers.</p>\n\n<p>So if you are really going to use that link only for running a JavaScript function then you should add it dynamically so it won't be even seen if the users didn't enable their JavaScript in the browser and you are using that link just to trigger a JavaScript function which makes no sense to use a link like that when JavaScript is disabled in the browser.</p>\n\n<p>For that reason neither of them is good when JavaScript is disabled.</p>\n\n<p>Aand if JavaScript is enabled and you only want to use that link to invoke a JavaScript function then</p>\n\n<pre><code>&lt;a href=\"javascript:void(0)\" onclick=\"myJsFunc();\"&gt;Link&lt;/a&gt;\n</code></pre>\n\n<p>is far better way than using</p>\n\n<pre><code>&lt;a href=\"#\" onclick=\"myJsFunc();\"&gt;Link&lt;/a&gt;\n</code></pre>\n\n<p>because href=\"#\" is going to cause the page to do actions that are not needed.</p>\n\n<p>Also, another reason why <code>&lt;a href=\"javascript:void(0)\" onclick=\"myJsFunc();\"&gt;Link&lt;/a&gt;</code> is better than <code>&lt;a href=\"#\" onclick=\"myJsFunc();\"&gt;Link&lt;/a&gt;</code> is that JavaScript is used as the default scripting language for most of the browsers. As an example Internet&nbsp;Explorer, uses an onclick attribute to define the type of scripting language that would be used. Unless another good scripting language pops up, JavaScript will be used by Internet&nbsp;Explorer as the default too, but if another scripting language used <code>javascript:</code>, it would let Internet&nbsp;Explorer to understand which scripting language is being used.</p>\n\n<p>Considering this, I would prefer using and exercising on</p>\n\n<pre><code>&lt;a href=\"javascript:void(0)\" onclick=\"myJsFunc();\"&gt;Link&lt;/a&gt;\n</code></pre>\n\n<p>enough to make it a habit and to be more user friendly please add that kind of links within the JavaScript code:</p>\n\n<pre><code>$(document).ready(function(){\n    $(\".blabla\").append('&lt;a href=\"javascript:void(0)\" onclick=\"myJsFunc();\"&gt;Link&lt;/a&gt;')\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 479620,
+          "reputation": 5759,
+          "user_id": 892397,
+          "user_type": "registered",
+          "accept_rate": 93,
+          "profile_image": "https://www.gravatar.com/avatar/8e3362425c685efd7ac845389e1b3d1e?s=256&d=identicon&r=PG",
+          "display_name": "dazbradbury",
+          "link": "https://stackoverflow.com/users/892397/dazbradbury"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1331864173,
+        "score": 8,
+        "last_activity_date": 1331868796,
+        "last_edit_date": 1331868796,
+        "creation_date": 1331864173,
+        "answer_id": 9730961,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I see a lot of answers by people who want to keep using <code>#</code> values for <code>href</code>, hence, here is an answer hopefully satisfying both camps:</p>\n\n<p><strong>A)</strong> I'm happy to have <code>javascript:void(0)</code> as my <code>href</code> value:</p>\n\n<pre><code>&lt;a href=\"javascript:void(0)\" onclick=\"someFunc.call(this)\"&gt;Link Text&lt;/a&gt;\n</code></pre>\n\n<p><strong>B)</strong> I am using jQuery, and want <code>#</code> as my <code>href</code> value:</p>\n\n<pre><code>&lt;a href=\"#\" onclick=\"someFunc.call(this)\"&gt;Link Text&lt;/a&gt;\n\n&lt;script type=\"text/javascript\"&gt;\n    /* Stop page jumping when javascript links are clicked.\n       Only select links where the href value is a #. */\n    $('a[href=\"#\"]').live(\"click\", function(e) {\n         return false; // prevent default click action from happening!\n         e.preventDefault(); // same thing as above\n    });\n&lt;/script&gt;\n</code></pre>\n\n<p>Note, if you know links won't be created dynamically, use the <code>click</code> function instead: </p>\n\n<p><code>$('a[href=\"#\"]').click(function(e) {</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1684798,
+          "reputation": 11775,
+          "user_id": 1548301,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/f3c49d1a6e7a0b8cbcac8287ab25b173?s=256&d=identicon&r=PG",
+          "display_name": "Vicky Gonsalves",
+          "link": "https://stackoverflow.com/users/1548301/vicky-gonsalves"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1382759482,
+        "creation_date": 1382759482,
+        "answer_id": 19602603,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>more simpler way:</p>\n\n<pre><code>var timeStamp=event.timestamp || new Date().getTime();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 521581,
+          "reputation": 7483,
+          "user_id": 973699,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/9220fab2940588a45aa304d59c9d82db?s=256&d=identicon&r=PG",
+          "display_name": "DevC",
+          "link": "https://stackoverflow.com/users/973699/devc"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1398322000,
+        "creation_date": 1398322000,
+        "answer_id": 23261705,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>sometime I need it in objects for xmlhttp calls, so I do like this.</p>\n\n<pre><code>timestamp : parseInt(new Date().getTime()/1000, 10)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3609351,
+          "reputation": 156,
+          "user_id": 3010765,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://i.sstatic.net/2WgWh.jpg?s=256",
+          "display_name": "AlxGol",
+          "link": "https://stackoverflow.com/users/3010765/alxgol"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1416325365,
+        "score": 8,
+        "last_activity_date": 1416325365,
+        "creation_date": 1416325365,
+        "answer_id": 26998181,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Why not using this? This doesn't scroll page up.</p>\n\n<pre><code>&lt;span role=\"button\" onclick=\"myJsFunc();\"&gt;Run JavaScript Code&lt;/span&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 321013,
+          "reputation": 4117,
+          "user_id": 3320509,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/f7bdc43b201923332494f9da3012617e?s=256&d=identicon&r=PG",
+          "display_name": "agershun",
+          "link": "https://stackoverflow.com/users/3320509/agershun"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1670710473,
+        "last_edit_date": 1670710473,
+        "creation_date": 1418900944,
+        "answer_id": 27545151,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Acording your example, you need to sort by two fields (last name, first name), rather than one. You can use the <a href=\"http://github.com/agershun/alasql\" rel=\"nofollow noreferrer\">Alasql</a> library to make this sort in one line:</p>\n<pre><code>var res = alasql('SELECT * FROM ? ORDER BY last_nom, first_nom',[objs]);\n</code></pre>\n<p>Try this example <a href=\"http://jsfiddle.net/agershun/4f4Lr9ss/1/\" rel=\"nofollow noreferrer\">at JSFiddle</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3143761,
+          "reputation": 10051,
+          "user_id": 2658683,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/Pa1qO.jpg?s=256",
+          "display_name": "Gil Epshtain",
+          "link": "https://stackoverflow.com/users/2658683/gil-epshtain"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1670709926,
+        "last_edit_date": 1670709926,
+        "creation_date": 1447943277,
+        "answer_id": 33806642,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is a simple problem. I don't know why people have such complex solutions.</p>\n<p>A simple sort function (based on the <a href=\"https://en.wikipedia.org/wiki/Quicksort\" rel=\"nofollow noreferrer\">quicksort</a> algorithm):</p>\n<pre><code>function sortObjectsArray(objectsArray, sortKey)\n{\n    // Quick Sort:\n    var retVal;\n\n    if (1 &lt; objectsArray.length)\n    {\n        var pivotIndex = Math.floor((objectsArray.length - 1) / 2);  // Middle index\n        var pivotItem = objectsArray[pivotIndex];                    // Value in the middle index\n        var less = [], more = [];\n\n        objectsArray.splice(pivotIndex, 1);                          // Remove the item in the pivot position\n        objectsArray.forEach(function(value, index, array)\n        {\n            value[sortKey] &lt;= pivotItem[sortKey] ?                   // Compare the 'sortKey' proiperty\n                less.push(value) :\n                more.push(value) ;\n        });\n\n        retVal = sortObjectsArray(less, sortKey).concat([pivotItem], sortObjectsArray(more, sortKey));\n    }\n    else\n    {\n        retVal = objectsArray;\n    }\n\n    return retVal;\n}\n</code></pre>\n<p>Use example:</p>\n<pre><code>var myArr =\n        [\n            { val: 'x', idx: 3 },\n            { val: 'y', idx: 2 },\n            { val: 'z', idx: 5 },\n        ];\n\nmyArr = sortObjectsArray(myArr, 'idx');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8850110,
+          "reputation": 1959,
+          "user_id": 6609678,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://www.gravatar.com/avatar/d9765a76014e622143e9d1bce6b13667?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Pavithran Ravichandiran",
+          "link": "https://stackoverflow.com/users/6609678/pavithran-ravichandiran"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1651770628,
+        "last_edit_date": 1651770628,
+        "creation_date": 1531897164,
+        "answer_id": 51395499,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple solution would be use Lodash's <em><a href=\"https://lodash.com/docs/4.17.10#ceil\" rel=\"nofollow noreferrer\">ceil</a></em> function if you want to round up...</p>\n<pre><code>_.round(6.001, 2)\n</code></pre>\n<p>gives 6</p>\n<pre><code>_.ceil(6.001, 2);\n</code></pre>\n<p>gives 6.01</p>\n<pre><code>_.ceil(37.4929, 2);\n</code></pre>\n<p>gives 37.5</p>\n<pre><code>_.round(37.4929, 2);\n</code></pre>\n<p>gives 37.49</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1090194,
+          "reputation": 742,
+          "user_id": 1084987,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/34db8a32fa1863f111341ed226af1d09?s=256&d=identicon&r=PG",
+          "display_name": "Clyde",
+          "link": "https://stackoverflow.com/users/1084987/clyde"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1628864524,
+        "last_edit_date": 1628864524,
+        "creation_date": 1544070403,
+        "answer_id": 53644664,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Anyone who's still having issues with this one and have tried all the options in previous answers and never got it. I'm sharing my solution, and this is to take into consideration that you don't want to explicitly state the properties of your object vs the array.</p>\n<pre><code>function isIdentical(left, right){\n    return JSON.stringify(left) === JSON.stringify(right);\n}\n\nfunction contains(array, obj){\n    let count = 0;\n    array.map((cur) =&gt; {\n        if(this.isIdentical(cur, obj)) \n            count++;\n    });\n    return count &gt; 0;\n}\n</code></pre>\n<p>This is a combination of iterating the reference array and comparing it to the object you wanted to check, converting both of them into a string, and then iterating if it matched. Then you can just count. This can be improved, but this is where I settled.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12883512,
+          "reputation": 5260,
+          "user_id": 9317830,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2d0d6e76a7d8b5a2ed3f0e5c62ca33ce?s=256&d=identicon&r=PG",
+          "display_name": "LYES CHIOUKH",
+          "link": "https://stackoverflow.com/users/9317830/lyes-chioukh"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1546443925,
+        "score": 8,
+        "last_activity_date": 1548261388,
+        "last_edit_date": 1548261388,
+        "creation_date": 1546443925,
+        "answer_id": 54009205,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Edited on 2019 January</h1>\n\n<p>In <strong>HTML5</strong>, using an a element without an href attribute is <strong>valid</strong>. It is considered to be a <strong>\"placeholder hyperlink\"</strong></p>\n\n<blockquote>\n  <p>If the a element has no href attribute, then the element represents a placeholder for where a link might otherwise have been placed, if it had been relevant, consisting of just the element's contents.</p>\n</blockquote>\n\n<p>Example:</p>\n\n<pre><code>&lt;a&gt;previous&lt;/a&gt;\n</code></pre>\n\n<p>If after that you want to do otherwise :</p>\n\n<p>1 - If your link doesn't go anywhere, don't use an <code>&lt;a&gt;</code> element. Use a <code>&lt;span&gt;</code> or something else appropriate and add CSS <code>:hover</code> to style it as you wish.</p>\n\n<p>2 - Use the <code>javascript:void(0)</code> OR <code>javascript:undefined</code> OR <code>javascript:;</code> if you want to be raw, precise and fast.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14797402,
+          "reputation": 1150,
+          "user_id": 10686697,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SHFbh.jpg?s=256",
+          "display_name": "alejoko",
+          "link": "https://stackoverflow.com/users/10686697/alejoko"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1628864608,
+        "last_edit_date": 1628864608,
+        "creation_date": 1547312677,
+        "answer_id": 54161889,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Taking profit of the <em>reduce</em> method as follows:</p>\n<pre><code>function insert(arr, val, index) {\n    return index &gt;= arr.length\n        ? arr.concat(val)\n        : arr.reduce((prev, x, i) =&gt; prev.concat(i === index ? [val, x] : x), []);\n}\n</code></pre>\n<p>So in this way we can return a new array (will be a cool functional way - more much better than using <em>push</em> or <em>splice</em>) with the element inserted at index, and if the index is greater than the length of the array it will be inserted at the end.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1244024,
+          "reputation": 58301,
+          "user_id": 1205871,
+          "user_type": "registered",
+          "accept_rate": 98,
+          "profile_image": "https://i.sstatic.net/eDE58.gif?s=256",
+          "display_name": "danday74",
+          "link": "https://stackoverflow.com/users/1205871/danday74"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1651773790,
+        "last_edit_date": 1651773790,
+        "creation_date": 1630710863,
+        "answer_id": 69051332,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple generic solution</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const round = (n, dp) =&gt; {\n  const h = +('1'.padEnd(dp + 1, '0')) // 10 or 100 or 1000 or etc\n  return Math.round(n * h) / h\n}\n\nconsole.log('round(2.3454, 3)', round(2.3454, 3)) // 2.345\nconsole.log('round(2.3456, 3)', round(2.3456, 3)) // 2.346\nconsole.log('round(2.3456, 2)', round(2.3456, 2)) // 2.35</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>Or just use <a href=\"https://en.wikipedia.org/wiki/Lodash\" rel=\"nofollow noreferrer\">Lodash</a> <a href=\"https://lodash.com/docs/4.17.15#round\" rel=\"nofollow noreferrer\">round</a> which has the same signature - for example, _.round(2.3456, 2)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1275,
+          "reputation": 12210,
+          "user_id": 1697,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/304d6e1b17c5bdd141f9dc5aef93587b?s=256&d=identicon&r=PG",
+          "display_name": "Shadow2531",
+          "link": "https://stackoverflow.com/users/1697/shadow2531"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 7,
+        "last_activity_date": 1306829455,
+        "last_edit_date": 1306829455,
+        "creation_date": 1222378697,
+        "answer_id": 136340,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><strong>If</strong> you use a link as a way to <strong>just</strong> execute some JavaScript code (instead of using a span like D4V360 greatly suggested), just do:</p>\n\n<pre><code>&lt;a href=\"javascript:(function()%7Balert(%22test%22)%3B%7D)()%3B\"&gt;test&lt;/a&gt;\n</code></pre>\n\n<p>If you're using a link with onclick for navigation, don't use href=\"#\" as the fallback when JavaScript is off. It's usually very annoying when the user clicks on the link. Instead, provide the same link the onclick handler would provide if possible. If you can't do that, skip the onclick and just use a JavaScript URI in the href.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 169043,
+          "reputation": 1,
+          "user_id": 394888,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3684d4f803a05b36aabb2c1fd2f4ce72?s=256&d=identicon&r=PG",
+          "display_name": "user394888",
+          "link": "https://stackoverflow.com/users/394888/user394888"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 7,
+        "last_activity_date": 1331458435,
+        "last_edit_date": 1331458435,
+        "creation_date": 1279406802,
+        "answer_id": 3273564,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In total agreement with the overall sentiment, use <code>void(0)</code> when you need it, and use a valid URL when you need it.</p>\n\n<p>Using <a href=\"http://en.wikipedia.org/wiki/Rewrite_engine\" rel=\"noreferrer\">URL rewriting</a> you can make URLs that not only do what you want to do with JavaScript disabled, but also tell you exactly what its going to do.</p>\n\n<pre><code>&lt;a href=\"./Readable/Text/URL/Pointing/To/Server-Side/Script\" id=\"theLinkId\"&gt;WhyClickHere&lt;/a&gt;\n</code></pre>\n\n<p>On the server side, you just have to parse the URL and query string and do what you want. If you are clever, you can allow the server side script to respond to both Ajax and standard requests differently. Allowing you to have concise centralized code that handles all the links on your page.</p>\n\n<p><a href=\"http://www.easymodrewrite.com/\" rel=\"noreferrer\">URL rewriting tutorials</a></p>\n\n<p>Pros</p>\n\n<ul>\n<li>Shows up in status bar</li>\n<li>Easily upgraded to Ajax via onclick handler in JavaScript</li>\n<li>Practically comments itself</li>\n<li>Keeps your directories from becoming littered with single use HTML files</li>\n</ul>\n\n<p>Cons</p>\n\n<ul>\n<li>Should still use event.preventDefault() in JavaScript</li>\n<li>Fairly complex path handling and URL parsing on the server side.</li>\n</ul>\n\n<p>I am sure there are tons more cons out there. Feel free to discuss them.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 61464,
+          "reputation": 42409,
+          "user_id": 183181,
+          "user_type": "registered",
+          "accept_rate": 81,
+          "profile_image": "https://www.gravatar.com/avatar/f6642797870d2dd20e4a5c8df347562c?s=256&d=identicon&r=PG",
+          "display_name": "vol7ron",
+          "link": "https://stackoverflow.com/users/183181/vol7ron"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1345651683,
+        "score": 7,
+        "last_activity_date": 1414332650,
+        "last_edit_date": 1414332650,
+        "creation_date": 1345651683,
+        "answer_id": 12077178,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You could use the href and remove all links that have only hashes:</p>\n\n<p>HTML:</p>\n\n<pre><code>&lt;a href=\"#\" onclick=\"run_foo()\"&gt; foo &lt;/a&gt;\n</code></pre>\n\n<p>JS:</p>\n\n<pre><code>$(document).ready(function(){         // on DOM ready or some other event\n\n   $('a[href=#]').attr('href','');    // set all reference handles to blank strings\n                                      //  for anchors that have only hashes\n\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3188632,
+          "reputation": 565,
+          "user_id": 2693541,
+          "user_type": "registered",
+          "accept_rate": 38,
+          "profile_image": "https://i.sstatic.net/1SjZt.jpg?s=256",
+          "display_name": "Pawan",
+          "link": "https://stackoverflow.com/users/2693541/pawan"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1628864106,
+        "last_edit_date": 1628864106,
+        "creation_date": 1488954923,
+        "answer_id": 42664529,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I tried this and it is working fine!</p>\n<pre><code>var initialArr = [&quot;India&quot;,&quot;China&quot;,&quot;Japan&quot;,&quot;USA&quot;];\ninitialArr.splice(index, 0, item);\n</code></pre>\n<p>Index is the position where you want to insert or delete the element.</p>\n<p>0, i.e., the second parameter, defines the number of elements from the index to be removed.\n<code>item</code> contains the new entries which you want to make in the array. It can be one or more than one.</p>\n<pre><code>initialArr.splice(2, 0, &quot;Nigeria&quot;);\ninitialArr.splice(2, 0, &quot;Australia&quot;,&quot;UK&quot;);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9082275,
+          "reputation": 2397,
+          "user_id": 6761698,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/632a6287355f06b9834c826b93f12d3e?s=256&d=identicon&r=PG",
+          "display_name": "Wouter Vanherck",
+          "link": "https://stackoverflow.com/users/6761698/wouter-vanherck"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1659708591,
+        "last_edit_date": 1659708591,
+        "creation_date": 1490771721,
+        "answer_id": 43086785,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>After seeing all these great answers, I would like to add another reason for using <code>!!</code>. Currently I'm working in Angular 2-4 (TypeScript) and I want to return a Boolean as <code>false</code> when my user is not authenticated. If he isn't authenticated, the token-string would be <code>null</code> or <code>&quot;&quot;</code>. I can do this by using the next block of code:</p>\n<pre><code>public isAuthenticated(): boolean {\n   return !!this.getToken();\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8171831,
+          "reputation": 834,
+          "user_id": 6152004,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/61e6eb1312c80e67f18071fb16c37c80?s=256&d=identicon&r=PG",
+          "display_name": "Gaurang Sondagar",
+          "link": "https://stackoverflow.com/users/6152004/gaurang-sondagar"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1583709179,
+        "last_edit_date": 1583709179,
+        "creation_date": 1512112133,
+        "answer_id": 47588285,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can check a checkbox checked condition using JavaScript in different ways. You can see below.</p>\n\n<ol>\n<li><p>First method -\n<code>$('.myCheckbox').prop('checked', true);</code></p></li>\n<li><p>Second method -\n<code>$('.myCheckbox').attr('checked', true);</code></p></li>\n<li><p>Third method (for check condition if checkbox is checked or not) - <code>$('.myCheckbox').is(':checked')</code></p></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6014960,
+          "reputation": 5987,
+          "user_id": 4724147,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JZDnz.jpg?s=256",
+          "display_name": "Harun Or Rashid",
+          "link": "https://stackoverflow.com/users/4724147/harun-or-rashid"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1670706737,
+        "last_edit_date": 1670706737,
+        "creation_date": 1527672079,
+        "answer_id": 50600956,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Way 1:</p>\n<p>You can use <a href=\"https://en.wikipedia.org/wiki/Underscore.js\" rel=\"nofollow noreferrer\">Underscore.js</a>. Import <em>underscore</em> first.</p>\n<pre><code> import * as _ from 'underscore';\n let SortedObjs = _.sortBy(objs, 'last_nom');\n</code></pre>\n<p>Way 2: Use a <em>compare</em> function.</p>\n<pre><code>function compare(first, second) {\n     if (first.last_nom &lt; second.last_nom)\n         return -1;\n     if (first.last_nom &gt; second.last_nom)\n       return 1;\n    return 0;\n }\n\nobjs.sort(compare);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1516287,
+          "reputation": 34441,
+          "user_id": 1417223,
+          "user_type": "registered",
+          "accept_rate": 79,
+          "profile_image": "https://www.gravatar.com/avatar/dbdfe3d2d5f87f172757ada1438f3d16?s=256&d=identicon&r=PG",
+          "display_name": "Fellow Stranger",
+          "link": "https://stackoverflow.com/users/1417223/fellow-stranger"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1651771124,
+        "last_edit_date": 1651771124,
+        "creation_date": 1540402996,
+        "answer_id": 52975077,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Based on the <a href=\"https://stackoverflow.com/a/11832950/1417223\">chosen answer</a> and the <a href=\"https://stackoverflow.com/questions/11832914/round-to-at-most-2-decimal-places-only-if-necessary#comment26122771_11832950\">upvoted comment</a> on the same question:</p>\n<pre><code>Math.round((num + 0.00001) * 100) / 100\n</code></pre>\n<p>This works for both these examples:</p>\n<pre><code>Math.round((1.005 + 0.00001) * 100) / 100\n\nMath.round((1.0049 + 0.00001) * 100) / 100\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3343428,
+          "reputation": 161,
+          "user_id": 2809126,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/64503a4a87be5922dd9c54b96c4fccb4?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "jerry",
+          "link": "https://stackoverflow.com/users/2809126/jerry"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1651773318,
+        "last_edit_date": 1651773318,
+        "creation_date": 1588351150,
+        "answer_id": 61546711,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This function works for me. You just pass in the number and the places you want to round and it does what it needs to do easily.</p>\n<pre><code>round(source, n) {\n  let places = Math.pow(10, n);\n\n  return Math.round(source * places) / places;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17470412,
+          "reputation": 6301,
+          "user_id": 12666332,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/J2Yn0.jpg?s=256",
+          "display_name": "SeyyedKhandon",
+          "link": "https://stackoverflow.com/users/12666332/seyyedkhandon"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1607167407,
+        "last_edit_date": 1607167407,
+        "creation_date": 1607072713,
+        "answer_id": 65140670,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Simple answer:</strong></p>\n<pre class=\"lang-js prettyprint-override\"><code>objs.sort((a,b)=&gt;a.last_nom.localeCompare(b.last_nom))\n</code></pre>\n<p><strong>Details:</strong></p>\n<p>Today it is very simple, You can compare strings with <code>localeCompare</code>. As the Mozilla Doc says:</p>\n<blockquote>\n<p>The <code>localeCompare()</code> method returns a number indicating whether a\nreference string comes <code>before</code>, or <code>after</code>, or <code>is the same as the given string in sort order</code>.</p>\n</blockquote>\n<pre class=\"lang-js prettyprint-override\"><code>    //example1:\n    console.log(&quot;aaa&quot;.localeCompare(&quot;aab&quot;)); //-1\n    console.log(&quot;aaa&quot;.localeCompare(&quot;aaa&quot;)); //0\n    console.log(&quot;aab&quot;.localeCompare(&quot;aaa&quot;)); //1\n</code></pre>\n<pre class=\"lang-js prettyprint-override\"><code>\n    //example2:\n    const a = 'réservé'; // with accents, lowercase\n    const b = 'RESERVE'; // no accents, uppercase\n\n    console.log(a.localeCompare(b));\n    // expected output: 1\n    console.log(a.localeCompare(b, 'en', { sensitivity: 'base' }));\n    // expected output: 0\n</code></pre>\n<p>For more details see Mozilla doc<a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare\" rel=\"noreferrer\"><code>localeCompare</code></a>:</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4924789,
+          "reputation": 927,
+          "user_id": 4038800,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1792eb451efcf39da64af99aa1ee6864?s=256&d=identicon&r=PG",
+          "display_name": "DonCarleone",
+          "link": "https://stackoverflow.com/users/4038800/doncarleone"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1671031472,
+        "last_edit_date": 1671031472,
+        "creation_date": 1663097590,
+        "answer_id": 73708402,
+        "question_id": 1129216,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>let propName = 'last_nom';\n\nlet sorted_obj = objs.sort((a,b) =&gt; {\n    if(a[propName] &gt; b[propName]) {\n        return 1;\n    }\n    if (a[propName] &lt; b[propName]) {\n        return -1;\n    }\n    return 0;\n}\n\n//This works because the js built-in sort function allows us to define our\n//own way of sorting, this funny looking function is simply telling `sort` how to\n//determine what is larger. \n//We can use `if(a[propName] &gt; b[propName])` because string comparison is already built into JS\n//if you try console.log('a' &gt; 'z' ? 'a' : 'z')\n//the output will be 'z' as 'a' is not greater than 'z'\n//The return values 0,-1,1 are how we tell JS what to sort on. We're sorting on the last_nom property of the object. \n//When sorting a list it comes down to comparing two items and how to determine which one of them is &quot;larger&quot;. \n//We need a way to tell JS how to determine which one is larger. \n//The sort defining function will use the case that returns a 1 to mean that a &gt; b\n//and the case that returns -1 to mean that a &lt; b\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 398291,
+          "reputation": 11767,
+          "user_id": 762889,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://www.gravatar.com/avatar/62990be9191527cf0695a5838e832c11?s=256&d=identicon&r=PG",
+          "display_name": "Jesse Atkinson",
+          "link": "https://stackoverflow.com/users/762889/jesse-atkinson"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1323940895,
+        "score": 6,
+        "last_activity_date": 1323896796,
+        "creation_date": 1323896796,
+        "answer_id": 8511644,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I strongly prefer to keep my JavaScript out of my HTML markup as much as possible. If I'm using <code>&lt;a&gt;</code> as click event handlers then I'd recommend using <code>&lt;a class=\"trigger\" href=\"#\"&gt;Click me!&lt;/a&gt;</code>.</p>\n\n<pre><code>$('.trigger').click(function (e) {\n    e.preventDefault();\n    // Do stuff...\n});\n</code></pre>\n\n<p>It's very important to note that many developers out there believe that using anchor tags for click-event handlers isn't good. They'd prefer you to use a <code>&lt;span&gt;</code> or <code>&lt;div&gt;</code> with some CSS that adds <code>cursor: pointer;</code> to it. This is a matter if much debate.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25986,
+          "reputation": 3643,
+          "user_id": 67276,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://i.sstatic.net/Dydxy.jpg?s=256",
+          "display_name": "G. Ghez",
+          "link": "https://stackoverflow.com/users/67276/g-ghez"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1360332902,
+        "score": 6,
+        "last_activity_date": 1360332902,
+        "creation_date": 1360332902,
+        "answer_id": 14774496,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You <strong>should not use</strong> inline <code>onclick=\"something();\"</code> in your HTML to not polluate it with meaningless code; all click bindings must be set in Javascript files (*.js).</p>\n\n<p>Set binding like this : <code>$('#myAnchor').click(function(){... **return false**;});</code>  or  <code>$('#myAnchor').bind('click', function(){... **return false**;});</code></p>\n\n<p>Then you have a clean HTML file easy to load (and seo friendly) without thousands of <code>href=\"javascript:void(0);\"</code> and just <code>href=\"#\"</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 29483,
+          "reputation": 1053,
+          "user_id": 79727,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://i.sstatic.net/Wx7BQ.png?s=256",
+          "display_name": "dvallejo",
+          "link": "https://stackoverflow.com/users/79727/dvallejo"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1610517897,
+        "last_edit_date": 1610517897,
+        "creation_date": 1379109369,
+        "answer_id": 18795890,
+        "question_id": 400212,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>My bad. This only works in Internet Explorer.</p>\n<p>Here's yet another way to copy text:</p>\n<pre><code>&lt;p&gt;\n    &lt;a onclick=&quot;window.clipboardData.setData('text', document.getElementById('Test').innerText);&quot;&gt;Copy&lt;/a&gt;\n&lt;/p&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4171738,
+          "reputation": 2145,
+          "user_id": 3419341,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://i.sstatic.net/ameEV.jpg?s=256",
+          "display_name": "anusha",
+          "link": "https://stackoverflow.com/users/3419341/anusha"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1398234898,
+        "creation_date": 1398234898,
+        "answer_id": 23236610,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can try this:</p>\n\n<pre><code>$('input[name=\"activity[task_state]\"]').val(\"specify the value you want to check \")\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4894207,
+          "reputation": 91,
+          "user_id": 3944374,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/44c7e55e74577707a1a775370acaa095?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "JeevanReddy Avanaganti",
+          "link": "https://stackoverflow.com/users/3944374/jeevanreddy-avanaganti"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1659706872,
+        "last_edit_date": 1659706872,
+        "creation_date": 1425457535,
+        "answer_id": 28849664,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is a piece of code from AngularJS:</p>\n<pre><code>var requestAnimationFrame = $window.requestAnimationFrame ||\n                            $window.webkitRequestAnimationFrame ||\n                            $window.mozRequestAnimationFrame;\n\nvar rafSupported = !!requestAnimationFrame;\n</code></pre>\n<p>Their intention is to set rafSupported to true or false based on the availability of function in requestAnimationFrame.</p>\n<p>It can be achieved by checking in the following way in general:</p>\n<pre><code>if(typeof requestAnimationFrame === 'function')\n    rafSupported =true;\nelse\n    rafSupported =false;\n</code></pre>\n<p>The short way could be using <code>!!</code></p>\n<pre><code>rafSupported = !!requestAnimationFrame;\n</code></pre>\n<p>So if requestAnimationFrame was assigned a function then !requestAnimationFrame would be false and one more <code>!</code> of it would be true.</p>\n<p>If requestAnimationFrame was assigned undefined then !requestAnimationFrame would be true and one more <code>!</code> of it would be false.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 931121,
+          "reputation": 22689,
+          "user_id": 961018,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://i.sstatic.net/X5fDY.jpg?s=256",
+          "display_name": "mjs",
+          "link": "https://stackoverflow.com/users/961018/mjs"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1726862631,
+        "last_edit_date": 1726862631,
+        "creation_date": 1430236682,
+        "answer_id": 29924251,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is the shortest and complete answer:</p>\n<pre><code>function round(num, decimals) {\n        var n = Math.pow(10, decimals);\n        return Math.round( (n * num).toFixed(decimals) ) / n;\n};\n</code></pre>\n<p>This also takes care of the example case 1.005 which will return 1.01.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 447507,
+          "reputation": 771,
+          "user_id": 841151,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/be85efe6ae27bfc269c40dd063067a5f?s=256&d=identicon&r=PG",
+          "display_name": "Marcos Lima",
+          "link": "https://stackoverflow.com/users/841151/marcos-lima"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1651769294,
+        "last_edit_date": 1651769294,
+        "creation_date": 1467725658,
+        "answer_id": 38204889,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another approach to this:</p>\n<pre><code>number = 16.6666666;\nconsole.log(parseFloat(number.toFixed(2)));\n&quot;16.67&quot;\n\nnumber = 16.6;\nconsole.log(parseFloat(number.toFixed(2)));\n&quot;16.6&quot;\n\nnumber = 16;\nconsole.log(parseFloat(number.toFixed(2)));\n&quot;16&quot;\n</code></pre>\n<p><code>.toFixed(2)</code> returns a string with exactly two decimal points, that may or may not be trailing zeros. Doing a <code>parseFloat()</code> will eliminate those trailing zeros.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8696426,
+          "reputation": 1018,
+          "user_id": 6507620,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nI75J.jpg?s=256",
+          "display_name": "Abhay Dixit",
+          "link": "https://stackoverflow.com/users/6507620/abhay-dixit"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1659708456,
+        "last_edit_date": 1659708456,
+        "creation_date": 1468578301,
+        "answer_id": 38393760,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use the logical not operator two times.</p>\n<p>It means <code>!true = false</code> <em>and</em> <code>!!true = true</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 69814,
+          "reputation": 524,
+          "user_id": 202939,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/e02c6eb1504d15c964a6cad65fc4a132?s=256&d=identicon&r=PG",
+          "display_name": "Kenmeister",
+          "link": "https://stackoverflow.com/users/202939/kenmeister"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1583709255,
+        "last_edit_date": 1583709255,
+        "creation_date": 1489523558,
+        "answer_id": 42796026,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>If you happen to be using <a href=\"https://en.wikipedia.org/wiki/Bootstrap_%28front-end_framework%29\" rel=\"nofollow noreferrer\">Bootstrap</a> (perhaps unawarely) ...</strong></p>\n\n<pre><code>$('#myCheckbox').bootstrapToggle('on')\n$('#myCheckbox').bootstrapToggle('off')\n</code></pre>\n\n<p><a href=\"http://www.bootstraptoggle.com/\" rel=\"nofollow noreferrer\">http://www.bootstraptoggle.com/</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1788813,
+          "reputation": 13307,
+          "user_id": 3765109,
+          "user_type": "registered",
+          "accept_rate": 77,
+          "profile_image": "https://i.sstatic.net/xWhZt.jpg?s=256",
+          "display_name": "efkan",
+          "link": "https://stackoverflow.com/users/3765109/efkan"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1659709594,
+        "last_edit_date": 1659709594,
+        "creation_date": 1499756630,
+        "answer_id": 45027592,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It returns the Boolean value of a variable.</p>\n<p>Instead, the <code>Boolean</code> class can be used.</p>\n<p>(Please read the code descriptions.)</p>\n<pre><code>var X = &quot;test&quot;; // The X value is &quot;test&quot; as a String value\nvar booleanX = !!X // booleanX is `true` as a Boolean value because non-empty strings evaluates as `true` in Boolean\nvar whatIsXValueInBoolean = Boolean(X) // whatIsXValueInBoolean is `true` again\nconsole.log(Boolean(X) === !!X) // Writes `true`\n</code></pre>\n<p>Namely, <code>Boolean(X) = !!X</code> in use.</p>\n<p>Please check code snippet out below <strong>↓</strong></p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let a = 0\nconsole.log(\"a: \", a) // Writes a value in its kind\nconsole.log(\"!a: \", !a) // Writes '0 is NOT true in Boolean' value as Boolean - so that's true. In Boolean, 0 means false and 1 means true.\nconsole.log(\"!!a: \", !!a) // Writes 0 value in Boolean. 0 means false.\nconsole.log(\"Boolean(a): \", Boolean(a)) // Equals `!!a`\nconsole.log(\"\\n\") // Newline\n\na = 1\nconsole.log(\"a: \", a)\nconsole.log(\"!a: \", !a)\nconsole.log(\"!!a: \", !!a) // Writes 1 value in Boolean\nconsole.log(\"\\n\") // Newline\n\na = \"\"\nconsole.log(\"a: \", a)\nconsole.log(\"!a: \", !a) // Writes '\"\" is NOT true in Boolean' value as Boolean - so that's true. In Boolean, empty strings, null and undefined values mean false and if there is a string it means true.\nconsole.log(\"!!a: \", !!a) // Writes \"\" value in Boolean\nconsole.log(\"\\n\") // Newline\n\na = \"test\"\nconsole.log(\"a: \", a) // Writes a value in its kind\nconsole.log(\"!a: \", !a)\nconsole.log(\"!!a: \", !!a) // Writes \"test\" value in Boolean\n\nconsole.log(\"Boolean(a) === !!a: \", Boolean(a) === !!a) // writes true</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 362045,
+          "reputation": 3004,
+          "user_id": 705033,
+          "user_type": "registered",
+          "accept_rate": 59,
+          "profile_image": "https://i.sstatic.net/UxWCt.jpg?s=256",
+          "display_name": "human17",
+          "link": "https://stackoverflow.com/users/705033/human17"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1651770318,
+        "last_edit_date": 1651770318,
+        "creation_date": 1529366619,
+        "answer_id": 50918962,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This did the trick for me (TypeScript):</p>\n<pre><code>round(decimal: number, decimalPoints: number): number{\n    let roundedValue = Math.round(decimal * Math.pow(10, decimalPoints)) / Math.pow(10, decimalPoints);\n\n    console.log(`Rounded ${decimal} to ${roundedValue}`);\n    return roundedValue;\n}\n</code></pre>\n<h3>Sample output</h3>\n<pre class=\"lang-none prettyprint-override\"><code>Rounded 18.339840000000436 to 18.34\nRounded 52.48283999999984 to 52.48\nRounded 57.24612000000036 to 57.25\nRounded 23.068320000000142 to 23.07\nRounded 7.792980000000398 to 7.79\nRounded 31.54157999999981 to 31.54\nRounded 36.79686000000004 to 36.8\nRounded 34.723080000000124 to 34.72\nRounded 8.4375 to 8.44\nRounded 15.666960000000074 to 15.67\nRounded 29.531279999999924 to 29.53\nRounded 8.277420000000006 to 8.28\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12883512,
+          "reputation": 5260,
+          "user_id": 9317830,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2d0d6e76a7d8b5a2ed3f0e5c62ca33ce?s=256&d=identicon&r=PG",
+          "display_name": "LYES CHIOUKH",
+          "link": "https://stackoverflow.com/users/9317830/lyes-chioukh"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1546441804,
+        "creation_date": 1546441804,
+        "answer_id": 54008708,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Edited on 2019 January</h1>\n\n<p>You can use: <a href=\"https://api.jquery.com/prop/#prop-propertyName\" rel=\"noreferrer\"><strong>.prop( propertyName )</strong></a> - <em>version added: 1.6</em></p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-css lang-css prettyprint-override\"><code>p {margin: 20px 0 0;}\r\nb {color: red;}\r\nlabel {color: red;}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;!doctype html&gt;\r\n&lt;html lang=\"en\"&gt;\r\n&lt;head&gt;\r\n  &lt;meta charset=\"utf-8\"&gt;\r\n  &lt;script src=\"https://code.jquery.com/jquery-1.10.2.js\"&gt;&lt;/script&gt;\r\n&lt;/head&gt;\r\n&lt;body&gt;\r\n \r\n&lt;input id=\"check1\" type=\"checkbox\" checked=\"checked\"&gt;\r\n&lt;label for=\"check1\"&gt;Check here&lt;/label&gt;\r\n&lt;p&gt;&lt;/p&gt;\r\n \r\n&lt;script&gt;\r\n$( \"input\" ).change(function() {\r\n  var $input = $( this );\r\n  $( \"p\" ).html(\r\n    \"The .attr( \\\"checked\\\" ): &lt;b&gt;\" + $input.attr( \"checked\" ) + \"&lt;/b&gt;&lt;br&gt;\" +\r\n    \"The .prop( \\\"checked\\\" ): &lt;b&gt;\" + $input.prop( \"checked\" ) + \"&lt;/b&gt;&lt;br&gt;\" +\r\n    \"The .is( \\\":checked\\\" ): &lt;b&gt;\" + $input.is( \":checked\" ) + \"&lt;/b&gt;\" );\r\n}).change();\r\n&lt;/script&gt;\r\n \r\n&lt;/body&gt;\r\n&lt;/html&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<h1>On Angular Framework</h1>\n\n<h1>Example 1</h1>\n\n<p><em>In your .html file</em></p>\n\n<pre><code>&lt;input type=\"checkbox\" (change)=\"toggleEditable($event)\"&gt;\n</code></pre>\n\n<p><em>In your .ts file</em></p>\n\n<pre><code>toggleEditable(event) {\n     if ( event.target.checked ) {\n         this.contentEditable = true;\n    }\n}\n</code></pre>\n\n<h1>Example 2</h1>\n\n<p><em>In your .html file</em></p>\n\n<pre><code>&lt;input type=\"checkbox\" [(ngModel)]=\"isChecked\" (change)=\"checkAction(isChecked ? 'Action1':'Action2')\" /&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6865144,
+          "reputation": 217,
+          "user_id": 5277885,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7b119d15d15882846ca3ece1543d1134?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "meem",
+          "link": "https://stackoverflow.com/users/5277885/meem"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1744097930,
+        "last_edit_date": 1744097930,
+        "creation_date": 1563471486,
+        "answer_id": 57099976,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have to agree with Redu's answer because <code>splice()</code> definitely has a bit of a confusing interface. And the response given by cdbajorin that &quot;it only returns an empty array when the second parameter is 0. If it's greater than 0, it returns the items removed from the array&quot; is, while accurate, proving the point.</p>\n<p>The function's intent is to splice or as said earlier by Jakob Keller, &quot;to join or connect, also to change.&quot;</p>\n<p>You have an established array that you are now changing which would involve adding or removing elements....&quot; Given that, the return value of the elements, if any, that were removed is awkward at best. And I 100% agree that this method could have been better suited to chaining if it had returned what seems natural, a new array with the spliced elements added. Then you could do things like <code>[&quot;19&quot;, &quot;17&quot;].splice(1,0,&quot;18&quot;).join(&quot;...&quot;)</code> or whatever you like with the returned array.</p>\n<p>The fact that it returns what was removed is just kind of nonsense IMHO. If the intention of the method was to &quot;cut out a set of elements&quot; and that was its only intent, maybe. It seems like if I don't know what I'm cutting out already though, I probably have little reason to cut those elements out, doesn't it?</p>\n<p>It would be better if it behaved like <code>concat()</code>, <code>map()</code>, <code>reduce()</code>, <code>slice()</code>, etc. where a new array is made from the existing array rather than mutating the existing array. Those are all chainable, and that <em>is</em> a significant issue. It's rather common to chain array manipulation.</p>\n<p>It seems like the language needs to go one or the other direction and try to stick to it as much as possible. JavaScript being functional and less declarative, it just seems like a strange deviation from the norm.</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 230
+  }
+}

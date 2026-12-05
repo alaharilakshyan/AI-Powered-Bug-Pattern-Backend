@@ -1,0 +1,13 @@
+{
+  "name": "buggraph-stackexchange-ingestion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "ingest:stackoverflow": "node src/data/stackoverflow/index.js",
+    "export:website-data": "node src/data/stackoverflow/exportWebsiteData.js"
+  }
+}

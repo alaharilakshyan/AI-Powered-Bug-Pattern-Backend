@@ -1,0 +1,577 @@
+{
+  "fetched_at": "2026-11-11T15:00:23.391Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/21947452;574594;1128723;6343166;65035;285177;6827752;37628;1200621;409784/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 4,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 5810354,
+          "reputation": 1338,
+          "user_id": 4581645,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/eqFSO.jpg?s=256",
+          "display_name": "RobotCharlie",
+          "link": "https://stackoverflow.com/users/4581645/robotcharlie"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1626978181,
+        "last_edit_date": 1626978181,
+        "creation_date": 1439776048,
+        "answer_id": 32041717,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can actually start a new Thread. I had this problem before and solved it by this way.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1089130,
+          "reputation": 40698,
+          "user_id": 1084174,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/BsASP.png?s=256",
+          "display_name": "Sazzad Hissain Khan",
+          "link": "https://stackoverflow.com/users/1084174/sazzad-hissain-khan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1559374863,
+        "last_edit_date": 1592644375,
+        "creation_date": 1559374863,
+        "answer_id": 56404790,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Kotlin version</h1>\n<pre><code>internal class RetrieveFeedTask : AsyncTask&lt;String, Void, RSSFeed&gt;() {\n\n    override fun doInBackground(vararg urls: String): RSSFeed? {\n\n        try {\n             // download\n             // prepare RSSFeeds\n             return RSSFeeds\n\n         } catch (e: Exception) {\n\n            //handle exception\n            return null\n        }\n    }\n\n    override fun onPostExecute(feed: RSSFeed) {\n        // TODO: check this.exception\n        // TODO: do something with the feed\n    }\n}\n</code></pre>\n<p>Call example,</p>\n<pre><code>RetrieveFeedTask().execute(url)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16277175,
+          "reputation": 32,
+          "user_id": 11754064,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2072322392877489/picture?type=large",
+          "display_name": "Syed Salman Hassan",
+          "link": "https://stackoverflow.com/users/11754064/syed-salman-hassan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1567876658,
+        "last_edit_date": 1567876658,
+        "creation_date": 1564920388,
+        "answer_id": 57346421,
+        "question_id": 1200621,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's very easy to declare and initialize an array.\nFor example, you want to save five integer elements which are 1, 2, 3, 4, and 5 in an array. You can do it in the following way:</p>\n\n<p>a)</p>\n\n<pre><code>int[] a = new int[5];\n</code></pre>\n\n<p>or</p>\n\n<p>b)</p>\n\n<pre><code>int[] a = {1, 2, 3, 4, 5};\n</code></pre>\n\n<p>so the basic pattern is for initialization and declaration by method a) is:</p>\n\n<pre><code>datatype[] arrayname = new datatype[requiredarraysize];\n</code></pre>\n\n<p><code>datatype</code> should be in lower case.</p>\n\n<p>So the basic pattern is for initialization and declaration by method a is:</p>\n\n<p>If it's a string array:</p>\n\n<pre><code>String[] a = {\"as\", \"asd\", \"ssd\"};\n</code></pre>\n\n<p>If it's a character array:</p>\n\n<pre><code>char[] a = {'a', 's', 'w'};\n</code></pre>\n\n<p>For float double, the format of array will be same as integer.</p>\n\n<p>For example:</p>\n\n<pre><code>double[] a = {1.2, 1.3, 12.3};\n</code></pre>\n\n<p>but when you declare and initialize the array by \"method a\" you will have to enter the values manually or by loop or something.</p>\n\n<p>But when you do it by \"method b\" you will not have to enter the values manually.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7660,
+          "reputation": 16814,
+          "user_id": 13365,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://www.gravatar.com/avatar/c2c5b0152d840d838de072a4ef32453b?s=256&d=identicon&r=PG",
+          "display_name": "neu242",
+          "link": "https://stackoverflow.com/users/13365/neu242"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1612781403,
+        "last_edit_date": 1612781403,
+        "creation_date": 1611569567,
+        "answer_id": 65882706,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a simple solution using <code>OkHttp</code>, <code>Future</code>, <code>ExecutorService</code> and <code>Callable</code>:</p>\n<pre><code>final OkHttpClient httpClient = new OkHttpClient();\nfinal ExecutorService executor = newFixedThreadPool(3);\n\nfinal Request request = new Request.Builder().url(&quot;http://example.com&quot;).build();\n\nResponse response = executor.submit(new Callable&lt;Response&gt;() {\n   public Response call() throws IOException {\n      return httpClient.newCall(request).execute();\n   }\n}).get();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1301136,
+          "reputation": 2809,
+          "user_id": 1450409,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://www.gravatar.com/avatar/0e8a7b3fb93f9ee898d2e7d896571272?s=256&d=identicon&r=PG",
+          "display_name": "nyxee",
+          "link": "https://stackoverflow.com/users/1450409/nyxee"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1626978327,
+        "last_edit_date": 1626978327,
+        "creation_date": 1617580324,
+        "answer_id": 66946843,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I converted the network access function returning a value into a suspend function like so:</p>\n<pre><code>\nsuspend fun isInternetReachable(): Boolean {\n  ...\n  ...\n  return result\n}\n</code></pre>\n<p>Then I modified where I was using the function to fit into this:</p>\n<pre><code>...\nGlobalscope.async{\n  ...\n  result = isInternetReachable()\n  ...\n}\n...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13393269,
+          "reputation": 51,
+          "user_id": 9665037,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/af09ce750b20841a08d761b01b1c05a7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "jkwli",
+          "link": "https://stackoverflow.com/users/9665037/jkwli"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1623732131,
+        "creation_date": 1623732131,
+        "answer_id": 67980134,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>By using the java.util.Arrays:</p>\n<pre><code>String mRole = &quot;M_XXX_ABC&quot;;        \nSystem.out.println(Arrays.asList(mRole.split(&quot;_&quot;)).toString());\n</code></pre>\n<p>output: [M, XXX, ABC]</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 94193,
+          "reputation": 21763,
+          "user_id": 257299,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://i.sstatic.net/cVFYE.png?s=256",
+          "display_name": "kevinarpe",
+          "link": "https://stackoverflow.com/users/257299/kevinarpe"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1641568744,
+        "creation_date": 1641568744,
+        "answer_id": 70623392,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I am terribly late to answer here, but I am surprised that no one mentioned the Java debugger option to drop a stack frame.  I am a heavy user of this feature in IntelliJ.  (I am <em>sure</em> Eclipse and NetBeans has support for the same feature.)</p>\n<p>If I drop stack frame from a the try or catch block that is followed by a finally block, the IDE will prompt me: &quot;Shall I execute the finally block?&quot;  Obviously, this is an artificial runtime environment -- a debugger!</p>\n<p>To answer your question, I would say you can only guarantee it runs if ignore when a debugger is attached, and (like others said) method <code>something()</code> does not (a) call Java method <code>System.exit(int)</code> or (b) C function <code>exit(int)</code> / <code>abort()</code> via JNI or (c) do something crazy like call <code>kill -9 $PID</code> on itself(!).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1692034,
+          "reputation": 4139,
+          "user_id": 1554195,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b67f6a3639e7924c531053212048be5c?s=256&d=identicon&r=PG",
+          "display_name": "tquadrat",
+          "link": "https://stackoverflow.com/users/1554195/tquadrat"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1643062515,
+        "creation_date": 1643062515,
+        "answer_id": 70841158,
+        "question_id": 65035,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The <a href=\"https://stackoverflow.com/a/65049/1554195\">accepted answer</a> is true in nearly all aspects, but it is still only halve the truth at all (ok, 95% of the truth).</p>\n<p>Assume the following code:</p>\n<pre><code>private final Lock m_Lock = new ReentrantLock();\n…\npublic final SomeObject doSomething( final SomeObject arg )\n{\n  final SomeObject retValue;\n  try\n  {\n    lock.lock();\n    retValue = SomeObject( arg );\n  }\n  finally\n  {\n    out.println( &quot;Entering finally block&quot;);\n    callingAnotherMethod( arg, retValue );\n    lock.unlock();\n  }\n  \n  return retValue;\n}\n…\ntry\n{\n   final var result = doSomething( new SomeObject() );\n}\ncatch( final StackOverflowError e ) { /* Deliberately ignored */ }\n</code></pre>\n<p>Calling the method <code>doSomething()</code> will cause a <code>StackOverflowError</code> nearly immediately.</p>\n<p>And the <code>lock</code> will not be released!</p>\n<p>But how could this happen when the <code>finally</code> block is always executed (with the exceptions already listed in the <a href=\"https://stackoverflow.com/a/65049/1554195\">accepted answer</a>)?</p>\n<p>That is because there is <em>no guarantee</em> made that <em>all</em> statements in the <code>finally</code> block are <em>really</em> executed!</p>\n<p>This would be obvious if there would be a call to <code>System.exit()</code> or a <code>throws</code> statement before the call to <code>lock.unlock()</code>.</p>\n<p>But there is nothing like that in the sample code …</p>\n<p>Aside that the two other method calls in the <code>finally</code> block before the call to <code>lock.unlock()</code> will cause another <code>StackOverflowError</code> …</p>\n<p>And voilà, the lock is not released!</p>\n<p>Although the sample code as such is silly, similar patterns can be found a lot in many kinds of software. All works fine as long as nothing ugly happens in the <code>finally</code> block …</p>\n<p>Funny fact is that it does not work in later versions of Java (meaning that in later versions, the lock was released …). No idea when and why this changed.</p>\n<p>But you still have to make sure that the <code>finally</code> block always terminates normally, otherwise it might not matter if (that) it always get executed …</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9306157,
+          "reputation": 740,
+          "user_id": 6909832,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/5Y4bPGHO.jpg?s=256",
+          "display_name": "Matheus Sant Ana",
+          "link": "https://stackoverflow.com/users/6909832/matheus-sant-ana"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1660356593,
+        "last_edit_date": 1660356593,
+        "creation_date": 1657827132,
+        "answer_id": 72985769,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use:</p>\n<pre class=\"lang-none prettyprint-override\"><code>mvn clean install -U dependency:copy-dependencies\n</code></pre>\n<p>The .jar file will be generated in the folder called &quot;<strong>target</strong>&quot;, in the same root as the &quot;<strong>src</strong>&quot; folder.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16164833,
+          "reputation": 57,
+          "user_id": 11670058,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-6FRGZfgNucM/AAAAAAAAAAI/AAAAAAAAAVo/IwqudGEys9g/s256-rj/photo.jpg",
+          "display_name": "Shinu Mathew",
+          "link": "https://stackoverflow.com/users/11670058/shinu-mathew"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1662822589,
+        "creation_date": 1662822589,
+        "answer_id": 73672898,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use the Arrays class. It has multiple utility methods and its <code>toString()</code> is overriden to display array elements in a human readable way.\n<code>Arrays.toString(arr)</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5512797,
+          "reputation": 72,
+          "user_id": 4378540,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fb2d1af5b3a678fa15dc6b22a86c2759?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Jinendra",
+          "link": "https://stackoverflow.com/users/4378540/jinendra"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1688561565,
+        "last_edit_date": 1688561565,
+        "creation_date": 1681668234,
+        "answer_id": 76029493,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use Java Streams to determine whether an array contains a particular value. Here's an example:</p>\n<pre><code>import java.util.Arrays;\n\npublic class ArrayContainsValueExample {\n    public static void main(String[] args) {\n        String[] fruits = {&quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;kiwi&quot;, &quot;grape&quot;};\n\n        boolean containsOrange = Arrays.stream(fruits)\n                .anyMatch(&quot;orange&quot;::equals);\n\n        if (containsOrange) {\n            System.out.println(&quot;The array contains 'orange'&quot;);\n        } else {\n            System.out.println(&quot;The array does not contain 'orange'&quot;);\n        }\n    }\n}\n</code></pre>\n<p>In the above example, we have an array of String type named <code>fruits</code>. We use the <code>Arrays.stream()</code> method to create a stream of the array elements. We then call the <code>anyMatch()</code> method to check if any of the elements in the stream match the value <code>&quot;orange&quot;</code>. If any element matches the value, the <code>anyMatch()</code> method returns <code>true</code>, indicating that the array contains the value. If no element matches the value, the <code>anyMatch()</code> method returns <code>false</code>, indicating that the array does not contain the value.</p>\n<p>Note that the <code>anyMatch()</code> method short-circuits, meaning that it stops processing the stream as soon as a match is found. This makes it efficient for large arrays, as it does not need to process all the elements.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10816370,
+          "reputation": 67,
+          "user_id": 7955169,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2f889f3b56fd270bff061f6af2924e16?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ramkumar SP",
+          "link": "https://stackoverflow.com/users/7955169/ramkumar-sp"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1698596085,
+        "creation_date": 1698596085,
+        "answer_id": 77384142,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>Arrays.stream(VALUES).anyMatch(value -&gt; StringUtils.equalsIgnoreCase(&quot;s&quot;, value));</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 28780885,
+          "reputation": 21,
+          "user_id": 22042536,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0c6f04781d75d37063909f9f6cf6b1dc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "hardMaster",
+          "link": "https://stackoverflow.com/users/22042536/hardmaster"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1699274902,
+        "creation_date": 1699274902,
+        "answer_id": 77431205,
+        "question_id": 37628,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to have a sneek peek of the values in an Object, here's a fun implementation</p>\n<pre class=\"lang-java prettyprint-override\"><code>        Class&lt;?&gt; classes = exampleObject.getClass();\n        Field[] fields = classes.getDeclaredFields();\n        for (Field field: fields){\n            field.setAccessible(true);\n            Object value;\n            try {\n                value = field.get(exampleObject);\n            } catch (IllegalAccessException e){\n                throw new RuntimeException(e);\n            }\n            logger.info(&quot;exampleObject: &quot;+field.getName() + &quot; value: &quot;+value);\n        }\n</code></pre>\n<p>Don't forget to import this <code>import java.lang.reflect.Field;</code> package.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 29612457,
+          "reputation": 21,
+          "user_id": 22695383,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/052cbb1b1286228df038170447adf69c?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "WhatdoesITmatter",
+          "link": "https://stackoverflow.com/users/22695383/whatdoesitmatter"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1755874728,
+        "creation_date": 1755874728,
+        "answer_id": 79743548,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can implement a simple search along with a status value.</p>\n<p>Here String s is your search value. I have hardcoded here but you can take it as a user input also.</p>\n<pre class=\"lang-java prettyprint-override\"><code>String[] VALUES = new String[] {&quot;AB&quot;,&quot;BC&quot;,&quot;CD&quot;,&quot;AE&quot;};\n         String s=&quot;ABC&quot;;\n            boolean status =false;\n            for(int i=0;i&lt;VALUES.length;i++) {\n                if(VALUES[i].equals(s)) {\n                    System.out.println(&quot;Element Found&quot;);\n                    status=true;\n                    break;\n                }\n            }   \n            if(status==false)\n                System.out.println(&quot;Element Not Found&quot;);\n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3013157,
+          "reputation": 1013,
+          "user_id": 2556114,
+          "user_type": "registered",
+          "accept_rate": 8,
+          "profile_image": "https://www.gravatar.com/avatar/7daa9fe1470ca721d33dcc48fa40b93c?s=256&d=identicon&r=PG",
+          "display_name": "mycowan",
+          "link": "https://stackoverflow.com/users/2556114/mycowan"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1660168545,
+        "last_edit_date": 1660168545,
+        "creation_date": 1423788716,
+        "answer_id": 28490744,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Okay, so this is my solution. I know it's not using the <em>pom.xml</em> file. But I had the problem with my programmme compiling and running on NetBeans, but it failing when I tried Java -jar MyJarFile.jar. Now, I don't fully understand Maven and I think this why was having trouble getting NetBeans 8.0.2 to include my JAR file in a library to put them into a JAR file. I was thinking about how I used to use JAR files with no Maven in Eclipse.</p>\n<p>It's Maven that can compile all the dependencies and plugins. Not NetBeans. (If you can get NetBeans and be able to use java .jar to do this please tell me how (^.^)v )</p>\n<p>Solved - for Linux: by opening a terminal.</p>\n<p>Then</p>\n<pre class=\"lang-none prettyprint-override\"><code>cd /MyRootDirectoryForMyProject\n</code></pre>\n<p>Next</p>\n<pre class=\"lang-none prettyprint-override\"><code>mvn org.apache.maven.plugins:maven-compiler-plugin:compile\n</code></pre>\n<p>Next</p>\n<pre class=\"lang-none prettyprint-override\"><code>mvn install\n</code></pre>\n<p>This will create a JAR file in the target directory.</p>\n<pre class=\"lang-none prettyprint-override\"><code>MyJarFile-1.0-jar-with-dependencies.jar\n</code></pre>\n<p>Now</p>\n<pre class=\"lang-none prettyprint-override\"><code>cd target\n</code></pre>\n<p>(You may need to run: <code>chmod +x MyJarFile-1.0-jar-with-dependencies.jar</code>)</p>\n<p>And finally</p>\n<pre class=\"lang-none prettyprint-override\"><code>java -jar MyJarFile-1.0-jar-with-dependencies.jar\n</code></pre>\n<p>Please see <em><a href=\"https://cwiki.apache.org/confluence/display/MAVEN/LifecyclePhaseNotFoundException\" rel=\"nofollow noreferrer\">LifecyclePhaseNotFoundException</a></em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3985924,
+          "reputation": 61515,
+          "user_id": 3286489,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/yTcB3.png?s=256",
+          "display_name": "Elye",
+          "link": "https://stackoverflow.com/users/3286489/elye"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1626978365,
+        "last_edit_date": 1626978365,
+        "creation_date": 1516226096,
+        "answer_id": 48310641,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As of 2018, I would recommend to use <a href=\"https://stackoverflow.com/tags/rx-java/info\">RxJava</a> in Kotlin for network fetching. A simple example is below.</p>\n<pre><code>Single.fromCallable {\n        // Your Network Fetching Code\n        Network.fetchHttp(url) \n    }\n    .subscribeOn(Schedulers.io())\n    .observeOn(AndroidSchedulers.mainThread())\n    .subscribe {\n        // What you need to do with your result on the view \n        result -&gt; view.updateScreen(result) \n    }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8502650,
+          "reputation": 1281,
+          "user_id": 6375170,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-zugq_QmaxMM/AAAAAAAAAAI/AAAAAAAAAPQ/U_tBeKw3rDg/s256-rj/photo.jpg",
+          "display_name": "Ashok Kumar",
+          "link": "https://stackoverflow.com/users/6375170/ashok-kumar"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1626978431,
+        "last_edit_date": 1626978431,
+        "creation_date": 1525944279,
+        "answer_id": 50269579,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Different options:</p>\n<ol>\n<li><p>Use a normal Java runnable thread to process the network task and one can use runOnUIThread() to update the UI</p>\n</li>\n<li><p>intentservice/ async task can be used in case you want to update the UI after getting a network response</p>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13274351,
+          "reputation": 183,
+          "user_id": 9584195,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8bd94eb26945a11011aaca56459c02fd?s=256&d=identicon&r=PG",
+          "display_name": "Gayan Sampath",
+          "link": "https://stackoverflow.com/users/9584195/gayan-sampath"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1530459941,
+        "creation_date": 1530459941,
+        "answer_id": 51124754,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are several ways to print an array elements.First of all,  I'll explain that, what is an array?..Array is a simple data structure for storing data..When you define an array , Allocate set of ancillary memory blocks in RAM.Those memory blocks are taken  one unit ..</p>\n\n<p>Ok, I'll create an array like this,</p>\n\n<pre><code>class demo{\n      public static void main(String a[]){\n\n           int[] number={1,2,3,4,5};\n\n           System.out.print(number);\n      }\n}\n</code></pre>\n\n<p>Now look at the output,</p>\n\n<p><a href=\"https://i.sstatic.net/AwGkn.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/AwGkn.jpg\" alt=\"enter image description here\"></a></p>\n\n<p>You can see an unknown string printed..As I mentioned before, the memory address whose array(number array) declared is printed.If you want to display elements in the array, you can use \"for loop \" , like this..</p>\n\n<pre><code>class demo{\n      public static void main(String a[]){\n\n           int[] number={1,2,3,4,5};\n\n           int i;\n\n           for(i=0;i&lt;number.length;i++){\n                 System.out.print(number[i]+\"  \");\n           }\n      }\n}\n</code></pre>\n\n<p>Now look at the output,</p>\n\n<p><a href=\"https://i.sstatic.net/yrBhs.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/yrBhs.jpg\" alt=\"enter image description here\"></a></p>\n\n<p>Ok,Successfully printed elements of one dimension  array..Now I am going to consider two dimension array..I'll declare two dimension array as \"number2\" and print the elements using \"Arrays.deepToString()\" keyword.Before using that You will have to import 'java.util.Arrays' library.</p>\n\n<pre><code> import java.util.Arrays;\n\n class demo{\n      public static void main(String a[]){\n\n           int[][] number2={{1,2},{3,4},{5,6}};`\n\n           System.out.print(Arrays.deepToString(number2));\n      }\n}\n</code></pre>\n\n<p>consider the output,</p>\n\n<p><a href=\"https://i.sstatic.net/FzgGn.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/FzgGn.jpg\" alt=\"enter image description here\"></a></p>\n\n<p>At the same time , Using two for loops ,2D elements can be printed..Thank you !</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10155417,
+          "reputation": 1181,
+          "user_id": 7500651,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/Qgw3Q.jpg?s=256",
+          "display_name": "ansh sachdeva",
+          "link": "https://stackoverflow.com/users/7500651/ansh-sachdeva"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1560933516,
+        "creation_date": 1560933516,
+        "answer_id": 56663443,
+        "question_id": 285177,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I prefer this way:  </p>\n\n<pre><code>    class User {\n        private long id;\n        private String username;\n        private int imageRes;\n\n    public User() {\n        init(defaultID,defaultUsername,defaultRes);\n    }\n    public User(String username) {\n        init(defaultID,username, defaultRes());\n    }\n\n    public User(String username, int imageRes) {\n        init(defaultID,username, imageRes);\n    }\n\n    public User(long id, String username, int imageRes) {\n        init(id,username, imageRes);\n\n    }\n\n    private void init(long id, String username, int imageRes) {\n        this.id=id;\n        this.username = username;\n        this.imageRes = imageRes;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16754073,
+          "reputation": 37,
+          "user_id": 12110449,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2443224992619880/picture?type=large",
+          "display_name": "Chen Jin",
+          "link": "https://stackoverflow.com/users/12110449/chen-jin"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1571590617,
+        "creation_date": 1571590617,
+        "answer_id": 58475254,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>toString is a way to convert an array to string.</p>\n\n<p>Also, you can use:</p>\n\n<pre><code>for (int i = 0; i &lt; myArray.length; i++){\nSystem.out.println(myArray[i] + \" \");\n}\n</code></pre>\n\n<p>This for loop will enable you to print each value of your array in order.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14320801,
+          "reputation": 57,
+          "user_id": 10344261,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-USMHPAw6Xm4/AAAAAAAAAAI/AAAAAAAAAEY/G7bPI-D4KP0/s256-rj/photo.jpg",
+          "display_name": "Shang Gao",
+          "link": "https://stackoverflow.com/users/10344261/shang-gao"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1551390459,
+        "creation_date": 1551390459,
+        "answer_id": 54934796,
+        "question_id": 574594,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>&lt;build&gt;\n    &lt;plugins&gt;\n        &lt;plugin&gt;\n            &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;\n            &lt;artifactId&gt;maven-assembly-plugin&lt;/artifactId&gt;\n            &lt;version&gt;2.4.1&lt;/version&gt;\n            &lt;configuration&gt;\n                &lt;!-- get all project dependencies --&gt;\n                &lt;descriptorRefs&gt;\n                    &lt;descriptorRef&gt;jar-with-dependencies&lt;/descriptorRef&gt;\n                &lt;/descriptorRefs&gt;\n            &lt;/configuration&gt;\n            &lt;executions&gt;\n                &lt;execution&gt;\n                    &lt;id&gt;make-assembly&lt;/id&gt;\n                    &lt;!-- bind to the packaging phase --&gt;\n                    &lt;phase&gt;package&lt;/phase&gt;\n                    &lt;goals&gt;\n                        &lt;goal&gt;single&lt;/goal&gt;\n                    &lt;/goals&gt;\n                &lt;/execution&gt;\n            &lt;/executions&gt;\n        &lt;/plugin&gt;\n    &lt;/plugins&gt;\n&lt;/build&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16277175,
+          "reputation": 32,
+          "user_id": 11754064,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/2072322392877489/picture?type=large",
+          "display_name": "Syed Salman Hassan",
+          "link": "https://stackoverflow.com/users/11754064/syed-salman-hassan"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1622580687,
+        "last_edit_date": 1622580687,
+        "creation_date": 1564925368,
+        "answer_id": 57346958,
+        "question_id": 1128723,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can check it by two methods</p>\n<p>A) By converting the array into string and then check the required string by <code>.contains</code> method</p>\n<pre><code>String a = Arrays.toString(VALUES);\nSystem.out.println(a.contains(&quot;AB&quot;));\nSystem.out.println(a.contains(&quot;BC&quot;));\nSystem.out.println(a.contains(&quot;CD&quot;));\nSystem.out.println(a.contains(&quot;AE&quot;));\n</code></pre>\n<p>B) This is a more efficent method</p>\n<pre><code>Scanner s = new Scanner(System.in);\n\nString u = s.next();\nboolean d = true;\nfor (int i = 0; i &lt; VAL.length; i++) {\n    if (VAL[i].equals(u) == d)\n        System.out.println(VAL[i] + &quot; &quot; + u + VAL[i].equals(u));\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9705313,
+          "reputation": 317,
+          "user_id": 7198913,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-ZzPdOTfxjLI/AAAAAAAAAAI/AAAAAAAAOxQ/IGLaDkQAwzc/s256-rj/photo.jpg",
+          "display_name": "SouravVerma",
+          "link": "https://stackoverflow.com/users/7198913/souravverma"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1651399114,
+        "creation_date": 1651399114,
+        "answer_id": 72075706,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>Executors.newFixedThreadPool(3).execute(() -&gt; {\n      //DO Task;        \n });\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3796533,
+          "reputation": 123,
+          "user_id": 3151440,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/aKRzK.jpg?s=256",
+          "display_name": "Gurpreet singh",
+          "link": "https://stackoverflow.com/users/3151440/gurpreet-singh"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1466630411,
+        "last_edit_date": 1466630411,
+        "creation_date": 1422352603,
+        "answer_id": 28167574,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Use the below code to perform heavy tasks.</p>\n\n<pre><code>// Your package here\n\n\nimport java.util.List;\nimport org.apache.http.NameValuePair;\n\nimport android.app.Activity;\nimport android.app.ProgressDialog;\nimport android.content.Context;\nimport android.os.AsyncTask;\nimport android.view.View.OnSystemUiVisibilityChangeListener;\n\npublic class AsyncRequest extends AsyncTask&lt;String, Integer, String&gt; {\n\n    Context context;\n    ProgressDialog pDialog;\n\n    // Three Constructors\n    public AsyncRequest(Activity a, String m, List&lt;NameValuePair&gt; p) {\n        context = a;\n        method = m;\n        parameters = p;\n    }\n\n    public AsyncRequest(Activity a) {\n        this.caller = (OnAsyncRequestComplete) a;\n        context = a;\n    }\n\n    public String doInBackground(String... urls) {\n\n        //Perform your task here\n        return result;\n    }\n\n    public void onPreExecute() {\n        pDialog = new ProgressDialog(context);\n        pDialog.setMessage(\"Please wait..\");\n        pDialog.setCancelable(false);\n        pDialog.show();\n    }\n\n    public void onProgressUpdate(Integer... progress) {\n        // You can implement some progressBar and update it in this record.\n        //   setProgressPercent(progress[0]);\n    }\n\n    public void onPostExecute(String response) {\n        if (pDialog != null &amp;&amp; pDialog.isShowing()) {\n            pDialog.dismiss();\n        }\n        // Get the result here\n    }\n\n    protected void onCancelled(String response) {\n\n        if (pDialog != null &amp;&amp; pDialog.isShowing()) {\n            pDialog.dismiss();\n        }\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4064618,
+          "reputation": 1215,
+          "user_id": 3340034,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Ji2PX.png?s=256",
+          "display_name": "prat3ik-patel",
+          "link": "https://stackoverflow.com/users/3340034/prat3ik-patel"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1776118019,
+        "last_edit_date": 1776118019,
+        "creation_date": 1424929477,
+        "answer_id": 28735304,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You have to simply add the following line in file <em>manifest.xml</em> after the manifest tag</p>\n<pre class=\"lang-xml prettyprint-override\"><code>&lt;uses-permission android:name=&quot;android.permission.INTERNET&quot;/&gt;\n</code></pre>\n<p>And in the activity file, add the following code after the binding statement:</p>\n<pre><code>if (android.os.Build.VERSION.SDK_INT &gt; 9) {\n    StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();\n    StrictMode.setThreadPolicy(policy);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5987036,
+          "reputation": 420,
+          "user_id": 4704305,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-CIHhk9c6JPQ/AAAAAAAAAAI/AAAAAAAAAAA/LCzwKK2NPzs/s256-rj/photo.jpg",
+          "display_name": "RSG",
+          "link": "https://stackoverflow.com/users/4704305/rsg"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1637048911,
+        "last_edit_date": 1637048911,
+        "creation_date": 1606172512,
+        "answer_id": 64977871,
+        "question_id": 37628,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>IMPORTANT</strong></p>\n<p>Starting from Java 9 you can no longer use reflection, unless the package-info.java <strong>opens</strong> the module to reflection access.</p>\n<p>By default, &quot;reflection&quot; access is denied to all packages in the module.</p>\n<p>See <a href=\"https://www.oracle.com/corporate/features/understanding-java-9-modules.html\" rel=\"nofollow noreferrer\">Understanding Java 9 Modules</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11726648,
+          "reputation": 26901,
+          "user_id": 8583692,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Z3K8JJmS.png?s=256",
+          "display_name": "Mahozad",
+          "link": "https://stackoverflow.com/users/8583692/mahozad"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1695538159,
+        "last_edit_date": 1695538159,
+        "creation_date": 1669982385,
+        "answer_id": 74655453,
+        "question_id": 409784,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Android developers ending up here, this is for Kotlin:</p>\n<pre class=\"lang-kotlin prettyprint-override\"><code>println(myArray.joinToString())\n</code></pre>\n<p>OR</p>\n<pre class=\"lang-kotlin prettyprint-override\"><code>println(myArray.joinToString(separator = &quot;|&quot;))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2678073,
+          "reputation": 151,
+          "user_id": 2313968,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ec5d4492b22befa8e51dc06a43fab69a?s=256&d=identicon&r=PG",
+          "display_name": "Kumarsunil",
+          "link": "https://stackoverflow.com/users/2313968/kumarsunil"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1466630171,
+        "last_edit_date": 1466630171,
+        "creation_date": 1418357541,
+        "answer_id": 27436728,
+        "question_id": 6343166,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Android does not allow a separate process into the main activity thread, and the HTTP connection is an independent thread here. That is the reason you are getting the \"<strong>android.os.NetworkOnMainThreadException</strong>\".</p>\n\n<p>There can be a need where you want to check the actual Internet connection before showing webview to the user, because if there is not Internet the web view will show the <em>page not found</em> error to the user, which normally you don't what to show.</p>\n\n<p>For checking Internet availability, the ping command can be used, but in case of Wi-Fi pinging can be disabled at the Wi-Fi server, so in this case you use an HTTP connection to check the status of the request.</p>\n\n<p>This can be the right approach if you are checking your own webview URL link before showing a webview to the user. In this case, you can use the strict mode of Android, but don't permit all the policy because you don't need it.</p>\n\n<p>You should only give network allow policy for the strict mode. Just add the below line into your code, and you will not get this error.</p>\n\n<pre><code>StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitNetwork().build();\nStrictMode.setThreadPolicy(policy);\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 255
+  }
+}

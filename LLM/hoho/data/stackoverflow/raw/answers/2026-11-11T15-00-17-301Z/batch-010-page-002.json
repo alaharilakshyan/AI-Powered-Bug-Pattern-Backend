@@ -1,0 +1,2038 @@
+{
+  "fetched_at": "2026-11-11T15:00:41.853Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/69692842;31079081;22876978;31048953;32370994;27928372;30626030;32461229;50605219;31163693/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 406167,
+          "reputation": 26306,
+          "user_id": 775516,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/w0QpE.png?s=256",
+          "display_name": "King Friday",
+          "link": "https://stackoverflow.com/users/775516/king-friday"
+        },
+        "is_accepted": false,
+        "score": 25,
+        "last_activity_date": 1589045398,
+        "last_edit_date": 1589045398,
+        "creation_date": 1511462160,
+        "answer_id": 47461652,
+        "question_id": 30626030,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>use hooks or HOC take your pick</h1>\n\n<p>Using <strong>hooks</strong> or the <strong>HOC (higher order component) pattern</strong>, you can have automatic updates when your stores change. This is a very light-weight approach without a framework.</p>\n\n<p><strong>useStore</strong> Hooks way to handle store updates</p>\n\n<pre><code>interface ISimpleStore {\n  on: (ev: string, fn: () =&gt; void) =&gt; void;\n  off: (ev: string, fn: () =&gt; void) =&gt; void;\n}\n\nexport default function useStore&lt;T extends ISimpleStore&gt;(store: T) {\n  const [storeState, setStoreState] = useState({store});\n  useEffect(() =&gt; {\n    const onChange = () =&gt; {\n      setStoreState({store});\n    }\n    store.on('change', onChange);\n    return () =&gt; {\n      store.off('change', onChange);\n    }\n  }, []);\n  return storeState.store;\n}\n\n</code></pre>\n\n<p><strong>withStores</strong> HOC handle store updates</p>\n\n<pre><code>export default function (...stores: SimpleStore[]) {\n  return function (WrappedComponent: React.ComponentType&lt;any&gt;) {\n    return class WithStore extends PureComponent&lt;{}, {lastUpdated: number}&gt; {\n      constructor(props: React.ComponentProps&lt;any&gt;) {\n        super(props);\n        this.state = {\n          lastUpdated: Date.now(),\n        };\n        this.stores = stores;\n      }\n\n      private stores?: SimpleStore[];\n\n      private onChange = () =&gt; {\n        this.setState({lastUpdated: Date.now()});\n      };\n\n      componentDidMount = () =&gt; {\n        this.stores &amp;&amp;\n          this.stores.forEach((store) =&gt; {\n            // each store has a common change event to subscribe to\n            store.on('change', this.onChange);\n          });\n      };\n\n      componentWillUnmount = () =&gt; {\n        this.stores &amp;&amp;\n          this.stores.forEach((store) =&gt; {\n            store.off('change', this.onChange);\n          });\n      };\n\n      render() {\n        return (\n          &lt;WrappedComponent\n            lastUpdated={this.state.lastUpdated}\n            {...this.props}\n          /&gt;\n        );\n      }\n    };\n  };\n}\n</code></pre>\n\n<p><strong>SimpleStore class</strong></p>\n\n<pre><code>import AsyncStorage from '@react-native-community/async-storage';\nimport ee, {Emitter} from 'event-emitter';\n\ninterface SimpleStoreArgs {\n  key?: string;\n  defaultState?: {[key: string]: any};\n}\n\nexport default class SimpleStore {\n  constructor({key, defaultState}: SimpleStoreArgs) {\n    if (key) {\n      this.key = key;\n      // hydrate here if you want w/ localState or AsyncStorage\n    }\n    if (defaultState) {\n      this._state = {...defaultState, loaded: false};\n    } else {\n      this._state = {loaded: true};\n    }\n  }\n  protected key: string = '';\n  protected _state: {[key: string]: any} = {};\n  protected eventEmitter: Emitter = ee({});\n  public setState(newState: {[key: string]: any}) {\n    this._state = {...this._state, ...newState};\n    this.eventEmitter.emit('change');\n    if (this.key) {\n      // store on client w/ localState or AsyncStorage\n    }\n  }\n  public get state() {\n    return this._state;\n  }\n  public on(ev: string, fn:() =&gt; void) {\n    this.eventEmitter.on(ev, fn);\n  }\n  public off(ev: string, fn:() =&gt; void) {\n    this.eventEmitter.off(ev, fn);\n  }\n  public get loaded(): boolean {\n    return !!this._state.loaded;\n  }\n}\n</code></pre>\n\n<p><strong>How to Use</strong></p>\n\n<p>In the case of hooks:</p>\n\n<pre><code>// use inside function like so\nconst someState = useStore(myStore);\nsomeState.myProp = 'something';\n</code></pre>\n\n<p>In the case of HOC:</p>\n\n<pre><code>// inside your code get/set your store and stuff just updates\nconst val = myStore.myProp;\nmyOtherStore.myProp = 'something';\n</code></pre>\n\n<pre><code>// return your wrapped component like so\nexport default withStores(myStore)(MyComponent);\n</code></pre>\n\n<p><strong>MAKE SURE</strong>\nTo export your stores as a singleton to get the benefit of global change like so:</p>\n\n<pre><code>class MyStore extends SimpleStore {\n  public get someProp() {\n    return this._state.someProp || '';\n  }\n  public set someProp(value: string) {\n    this.setState({...this._state, someProp: value});\n  }\n}\n// this is a singleton\nconst myStore = new MyStore();\nexport {myStore};\n</code></pre>\n\n<p>This approach is pretty simple and works for me. I also work in large teams and use Redux and MobX and find those to be good as well but just a lot of boilerplate. I just personally like my own approach because I always hated a lot of code for something that can be simple when you need it to be.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10864407,
+          "reputation": 3835,
+          "user_id": 7988304,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/OjXpM.png?s=256",
+          "display_name": "zilijonas",
+          "link": "https://stackoverflow.com/users/7988304/zilijonas"
+        },
+        "is_accepted": false,
+        "score": 25,
+        "last_activity_date": 1637667160,
+        "last_edit_date": 1637667160,
+        "creation_date": 1637617380,
+        "answer_id": 70072731,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For those who are already using React Router v6, this can be done using <code>useNavigate</code> hook provided by <code>react-router</code>.</p>\n<p>Navigation with this hook is pretty simple:</p>\n<pre><code>import { generatePath, useNavigate } from 'react-router';\n\nnavigate(-1); // navigates back\nnavigate('/my/path'); // navigates to a specific path\nnavigate(generatePath('my/path/:id', { id: 1 })); // navigates to a dynamic path, generatePath is very useful for url replacements\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4903122,
+          "reputation": 1158,
+          "user_id": 3950681,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d2d7d6021ed7fdb9cac2a727fba1c4ca?s=256&d=identicon&r=PG",
+          "display_name": "Yassine Qoraiche",
+          "link": "https://stackoverflow.com/users/3950681/yassine-qoraiche"
+        },
+        "is_accepted": false,
+        "score": 24,
+        "last_activity_date": 1787265904,
+        "last_edit_date": 1787265904,
+        "creation_date": 1566939277,
+        "answer_id": 57682139,
+        "question_id": 50605219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A simple definition:</p>\n<p><strong>npm</strong> - JavaScript package manager</p>\n<p><strong>npx</strong> - Execute npm package binaries</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 977197,
+          "reputation": 10052,
+          "user_id": 997941,
+          "user_type": "registered",
+          "accept_rate": 94,
+          "profile_image": "https://www.gravatar.com/avatar/c8c967ed351cdc81fd0be200f4e7500f?s=256&d=identicon&r=PG",
+          "display_name": "GijsjanB",
+          "link": "https://stackoverflow.com/users/997941/gijsjanb"
+        },
+        "is_accepted": false,
+        "score": 23,
+        "last_activity_date": 1477320552,
+        "creation_date": 1477320552,
+        "answer_id": 40221369,
+        "question_id": 31163693,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can use the same shortcut, which is used to add/remove (parts of) components (<code>{isVisible &amp;&amp; &lt;SomeComponent /&gt;}</code>).</p>\n\n<pre><code>class MyComponent extends React.Component {\n  render() {\n    return (\n      &lt;div someAttribute={someCondition &amp;&amp; someValue} /&gt;\n    );\n  }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8385022,
+          "reputation": 7176,
+          "user_id": 6295712,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/p1f60.jpg?s=256",
+          "display_name": "Hassan Saeed",
+          "link": "https://stackoverflow.com/users/6295712/hassan-saeed"
+        },
+        "is_accepted": false,
+        "score": 23,
+        "last_activity_date": 1644683444,
+        "creation_date": 1644683444,
+        "answer_id": 71093715,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For Latest <strong>react-router-dom v6</strong></p>\n<p><code>useHistory()</code> is replaced with <code>useNavigate()</code>.</p>\n<p>You need to use:</p>\n<pre><code>import { useNavigate } from 'react-router-dom';\nconst navigate = useNavigate();\nnavigate('/your-page-link');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5730900,
+          "reputation": 3740,
+          "user_id": 4526479,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/jfiJ1.png?s=256",
+          "display_name": "Kyle Baker",
+          "link": "https://stackoverflow.com/users/4526479/kyle-baker"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1483480957,
+        "last_edit_date": 1483480957,
+        "creation_date": 1473352928,
+        "answer_id": 39396279,
+        "question_id": 30626030,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<blockquote>\n  <p>So I guess my question is: do React components need to have state in\n  order to rerender? Is there a way to force the component to update on\n  demand without changing the state?</p>\n</blockquote>\n\n<p>The other answers have tried to illustrate how you could, but the point is that <em>you shouldn't</em>. Even the hacky solution of changing the key misses the point. The power of React is giving up control of manually managing when something should render, and instead just concerning yourself with how something should map on inputs. Then supply stream of inputs.</p>\n\n<p>If you need to manually force re-render, you're almost certainly not doing something right.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7607748,
+          "reputation": 984,
+          "user_id": 5769817,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4f0e6c65b3f38cdee30604197791a610?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Vijay122",
+          "link": "https://stackoverflow.com/users/5769817/vijay122"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1615764572,
+        "last_edit_date": 1615764572,
+        "creation_date": 1592492163,
+        "answer_id": 62452916,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React Router v6 with hooks</p>\n<pre><code>import {useNavigate} from 'react-router-dom';\nlet navigate = useNavigate();\nnavigate('home');\n</code></pre>\n<p>And to move across the browser history,</p>\n<pre><code>navigate(-1); ---&gt; Go back\nnavigate(1);  ---&gt; Go forward\nnavigate(-2); ---&gt; Move two steps backward.\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25505195,
+          "reputation": 398,
+          "user_id": 19297784,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GjNaE_X_dcHofX0IqqmLmBWKWtoIMZCmMbcm59K=k-s256",
+          "display_name": "erff-on",
+          "link": "https://stackoverflow.com/users/19297784/erff-on"
+        },
+        "is_accepted": false,
+        "score": 22,
+        "last_activity_date": 1662327688,
+        "last_edit_date": 1662327688,
+        "creation_date": 1661591771,
+        "answer_id": 73509722,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is a common error when packages on a project are not updated and the <strong>React version</strong> that you use is not the latest.</p>\n<p>To fix this problem, you need to change your <strong>package.json</strong> file this way:</p>\n<p>Change this 👇</p>\n<pre class=\"lang-js prettyprint-override\"><code>&quot;scripts&quot;: {\n    &quot;start&quot;: &quot;react-scripts start&quot;,\n    &quot;build&quot;: &quot;react-scripts build&quot;,\n    &quot;test&quot;: &quot;react-scripts test&quot;,\n    &quot;eject&quot;: &quot;react-scripts eject&quot;\n}\n</code></pre>\n<p>to this 👇</p>\n<pre class=\"lang-js prettyprint-override\"><code>&quot;scripts&quot;: {\n    &quot;start&quot;: &quot;react-scripts --openssl-legacy-provider start&quot;,\n    &quot;build&quot;: &quot;react-scripts --openssl-legacy-provider build&quot;,\n    &quot;test&quot;: &quot;react-scripts test&quot;,\n    &quot;eject&quot;: &quot;react-scripts eject&quot;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2326104,
+          "reputation": 2255,
+          "user_id": 2040589,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/m8Q0u.jpg?s=256",
+          "display_name": "Rafi Ud Daula Refat",
+          "link": "https://stackoverflow.com/users/2040589/rafi-ud-daula-refat"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1506459381,
+        "last_edit_date": 1506459381,
+        "creation_date": 1463855982,
+        "answer_id": 37366737,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>...Or you can also prepare an array of objects and map it to a function to have the desired output. I prefer this, because it helps me to maintain the good practice of coding with no logic inside the return of render. </p>\n\n<pre><code>render() {\nconst mapItem = [];\nfor(let i =0;i&lt;item.length;i++) \n  mapItem.push(i);\nconst singleItem =&gt; (item, index) {\n // item the single item in the array \n // the index of the item in the array\n // can implement any logic here\n return (\n  &lt;ObjectRow/&gt;\n)\n\n}\n  return(\n   &lt;tbody&gt;{mapItem.map(singleItem)}&lt;/tbody&gt;\n  )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1576024,
+          "reputation": 771,
+          "user_id": 1462450,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/GeDWn.png?s=256",
+          "display_name": "J C",
+          "link": "https://stackoverflow.com/users/1462450/j-c"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1584982623,
+        "last_edit_date": 1584982623,
+        "creation_date": 1485337451,
+        "answer_id": 41848190,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I use this:</p>\n\n<pre><code>gridItems = this.state.applications.map(app =&gt;\n          &lt;ApplicationItem key={app.Id} app={app } /&gt;\n);\n</code></pre>\n\n<p><strong>PS: never forget the key or you will have a lot of warnings!</strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 62427,
+          "reputation": 3856,
+          "user_id": 185510,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/604d54fe0ba81afc693c64b9a66b0960?s=256&d=identicon&r=PG",
+          "display_name": "Andre Miras",
+          "link": "https://stackoverflow.com/users/185510/andre-miras"
+        },
+        "is_accepted": false,
+        "score": 21,
+        "last_activity_date": 1494836879,
+        "creation_date": 1494836879,
+        "answer_id": 43974655,
+        "question_id": 31048953,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For those who come from the Python world, JSX Spread Attributes are equivalent to\n<a href=\"https://docs.python.org/3/tutorial/controlflow.html#unpacking-argument-lists\" rel=\"noreferrer\">Unpacking Argument Lists</a> (the Python <code>**</code>-operator).</p>\n\n<p>I'm aware this is a JSX question, but working with analogies sometimes helps to get it faster.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2892525,
+          "reputation": 1353,
+          "user_id": 2480971,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XZQwX.jpg?s=256",
+          "display_name": "Prathap Kudupu",
+          "link": "https://stackoverflow.com/users/2480971/prathap-kudupu"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1552752384,
+        "last_edit_date": 1552752384,
+        "creation_date": 1492525622,
+        "answer_id": 43474951,
+        "question_id": 32461229,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is the simple explanation of Redux over Flux.\nRedux does not have a dispatcher.It relies on pure functions called reducers. It does not need a dispatcher. Each actions are handled by one or more reducers to update the single store. Since data is immutable, reducers returns a new updated state that updates the store<a href=\"https://i.sstatic.net/uaoem.jpg\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/uaoem.jpg\" alt=\"enter image description here\"></a></p>\n\n<p>For more information <a href=\"http://www.prathapkudupublog.com/2017/04/flux-vs-redux.html\" rel=\"nofollow noreferrer\">Flux vs Redux</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4418266,
+          "reputation": 1299,
+          "user_id": 3599149,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/826d5a27d122e989d5171d57f236291d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Karthik Rana",
+          "link": "https://stackoverflow.com/users/3599149/karthik-rana"
+        },
+        "is_accepted": false,
+        "score": 20,
+        "last_activity_date": 1753066347,
+        "last_edit_date": 1753066347,
+        "creation_date": 1650379480,
+        "answer_id": 71926888,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Running audit fixed the problem for me:</p>\n<pre><code>npm audit fix --force\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3517796,
+          "reputation": 3024,
+          "user_id": 2940802,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/F26G6.jpg?s=256",
+          "display_name": "Jos&#233; Antonio Postigo",
+          "link": "https://stackoverflow.com/users/2940802/jos%c3%a9-antonio-postigo"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1522092837,
+        "last_edit_date": 1522092837,
+        "creation_date": 1475150673,
+        "answer_id": 39769838,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>With the current React version (15.3), <code>this.props.history.push('/location');</code> worked for me, but it showed the following warning:</p>\n\n<blockquote>\n  <p>browser.js:49 Warning: [react-router] <code>props.history</code> and\n  <code>context.history</code> are deprecated. Please use <code>context.router</code>.</p>\n</blockquote>\n\n<p>and I solved it using <code>context.router</code> like this:</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>import React from 'react';\n\nclass MyComponent extends React.Component {\n\n    constructor(props) {\n        super(props);\n        this.backPressed = this.backPressed.bind(this);\n    }\n\n    backPressed() {\n        this.context.router.push('/back-location');\n    }\n\n    ...\n}\n\nMyComponent.contextTypes = {\n    router: React.PropTypes.object.isRequired\n};\n\nexport default MyComponent;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3479115,
+          "reputation": 686,
+          "user_id": 2911650,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://i.sstatic.net/JHdXQ.png?s=256",
+          "display_name": "Javasamurai",
+          "link": "https://stackoverflow.com/users/2911650/javasamurai"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1626816429,
+        "last_edit_date": 1626816429,
+        "creation_date": 1480681026,
+        "answer_id": 40932059,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's a simple solution to it.</p>\n<pre class=\"lang-js prettyprint-override\"><code>var Object_rows = [];\nfor (var i = 0; i &lt; numrows; i++) {\n  Object_rows.push(&lt;ObjectRow /&gt;);\n}\n&lt;tbody&gt;{Object_rows}&lt;/tbody&gt;;\n\n</code></pre>\n<p>No mapping and complex code is required. You just need to push the rows to the array and return the values to render it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8341213,
+          "reputation": 345,
+          "user_id": 6266474,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ed90c4f5975b1528ecc4dbd43c2cf3d7?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "suraj",
+          "link": "https://stackoverflow.com/users/6266474/suraj"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1587914948,
+        "last_edit_date": 1587914948,
+        "creation_date": 1505130668,
+        "answer_id": 46155087,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add this to <code>webpack.config.js</code>:</p>\n\n<pre><code>devServer: {\n    historyApiFallback: true\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4783850,
+          "reputation": 7251,
+          "user_id": 3864917,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/d2X8r.jpg?s=256",
+          "display_name": "Vikas",
+          "link": "https://stackoverflow.com/users/3864917/vikas"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1615847573,
+        "last_edit_date": 1615847573,
+        "creation_date": 1551616813,
+        "answer_id": 54968890,
+        "question_id": 31048953,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Three dots <code>...</code> represent <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax\" rel=\"noreferrer\">spread operators</a> or <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters\" rel=\"noreferrer\">rest parameters</a>.</p>\n<p>It allows an array expression or string or anything which can be <strong>iterating</strong> to be expanded in places where zero or more arguments for function calls or elements for array are expected.</p>\n<ul>\n<li><strong>Merge two arrays</strong></li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var arr1 = [1,2,3];\nvar arr2 = [4,5,6];\n\narr1 = [...arr1, ...arr2];\nconsole.log(arr1);  //[1, 2, 3, 4, 5, 6]</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<ul>\n<li><strong>Copying array:</strong></li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var arr = [1, 2, 3];\nvar arr2 = [...arr];\n\nconsole.log(arr); //[1, 2, 3]</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<blockquote>\n<p>Note: Spread syntax effectively goes one level deep while copying an\narray. Therefore, it may be unsuitable for copying multidimensional\narrays as the following example shows (it's the same with\nObject.assign() and spread syntax).</p>\n</blockquote>\n<ul>\n<li><strong>Add values of one array to other at specific index e.g 3:</strong></li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var arr1 = [4, 5]\nvar arr2 = [1, 2, 3, ...arr1, 6]\nconsole.log(arr2);    // [1, 2, 3, 4, 5, 6]</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<ul>\n<li><strong>When calling a constructor with new:</strong></li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var dateFields = [1970, 0, 1];  // 1 Jan 1970\nvar d = new Date(...dateFields);\n\nconsole.log(d);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<ul>\n<li><strong>Spread in object literals:</strong></li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var obj1 = { foo: 'bar', x: 42 };\nvar obj2 = { foo: 'baz', y: 13 };\n\nvar clonedObj = { ...obj1 };\nconsole.log(clonedObj);    // {foo: \"bar\", x: 42}\n\nvar mergedObj = { ...obj1, ...obj2 };\nconsole.log(mergedObj);    // {foo: \"baz\", x: 42, y: 13}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>Note that the <code>foo</code> property of obj1 has been overwritten by the obj2 <code>foo</code> property.</p>\n<ul>\n<li><strong>As a rest parameter syntax which allows us to represent an indefinite number of arguments as an array:</strong></li>\n</ul>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function sum(...theArgs) {\n  return theArgs.reduce((previous, current) =&gt; {\n    return previous + current;\n  });\n}\n\nconsole.log(sum(1, 2, 3));    //6\nconsole.log(sum(1, 2, 3, 4));    //10</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p><strong>Note: The spread syntax (other than in the case of spread properties) can be applied only to iterable objects:</strong></p>\n<p>So the following will throw an error:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var obj = {'key1': 'value1'};\nvar array = [...obj]; // TypeError: obj is not iterable</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax\" rel=\"noreferrer\">Reference1</a></p>\n<p><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters\" rel=\"noreferrer\">Reference2</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3417828,
+          "reputation": 1226,
+          "user_id": 2866210,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1b877eb9ec699f4c8cbb8fb2ebcd3461?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Santosh Karanam",
+          "link": "https://stackoverflow.com/users/2866210/santosh-karanam"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1641090491,
+        "last_edit_date": 1641090491,
+        "creation_date": 1635404789,
+        "answer_id": 69749630,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I faced this issue in Docker build, and I have added this line in the Docker file:</p>\n<pre><code>RUN export NODE_OPTIONS=--openssl-legacy-provider &amp;&amp; yarn build &amp;&amp; yarn install --production --ignore-scripts --prefer-offline\n</code></pre>\n<p>For local development, add the switch in file <em>package.json</em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10849926,
+          "reputation": 2118,
+          "user_id": 8076767,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/BA8bJ.png?s=256",
+          "display_name": "NetherGranite",
+          "link": "https://stackoverflow.com/users/8076767/nethergranite"
+        },
+        "is_accepted": false,
+        "score": 19,
+        "last_activity_date": 1667480881,
+        "creation_date": 1667480881,
+        "answer_id": 74303582,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As a 2022 reader, none of the answers address the fact that this issue was fixed early on for Webpack 5 users (but not backported to Webpack 4). If you're on Webpack 5, simply <strong>upgrade to at least <code>5.61.0</code></strong>. See this comment <a href=\"https://github.com/webpack/webpack/issues/14532#issuecomment-955682484\" rel=\"noreferrer\">here</a> on the thread tracking this issue.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2794631,
+          "reputation": 3201,
+          "user_id": 2404070,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/919a6e83114203550fd01ade80dfdabc?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "sree",
+          "link": "https://stackoverflow.com/users/2404070/sree"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1651867542,
+        "last_edit_date": 1651867542,
+        "creation_date": 1473463112,
+        "answer_id": 39420937,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The Webpack Dev Server has an option to enable this. Open up <code>package.json</code> and add <code>--history-api-fallback</code>.\nThis solution worked for me.</p>\n<p><a href=\"https://github.com/reactjs/react-router-tutorial/tree/master/lessons/10-clean-urls#configuring-your-server\" rel=\"nofollow noreferrer\">react-router-tutorial</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 556881,
+          "reputation": 1768,
+          "user_id": 919121,
+          "user_type": "registered",
+          "accept_rate": 57,
+          "profile_image": "https://i.sstatic.net/nSEwJ.jpg?s=256",
+          "display_name": "Jurgo Boemo",
+          "link": "https://stackoverflow.com/users/919121/jurgo-boemo"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1626816178,
+        "last_edit_date": 1626816178,
+        "creation_date": 1474881980,
+        "answer_id": 39699131,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can of course solve with a .map as suggested by the other answer. If you already use <a href=\"https://en.wikipedia.org/wiki/Babel_(transcompiler)\" rel=\"noreferrer\">Babel</a>, you could think about using <a href=\"https://www.npmjs.com/package/jsx-control-statements\" rel=\"noreferrer\">jsx-control-statements</a>.</p>\n<p>They require a little of setting, but I think it's worth in terms of readability (especially for non-React developer).\nIf you use a linter, there's also <a href=\"https://www.npmjs.com/package/eslint-plugin-jsx-control-statements\" rel=\"noreferrer\">eslint-plugin-jsx-control-statements</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2529368,
+          "reputation": 3157,
+          "user_id": 2197975,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/Ykqvj.jpg?s=256",
+          "display_name": "Joshua Michael Calafell",
+          "link": "https://stackoverflow.com/users/2197975/joshua-michael-calafell"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1516904955,
+        "last_edit_date": 1516904955,
+        "creation_date": 1495898948,
+        "answer_id": 44218629,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Simply use <code>.map()</code> to loop through your collection and return <code>&lt;ObjectRow&gt;</code> items with props from each iteration.</p>\n\n<p>Assuming <code>objects</code> is an array somewhere...</p>\n\n<pre><code>&lt;tbody&gt;\n  { objects.map((obj, index) =&gt; &lt;ObjectRow obj={ obj } key={ index }/&gt; ) }\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2260872,
+          "reputation": 5049,
+          "user_id": 1991020,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/Pe5yX.png?s=256",
+          "display_name": "Isaac Pak",
+          "link": "https://stackoverflow.com/users/1991020/isaac-pak"
+        },
+        "is_accepted": false,
+        "score": 18,
+        "last_activity_date": 1651868506,
+        "last_edit_date": 1651868506,
+        "creation_date": 1502300813,
+        "answer_id": 45597445,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Production stack: React, React Router v4, BrowswerRouter, <a href=\"https://en.wikipedia.org/wiki/Express.js\" rel=\"nofollow noreferrer\">Express.js</a>, Nginx</strong></p>\n<ol>\n<li><p>User BrowserRouter for pretty URLs</p>\n<p>File <em>app.js</em></p>\n<pre><code> import { BrowserRouter as Router } from 'react-router-dom'\n\n const App = () {\n   render() {\n     return (\n         &lt;Router&gt;\n            // Your routes here\n         &lt;/Router&gt;\n     )\n   }\n }\n</code></pre>\n</li>\n<li><p>Add <em>index.html</em> to all unknown requests by using <code>/*</code></p>\n<p>File <em>server.js</em></p>\n<pre><code> app.get('/*', function(req, res) {\n   res.sendFile(path.join(__dirname, 'path/to/your/index.html'), function(err) {\n     if (err) {\n       res.status(500).send(err)\n     }\n   })\n })\n</code></pre>\n</li>\n<li><p>bundle <a href=\"https://en.wikipedia.org/wiki/Webpack\" rel=\"nofollow noreferrer\">Webpack</a> with <code>webpack -p</code></p>\n</li>\n<li><p>run <code>nodemon server.js</code> or <code>node server.js</code></p>\n</li>\n</ol>\n<p>You may want to let nginx handle this in the server block and disregard step 2:</p>\n<pre><code>location / {\n    try_files $uri /index.html;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3371661,
+          "reputation": 225,
+          "user_id": 2830745,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/efda878604b58fa93f8682425bd5f41d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "hlissnake",
+          "link": "https://stackoverflow.com/users/2830745/hlissnake"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1477280577,
+        "last_edit_date": 1477280577,
+        "creation_date": 1435310662,
+        "answer_id": 31069534,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Your JSX code will compile into pure JavaScript code, any tags will be replaced by <code>ReactElement</code> objects. In JavaScript, you cannot call a function multiple times to collect their returned variables.</p>\n\n<p>It is illegal, the only way is to use an array to store the function returned variables.</p>\n\n<p>Or you can use <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map\" rel=\"noreferrer\"><code>Array.prototype.map</code></a> which is available <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map#Specifications\" rel=\"noreferrer\">since JavaScript ES5</a> to handle this situation.</p>\n\n<p>Maybe we can write other compiler to recreate a new JSX syntax to implement a repeat function just like <a href=\"https://docs.angularjs.org/api/ng/directive/ngRepeat\" rel=\"noreferrer\">Angular's <code>ng-repeat</code></a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6815351,
+          "reputation": 2129,
+          "user_id": 5244255,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://i.sstatic.net/66GSn.png?s=256",
+          "display_name": "Zaman Afzal",
+          "link": "https://stackoverflow.com/users/5244255/zaman-afzal"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1522154794,
+        "last_edit_date": 1522154794,
+        "creation_date": 1503053448,
+        "answer_id": 45754889,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you are using hash or browser history then you can do</p>\n\n<pre><code>hashHistory.push('/login');\nbrowserHistory.push('/login');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5801658,
+          "reputation": 445,
+          "user_id": 4575645,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c1736e34d55622a121ed131469635a50?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "pickup limes",
+          "link": "https://stackoverflow.com/users/4575645/pickup-limes"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1615846049,
+        "last_edit_date": 1615846049,
+        "creation_date": 1513958652,
+        "answer_id": 47944283,
+        "question_id": 31048953,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The <code>...</code>(spread operator) is used in React to:</p>\n<p>provide a neat way to pass props from parent to child components. E.g., given these props in a parent component,</p>\n<pre class=\"lang-js prettyprint-override\"><code>this.props = {\n  username: &quot;danM&quot;,\n  email: &quot;dan@mail.com&quot;\n}\n</code></pre>\n<p>they could be passed in the following manner to the child,</p>\n<pre><code>&lt;ChildComponent {...this.props} /&gt;\n</code></pre>\n<p>which is similar to this</p>\n<pre><code>&lt;ChildComponent username={this.props.username} email={this.props.email} /&gt;\n</code></pre>\n<p>but way cleaner.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8200880,
+          "reputation": 533,
+          "user_id": 6172277,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3c29254aa9ff46ab29a932f242248c56?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "ben",
+          "link": "https://stackoverflow.com/users/6172277/ben"
+        },
+        "is_accepted": false,
+        "score": 17,
+        "last_activity_date": 1704328389,
+        "last_edit_date": 1704328389,
+        "creation_date": 1703518800,
+        "answer_id": 77714180,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add a file called <em>.npmrc</em> in the root of the project, and add this to the file:</p>\n<pre><code>node-options=&quot;--openssl-legacy-provider&quot;\n</code></pre>\n<p>You can also always remove it easily.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2096047,
+          "reputation": 1659,
+          "user_id": 1864795,
+          "user_type": "registered",
+          "accept_rate": 17,
+          "profile_image": "https://www.gravatar.com/avatar/cc48f861a4c9232f4e3a355eabdb4b8a?s=256&d=identicon&r=PG",
+          "display_name": "Adam Donahue",
+          "link": "https://stackoverflow.com/users/1864795/adam-donahue"
+        },
+        "is_accepted": false,
+        "score": 16,
+        "last_activity_date": 1520633891,
+        "last_edit_date": 1520633891,
+        "creation_date": 1459475127,
+        "answer_id": 36346695,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I tend to favor an approach where programming logic happens outside the return value of <code>render</code>.  This helps keep what is actually rendered easy to grok.</p>\n\n<p>So I'd probably do something like:</p>\n\n<pre><code>import _ from 'lodash';\n\n...\n\nconst TableBody = ({ objects }) =&gt; {\n  const objectRows = objects.map(obj =&gt; &lt;ObjectRow object={obj} /&gt;);      \n\n  return &lt;tbody&gt;{objectRows}&lt;/tbody&gt;;\n} \n</code></pre>\n\n<p>Admittedly this is such a small amount of code that inlining it might work fine.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1167456,
+          "reputation": 1135,
+          "user_id": 1145413,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/45p8K.png?s=256",
+          "display_name": "Garry Taylor",
+          "link": "https://stackoverflow.com/users/1145413/garry-taylor"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1753192706,
+        "last_edit_date": 1753192706,
+        "creation_date": 1478195039,
+        "answer_id": 40408051,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React Router v4</p>\n<p>If you're using version 4 then you can use my library (<em>shameless</em> plug) where you simply dispatch an action and everything just works!</p>\n<pre><code>dispatch(navigateTo(&quot;/aboutUs&quot;));\n</code></pre>\n<p><a href=\"https://www.npmjs.com/package/trippler\" rel=\"nofollow noreferrer\">trippler</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10709752,
+          "reputation": 163,
+          "user_id": 7882320,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/52c6adeb28542ab1bc7a7434dc6885ab?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sinka Lee",
+          "link": "https://stackoverflow.com/users/7882320/sinka-lee"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1626816911,
+        "last_edit_date": 1626816911,
+        "creation_date": 1495981011,
+        "answer_id": 44228263,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is a sample from the React documentation, <a href=\"https://facebook.github.io/react/docs/jsx-in-depth.html#javascript-expressions-as-children\" rel=\"noreferrer\">JavaScript Expressions as Children</a>:</p>\n<pre><code>function Item(props) {\n  return &lt;li&gt;{props.message}&lt;/li&gt;;\n}\n\nfunction TodoList() {\n  const todos = ['finish doc', 'submit pr', 'nag dan to review'];\n  return (\n    &lt;ul&gt;\n      {todos.map((message) =&gt; &lt;Item key={message} message={message} /&gt;)}\n    &lt;/ul&gt;\n  );\n}\n</code></pre>\n<p>As for your case, I suggest writing like this:</p>\n<pre><code>function render() {\n  return (\n    &lt;tbody&gt;\n      {numrows.map((roe, index) =&gt; &lt;ObjectRow key={index} /&gt;)}\n    &lt;/tbody&gt;\n  );\n}\n</code></pre>\n<p>Please notice the <em>key</em> is very important, because React use the <em>key</em> to differ data in array.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 173303,
+          "reputation": 1285,
+          "user_id": 401883,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/9Sqws.png?s=256",
+          "display_name": "snyh",
+          "link": "https://stackoverflow.com/users/401883/snyh"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1580260363,
+        "last_edit_date": 1580260363,
+        "creation_date": 1508648670,
+        "answer_id": 46870673,
+        "question_id": 31163693,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you use ECMAScript&nbsp;6, you can simply write like this.</p>\n\n<pre><code>// First, create a wrap object.\nconst wrap = {\n    [variableName]: true\n}\n// Then, use it\n&lt;SomeComponent {...{wrap}} /&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11425681,
+          "reputation": 151,
+          "user_id": 8375908,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-ZqqZs331XFU/AAAAAAAAAAI/AAAAAAAAAHo/-qv_po0VaZI/s256-rj/photo.jpg",
+          "display_name": "Kiran Joshi",
+          "link": "https://stackoverflow.com/users/8375908/kiran-joshi"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1651870210,
+        "last_edit_date": 1651870210,
+        "creation_date": 1530253571,
+        "answer_id": 51095522,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try adding a &quot;<a href=\"https://en.wikipedia.org/wiki/.htaccess\" rel=\"noreferrer\">.htaccess</a>&quot; file inside the public folder with the below code.</p>\n<pre><code>RewriteEngine On\nRewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]\nRewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d\nRewriteRule ^ - [L]\n\nRewriteRule ^ /index.html [L]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1441081,
+          "reputation": 3251,
+          "user_id": 1361223,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0231cec04df02da3981af4c479a1c392?s=256&d=identicon&r=PG",
+          "display_name": "Tim",
+          "link": "https://stackoverflow.com/users/1361223/tim"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1623940834,
+        "creation_date": 1623940834,
+        "answer_id": 68021558,
+        "question_id": 31163693,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using <code>undefined</code> works for most properties:</p>\n<pre><code>const name = &quot;someName&quot;;\n\nreturn (\n    &lt;input name={name ? name : undefined} /&gt;\n);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14004637,
+          "reputation": 1093,
+          "user_id": 10115166,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/5ScZG.jpg?s=256",
+          "display_name": "Ali Raza",
+          "link": "https://stackoverflow.com/users/10115166/ali-raza"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1626817694,
+        "last_edit_date": 1626817694,
+        "creation_date": 1626344773,
+        "answer_id": 68392101,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You may use .map() in a React <em>for</em> loop.</p>\n<pre class=\"lang-html prettyprint-override\"><code>&lt;tbody&gt;\n    { newArray.map(() =&gt; &lt;ObjectRow /&gt;) }\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10260039,
+          "reputation": 961,
+          "user_id": 7617428,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Wxn5q7Hw.png?s=256",
+          "display_name": "Brian",
+          "link": "https://stackoverflow.com/users/7617428/brian"
+        },
+        "is_accepted": false,
+        "score": 15,
+        "last_activity_date": 1641091009,
+        "last_edit_date": 1641091009,
+        "creation_date": 1635854229,
+        "answer_id": 69810037,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are facing this error and you do not want to change your main configuration, an easy fix would be to use the following approach. I am not sure if it is recommended as a good practice, though.</p>\n<p>Feel free to correct it.</p>\n<p>Initially, let’s say this is the scripts section of my <code>package.json</code> file:</p>\n<pre><code>...\n&quot;version&quot;: &quot;1.0.0&quot;,\n  &quot;scripts&quot;: {\n    ...\n    &quot;build&quot;: &quot;npm run build:test-app:testing&quot;,\n    &quot;build:test-app:testing&quot;: &quot;ng build test-app --deploy-url  https://test-app.com/ --configuration=test-config&quot;,\n    ...\n  },\n  &quot;private&quot;: true,\n...\n</code></pre>\n<p>In order to use this <code>export NODE_OPTIONS=--openssl-legacy-provider</code> you can do the following:</p>\n<pre><code>&quot;version&quot;: &quot;1.0.0&quot;,\n  &quot;scripts&quot;: {\n....\n    &quot;build&quot;: &quot;NODE_OPTIONS=--openssl-legacy-provider npm run build:test-app:testing”,\n    &quot;build:test-app:testing&quot;: &quot;NODE_OPTIONS=--openssl-legacy-provider ng build test-app --deploy-url  https://test-app.com/ --configuration=test-config&quot;\n...\n  },\n  &quot;private&quot;: true,\n</code></pre>\n<p>Take note of the build scripts. I have added an option: <code>NODE_OPTIONS=--openssl-legacy-provider</code></p>\n<p>This helps solve this error in Node.js version 17.</p>\n<p>For those with the flexibility of changing the build system's Node.js version, just switch to a version lower that 17, e.g., version 16.</p>\n<p>For Docker, the use case of using this initially, which always pulls the latest version:</p>\n<pre><code>...\nFROM node:alpine\n...\n</code></pre>\n<p>You can switch to something like:</p>\n<pre><code>...\nFROM node:16-alpine3.12\n...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9679413,
+          "reputation": 970,
+          "user_id": 7181668,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-cMr_oUA8g3E/AAAAAAAAAAI/AAAAAAAAE_E/4w7OALeqEK4/s256-rj/photo.jpg",
+          "display_name": "reflexgravity",
+          "link": "https://stackoverflow.com/users/7181668/reflexgravity"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1615763962,
+        "last_edit_date": 1615763962,
+        "creation_date": 1543563632,
+        "answer_id": 53553225,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Those who are facing issues in implementing this in React Router v4.</p>\n<p>Here is a working solution for navigating through the React app from redux actions.</p>\n<h3>File <em>history.js</em></h3>\n<pre><code>import createHistory from 'history/createBrowserHistory'\n\nexport default createHistory()\n</code></pre>\n<h3>Files <em>App.js/Route.jsx</em></h3>\n<pre><code>import { Router, Route } from 'react-router-dom'\nimport history from './history'\n...\n&lt;Router history={history}&gt;\n &lt;Route path=&quot;/test&quot; component={Test}/&gt;\n&lt;/Router&gt;\n</code></pre>\n<h3>File *another_file.js <em>or</em> redux file</h3>\n<pre><code>import history from './history'\n\nhistory.push('/test') // This should change the URL and rerender Test component\n</code></pre>\n<p>All thanks to this comment on GitHub:\n<a href=\"https://github.com/ReactTraining/react-router/issues/3498#issuecomment-301057248\" rel=\"noreferrer\">ReactTraining issues comment</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3656474,
+          "reputation": 348,
+          "user_id": 3047346,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/e27bd6b8e6d931e0b2bcbff2349fc310?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Risteard",
+          "link": "https://stackoverflow.com/users/3047346/risteard"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1787266985,
+        "last_edit_date": 1787266985,
+        "creation_date": 1544443874,
+        "answer_id": 53705395,
+        "question_id": 50605219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here's an example of NPX in action:</p>\n<pre class=\"lang-none prettyprint-override\"><code>npx cowsay hello\n</code></pre>\n<p>If you type that into your Bash terminal, you'll see the result. The benefit of this is that npx has temporarily installed <em>cowsay</em>. There isn't any package pollution since <em>cowsay</em> is not permanently installed. This is great for one-off packages where you want to avoid package pollution.</p>\n<p>As mentioned in other answers, npx is also very useful in cases where (with npm) the package needs to be installed and then configured before running. E.g., instead of using npm to install and then configure the <em><a href=\"https://docs.npmjs.com/cli/v9/configuring-npm/package-json/\" rel=\"nofollow noreferrer\">package.json</a></em> file and then call the configured run command, just use npx instead. A real example:</p>\n<pre class=\"lang-none prettyprint-override\"><code>npx create-react-app my-app\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9743812,
+          "reputation": 27000,
+          "user_id": 7224430,
+          "user_type": "registered",
+          "accept_rate": 45,
+          "profile_image": "https://lh6.googleusercontent.com/-1_ktQ-Cjhr4/AAAAAAAAAAI/AAAAAAAAAAA/Ne8jKTCsVP0/s256-rj/photo.jpg",
+          "display_name": "Ben Carp",
+          "link": "https://stackoverflow.com/users/7224430/ben-carp"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1648235347,
+        "last_edit_date": 1648235347,
+        "creation_date": 1561297495,
+        "answer_id": 56724476,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>Method 1 - clone children</h3>\n<pre><code>const Parent = (props) =&gt; {\n   const attributeToAddOrReplace= &quot;Some Value&quot;\n   const childrenWithAdjustedProps = React.Children.map(props.children, child =&gt;\n      React.cloneElement(child, { attributeToAddOrReplace})\n   );\n\n   return &lt;div&gt;{childrenWithAdjustedProps }&lt;/div&gt;\n}\n</code></pre>\n<p><a href=\"https://stackblitz.com/edit/react-te35fc?file=src/App.js\" rel=\"noreferrer\">Full Demo</a></p>\n<h3>Method 2 - use composable context</h3>\n<p>Context allows you to pass a prop to a deep child component without explicitly passing it as a prop through the components in between.</p>\n<p>Context comes with drawbacks:</p>\n<ol>\n<li>Data doesn't flow in the regular way - via props.</li>\n<li>Using context creates a contract between the consumer and the provider. It might be more difficult to understand and replicate the requirements needed to reuse a component.</li>\n</ol>\n<p><strong>Using a composable context</strong></p>\n<pre><code>export const Context = createContext&lt;any&gt;(null);\n\nexport const ComposableContext = ({ children, ...otherProps }:{children:ReactNode, [x:string]:any}) =&gt; {\n    const context = useContext(Context)\n    return(\n      &lt;Context.Provider {...context} value={{...context, ...otherProps}}&gt;{children}&lt;/Context.Provider&gt;\n    );\n}\n\nfunction App() {\n  return (\n      &lt;Provider1&gt;\n            &lt;Provider2&gt; \n                &lt;Displayer /&gt;\n            &lt;/Provider2&gt;\n      &lt;/Provider1&gt;\n  );\n}\n\nconst Provider1 =({children}:{children:ReactNode}) =&gt; (\n    &lt;ComposableContext greeting=&quot;Hello&quot;&gt;{children}&lt;/ComposableContext&gt;\n)\n\nconst Provider2 =({children}:{children:ReactNode}) =&gt; (\n    &lt;ComposableContext name=&quot;world&quot;&gt;{children}&lt;/ComposableContext&gt;\n)\n\nconst Displayer = () =&gt; {\n  const context = useContext(Context);\n  return &lt;div&gt;{context.greeting}, {context.name}&lt;/div&gt;;\n};\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3186904,
+          "reputation": 4019,
+          "user_id": 2692307,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/c821ed26328bdafbb0b2506ac8325b3a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Lukas Bach",
+          "link": "https://stackoverflow.com/users/2692307/lukas-bach"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1571779956,
+        "creation_date": 1571779956,
+        "answer_id": 58512595,
+        "question_id": 30626030,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For completeness, you can also achieve this in functional components:</p>\n\n<pre><code>const [, updateState] = useState();\nconst forceUpdate = useCallback(() =&gt; updateState({}), []);\n// ...\nforceUpdate();\n</code></pre>\n\n<p>Or, as a reusable hook:</p>\n\n<pre><code>const useForceUpdate = () =&gt; {\n  const [, updateState] = useState();\n  return useCallback(() =&gt; updateState({}), []);\n}\n// const forceUpdate = useForceUpdate();\n</code></pre>\n\n<p>See: <a href=\"https://stackoverflow.com/a/53215514/2692307\">https://stackoverflow.com/a/53215514/2692307</a></p>\n\n<p>Please note that using a force-update mechanism is still bad practice as it goes against the react mentality, so it should still be avoided if possible.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5684352,
+          "reputation": 598,
+          "user_id": 4494385,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-nYmzI_vmy4I/AAAAAAAAAAI/AAAAAAAAAA0/bKgCYRbzkQI/s256-rj/photo.jpg",
+          "display_name": "Art Mary",
+          "link": "https://stackoverflow.com/users/4494385/art-mary"
+        },
+        "is_accepted": false,
+        "score": 14,
+        "last_activity_date": 1652257724,
+        "creation_date": 1652257724,
+        "answer_id": 72197793,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Same Error with node version <strong>v18.0.0</strong>\nand nuxt framework version <strong>2.15</strong> when running dev server and will be fixed by:</p>\n<pre><code>&quot;scripts&quot;: {\n  &quot;dev&quot;: &quot;NODE_OPTIONS=--openssl-legacy-provider nuxt&quot;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 623500,
+          "reputation": 189,
+          "user_id": 922425,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c0aa7a3dfc5b3ab0bfd72618a27d2efa?s=256&d=identicon&r=PG",
+          "display_name": "olenak",
+          "link": "https://stackoverflow.com/users/922425/olenak"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1478284426,
+        "last_edit_date": 1478284426,
+        "creation_date": 1451419545,
+        "answer_id": 34518246,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I needed to fix accepted answer above to make it work using <strong>that</strong> instead of <strong>this</strong> pointer. <strong>This</strong> within the scope of map function didn't have <strong>doSomething</strong> function defined.</p>\n\n<pre><code>var Parent = React.createClass({\ndoSomething: function() {\n    console.log('doSomething!');\n},\n\nrender: function() {\n    var that = this;\n    var childrenWithProps = React.Children.map(this.props.children, function(child) {\n        return React.cloneElement(child, { doSomething: that.doSomething });\n    });\n\n    return &lt;div&gt;{childrenWithProps}&lt;/div&gt;\n}})\n</code></pre>\n\n<p>Update: this fix is for ECMAScript 5, in ES6 there is no need in <strong>var that=this</strong></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2061118,
+          "reputation": 709,
+          "user_id": 1837616,
+          "user_type": "registered",
+          "accept_rate": 38,
+          "profile_image": "https://www.gravatar.com/avatar/e9a21e14b0f3f277c92e0a23b4b41164?s=256&d=identicon&r=PG",
+          "display_name": "Rohit Jindal",
+          "link": "https://stackoverflow.com/users/1837616/rohit-jindal"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1626816621,
+        "last_edit_date": 1626816621,
+        "creation_date": 1485008325,
+        "answer_id": 41780422,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Since you are writing JavaScript syntax inside JSX code, you need to wrap your JavaScript code in curly braces.</p>\n<pre><code>row = () =&gt; {\n   var rows = [];\n   for (let i = 0; i&lt;numrows; i++) {\n       rows.push(&lt;ObjectRow/&gt;);\n   }\n   return rows;\n}\n&lt;tbody&gt;\n{this.row()}\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16018145,
+          "reputation": 409,
+          "user_id": 11560250,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-1cVD9h-TCt8/AAAAAAAAAAI/AAAAAAAAApk/eUR1qNQUDDk/s256-rj/photo.jpg",
+          "display_name": "cds",
+          "link": "https://stackoverflow.com/users/11560250/cds"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1753066778,
+        "last_edit_date": 1753066778,
+        "creation_date": 1643712850,
+        "answer_id": 70939357,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Check:</p>\n<pre><code>node -v\nv17.4.0\n</code></pre>\n<p>Then roll back to node --lts (node v16.13.2 (npm v8.1.2)) for that use <a href=\"https://github.com/nvm-sh/nvm#install--update-script\" rel=\"nofollow noreferrer\">nvm</a>:</p>\n<pre><code>nvm install 16\n</code></pre>\n<p>Then check <code>node -v</code> and confirm it's version 16.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 427682,
+          "reputation": 6010,
+          "user_id": 809572,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3a139c53023dadbba8c34c59c6f32608?s=256&d=identicon&r=PG",
+          "display_name": "Josh Bowden",
+          "link": "https://stackoverflow.com/users/809572/josh-bowden"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1683820586,
+        "last_edit_date": 1683820586,
+        "creation_date": 1664512257,
+        "answer_id": 73904032,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>This answer is an immediate OpenSSL system-level workaround without touching a previously working build configuration.</strong></p>\n<p>In the ideal world, you have time to upgrade and migrate insecure build dependencies and make sure you didn't break something else in <em>your</em> application (or wholesale just avoid webpack, or in my case migrate from <a href=\"https://cli.vuejs.org/\" rel=\"noreferrer\">vue-cli</a> to <a href=\"https://vitejs.dev/\" rel=\"noreferrer\">vite</a> which uses esbuild).</p>\n<p>You &quot;should&quot; instead either, (a) <a href=\"https://stackoverflow.com/a/73465262/809572\">tell webpack to use a newer hash function</a>, or (b) mitigate the offending packages with <code>npm audit</code>.</p>\n<hr />\n<h4>System-level OpenSSL workaround</h4>\n<p>The quickest workaround is to <em>temporarily</em> re-enable MD4 by enabling the &quot;legacy&quot; crypto providers within the system-wide OpenSSL configuration.</p>\n<p><strong>This is incredibly insecure and heavy-handed. Afterwards, you should disable the legacy crypto methods.</strong></p>\n<p>(Unfortunately, the following is only tested to work on Linux).</p>\n<ol>\n<li><p>Backup your existing OpenSSL configuration:\n<code>sudo cp /etc/ssl/openssl.cnf /etc/ssl/openssl.cnf.BAK</code></p>\n</li>\n<li><p>Append (or uncomment) the following configuration to enable the legacy &quot;providers&quot; (as OpenSSL calls them). You probably want to <code>sudo vim /etc/ssl/openssl.cnf</code> or similar.</p>\n<pre class=\"lang-none prettyprint-override\"><code>[provider_sect]\ndefault = default_sect\nlegacy = legacy_sect\n\n[default_sect]\nactivate = 1\n\n[legacy_sect]\nactivate = 1\n</code></pre>\n</li>\n<li><p>Rerun your node script as before.</p>\n</li>\n<li><p><strong>Disable the legacy providers afterwards</strong>.</p>\n<p><code>sudo mv -f /etc/ssl/openssl.cnf.BAK /etc/ssl/openssl.cnf</code></p>\n</li>\n</ol>\n<p>This solution is from an <a href=\"https://stackoverflow.com/a/73744986/809572\">answer to a similar problem</a>.</p>\n<hr />\n<h4>What is the underlying cause?</h4>\n<p>Node uses OpenSSL for its hash functions and encryption on *nix systems. The latest version of OpenSSL disables MD4 by default—<strong>which will break any previously working program that uses MD4</strong>. With that in mind, any npm package that thought using MD4 for file hashes was a &quot;good idea&quot; are now broken—even though MD4 has been <a href=\"https://web.archive.org/web/20190928182507/ftp://ftp.rsasecurity.com/pub/pdfs/bulletn4.pdf\" rel=\"noreferrer\">considered broken by RSA Labs since 1996</a>! MD4 was also &quot;officially&quot; relegated as obsolete by <a href=\"https://www.rfc-editor.org/rfc/rfc6150.html\" rel=\"noreferrer\">RFC 6150</a> in 2011.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5511551,
+          "reputation": 1411,
+          "user_id": 4377672,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-X7cmtIv6MaQ/AAAAAAAAAAI/AAAAAAAAAQ4/3iAFFC6aaT8/s256-rj/photo.jpg",
+          "display_name": "Hitesh Prajapati",
+          "link": "https://stackoverflow.com/users/4377672/hitesh-prajapati"
+        },
+        "is_accepted": false,
+        "score": 13,
+        "last_activity_date": 1688152868,
+        "last_edit_date": 1688152868,
+        "creation_date": 1685014384,
+        "answer_id": 76331806,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You have to use <strong>MD5</strong> in this file. MD4 is the default, but it will not work.\nIt will work without an issue, until you delete the <a href=\"https://stackoverflow.com/questions/63294260/what-is-the-purpose-of-the-node-modules-folder\">node_modules folder</a> folder.</p>\n<p>Go to this path:\n*/node_modules/metro-cache/src/</p>\n<p>Change the file <em>stableHash.js</em> like below <strong>from md4 to md5</strong>:</p>\n<p><a href=\"https://i.sstatic.net/zVIpd.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/zVIpd.png\" alt=\"Enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11558358,
+          "reputation": 131,
+          "user_id": 8468835,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1499069530131535/picture?type=large",
+          "display_name": "Fba Shad",
+          "link": "https://stackoverflow.com/users/8468835/fba-shad"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1506461294,
+        "last_edit_date": 1506461294,
+        "creation_date": 1506016930,
+        "answer_id": 46350456,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can also use a self-invoking function:     </p>\n\n<pre><code>return &lt;tbody&gt;\n           {(() =&gt; {\n              let row = []\n              for (var i = 0; i &lt; numrows; i++) {\n                  row.push(&lt;ObjectRow key={i} /&gt;)\n              }\n              return row\n\n           })()}\n        &lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9355378,
+          "reputation": 4727,
+          "user_id": 6943587,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/fzY6d.jpg?s=256",
+          "display_name": "Nickofthyme",
+          "link": "https://stackoverflow.com/users/6943587/nickofthyme"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1615764173,
+        "last_edit_date": 1615764173,
+        "creation_date": 1570303416,
+        "answer_id": 58251622,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can also use the <a href=\"https://reacttraining.com/react-router/web/api/Hooks/usehistory\" rel=\"noreferrer\"><code>useHistory</code></a> hook in a stateless component. Example from the documentation:</p>\n<pre><code>import { useHistory } from &quot;react-router&quot;\n\nfunction HomeButton() {\n  const history = useHistory()\n\n  return (\n    &lt;button type=&quot;button&quot; onClick={() =&gt; history.push(&quot;/home&quot;)}&gt;\n      Go home\n    &lt;/button&gt;\n  )\n}\n</code></pre>\n<blockquote>\n<p>Note: Hooks were added in <a href=\"https://github.com/ReactTraining/react-router/releases/tag/v5.1.0\" rel=\"noreferrer\"><code>react-router@5.1.0</code></a> and require <code>react@&gt;=16.8</code></p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3680767,
+          "reputation": 980,
+          "user_id": 3065781,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4b1624b314a8cb11d0ab4d5984fb4f34?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "pope_maverick",
+          "link": "https://stackoverflow.com/users/3065781/pope-maverick"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1613317390,
+        "last_edit_date": 1613317390,
+        "creation_date": 1571160502,
+        "answer_id": 58399841,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>With time, the language is becoming more mature, and we often stumble upon common problems like this. The problem is to loop a Component 'n' times.</p>\n<pre><code>{[...new Array(n)].map((item, index) =&gt; &lt;MyComponent key={index} /&gt;)}\n</code></pre>\n<p>where, n -is the number of times you want to loop. <code>item</code> will be undefined and <code>index</code> will be as usual. Also, <a href=\"https://en.wikipedia.org/wiki/ESLint\" rel=\"nofollow noreferrer\">ESLint</a> discourages using an array index as key.</p>\n<p>But you have the advantage of not requiring to initialize the array before and most importantly avoiding the <code>for</code> loop...</p>\n<p>To avoid the inconvenience of item as undefined you can use an <code>_</code>, so that it will be ignored when linting and won't throw any linting error, such as</p>\n<pre><code>{[...new Array(n)].map((_, index) =&gt; &lt;MyComponent key={index} /&gt;)}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9646880,
+          "reputation": 250,
+          "user_id": 7474295,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fbff80b3cece1054e32e4ee7ef3a9f7e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Dart Dega",
+          "link": "https://stackoverflow.com/users/7474295/dart-dega"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1626817796,
+        "last_edit_date": 1626817796,
+        "creation_date": 1619943538,
+        "answer_id": 67354270,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you really want a <em>for</em> loop equivalent (you have a single number, not an array), just use <a href=\"https://lodash.com/docs/#range\" rel=\"noreferrer\"><code>range</code> from Lodash</a>.</p>\n<p>Don't reinvent the wheel and don't obfuscate your code. Just use the standard utility library.</p>\n<pre class=\"lang-js prettyprint-override\"><code>import range from 'lodash/range'\n\nrange(4);\n// =&gt; [0, 1, 2, 3]\n\nrange(1, 5);\n// =&gt; [1, 2, 3, 4]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1808646,
+          "reputation": 1169,
+          "user_id": 1645154,
+          "user_type": "registered",
+          "accept_rate": 58,
+          "profile_image": "https://www.gravatar.com/avatar/cfed9d8bb05055ed4f31448dc8261a25?s=256&d=identicon&r=PG",
+          "display_name": "Midhun Pottammal",
+          "link": "https://stackoverflow.com/users/1645154/midhun-pottammal"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1787266118,
+        "last_edit_date": 1787266118,
+        "creation_date": 1631956727,
+        "answer_id": 69233288,
+        "question_id": 50605219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>NPM</strong>: NPM stands for Node Package Manager and is the default package manager for Node.js. It was developed by Isaac Z. Schlueter and was originally released on 2010-01-12. It is entirely written in JavaScript. It consists of a command-line client npm which manages all Node.js packages and modules. When Node.js is installed, it is included in the installation.</p>\n<pre><code>npm run your-package-name\n</code></pre>\n<p><strong>NPX</strong> is a tool that is used to execute packages.</p>\n<p>NPX is an acronym for Node Package Execute. The NPX package comes with npm, so when you install npm above 5.2.0, NPX will be installed automatically.</p>\n<p>It is an npm package runner that can execute any package that you want from the npm registry without even installing that package. The npx is useful during a single time use package. If you have installed npm below 5.2.0 then npx is not installed in your system.</p>\n<p>Run the following command to determine if npx is installed:</p>\n<pre><code>npx -v\n</code></pre>\n<p>The following command can be run if npx is not installed.</p>\n<pre><code>npm install -g npx\n</code></pre>\n<p>Use npx to execute the package:</p>\n<pre><code>npx your-package-name\n</code></pre>\n<p><a href=\"https://i.sstatic.net/TXGoT.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/TXGoT.png\" alt=\"NPM VS NPX\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9771447,
+          "reputation": 2441,
+          "user_id": 7243174,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ReKpa.jpg?s=256",
+          "display_name": "Abdul Basit Rishi",
+          "link": "https://stackoverflow.com/users/7243174/abdul-basit-rishi"
+        },
+        "is_accepted": false,
+        "score": 12,
+        "last_activity_date": 1753065484,
+        "last_edit_date": 1753065484,
+        "creation_date": 1636535766,
+        "answer_id": 69910557,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This error is coming in Node.js version 17+, so try to downgrade the Node.js version.</p>\n<ol>\n<li>Uninstall Node.js from the computer.</li>\n<li>Download Node.js version 16 and install it again from <em><a href=\"https://nodejs.org/download/release/v16.13.0/\" rel=\"nofollow noreferrer\">https://nodejs.org/download/release/v16.13.0/</a></em></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7986289,
+          "reputation": 609,
+          "user_id": 6025696,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c34e201a1f8b79ba8de4cff80b6ac782?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sampath",
+          "link": "https://stackoverflow.com/users/6025696/sampath"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1568540897,
+        "last_edit_date": 1568540897,
+        "creation_date": 1492507684,
+        "answer_id": 43468415,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I use it like</p>\n\n<pre><code>&lt;tbody&gt;\n  { numrows ? (\n     numrows.map(obj =&gt; { return &lt;ObjectRow /&gt; }) \n    ) : null\n  }\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7201768,
+          "reputation": 147,
+          "user_id": 5498758,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c336771852e4caf1bba75ee1eb3b6e79?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "poynting",
+          "link": "https://stackoverflow.com/users/5498758/poynting"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1508162878,
+        "creation_date": 1508162878,
+        "answer_id": 46772324,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>None of the answers address the issue of having children that are <strong>NOT</strong> React components, such as text strings. A workaround could be something like this:</p>\n\n<pre><code>// Render method of Parent component\nrender(){\n    let props = {\n        setAlert : () =&gt; {alert(\"It works\")}\n    };\n    let childrenWithProps = React.Children.map( this.props.children, function(child) {\n        if (React.isValidElement(child)){\n            return React.cloneElement(child, props);\n        }\n          return child;\n      });\n    return &lt;div&gt;{childrenWithProps}&lt;/div&gt;\n\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11202401,
+          "reputation": 488,
+          "user_id": 8218976,
+          "user_type": "registered",
+          "accept_rate": 80,
+          "profile_image": "https://lh5.googleusercontent.com/-DraqRuj79fU/AAAAAAAAAAI/AAAAAAAAADU/aXpFi_TNDNo/s256-rj/photo.jpg",
+          "display_name": "Martin Lloyd Jose",
+          "link": "https://stackoverflow.com/users/8218976/martin-lloyd-jose"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1651870150,
+        "last_edit_date": 1651870150,
+        "creation_date": 1527578989,
+        "answer_id": 50578718,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For those who are using <a href=\"https://en.wikipedia.org/wiki/Internet_Information_Services\" rel=\"noreferrer\">IIS</a> 10, this is what you should do to make this right.</p>\n<p>Be sure that you are using <em>browserHistory</em> with this. As for reference, I will give the code for the routing, but this is not what matters. What matters is the next step after the component code below:</p>\n<pre><code>class App extends Component {\n    render() {\n        return (\n            &lt;Router history={browserHistory}&gt;\n                &lt;div&gt;\n                    &lt;Root&gt;\n                        &lt;Switch&gt;\n                            &lt;Route exact path={&quot;/&quot;} component={Home} /&gt;\n                            &lt;Route path={&quot;/home&quot;} component={Home} /&gt;\n                            &lt;Route path={&quot;/createnewproject&quot;} component={CreateNewProject} /&gt;\n                            &lt;Route path={&quot;/projects&quot;} component={Projects} /&gt;\n                            &lt;Route path=&quot;*&quot; component={NotFoundRoute} /&gt;\n                        &lt;/Switch&gt;\n                    &lt;/Root&gt;\n                &lt;/div&gt;\n            &lt;/Router&gt;\n        )\n    }\n}\nrender (&lt;App /&gt;, window.document.getElementById(&quot;app&quot;));\n</code></pre>\n<p>Since the problem is IIS receives requests from client browsers, it will interpret the URL as if it is asking for a page, then returns a 404 page since there isn't any available page. Do the following:</p>\n<ol>\n<li>Open IIS</li>\n<li>Expand <em>Server</em>, and then open the <em>Sites Folder</em></li>\n<li>Click the website/application</li>\n<li>Go to the <em>Error Pages</em></li>\n<li>Open the 404 error status item in the list</li>\n<li>Instead of the option &quot;Insert content from static file into the error response&quot;, change it to &quot;Execute a URL on this site&quot; and add &quot;/&quot; slash value to the URL.</li>\n</ol>\n<p>And it will now work fine.</p>\n<p><a href=\"https://i.sstatic.net/sihHh.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/sihHh.png\" alt=\"Enter image description here\" /></a></p>\n<p><a href=\"https://i.sstatic.net/12o6e.png\" rel=\"noreferrer\"><img src=\"https://i.sstatic.net/12o6e.png\" alt=\"Enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3177092,
+          "reputation": 2173,
+          "user_id": 2684661,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/449f432ccdf4e14e38264be6ab98c3f2?s=256&d=identicon&r=PG",
+          "display_name": "Joshua Dyck",
+          "link": "https://stackoverflow.com/users/2684661/joshua-dyck"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1651330169,
+        "last_edit_date": 1651330169,
+        "creation_date": 1532400409,
+        "answer_id": 51489736,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're using <a href=\"https://en.wikipedia.org/wiki/Firebase\" rel=\"nofollow noreferrer\">Firebase</a>, all you have to do is make sure you've got a rewrites property in your <em>firebase.json</em> file in the root of your app (in the hosting section).</p>\n<p>For example:</p>\n<pre><code>{\n  &quot;hosting&quot;: {\n    &quot;rewrites&quot;: [{\n      &quot;source&quot;:&quot;**&quot;,\n      &quot;destination&quot;: &quot;/index.html&quot;\n    }]\n  }\n}\n</code></pre>\n<p>Further reading on the subject:</p>\n<ul>\n<li><p><em><a href=\"https://firebase.google.com/docs/hosting/full-config#rewrites\" rel=\"nofollow noreferrer\">Configure rewrites</a></em></p>\n</li>\n<li><p><em><a href=\"https://stackoverflow.com/questions/37667626/firebase-cli-configure-as-a-single-page-app-rewrite-all-urls-to-index-html\">Firebase CLI: &quot;Configure as a single-page app (rewrite all urls to /index.html)&quot;</a></em></p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10473916,
+          "reputation": 179,
+          "user_id": 7721035,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/ba3d198185e1be0f989e3e4d874cf780?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "BeK",
+          "link": "https://stackoverflow.com/users/7721035/bek"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1651328311,
+        "last_edit_date": 1651328311,
+        "creation_date": 1616056846,
+        "answer_id": 66687489,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are hosting using <a href=\"https://en.wikipedia.org/wiki/Nginx\" rel=\"nofollow noreferrer\">nginx</a> and need a quick fix...</p>\n<p>Add the following line to your nginx configuration inside the <em>location</em> block:</p>\n<pre><code>location / {\n  try_files $uri /index.html;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16923030,
+          "reputation": 834,
+          "user_id": 12239357,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mCzgwvt4EmbehNegBuQ7zDZrP9F9d8-gTKjcHqh=k-s256",
+          "display_name": "Chris",
+          "link": "https://stackoverflow.com/users/12239357/chris"
+        },
+        "is_accepted": false,
+        "score": 11,
+        "last_activity_date": 1787266214,
+        "last_edit_date": 1787266214,
+        "creation_date": 1634638370,
+        "answer_id": 69628992,
+        "question_id": 50605219,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>NPM =&gt; Is a JavaScript package manager.</p>\n<p>NPX =&gt; Is a tool for executing Node.js packages and execute npm package binaries.</p>\n<p>It is easy to remember:</p>\n<p>-np<em><strong>m</strong></em> stands for <em><strong>M</strong></em>ANAGER</p>\n<p>-np<em><strong>x</strong></em> stands for E<em><strong>X</strong></em>ECUTE</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14541088,
+          "reputation": 1473,
+          "user_id": 10502792,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ofRrf.jpg?s=256",
+          "display_name": "Hossein Mohammadi",
+          "link": "https://stackoverflow.com/users/10502792/hossein-mohammadi"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1613318932,
+        "last_edit_date": 1613318932,
+        "creation_date": 1599735027,
+        "answer_id": 63828109,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em><a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from\" rel=\"nofollow noreferrer\">Array.from</a></em> is the best way. If you want to create an array of JSX with some length.</p>\n<pre class=\"lang-js prettyprint-override\"><code>function App() {\n  return (\n    &lt;tbody&gt;\n      {Array.from({ length: 10 }, (_, key) =&gt; (\n        &lt;ObjectRow {...{ key }} /&gt;\n      ))}\n    &lt;/tbody&gt;\n  );\n}\n</code></pre>\n<p>The above example is for when you do not have an array, so if you have an array you should map it in JSX like this:</p>\n<pre class=\"lang-js prettyprint-override\"><code>function App() {\n  return (\n    &lt;tbody&gt;\n      {list.map((item, key) =&gt; (\n        &lt;ObjectRow {...{ key }} /&gt;\n      ))}\n    &lt;/tbody&gt;\n  );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9079714,
+          "reputation": 2142,
+          "user_id": 6759926,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/eeQrl.jpg?s=256",
+          "display_name": "shivampip",
+          "link": "https://stackoverflow.com/users/6759926/shivampip"
+        },
+        "is_accepted": false,
+        "score": 10,
+        "last_activity_date": 1615764616,
+        "last_edit_date": 1615764616,
+        "creation_date": 1600151290,
+        "answer_id": 63896283,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Programmatically navigate in class-based components.</strong></p>\n<pre><code>import { Redirect } from &quot;react-router-dom&quot;;\n\nclass MyComponent extends React.Component{\n    state = {rpath: null}\n\n    const goTo = (path) =&gt; this.setState({rpath: path});\n\n    render(){\n        if(this.state.rpath){\n            return &lt;Redirect to={this.state.rpath}/&gt;\n        }\n        .....\n        .....\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 479195,
+          "reputation": 302,
+          "user_id": 891719,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/09b4e96ad87d3ccc8218501625d00688?s=256&d=identicon&r=PG",
+          "display_name": "and_rest",
+          "link": "https://stackoverflow.com/users/891719/and-rest"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1488413243,
+        "last_edit_date": 1488413243,
+        "creation_date": 1479979491,
+        "answer_id": 40782366,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Cleaner way considering one or more children</p>\n\n<pre><code>&lt;div&gt;\n   { React.Children.map(this.props.children, child =&gt; React.cloneElement(child, {...this.props}))}\n&lt;/div&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6226515,
+          "reputation": 176,
+          "user_id": 4844577,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9228556ae597d694e502ef6d642700f4?s=256&d=identicon&r=PG",
+          "display_name": "Christophe Pouliot",
+          "link": "https://stackoverflow.com/users/4844577/christophe-pouliot"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1613319287,
+        "last_edit_date": 1613319287,
+        "creation_date": 1499447406,
+        "answer_id": 44976342,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When I want to add a certain number of components, I use a helper function.</p>\n<p>Define a function that returns JSX:</p>\n<pre><code>const myExample = () =&gt; {\n    let myArray = []\n    for(let i = 0; i&lt;5;i++) {\n        myArray.push(&lt;MyComponent/&gt;)\n    }\n    return myArray\n}\n\n//... in JSX\n\n&lt;tbody&gt;\n    {myExample()}\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8770358,
+          "reputation": 5912,
+          "user_id": 6781889,
+          "user_type": "registered",
+          "accept_rate": 56,
+          "profile_image": "https://i.sstatic.net/sp4WY.jpg?s=256",
+          "display_name": "Amruth",
+          "link": "https://stackoverflow.com/users/6781889/amruth"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1568540931,
+        "last_edit_date": 1568540931,
+        "creation_date": 1535633854,
+        "answer_id": 52097691,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Even this piece of code does the same job.</p>\n\n<pre><code>&lt;tbody&gt;\n   {array.map(i =&gt; \n      &lt;ObjectRow key={i.id} name={i.name} /&gt;\n   )}\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13118858,
+          "reputation": 7037,
+          "user_id": 9477038,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-boqZcfx9flg/AAAAAAAAAAI/AAAAAAAAABM/RuS5QrvFjbQ/s256-rj/photo.jpg",
+          "display_name": "Jackkobec",
+          "link": "https://stackoverflow.com/users/9477038/jackkobec"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1555584240,
+        "last_edit_date": 1555584240,
+        "creation_date": 1553003731,
+        "answer_id": 55242700,
+        "question_id": 30626030,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a few ways to rerender your component:</p>\n\n<p>The simplest solution is to use forceUpdate() method:</p>\n\n<pre><code>this.forceUpdate()\n</code></pre>\n\n<p>One more solution is to create not used key in the state(nonUsedKey)\n and call setState function with update of this nonUsedKey:</p>\n\n<pre><code>this.setState({ nonUsedKey: Date.now() } );\n</code></pre>\n\n<p>Or rewrite all current state:</p>\n\n<pre><code>this.setState(this.state);\n</code></pre>\n\n<p>Props changing also provides component rerender.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10300504,
+          "reputation": 15216,
+          "user_id": 7599510,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/iJk2N.jpg?s=256",
+          "display_name": "norbitrial",
+          "link": "https://stackoverflow.com/users/7599510/norbitrial"
+        },
+        "is_accepted": false,
+        "score": 9,
+        "last_activity_date": 1615764355,
+        "last_edit_date": 1615764355,
+        "creation_date": 1574607841,
+        "answer_id": 59019051,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my answer there are three different ways to redirect programmatically to a route. Some of the solutions has been presented already, but the following ones focused only for <em><strong>functional components</strong></em> with an additional demo application.</p>\n<p><strong>Using the following versions:</strong></p>\n<blockquote>\n<p>react: <strong>16.13.1</strong></p>\n<p>react-dom: <strong>16.13.1</strong></p>\n<p>react-router: <strong>5.2.0</strong></p>\n<p>react-router-dom: <strong>5.2.0</strong></p>\n<p>typescript: <strong>3.7.2</strong></p>\n</blockquote>\n<p><strong>Configuration:</strong></p>\n<p>So first of all the solution is using <code>HashRouter</code>, configured as follows:</p>\n<pre><code>&lt;HashRouter&gt;\n    // ... buttons for redirect\n\n    &lt;Switch&gt;\n      &lt;Route exact path=&quot;/(|home)&quot; children={Home} /&gt;\n      &lt;Route exact path=&quot;/usehistory&quot; children={UseHistoryResult} /&gt;\n      &lt;Route exact path=&quot;/withrouter&quot; children={WithRouterResult} /&gt;\n      &lt;Route exact path=&quot;/redirectpush&quot; children={RedirectPushResult} /&gt;\n      &lt;Route children={Home} /&gt;\n    &lt;/Switch&gt;\n&lt;/HashRouter&gt;\n</code></pre>\n<p>From <a href=\"https://reacttraining.com/react-router/web/api/HashRouter\" rel=\"noreferrer\">the documentation</a> about <code>&lt;HashRouter&gt;</code>:</p>\n<blockquote>\n<p>A <code>&lt;Router&gt;</code> that uses the hash portion of the URL (i.e. <code>window.location.hash</code>) to keep your UI in sync with the URL.</p>\n</blockquote>\n<p><strong>Solutions:</strong></p>\n<ol>\n<li><strong>Using <code>&lt;Redirect&gt;</code> to push using <code>useState</code>:</strong></li>\n</ol>\n<p>Using in a functional component (<a href=\"https://github.com/norbitrial/react-router-programmatically-redirect-examples/blob/master/src/RedirectPushAction/index.tsx\" rel=\"noreferrer\"><code>RedirectPushAction</code></a> component from my repository) we can use <a href=\"https://reactjs.org/docs/hooks-state.html\" rel=\"noreferrer\"><code>useState</code></a> to handle redirect. The tricky part is once the redirection happened, we need to set the <code>redirect</code> state back to <code>false</code>. By using <code>setTimeOut</code> with <code>0</code> delay we are waiting until React commits <code>Redirect</code> to the DOM and then getting back the button in order to use it the next time.</p>\n<p>Please find my example below:</p>\n<pre><code>const [redirect, setRedirect] = useState(false);\nconst handleRedirect = useCallback(() =&gt; {\n    let render = null;\n    if (redirect) {\n        render = &lt;Redirect to=&quot;/redirectpush&quot; push={true} /&gt;\n\n        // In order wait until committing to the DOM\n        // and get back the button for clicking next time\n        setTimeout(() =&gt; setRedirect(false), 0);\n    }\n    return render;\n}, [redirect]);\n\nreturn &lt;&gt;\n    {handleRedirect()}\n    &lt;button onClick={() =&gt; setRedirect(true)}&gt;\n        Redirect push\n    &lt;/button&gt;\n&lt;/&gt;\n</code></pre>\n<p>From <a href=\"https://reacttraining.com/react-router/web/api/Redirect\" rel=\"noreferrer\"><code>&lt;Redirect&gt;</code></a> documentation:</p>\n<blockquote>\n<p>Rendering a <code>&lt;Redirect&gt;</code> will navigate to a new location. The new location will override the current location in the history stack, like server-side redirects (HTTP 3xx) do.</p>\n</blockquote>\n<ol start=\"2\">\n<li><strong>Using <code>useHistory</code> hook:</strong></li>\n</ol>\n<p>In my solution there is a component called <a href=\"https://github.com/norbitrial/react-router-programmatically-redirect-examples/blob/master/src/UseHistoryAction/index.tsx\" rel=\"noreferrer\"><code>UseHistoryAction</code></a> which represents the following:</p>\n<pre><code>let history = useHistory();\n\nreturn &lt;button onClick={() =&gt; { history.push('/usehistory') }}&gt;\n    useHistory redirect\n&lt;/button&gt;\n</code></pre>\n<blockquote>\n<p>The <code>useHistory</code> hook gives us access to the history object which helps us programmatically navigate or change routes.</p>\n</blockquote>\n<ol start=\"3\">\n<li><strong>Using <code>withRouter</code>, get the <code>history</code> from <code>props</code>:</strong></li>\n</ol>\n<p>Created one component called <a href=\"https://github.com/norbitrial/react-router-programmatically-redirect-examples/blob/master/src/WithRouterAction/index.tsx\" rel=\"noreferrer\"><code>WithRouterAction</code></a>, displays as below:</p>\n<pre><code>const WithRouterAction = (props:any) =&gt; {\n    const { history } = props;\n\n    return &lt;button onClick={() =&gt; { history.push('/withrouter') }}&gt;\n        withRouter redirect\n    &lt;/button&gt;\n}\n\nexport default withRouter(WithRouterAction);\n</code></pre>\n<p>Reading from <a href=\"https://reacttraining.com/react-router/web/api/withRouter\" rel=\"noreferrer\"><code>withRouter</code></a> documentation:</p>\n<blockquote>\n<p>You can get access to the <code>history</code> object's properties and the closest <code>&lt;Route&gt;</code>'s match via the <code>withRouter</code> higher-order component. <code>withRouter</code> will pass updated <code>match</code>, <code>location</code>, and <code>history</code> props to the wrapped component whenever it renders.</p>\n</blockquote>\n<p><strong>Demo:</strong></p>\n<p>For better representation I have built a GitHub repository with these examples, please find it below:</p>\n<p><em><a href=\"https://github.com/norbitrial/react-router-programmatically-redirect-examples\" rel=\"noreferrer\">React Router Programmatically Redirect Examples</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3705312,
+          "reputation": 12976,
+          "user_id": 3084015,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://i.sstatic.net/2HAuL.jpg?s=256",
+          "display_name": "Michael Parker",
+          "link": "https://stackoverflow.com/users/3084015/michael-parker"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1580259577,
+        "last_edit_date": 1580259577,
+        "creation_date": 1435760303,
+        "answer_id": 31163940,
+        "question_id": 31163693,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This should work, since your state will change after the Ajax call, and the parent component will re-render.</p>\n\n<pre><code>render : function () {\n    var item;\n    if (this.state.isRequired) {\n        item = &lt;MyOwnInput attribute={'whatever'} /&gt;\n    } else {\n        item = &lt;MyOwnInput /&gt;\n    }\n    return (\n        &lt;div&gt;\n            {item}\n        &lt;/div&gt;\n    );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2821136,
+          "reputation": 6291,
+          "user_id": 2424871,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://www.gravatar.com/avatar/9643245d40e242c4afe06df20d1330ee?s=256&d=identicon&r=PG",
+          "display_name": "Developer",
+          "link": "https://stackoverflow.com/users/2424871/developer"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1615845467,
+        "last_edit_date": 1615845467,
+        "creation_date": 1474723704,
+        "answer_id": 39676858,
+        "question_id": 31048953,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The three dots <code>(...)</code> are called the spread operator, and this is conceptually similar to the ES6 array spread operator, JSX\ntaking advantage of these supported and developing standards in order to provide a cleaner syntax in JSX</p>\n<blockquote>\n<p>Spread properties in object initializers copies own enumerable\nproperties from a provided object onto the newly created object.</p>\n<pre><code>let n = { x, y, ...z };\nn; // { x: 1, y: 2, a: 3, b: 4 }\n</code></pre>\n</blockquote>\n<p>References:</p>\n<ol>\n<li><p><em><a href=\"https://github.com/sebmarkbage/ecmascript-rest-spread#spread-properties\" rel=\"nofollow noreferrer\">Spread Properties</a></em></p>\n</li>\n<li><p><em><a href=\"https://facebook.github.io/react/docs/jsx-spread.html\" rel=\"nofollow noreferrer\">JSX In Depth</a></em></p>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10808267,
+          "reputation": 89,
+          "user_id": 7949661,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/20d4a1108db0a1e4b0e9f183ec10f415?s=256&d=identicon&r=PG",
+          "display_name": "Gize Carolina Bonilla Madrazo",
+          "link": "https://stackoverflow.com/users/7949661/gize-carolina-bonilla-madrazo"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1493693497,
+        "last_edit_date": 1493693497,
+        "creation_date": 1493690372,
+        "answer_id": 43728941,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You can do something like:</p>\n\n<pre><code>let foo = [1,undefined,3]\n{ foo.map(e =&gt; !!e ? &lt;Object /&gt; : null )}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1465853,
+          "reputation": 2030,
+          "user_id": 1378700,
+          "user_type": "registered",
+          "accept_rate": 18,
+          "profile_image": "https://www.gravatar.com/avatar/9a9a0f43c9d1c3baf34bfd00e2abc9dd?s=256&d=identicon&r=PG",
+          "display_name": "webmaster",
+          "link": "https://stackoverflow.com/users/1378700/webmaster"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1522151078,
+        "last_edit_date": 1522151078,
+        "creation_date": 1517534738,
+        "answer_id": 48574380,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>The right answer was for me at the time of writing</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>this.context.router.history.push('/');\n</code></pre>\n\n<p>But you need to add PropTypes to your component</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>Header.contextTypes = {\n  router: PropTypes.object.isRequired\n}\nexport default Header;\n</code></pre>\n\n<p>Don't forget to import PropTypes</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>import PropTypes from 'prop-types';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1828121,
+          "reputation": 6728,
+          "user_id": 1660318,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nKue0.jpg?s=256",
+          "display_name": "Nesha Zoric",
+          "link": "https://stackoverflow.com/users/1660318/nesha-zoric"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1519917138,
+        "creation_date": 1519917138,
+        "answer_id": 49052730,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you have multiple children you want to <a href=\"https://kolosek.com/react-props-basic\" rel=\"noreferrer\">pass props</a> to, you can do it this way, using the React.Children.map:</p>\n\n<pre><code>render() {\n    let updatedChildren = React.Children.map(this.props.children,\n        (child) =&gt; {\n            return React.cloneElement(child, { newProp: newProp });\n        });\n\n    return (\n        &lt;div&gt;\n            { updatedChildren }\n        &lt;/div&gt;\n    );\n}\n</code></pre>\n\n<p>If your component is having just one child, there's no need for mapping, you can just cloneElement straight away:</p>\n\n<pre><code>render() {\n    return (\n        &lt;div&gt;\n            {\n                React.cloneElement(this.props.children, {\n                    newProp: newProp\n                })\n            }\n        &lt;/div&gt;\n    );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5486321,
+          "reputation": 4879,
+          "user_id": 4360949,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/zNIMZ.jpg?s=256",
+          "display_name": "Allen",
+          "link": "https://stackoverflow.com/users/4360949/allen"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1615763468,
+        "last_edit_date": 1615763468,
+        "creation_date": 1525675409,
+        "answer_id": 50208445,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you happen to pair RR4 with redux through <a href=\"https://github.com/ReactTraining/react-router/tree/master/packages/react-router-redux\" rel=\"nofollow noreferrer\">react-router-redux</a>, using the routing action creators from <code>react-router-redux</code> is an option as well.</p>\n<pre><code>import { push, replace, ... } from 'react-router-redux'\n\nclass WrappedComponent extends React.Component {\n  handleRedirect(url, replaceState = true) {\n    replaceState\n      ? this.props.dispatch(replace(url))\n      : this.props.dispatch(push(url))\n  }\n  render() { ... }\n}\n\nexport default connect(null)(WrappedComponent)\n</code></pre>\n<p>If you use redux thunk/saga to manage async flow, import the above action creators in redux actions and hook to React components using mapDispatchToProps might be better.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8972325,
+          "reputation": 1894,
+          "user_id": 6690371,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://graph.facebook.com/283143115395979/picture?type=large",
+          "display_name": "Amit Chauhan",
+          "link": "https://stackoverflow.com/users/6690371/amit-chauhan"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1625496212,
+        "last_edit_date": 1625496212,
+        "creation_date": 1526806358,
+        "answer_id": 50433164,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>A loop inside JSX is very simple. Try this:</p>\n<pre><code>return this.state.data.map((item, index) =&gt; (\n  &lt;ComponentName key={index} data={item} /&gt;\n));\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12807068,
+          "reputation": 8928,
+          "user_id": 9266400,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/E4ozCG7Z.png?s=256",
+          "display_name": "Mustkeem K",
+          "link": "https://stackoverflow.com/users/9266400/mustkeem-k"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1613320509,
+        "last_edit_date": 1613320509,
+        "creation_date": 1528262217,
+        "answer_id": 50712692,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you need JavaScript code inside your JSX, you add <code>{ }</code> and then write your JavaScript code inside these brackets.\nIt is just that simple.</p>\n<p>And the same way you can loop inside JSX/react.</p>\n<p>Say:</p>\n<pre><code>&lt;tbody&gt;\n    {`your piece of code in JavaScript` }\n&lt;/tbody&gt;\n</code></pre>\n<p>Example:</p>\n<pre><code>&lt;tbody&gt;\n    { items.map((item, index) =&gt; {\n        console.log(item)}) ; // Print item\n        return &lt;span&gt;{index}&lt;/span&gt;;\n    } // Looping using map()\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9264865,
+          "reputation": 34254,
+          "user_id": 6903497,
+          "user_type": "registered",
+          "accept_rate": 60,
+          "profile_image": "https://i.sstatic.net/pHAbN.jpg?s=256",
+          "display_name": "Hemadri Dasari",
+          "link": "https://stackoverflow.com/users/6903497/hemadri-dasari"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1613321027,
+        "last_edit_date": 1613321027,
+        "creation_date": 1534158673,
+        "answer_id": 51821004,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Below are possible solutions that you can do in React in terms of iterating array of objects or plain array</p>\n<pre><code>const rows = [];\nconst numrows = [{&quot;id&quot; : 01, &quot;name&quot; : &quot;abc&quot;}];\nnumrows.map((data, i) =&gt; {\n    rows.push(&lt;ObjectRow key={data.id} name={data.name}/&gt;);\n});\n\n&lt;tbody&gt;\n    { rows }\n&lt;/tbody&gt;\n</code></pre>\n<p><em>Or</em></p>\n<pre><code>const rows = [];\nconst numrows = [1,2,3,4,5];\nfor(let i=1, i &lt;= numrows.length; i++){\n    rows.push(&lt;ObjectRow key={numrows[i]} /&gt;);\n};\n\n&lt;tbody&gt;\n    { rows }\n&lt;/tbody&gt;\n</code></pre>\n<p>An even more better approach I became familiar with recent days for iterating an array of objects is <code>.map</code> directly in the render with return or without return:</p>\n<h3><em>.map</em> with return</h3>\n<pre><code> const numrows = [{&quot;id&quot; : 01, &quot;name&quot; : &quot;abc&quot;}];\n &lt;tbody&gt;\n     {numrows.map(data=&gt; {\n         return &lt;ObjectRow key={data.id} name={data.name}/&gt;\n     })}\n&lt;/tbody&gt;\n</code></pre>\n<h3><em>.map</em> without return</h3>\n<pre><code> const numrows = [{&quot;id&quot; : 01, &quot;name&quot; : &quot;abc&quot;}];\n &lt;tbody&gt;\n     {numrows.map(data=&gt; (\n         &lt;ObjectRow key={data.id} name={data.name}/&gt;\n     ))}\n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11392163,
+          "reputation": 143,
+          "user_id": 8351772,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/50yzT.png?s=256",
+          "display_name": "Sasha Ignashevich",
+          "link": "https://stackoverflow.com/users/8351772/sasha-ignashevich"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1651322718,
+        "last_edit_date": 1651322718,
+        "creation_date": 1548024063,
+        "answer_id": 54281662,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I found the solution for my <a href=\"https://en.wikipedia.org/wiki/Single-page_application\" rel=\"nofollow noreferrer\">SPA</a> with React Router (Apache). Just add this in file <em><a href=\"https://en.wikipedia.org/wiki/.htaccess\" rel=\"nofollow noreferrer\">.htaccess</a></em>:</p>\n<pre><code>&lt;IfModule mod_rewrite.c&gt;\n\n  RewriteEngine On\n  RewriteBase /\n  RewriteRule ^index\\.html$ - [L]\n  RewriteCond %{REQUEST_FILENAME} !-f\n  RewriteCond %{REQUEST_FILENAME} !-d\n  RewriteCond %{REQUEST_FILENAME} !-l\n  RewriteRule . /index.html [L]\n\n&lt;/IfModule&gt;\n</code></pre>\n<p>Source: <em><a href=\"https://gist.github.com/alexsasharegan/173878f9d67055bfef63449fa7136042\" rel=\"nofollow noreferrer\">Apache configuration for React Router</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4031994,
+          "reputation": 5109,
+          "user_id": 3317728,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/i96nQXj8.jpg?s=256",
+          "display_name": "StefanBob",
+          "link": "https://stackoverflow.com/users/3317728/stefanbob"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1615764533,
+        "last_edit_date": 1615764533,
+        "creation_date": 1579113873,
+        "answer_id": 59757814,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try <a href=\"https://www.npmjs.com/package/hookrouter\" rel=\"noreferrer\">React Hook Router</a> instead, &quot;the modern alternative to react-router&quot;:</p>\n<pre><code>import { useRoutes, usePath, A} from &quot;hookrouter&quot;;\n</code></pre>\n<p>To answer the OP's question about linking through a select box, you can do it:</p>\n<pre><code>navigate('/about');\n</code></pre>\n<h3>Updated answer</h3>\n<p>I think React Hook Router was a good starter kit and helped me learn about routing, but I have since updated to <a href=\"https://reactrouter.com/\" rel=\"noreferrer\">React Router</a> for its history and query parameter handling.</p>\n<pre><code>import { useLocation, useHistory } from 'react-router-dom';\n\n\nconst Component = (props) =&gt; {\n    const history = useHistory();\n\n    // Programmatically navigate\n    history.push(newUrlString);\n}\n</code></pre>\n<p>You push where you want to navigate into the location.history.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21939638,
+          "reputation": 133,
+          "user_id": 16220361,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AATXAJw74tuFAM8z11k-lH08FWlo5jixXgUDiPN6wJKY=k-s256",
+          "display_name": "PARTH DEDANIYA",
+          "link": "https://stackoverflow.com/users/16220361/parth-dedaniya"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1646417392,
+        "last_edit_date": 1646417392,
+        "creation_date": 1646231858,
+        "answer_id": 71324493,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just use <code>useNavigate</code> for simplicity with the latest version of react</p>\n<p><em><strong>Newfile.js</strong></em></p>\n<pre class=\"lang-js prettyprint-override\"><code>import { useNavigate } from &quot;react-router-dom&quot;;\n\nconst Newfile = () =&gt; {\n    const navigate = useNavigate();\n   \n    ....\n\n    navigate(&quot;yourdesiredlocation&quot;);\n\n    ....\n}\n\nexport default Newfile;\n</code></pre>\n<p>Use <code>useNavigate</code> feature like above in your code.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5421944,
+          "reputation": 1654,
+          "user_id": 4315333,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-KPGUMpmYXS8/AAAAAAAAAAI/AAAAAAAACfQ/Cfmg5M3VjTI/s256-rj/photo.jpg",
+          "display_name": "Matic Kogovšek",
+          "link": "https://stackoverflow.com/users/4315333/matic-kogov%c5%a1ek"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1753066394,
+        "last_edit_date": 1753066394,
+        "creation_date": 1647610847,
+        "answer_id": 71527917,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You need to update react-scripts to the latest version:</p>\n<pre><code>npm update react-scripts --save\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8363746,
+          "reputation": 305,
+          "user_id": 6281159,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/VC2puGnt.jpg?s=256",
+          "display_name": "Nasser X",
+          "link": "https://stackoverflow.com/users/6281159/nasser-x"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1660595489,
+        "last_edit_date": 1660595489,
+        "creation_date": 1660026499,
+        "answer_id": 73287371,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In PowerShell:</p>\n<pre><code>$env:NODE_OPTIONS = &quot;--openssl-legacy-provider&quot;\n</code></pre>\n<p>It worked with Node.js v18.7.0.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1624362,
+          "reputation": 5039,
+          "user_id": 1500241,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://i.sstatic.net/Zsz7w.jpg?s=256",
+          "display_name": "Neil Girardi",
+          "link": "https://stackoverflow.com/users/1500241/neil-girardi"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1663778859,
+        "last_edit_date": 1663778859,
+        "creation_date": 1661215310,
+        "answer_id": 73452287,
+        "question_id": 31163693,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Given a local variable <code>isRequired</code> You can do the following in your render method (if using a class) or return statement (if using a function component):</p>\n<pre><code> &lt;MyComponent required={isRequired ? 'true' : undefined} /&gt;\n</code></pre>\n<p>In this case, the attribute will <em>not</em> be added if isRequired is undefined, false, or null (which is different from adding the attribute but setting it to <code>'false'</code>.) Also note that I am using strings instead of booleans in order to avoid a warning message from react (Boolean value received on non-boolean attribute).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4945002,
+          "reputation": 511,
+          "user_id": 3980663,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/QkzDV.jpg?s=256",
+          "display_name": "Kodjo Tchioffo",
+          "link": "https://stackoverflow.com/users/3980663/kodjo-tchioffo"
+        },
+        "is_accepted": false,
+        "score": 8,
+        "last_activity_date": 1685524104,
+        "creation_date": 1685524104,
+        "answer_id": 76371864,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><code>npm update</code> fixed it for me. NPM V18</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1611959,
+          "reputation": 3846,
+          "user_id": 1490636,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/FMa7z.jpg?s=256",
+          "display_name": "Maksim Kostromin",
+          "link": "https://stackoverflow.com/users/1490636/maksim-kostromin"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1492437155,
+        "last_edit_date": 1492437155,
+        "creation_date": 1478226785,
+        "answer_id": 40414406,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Parent.jsx:</p>\n\n<pre><code>import React from 'react';\n\nconst doSomething = value =&gt; {};\n\nconst Parent = props =&gt; (\n  &lt;div&gt;\n    {\n      !props || !props.children \n        ? &lt;div&gt;Loading... (required at least one child)&lt;/div&gt;\n        : !props.children.length \n            ? &lt;props.children.type {...props.children.props} doSomething={doSomething} {...props}&gt;{props.children}&lt;/props.children.type&gt;\n            : props.children.map((child, key) =&gt; \n              React.cloneElement(child, {...props, key, doSomething}))\n    }\n  &lt;/div&gt;\n);\n</code></pre>\n\n<p>Child.jsx:</p>\n\n<pre><code>import React from 'react';\n\n/* but better import doSomething right here,\n   or use some flux store (for example redux library) */\nexport default ({ doSomething, value }) =&gt; (\n  &lt;div onClick={() =&gt; doSomething(value)}/&gt;\n);\n</code></pre>\n\n<p>and main.jsx:</p>\n\n<pre><code>import React from 'react';\nimport { render } from 'react-dom';\nimport Parent from './Parent';\nimport Child from './Child';\n\nrender(\n  &lt;Parent&gt;\n    &lt;Child/&gt;\n    &lt;Child value='1'/&gt;\n    &lt;Child value='2'/&gt;\n  &lt;/Parent&gt;,\n  document.getElementById('...')\n);\n</code></pre>\n\n<p>see example here: <a href=\"https://plnkr.co/edit/jJHQECrKRrtKlKYRpIWl?p=preview\" rel=\"noreferrer\">https://plnkr.co/edit/jJHQECrKRrtKlKYRpIWl?p=preview</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2696745,
+          "reputation": 1109,
+          "user_id": 2328585,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/fb69c40016c1cfdf1d7e026ae9c94082?s=256&d=identicon&r=PG",
+          "display_name": "Jani Devang",
+          "link": "https://stackoverflow.com/users/2328585/jani-devang"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1626816689,
+        "last_edit_date": 1626816689,
+        "creation_date": 1497272570,
+        "answer_id": 44500195,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React elements are simple JavaScript, so you can follow the rule of JavaScript. You can use a <code>for</code> loop in JavaScript like this:-</p>\n<pre><code>&lt;tbody&gt;\n    for (var i=0; i &lt; numrows; i++) {\n        &lt;ObjectRow/&gt;\n    } \n&lt;/tbody&gt;\n</code></pre>\n<p>But the valid and best way is to use the <code>.map</code> function. Shown below:-</p>\n<pre><code>&lt;tbody&gt;\n    {listObject.map(function(listObject, i){\n        return &lt;ObjectRow key={i} /&gt;;\n    })}\n&lt;/tbody&gt;\n</code></pre>\n<p>Here, one thing is necessary: to define the key. Otherwise it will throw a warning like this:-</p>\n<blockquote>\n<p>Warning.js:36 Warning: Each child in an array or iterator should have\na unique &quot;key&quot; prop. Check the render method of <code>ComponentName</code>. See\n&quot;link&quot; for more information.</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4745082,
+          "reputation": 192,
+          "user_id": 3836638,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Ik5eF.png?s=256",
+          "display_name": "neatsu",
+          "link": "https://stackoverflow.com/users/3836638/neatsu"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1753195856,
+        "last_edit_date": 1753195856,
+        "creation_date": 1512667619,
+        "answer_id": 47700550,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is maybe not the best solution, but it gets the job done:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import { Link } from 'react-router-dom';\n\n// Create functional component Post\nexport default Post = () =&gt; (\n    &lt;div className=&quot;component post&quot;&gt;\n\n        &lt;button className=&quot;button delete-post&quot; onClick={() =&gt; {\n            // ... delete post\n            // then redirect, without page reload, by triggering a hidden Link\n            document.querySelector('.trigger.go-home').click();\n        }}&gt;Delete Post&lt;/button&gt;\n\n        &lt;Link to=&quot;/&quot; className=&quot;trigger go-home hidden&quot;&gt;&lt;/Link&gt;\n\n    &lt;/div&gt;\n);\n</code></pre>\n<p>Basically, logic tied to one action (in this case a post deletion) will end up calling a trigger for redirect. This is not ideal, because you will add a <a href=\"https://en.wikipedia.org/wiki/Document_Object_Model\" rel=\"nofollow noreferrer\">DOM</a> node 'trigger' to your markup just so you can conveniently call it when needed. Also, you will directly interact with the DOM, which in a React component may not be desired.</p>\n<p>Still, this type of redirect is not required that often. So one or two extra, hidden links in your component markup would not hurt that much, especially if you give them meaningful names.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3395274,
+          "reputation": 2902,
+          "user_id": 2849063,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6358573bfe32dc16ca2f49c3d87ec68f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "neeraj-dixit27",
+          "link": "https://stackoverflow.com/users/2849063/neeraj-dixit27"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1651869778,
+        "last_edit_date": 1651869778,
+        "creation_date": 1520574820,
+        "answer_id": 49187436,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are using <a href=\"https://en.wikipedia.org/wiki/Express.js\" rel=\"nofollow noreferrer\">Express.js</a> or some other framework in the backend, you can add the similar configuration as below and check out the Webpack public path in the configuration. It should work fine even on reload if you are using BrowserRouter.</p>\n<pre><code>expressApp.get('/*', (request, response) =&gt; {\n    response.sendFile(path.join(__dirname, '../public/index.html'));\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2737700,
+          "reputation": 1675,
+          "user_id": 2359994,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/bMpdn.jpg?s=256",
+          "display_name": "Som",
+          "link": "https://stackoverflow.com/users/2359994/som"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1613321098,
+        "last_edit_date": 1613321098,
+        "creation_date": 1537337722,
+        "answer_id": 52399294,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For printing an array value if you don't have the key value par, then use the below code -</p>\n<pre><code>&lt;div&gt;\n    {my_arr.map(item =&gt; &lt;div&gt;{item} &lt;/div&gt; )}                    \n&lt;/div&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3457099,
+          "reputation": 570,
+          "user_id": 2895356,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/1uFl4.jpg?s=256",
+          "display_name": "Gilbert lucas",
+          "link": "https://stackoverflow.com/users/2895356/gilbert-lucas"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1613326953,
+        "last_edit_date": 1613326953,
+        "creation_date": 1550742145,
+        "answer_id": 54803867,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can try the new <em>for of</em> loop:</p>\n<pre><code>const apple = {\n    color: 'red',\n    size: 'medium',\n    weight: 12,\n    sugar: 10\n}\nfor (const prop of apple.entries()){\n    console.log(prop);\n}\n</code></pre>\n<p>Here's <a href=\"http://%20https://flaviocopes.com/react-how-to-loop/\" rel=\"nofollow noreferrer\">a few examples</a>:</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1210810,
+          "reputation": 7111,
+          "user_id": 1179379,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5bf2d2e692a814340e2b10a9f61507f2?s=256&d=identicon&r=PG",
+          "display_name": "cancerbero",
+          "link": "https://stackoverflow.com/users/1179379/cancerbero"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1613327141,
+        "last_edit_date": 1613327141,
+        "creation_date": 1556928368,
+        "answer_id": 55978365,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Unless you declare a function and enclose it with parameters, it is not possible. In a JSXExpression you can only write <em>expressions</em> and cannot write <em>statements</em> like a for(), declare variables or classes, or a if() statement.</p>\n<p>That's why function CallExpressions are so in the mood today. My advice: get used to them. This is what I would do:</p>\n<pre><code>const names = ['foo', 'bar', 'seba']\nconst people = &lt;ul&gt;{names.map(name =&gt; &lt;li&gt;{name}&lt;/li&gt;)}&lt;/ul&gt;\n</code></pre>\n<p>Filtering:</p>\n<pre><code>const names = ['foo', undefined, 'seba']\nconst people = &lt;ul&gt;{names.filter(person =&gt; !!person).map(name =&gt; &lt;li&gt;{name}&lt;/li&gt;)}&lt;/ul&gt;\n</code></pre>\n<p>if():</p>\n<pre><code>var names = getNames()\nconst people = {names &amp;&amp; names.length &amp;&amp;\n   &lt;ul&gt;{names.map(name =&gt; &lt;li&gt;{name}&lt;/li&gt;)}&lt;/ul&gt; }\n</code></pre>\n<p>if - else:</p>\n<pre><code>var names = getNames()\nconst people = {names &amp;&amp; names.length ?\n  &lt;ul&gt;{names.map(name =&gt; &lt;li&gt;{name}&lt;/li&gt;)}&lt;/ul&gt; : &lt;p&gt;no results&lt;/p&gt; }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2199178,
+          "reputation": 4941,
+          "user_id": 1944063,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/782e6baa4d213719823d1a193b5d58cc?s=256&d=identicon&r=PG",
+          "display_name": "JJ_Coder4Hire",
+          "link": "https://stackoverflow.com/users/1944063/jj-coder4hire"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1753195914,
+        "last_edit_date": 1753195914,
+        "creation_date": 1566545656,
+        "answer_id": 57621717,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This worked for me, and special imports were not needed:</p>\n<pre class=\"lang-html prettyprint-override\"><code>&lt;input \n  type=&quot;button&quot; \n  name=&quot;back&quot; \n  id=&quot;back&quot; \n  class=&quot;btn btn-primary&quot; \n  value=&quot;Back&quot; \n  onClick={() =&gt; { this.props.history.goBack() }} \n/&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9029182,
+          "reputation": 544,
+          "user_id": 6727459,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3763dfbe944e476ec08602488bffafc0?s=256&d=identicon&r=PG",
+          "display_name": "Sooraj Jose",
+          "link": "https://stackoverflow.com/users/6727459/sooraj-jose"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1626816705,
+        "last_edit_date": 1626816705,
+        "creation_date": 1568356823,
+        "answer_id": 57918486,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use the map function.</p>\n<pre><code>&lt;tbody&gt; \n   {objects.map((object, i) =&gt;  &lt;ObjectRow obj={object} key={i} /&gt;)} \n&lt;/tbody&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4639040,
+          "reputation": 115,
+          "user_id": 3793913,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://www.gravatar.com/avatar/b96e113d55fcf911983e8326aee774ef?s=256&d=identicon&r=PG",
+          "display_name": "DonKoko",
+          "link": "https://stackoverflow.com/users/3793913/donkoko"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1598454863,
+        "creation_date": 1598454863,
+        "answer_id": 63600633,
+        "question_id": 32370994,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Got inspired by all the answers above and this is what I have done. I am passing some props like some data, and some components.</p>\n<pre><code>import React from &quot;react&quot;;\n\nconst Parent = ({ children }) =&gt; {\n  const { setCheckoutData } = actions.shop;\n  const { Input, FieldError } = libraries.theme.components.forms;\n\n  const onSubmit = (data) =&gt; {\n    setCheckoutData(data);\n  };\n\n  const childrenWithProps = React.Children.map(\n    children,\n    (child) =&gt;\n      React.cloneElement(child, {\n        Input: Input,\n        FieldError: FieldError,\n        onSubmit: onSubmit,\n      })\n  );\n\n  return &lt;&gt;{childrenWithProps}&lt;/&gt;;\n};\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21059612,
+          "reputation": 1261,
+          "user_id": 15478252,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EkQkd.png?s=256",
+          "display_name": "Force Bolt",
+          "link": "https://stackoverflow.com/users/15478252/force-bolt"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1619183310,
+        "creation_date": 1619183310,
+        "answer_id": 67230547,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can do the same directly in the JSX, using map instead of a for-of loop:</p>\n<pre><code>render: function() {\nconst items = ['one', 'two', 'three'];\n return (\n  &lt;ul&gt;\n     {items.map((value, index) =&gt; {\n     return &lt;li key={index}&gt;{value}&lt;/li&gt;\n     })}\n &lt;/ul&gt;\n )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15522053,
+          "reputation": 258,
+          "user_id": 11197984,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-CIRGlyiKheE/AAAAAAAAAAI/AAAAAAAAAKQ/j5MbpeIoggM/s256-rj/photo.jpg",
+          "display_name": "Alwani Anis",
+          "link": "https://stackoverflow.com/users/11197984/alwani-anis"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1626817816,
+        "last_edit_date": 1626817816,
+        "creation_date": 1619529128,
+        "answer_id": 67283748,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just do something like this:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>&lt;tbody&gt;\n    {new Array(numRows).fill(\"\", 0, numRows).map((p, i) =&gt; &lt;YourRaw key={i} /&gt;)}\n&lt;/tbody&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16048113,
+          "reputation": 101,
+          "user_id": 11582748,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7ec54c904757009bc370dba950c79975?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Chandrakant shinde",
+          "link": "https://stackoverflow.com/users/11582748/chandrakant-shinde"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1704328962,
+        "last_edit_date": 1704328962,
+        "creation_date": 1690459121,
+        "answer_id": 76779511,
+        "question_id": 69692842,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had the same error when I was migrating a <a href=\"https://en.wikipedia.org/wiki/React_(JavaScript_library)\" rel=\"noreferrer\">React</a> project to support TypeScript.</p>\n<ol>\n<li>delete the <a href=\"https://stackoverflow.com/questions/63294260/what-is-the-purpose-of-the-node-modules-folder\">node_modules</a> folder</li>\n<li>run the <code>npm install</code> command</li>\n<li>run the <code>npm audit fix --force</code> command</li>\n<li>try to start the server</li>\n</ol>\n<p>This worked for me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18566598,
+          "reputation": 182,
+          "user_id": 13529382,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/eJHXs.jpg?s=256",
+          "display_name": "Saif Mohamed",
+          "link": "https://stackoverflow.com/users/13529382/saif-mohamed"
+        },
+        "is_accepted": false,
+        "score": 7,
+        "last_activity_date": 1716788556,
+        "last_edit_date": 1716788556,
+        "creation_date": 1696800018,
+        "answer_id": 77255379,
+        "question_id": 31079081,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are a few ways to do programmatic routing in React.js using React Router without using the <code>Link</code> component:</p>\n<ol>\n<li><p>Use the <code>useNavigate</code> hook.</p>\n<p>The <code>useNavigate</code> hook allows you to navigate to a different route programmatically. To use it, you first need to import it from React Router:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import { useNavigate } from 'react-router-dom';\n</code></pre>\n<p>Then, you can call the <code>useNavigate</code> hook inside of your component to get a function that you can use to navigate to a different route:</p>\n<pre class=\"lang-js prettyprint-override\"><code>const navigate = useNavigate();\n</code></pre>\n<p>To navigate to a different route, simply call the <code>navigate</code> function with the path of the route that you want to navigate to:</p>\n<pre class=\"lang-js prettyprint-override\"><code>navigate('/new-page');\n</code></pre>\n<p>You can also pass additional options to the <code>navigate</code> function, such as the state of the route and whether or not to replace the current history entry:</p>\n<pre class=\"lang-js prettyprint-override\"><code>navigate('/new-page', {\n  state: {\n    message: 'Hello from the new page!',\n  },\n  replace: true,\n});\n</code></pre>\n</li>\n<li><p>Use the <code>history</code> object.</p>\n<p>The <code>history</code> object is a global object that allows you to manipulate the browser's history stack. You can use it to navigate to a different route, go back or forward in history, and more.</p>\n<p>To access the <code>history</code> object, you can use the <code>useHistory</code> hook from React Router:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import { useHistory } from 'react-router-dom';\n</code></pre>\n<p>Then, you can call the <code>push()</code>, <code>replace()</code>, and <code>goBack()</code> methods on the <code>history</code> object to navigate to different routes:</p>\n<pre class=\"lang-js prettyprint-override\"><code>history.push('/new-page');\n</code></pre>\n<pre class=\"lang-js prettyprint-override\"><code>history.replace('/new-page');\n</code></pre>\n<pre class=\"lang-js prettyprint-override\"><code>history.goBack();\n</code></pre>\n</li>\n<li><p>Use the <code>&lt;Navigate&gt;</code> component.</p>\n<p>The <code>&lt;Navigate&gt;</code> component is a new component in React Router v6 that allows you to navigate to a different route programmatically. To use it, you first need to import it from React Router:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import { Navigate } from 'react-router-dom';\n</code></pre>\n<p>Then, you can use the <code>&lt;Navigate&gt;</code> component in your component like this:</p>\n<pre class=\"lang-js prettyprint-override\"><code>&lt;Navigate to='/new-page' /&gt;\n</code></pre>\n<p>This will navigate to the <code>/new-page</code> route immediately.</p>\n</li>\n</ol>\n<p>Which method you choose to use for programmatic routing will depend on your specific needs and preferences. However, all of these methods are valid and can be used to navigate to different routes programmatically without using the <code>Link</code> component.</p>\n<p>Here is an example of how to use the <code>useNavigate</code> hook to programmatically navigate to a different route when a button is clicked:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import { useNavigate } from 'react-router-dom';\n\nconst Button = () =&gt; {\n  const navigate = useNavigate();\n\n  const handleClick = () =&gt; {\n    navigate('/new-page');\n  };\n\n  return (\n    &lt;button onClick={handleClick}&gt;\n      Navigate to new page\n    &lt;/button&gt;\n  );\n};\n\nexport default Button;\n</code></pre>\n<p>This will navigate to the <code>/new-page</code> route when the button is clicked.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2680540,
+          "reputation": 1136,
+          "user_id": 2316012,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/90e3368804ff03225ebc9e83ae7f4d2c?s=256&d=identicon&r=PG",
+          "display_name": "Matt Goo",
+          "link": "https://stackoverflow.com/users/2316012/matt-goo"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1462234277,
+        "creation_date": 1462234277,
+        "answer_id": 36993568,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>If you do have a fallback to your index.html, make sure that in your index.html file you have this:</p>\n\n<pre><code>&lt;script&gt;\n  System.config({ baseURL: '/' });\n&lt;/script&gt;\n</code></pre>\n\n<p>This may differ from project to project.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5978124,
+          "reputation": 11574,
+          "user_id": 4698242,
+          "user_type": "registered",
+          "accept_rate": 53,
+          "profile_image": "https://www.gravatar.com/avatar/113f595ceabed6d283a049e89b22f060?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "kojow7",
+          "link": "https://stackoverflow.com/users/4698242/kojow7"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1504309296,
+        "creation_date": 1504309296,
+        "answer_id": 46009166,
+        "question_id": 30626030,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>You could do it a couple of ways:</p>\n\n<p><strong>1. Use the <code>forceUpdate()</code> method:</strong></p>\n\n<p>There are some glitches that may happen when using the <code>forceUpdate()</code> method. One example is that it ignores the <code>shouldComponentUpdate()</code> method and will re-render the view regardless of whether <code>shouldComponentUpdate()</code> returns false. Because of this using forceUpdate() should be avoided when at all possible.</p>\n\n<p><strong>2. Passing this.state to the <code>setState()</code> method</strong></p>\n\n<p>The following line of code overcomes the problem with the previous example:</p>\n\n<pre><code>this.setState(this.state);\n</code></pre>\n\n<p>Really all this is doing is overwriting the current state with the current state which triggers a re-rendering. This still isn't necessarily the best way to do things, but it does overcome some of the glitches you might encounter using the forceUpdate() method.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 322951,
+          "reputation": 13563,
+          "user_id": 642670,
+          "user_type": "registered",
+          "accept_rate": 62,
+          "profile_image": "https://www.gravatar.com/avatar/ac92c93f447d217e2ece66d84a0e0d3c?s=256&d=identicon&r=PG",
+          "display_name": "Krasimir",
+          "link": "https://stackoverflow.com/users/642670/krasimir"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1516883204,
+        "creation_date": 1516883204,
+        "answer_id": 48442877,
+        "question_id": 32461229,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I worked quite a long time with Flux and now quite a long time using Redux. As Dan pointed out both architectures are not so different. The thing is that Redux makes the things simpler and cleaner. It teaches you a couple of things on top of Flux. Like for example Flux is a perfect example of one-direction data flow. Separation of concerns where we have data, its manipulations and view layer separated. In Redux we have the same things but we also learn about immutability and pure functions.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7195366,
+          "reputation": 299,
+          "user_id": 5494384,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10206487680565473/picture?type=large",
+          "display_name": "Quentin Malguy",
+          "link": "https://stackoverflow.com/users/5494384/quentin-malguy"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1613319791,
+        "last_edit_date": 1613319791,
+        "creation_date": 1522008933,
+        "answer_id": 49480493,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using <em>map</em> in React are best practices for iterating over an array.</p>\n<p>To prevent some errors with <a href=\"https://en.wikipedia.org/wiki/ECMAScript#6th_Edition_%E2%80%93_ECMAScript_2015\" rel=\"nofollow noreferrer\">ES6</a>, the syntax map is used like this in React:</p>\n<pre><code>&lt;tbody&gt;\n    {items.map((item, index) =&gt; &lt;ObjectRow key={index} name={item.name} /&gt;)}\n&lt;/tbody&gt;\n</code></pre>\n<p>Here you call a Component, &lt;ObjectRow/&gt;, so you don't need to put parenthesis after the arrow.</p>\n<p>But you can be make this too:</p>\n<pre><code>{items.map((item, index) =&gt; (\n    &lt;ObjectRow key={index} name={item.name} /&gt;\n))}\n</code></pre>\n<p>Or:</p>\n<pre><code>{items.map((item, index) =&gt; {\n    // Here you can log 'item'\n    return (\n        &lt;ObjectRow key={index} name={item.name} /&gt;\n    )\n})}\n</code></pre>\n<p>I say that because if you put a bracket &quot;{}&quot; after the arrow React will not throw an error and will display a whitelist.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8160602,
+          "reputation": 816,
+          "user_id": 6144741,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Mhp8Z.png?s=256",
+          "display_name": "M Shafique",
+          "link": "https://stackoverflow.com/users/6144741/m-shafique"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1613319989,
+        "last_edit_date": 1613319989,
+        "creation_date": 1524137991,
+        "answer_id": 49920182,
+        "question_id": 22876978,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Well, here you go.</p>\n<pre><code>{\n    [1, 2, 3, 4, 5, 6].map((value, index) =&gt; {\n        return &lt;div key={index}&gt;{value}&lt;/div&gt;\n    })\n}\n</code></pre>\n<p>All you have to do is just map your array and return whatever you want to render. And please don't forget to use <code>key</code> in the returned element.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7086416,
+          "reputation": 105696,
+          "user_id": 5423108,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WtfBG.png?s=256",
+          "display_name": "Alireza",
+          "link": "https://stackoverflow.com/users/5423108/alireza"
+        },
+        "is_accepted": false,
+        "score": 6,
+        "last_activity_date": 1651327612,
+        "last_edit_date": 1651327612,
+        "creation_date": 1585058954,
+        "answer_id": 60832754,
+        "question_id": 27928372,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Using <code>HashRouter</code> worked for me with <strong>Redux</strong> also. Just simply replace:</p>\n<pre class=\"lang-javascript prettyprint-override\"><code>import {\n    Router //replace Router\n} from &quot;react-router-dom&quot;;\n\nReactDOM.render(\n    &lt;LocaleProvider locale={enUS}&gt;\n        &lt;Provider store={Store}&gt;\n            &lt;Router history={history}&gt; // Replace here saying Router\n                &lt;Layout/&gt;\n            &lt;/Router&gt;\n        &lt;/Provider&gt;\n    &lt;/LocaleProvider&gt;, document.getElementById(&quot;app&quot;));\n\nregisterServiceWorker();\n</code></pre>\n<p>with:</p>\n<pre class=\"lang-javascript prettyprint-override\"><code>import {\n    HashRouter // Replaced with HashRouter\n} from &quot;react-router-dom&quot;;\n\nReactDOM.render(\n    &lt;LocaleProvider locale={enUS}&gt;\n        &lt;Provider store={Store}&gt;\n            &lt;HashRouter history={history}&gt; //replaced with HashRouter\n                &lt;Layout/&gt;\n            &lt;/HashRouter&gt;\n        &lt;/Provider&gt;\n    &lt;/LocaleProvider&gt;, document.getElementById(&quot;app&quot;));\n\nregisterServiceWorker();\n</code></pre>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 226
+  }
+}

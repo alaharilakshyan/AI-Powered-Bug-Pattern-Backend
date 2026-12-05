@@ -1,0 +1,791 @@
+{
+  "fetched_at": "2026-11-11T15:05:45.943Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/7745609;8923114;4048151;2421388;276927;565620;82875;1586560;470542/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 11475676,
+          "reputation": 600,
+          "user_id": 8411263,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-nLuEd7kVkpA/AAAAAAAAAAI/AAAAAAAAACI/XGfe0AyH8n8/s256-rj/photo.jpg",
+          "display_name": "Manouchehr Rasouli",
+          "link": "https://stackoverflow.com/users/8411263/manouchehr-rasouli"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1677734538,
+        "creation_date": 1677734538,
+        "answer_id": 75611573,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>you can also use following query</p>\n<pre><code>SELECT &quot;ID&quot;, &quot;COL1&quot;, &quot;ETC..&quot; FROM\n         tblTest\nWHERE &quot;COL1&quot; = &quot;test&quot;\nORDER BY &quot;ID&quot; DESC\n  OFFSET x ROWS\n  FETCH NEXT y ROWS ONLY;\n</code></pre>\n<p>in this case you can skip first <code>x</code> rows and limit resault into next <code>y</code> rows.\nthen you can play around with <code>x</code> and <code>y</code> inorder to paginate over your data.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 777900,
+          "reputation": 825,
+          "user_id": 829321,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://www.gravatar.com/avatar/630645648101f3814a540422290f0f96?s=256&d=identicon&r=PG",
+          "display_name": "plavozont",
+          "link": "https://stackoverflow.com/users/829321/plavozont"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1395044903,
+        "last_edit_date": 1395044903,
+        "creation_date": 1390981751,
+        "answer_id": 21425067,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This solution makes only one selection from YourTable, therefore it's faster. It works only for MySQL and SQLite(for SQLite remove DESC) according to test on sqlfiddle.com. Maybe it can be tweaked to work on other languages which I am not familiar with.</p>\n\n<pre><code>SELECT *\nFROM ( SELECT *\n       FROM ( SELECT 1 as id, 1 as rev, 'content1' as content\n              UNION\n              SELECT 2, 1, 'content2'\n              UNION\n              SELECT 1, 2, 'content3'\n              UNION\n              SELECT 1, 3, 'content4'\n            ) as YourTable\n       ORDER BY id, rev DESC\n   ) as YourTable\nGROUP BY id\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5588765,
+          "reputation": 21,
+          "user_id": 4428617,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/32318d8fd2bfd242b57c2177476c4421?s=256&d=identicon&r=PG",
+          "display_name": "shay",
+          "link": "https://stackoverflow.com/users/4428617/shay"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1420632719,
+        "last_edit_date": 1420632719,
+        "creation_date": 1420630568,
+        "answer_id": 27818611,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here is a nice way of doing that</p>\n\n<p>Use following code :</p>\n\n<pre><code>with temp as  ( \nselect count(field1) as summ , field1\nfrom table_name\ngroup by field1 )\nselect * from temp where summ = (select max(summ) from temp)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6638507,
+          "reputation": 21,
+          "user_id": 5124980,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/827b092ec15270917e57efab07187371?s=256&d=identicon&r=PG",
+          "display_name": "user5124980",
+          "link": "https://stackoverflow.com/users/5124980/user5124980"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1437072751,
+        "creation_date": 1437072751,
+        "answer_id": 31462269,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I like to do this by ranking the records by some column. In this case, rank <code>rev</code> values grouped by <code>id</code>. Those with higher <code>rev</code> will have lower rankings. So highest <code>rev</code> will have ranking of 1.</p>\n\n<pre><code>select id, rev, content\nfrom\n (select\n    @rowNum := if(@prevValue = id, @rowNum+1, 1) as row_num,\n    id, rev, content,\n    @prevValue := id\n  from\n   (select id, rev, content from YOURTABLE order by id asc, rev desc) TEMP,\n   (select @rowNum := 1 from DUAL) X,\n   (select @prevValue := -1 from DUAL) Y) TEMP\nwhere row_num = 1;\n</code></pre>\n\n<p>Not sure if introducing variables makes the whole thing slower. But at least I'm not querying <code>YOURTABLE</code> twice.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4430417,
+          "reputation": 39,
+          "user_id": 3607701,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/8d24acfe523413eba0514121f4a9a2af?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Abdul Samad",
+          "link": "https://stackoverflow.com/users/3607701/abdul-samad"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1497953435,
+        "creation_date": 1497953435,
+        "answer_id": 44650129,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>here is another solution hope it will help someone    </p>\n\n<pre><code>Select a.id , a.rev, a.content from Table1 a\ninner join \n(SELECT id, max(rev) rev FROM Table1 GROUP BY id) x on x.id =a.id and x.rev =a.rev\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1645823,
+          "reputation": 878,
+          "user_id": 1517394,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/7ad38b14cd24361ef0bf8ed757ce8a83?s=256&d=identicon&r=PG",
+          "display_name": "qaisjp",
+          "link": "https://stackoverflow.com/users/1517394/qaisjp"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1499969960,
+        "creation_date": 1499969960,
+        "answer_id": 45088291,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>None of these answers have worked for me.</p>\n\n<p>This is what worked for me.</p>\n\n<pre><code>with score as (select max(score_up) from history)\nselect history.* from score, history where history.score_up = score.max\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2772585,
+          "reputation": 31,
+          "user_id": 2386880,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ddEgw.jpg?s=256",
+          "display_name": "Cesar",
+          "link": "https://stackoverflow.com/users/2386880/cesar"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1508199499,
+        "last_edit_date": 1508199499,
+        "creation_date": 1508197712,
+        "answer_id": 46780541,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Here's another solution to retrieving the records only with a field that has the maximum value for that field. This works for SQL400 which is the platform I work on. In this example, the records with the maximum value in field FIELD5 will be retrieved by the following SQL statement.</p>\n\n<pre><code>SELECT A.KEYFIELD1, A.KEYFIELD2, A.FIELD3, A.FIELD4, A.FIELD5\n  FROM MYFILE A\n WHERE RRN(A) IN\n   (SELECT RRN(B) \n      FROM MYFILE B\n     WHERE B.KEYFIELD1 = A.KEYFIELD1 AND B.KEYFIELD2 = A.KEYFIELD2\n     ORDER BY B.FIELD5 DESC\n     FETCH FIRST ROW ONLY)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3129990,
+          "reputation": 69,
+          "user_id": 2648000,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/E1K6A.png?s=256",
+          "display_name": "raghavendra",
+          "link": "https://stackoverflow.com/users/2648000/raghavendra"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1542116274,
+        "creation_date": 1542116274,
+        "answer_id": 53282268,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>we have two way to concatenate columns in MySql</p>\n\n<pre><code>select concat(hobbies) as `Hobbies` from people_hobbies where 1\n</code></pre>\n\n<p>Or</p>\n\n<pre><code>select group_concat(hobbies) as `Hobbies` from people_hobbies where 1\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20544473,
+          "reputation": 665,
+          "user_id": 15078671,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14Ggw-g0LCWHJO8n8qOGDuuc8iKvyB2A1ToDl-REZ=k-s256",
+          "display_name": "Md. Tarikul Islam Soikot",
+          "link": "https://stackoverflow.com/users/15078671/md-tarikul-islam-soikot"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1636398278,
+        "creation_date": 1636398278,
+        "answer_id": 69888644,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here, my intension was to apply string concatenation without using group_concat() function:</p>\n<pre><code>Set @concatHobbies = '';\nSELECT TRIM(LEADING ', ' FROM T.hobbies ) FROM \n(\n   select \n   Id, @concatHobbies := concat_ws(', ',@concatHobbies,hobbies) as hobbies\n   from peoples_hobbies\n)T\nOrder by Id DESC\nLIMIT 1\n</code></pre>\n<p>Here</p>\n<pre><code>   select \n   Id, @concatHobbies := concat_ws(', ',@concatHobbies,hobbies) as hobbies\n   from peoples_hobbies\n</code></pre>\n<p>will return</p>\n<pre><code>  Id    hobbies\n  1     , shopping\n  2     , shopping, fishing\n  3     , shopping, fishing, coding\n</code></pre>\n<p>Now our expected result is at third position. So I am taking the Last row by using</p>\n<pre><code>  Order by Id DESC \n  LIMIT 1\n  \n</code></pre>\n<p>Then I am also removing the First ', ' from my string</p>\n<pre><code> TRIM(LEADING ', ' FROM T.hobbies )\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10627210,
+          "reputation": 6263,
+          "user_id": 7826511,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://i.sstatic.net/0i2Id.jpg?s=256",
+          "display_name": "Artur M&#252;ller Romanov",
+          "link": "https://stackoverflow.com/users/7826511/artur-m%c3%bcller-romanov"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1653498350,
+        "last_edit_date": 1653498350,
+        "creation_date": 1653055771,
+        "answer_id": 72320318,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you're using <code>PHPStorm's database tool</code> you have to enter this in the <code>database console</code>:</p>\n<pre><code>ALTER TABLE &lt;table_name&gt; AUTO_INCREMENT = 0;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2834066,
+          "reputation": 9347,
+          "user_id": 2435020,
+          "user_type": "registered",
+          "accept_rate": 20,
+          "profile_image": "https://i.sstatic.net/wK7Nj.jpg?s=256",
+          "display_name": "Chong Lip Phang",
+          "link": "https://stackoverflow.com/users/2435020/chong-lip-phang"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1685269646,
+        "score": 2,
+        "last_activity_date": 1685269646,
+        "creation_date": 1685269646,
+        "answer_id": 76351024,
+        "question_id": 4048151,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>MySQL now supports the JSON data type:</p>\n<p><a href=\"https://dev.mysql.com/doc/refman/8.0/en/json.html\" rel=\"nofollow noreferrer\">https://dev.mysql.com/doc/refman/8.0/en/json.html</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1360285,
+          "reputation": 5078,
+          "user_id": 1297792,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/B2NDF.jpg?s=256",
+          "display_name": "psaraj12",
+          "link": "https://stackoverflow.com/users/1297792/psaraj12"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1713547097,
+        "creation_date": 1713547097,
+        "answer_id": 78355307,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If the orderby column used in pagination has duplicate values. We can first order by to generate a particular ordering and then limit the case</p>\n<pre><code>    SELECT T.* \n    FROM (\n    SELECT *\n    FROM Table \n    ORDER BY &quot;name&quot;\n    ) T\n   OFFSET (1)*100 ROWS \n   FETCH NEXT 100 ROWS ONLY\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18060124,
+          "reputation": 498,
+          "user_id": 13127428,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/cbtQU.png?s=256",
+          "display_name": "Onyedikachi Oko - Dexter",
+          "link": "https://stackoverflow.com/users/13127428/onyedikachi-oko-dexter"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1734305516,
+        "last_edit_date": 1734305516,
+        "creation_date": 1734301123,
+        "answer_id": 79283266,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>ALTER TABLE `table_name` AUTO_INCREMENT = 1\n</code></pre>\n<p>You can also set it to the max value available. Example:</p>\n<pre><code>SET @max_value = (SELECT MAX(your_id) FROM table_name);\n</code></pre>\n<p>Reset AUTO_INCREMENT to the maximum existing value plus one</p>\n<pre><code>ALTER TABLE users AUTO_INCREMENT = @max_value + 1;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1605098,
+          "reputation": 4981,
+          "user_id": 1485347,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://www.gravatar.com/avatar/f837408e776d259cca73ad33eeb9f782?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Cepheus",
+          "link": "https://stackoverflow.com/users/1485347/cepheus"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1436177315,
+        "creation_date": 1436177315,
+        "answer_id": 31243081,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I tried to alter the table and set auto_increment to 1 but it did not work. I resolved to delete the column name I was incrementing, then create a new column with your preferred name and set that new column to increment from the onset.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3406213,
+          "reputation": 636,
+          "user_id": 2857204,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4b6c78960c4ed2d4b51fc337432b8773?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "blokeish",
+          "link": "https://stackoverflow.com/users/2857204/blokeish"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1449803658,
+        "creation_date": 1449803658,
+        "answer_id": 34215516,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Sorted the rev field in reverse order and then grouped by id which gave the first row of each grouping which is the one with the highest rev value.</p>\n\n<pre><code>SELECT * FROM (SELECT * FROM table1 ORDER BY id, rev DESC) X GROUP BY X.id;\n</code></pre>\n\n<p>Tested in <a href=\"http://sqlfiddle.com/\" rel=\"nofollow\">http://sqlfiddle.com/</a> with the following data</p>\n\n<pre><code>CREATE TABLE table1\n    (`id` int, `rev` int, `content` varchar(11));\n\nINSERT INTO table1\n    (`id`, `rev`, `content`)\nVALUES\n    (1, 1, 'One-One'),\n    (1, 2, 'One-Two'),\n    (2, 1, 'Two-One'),\n    (2, 2, 'Two-Two'),\n    (3, 2, 'Three-Two'),\n    (3, 1, 'Three-One'),\n    (3, 3, 'Three-Three')\n;\n</code></pre>\n\n<p>This gave the following result in MySql 5.5 and 5.6 </p>\n\n<pre><code>id  rev content\n1   2   One-Two\n2   2   Two-Two\n3   3   Three-Two\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5123577,
+          "reputation": 139,
+          "user_id": 4106446,
+          "user_type": "registered",
+          "accept_rate": 25,
+          "profile_image": "https://graph.facebook.com/1205859778/picture?type=large",
+          "display_name": "Dave Kelly",
+          "link": "https://stackoverflow.com/users/4106446/dave-kelly"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1478292119,
+        "creation_date": 1478292119,
+        "answer_id": 40431386,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This should work</p>\n\n<pre><code>DECLARE @singleQuote CHAR \nSET @singleQuote =  CHAR(39)\n\ninsert into my_table values('hi, my name'+ @singleQuote +'s tim.')\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3227232,
+          "reputation": 538,
+          "user_id": 2723298,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/856bef2295bb67581fc81bf2ced38483?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "BARIS KURT",
+          "link": "https://stackoverflow.com/users/2723298/baris-kurt"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1491259694,
+        "last_edit_date": 1491259694,
+        "creation_date": 1483732868,
+        "answer_id": 41513444,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>ALTER TABLE `table_name`   DROP `id`;\n\nALTER TABLE `table_name` ADD `id` INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`) ;\n</code></pre>\n\n<p>Shortly,First we deleted id column then added it with primary key id again...</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5757281,
+          "reputation": 101,
+          "user_id": 4544754,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/8b0Lr.jpg?s=256",
+          "display_name": "Mehul Akabari",
+          "link": "https://stackoverflow.com/users/4544754/mehul-akabari"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1491994906,
+        "creation_date": 1491994906,
+        "answer_id": 43367739,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>select * FROM (SELECT \n   ROW_NUMBER() OVER (ORDER BY sal desc),* AS ROWID, \n FROM EMP ) EMP  where ROWID=5\n</code></pre>\n\n<p>greater then values find out  </p>\n\n<pre><code>select * FROM (SELECT \n       ROW_NUMBER() OVER (ORDER BY sal desc),* AS ROWID, \n     FROM EMP ) EMP  where ROWID&gt;5\n</code></pre>\n\n<p>less then values find out</p>\n\n<pre><code>select * FROM (SELECT \n       ROW_NUMBER() OVER (ORDER BY sal desc),* AS ROWID, \n     FROM EMP ) EMP  where ROWID=5\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 29663,
+          "reputation": 10940,
+          "user_id": 80353,
+          "user_type": "registered",
+          "accept_rate": 64,
+          "profile_image": "https://www.gravatar.com/avatar/98f2707a4c022c1d84adad5a0cde53ca?s=256&d=identicon&r=PG",
+          "display_name": "Kim Stacks",
+          "link": "https://stackoverflow.com/users/80353/kim-stacks"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1630251564,
+        "last_edit_date": 1630251564,
+        "creation_date": 1536812443,
+        "answer_id": 52306600,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I googled and found this question, but the answer I am really looking for fulfils two criteria:</p>\n<ol>\n<li>using purely MySQL queries</li>\n<li>reset an existing table auto-increment to max(id) + 1</li>\n</ol>\n<p>Since I couldn't find exactly what I want here, I have cobbled the answer from various answers and sharing it here.</p>\n<p>Few things to note:</p>\n<ol>\n<li>the table in question is InnoDB</li>\n<li>the table uses the field <code>id</code> with type as <code>int</code> as primary key</li>\n<li>the only way to do this purely in MySQL is to use stored procedure</li>\n<li>my images below are using SequelPro as the GUI. You should be able to adapt it based on your preferred MySQL editor</li>\n<li>I have tested this on MySQL <strong>Ver 14.14 Distrib 5.5.61, for debian-linux-gnu</strong></li>\n</ol>\n<h2>Step 1: Create Stored Procedure</h2>\n<p>create a stored procedure like this:</p>\n<pre><code>DELIMITER //\nCREATE PROCEDURE reset_autoincrement(IN tablename varchar(200))\nBEGIN\n\n      SET @get_next_inc = CONCAT('SELECT @next_inc := max(id) + 1 FROM ',tablename,';');\n      PREPARE stmt FROM @get_next_inc;\n      EXECUTE stmt;\n      SELECT @next_inc AS result;\n      DEALLOCATE PREPARE stmt;\n\n      set @alter_statement = concat('ALTER TABLE ', tablename, ' AUTO_INCREMENT = ', @next_inc, ';');\n      PREPARE stmt FROM @alter_statement;\n      EXECUTE stmt;\n      DEALLOCATE PREPARE stmt;\nEND //\nDELIMITER ;\n</code></pre>\n<p>Then run it.</p>\n<p>Before run, it looks like this when you look under Stored Procedures in your database.</p>\n<p><a href=\"https://i.sstatic.net/JiTIh.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/JiTIh.png\" alt=\"enter image description here\" /></a></p>\n<p>When I run, I simply select the stored procedure and press Run Selection</p>\n<p><a href=\"https://i.sstatic.net/By5vB.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/By5vB.png\" alt=\"enter image description here\" /></a></p>\n<p>Note: the delimiters part are crucial. Hence if you copy and paste from the top selected answers in this question, they tend not to work for this reason.</p>\n<p>After I run, I should see the stored procedure</p>\n<p><a href=\"https://i.sstatic.net/xyZzP.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/xyZzP.png\" alt=\"enter image description here\" /></a></p>\n<p>If you need to change the stored procedure, you need to delete the stored procedure, then select to run again.</p>\n<h2>Step 2: Call the stored procedure</h2>\n<p>This time you can simply use normal MySQL queries.</p>\n<pre><code>call reset_autoincrement('products');\n</code></pre>\n<p>Originally from my own SQL queries notes in <a href=\"https://simkimsia.com/reset-mysql-autoincrement-to-max-id-plus-1/\" rel=\"nofollow noreferrer\">https://simkimsia.com/reset-mysql-autoincrement-to-max-id-plus-1/</a> and adapted for Stack Overflow.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7806138,
+          "reputation": 552,
+          "user_id": 5903969,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/9e01b0ad1145f724892c97a0d63ec009?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "zovio",
+          "link": "https://stackoverflow.com/users/5903969/zovio"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1537175302,
+        "creation_date": 1537175302,
+        "answer_id": 52364250,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can make the select without a join when you combine the <code>rev</code> and <code>id</code> into one <code>maxRevId</code> value for <code>MAX()</code> and then split it back to original values:</p>\n\n<pre><code>SELECT maxRevId &amp; ((1 &lt;&lt; 32) - 1) as id, maxRevId &gt;&gt; 32 AS rev\nFROM (SELECT MAX(((rev &lt;&lt; 32) | id)) AS maxRevId\n      FROM YourTable\n      GROUP BY id) x;\n</code></pre>\n\n<p>This is especially fast when there is a complex join instead of a single table. With the traditional approaches the complex join would be done twice.</p>\n\n<p>The above combination is simple with bit functions when <code>rev</code> and <code>id</code> are <code>INT UNSIGNED</code> (32 bit) and combined value fits to <code>BIGINT UNSIGNED</code> (64 bit). When the <code>id</code> &amp; <code>rev</code> are larger than 32-bit values or made of multiple columns, you need combine the value into e.g. a binary value with suitable padding for <code>MAX()</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8259056,
+          "reputation": 1057,
+          "user_id": 6211218,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/10206104037868980/picture?type=large",
+          "display_name": "Ian A McElhenny",
+          "link": "https://stackoverflow.com/users/6211218/ian-a-mcelhenny"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1550848706,
+        "creation_date": 1550848706,
+        "answer_id": 54830134,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Explanation</h1>\n\n<p>This is not pure SQL. This will use the SQLAlchemy ORM.</p>\n\n<p>I came here looking for SQLAlchemy help, so I will duplicate Adrian Carneiro's answer with the python/SQLAlchemy version, specifically the outer join part.</p>\n\n<p>This query answers the question of:   </p>\n\n<p><em>\"Can you return me the records in this group of records (based on same id) that have the highest version number\".</em>  </p>\n\n<p>This allows me to duplicate the record, update it, increment its version number, and have the copy of the old version in such a way that I can show change over time.</p>\n\n<h1>Code</h1>\n\n<pre><code>MyTableAlias = aliased(MyTable)\nnewest_records = appdb.session.query(MyTable).select_from(join(\n    MyTable, \n    MyTableAlias, \n    onclause=and_(\n        MyTable.id == MyTableAlias.id,\n        MyTable.version_int &lt; MyTableAlias.version_int\n    ),\n    isouter=True\n    )\n).filter(\n    MyTableAlias.id  == None,\n).all()\n</code></pre>\n\n<p>Tested on a PostgreSQL database.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2452978,
+          "reputation": 9690,
+          "user_id": 2138791,
+          "user_type": "registered",
+          "accept_rate": 95,
+          "profile_image": "https://i.sstatic.net/oJSn1URA.jpg?s=256",
+          "display_name": "Muhammad Shahzad",
+          "link": "https://stackoverflow.com/users/2138791/muhammad-shahzad"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1626157285,
+        "creation_date": 1626157285,
+        "answer_id": 68357409,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It is late but will helpfull for those who are searching &quot;concatenate multiple MySQL rows into one field using pivot table&quot; :)</p>\n<p>Query:</p>\n<pre><code>SELECT pm.id, pm.name, GROUP_CONCAT(c.name) as channel_names\nFROM payment_methods pm\nLEFT JOIN payment_methods_channels_pivot pmcp ON pmcp.payment_method_id = pm.id\nLEFT JOIN channels c ON c.id = pmcp.channel_id\nGROUP BY pm.id\n</code></pre>\n<p>Tables</p>\n<pre><code>payment_methods \n  id  | name\n  1   | PayPal\n\nchannels\n  id  | name\n  1   | Google\n  2   | Faceook\n\npayment_methods_channels_pivot\n   payment_method_id | channel_id\n   1                 |  1\n   1                 |  2\n</code></pre>\n<p>Output:</p>\n<p><a href=\"https://i.sstatic.net/TCxjv.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/TCxjv.png\" alt=\"enter image description here\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16765025,
+          "reputation": 1496,
+          "user_id": 12118888,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/92uEZ.jpg?s=256",
+          "display_name": "Payel Senapati",
+          "link": "https://stackoverflow.com/users/12118888/payel-senapati"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1633339774,
+        "creation_date": 1633339774,
+        "answer_id": 69433740,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another interesting example in this case -</p>\n<p>Following is the structure of the sample table <code>people_hobbies</code> -</p>\n<pre><code>DESCRIBE people_hobbies;\n+---------+--------------+------+-----+---------+----------------+\n| Field   | Type         | Null | Key | Default | Extra          |\n+---------+--------------+------+-----+---------+----------------+\n| id      | int unsigned | NO   | PRI | NULL    | auto_increment |\n| ppl_id  | int unsigned | YES  | MUL | NULL    |                |\n| name    | varchar(200) | YES  |     | NULL    |                |\n| hby_id  | int unsigned | YES  | MUL | NULL    |                |\n| hobbies | varchar(50)  | YES  |     | NULL    |                |\n+---------+--------------+------+-----+---------+----------------+\n\n</code></pre>\n<p>The table is populated as follows -</p>\n<pre><code>SELECT * FROM people_hobbies;\n+----+--------+-----------------+--------+-----------+\n| id | ppl_id | name            | hby_id | hobbies   |\n+----+--------+-----------------+--------+-----------+\n|  1 |      1 | Shriya Jain     |      1 | reading   |\n|  2 |      4 | Shirley Setia   |      4 | coding    |\n|  3 |      2 | Varsha Tripathi |      7 | gardening |\n|  4 |      3 | Diya Ghosh      |      2 | fishing   |\n|  5 |      4 | Shirley Setia   |      3 | gaming    |\n|  6 |      1 | Shriya Jain     |      6 | cycling   |\n|  7 |      2 | Varsha Tripathi |      1 | reading   |\n|  8 |      3 | Diya Ghosh      |      5 | shopping  |\n|  9 |      3 | Diya Ghosh      |      4 | coding    |\n| 10 |      4 | Shirley Setia   |      1 | reading   |\n| 11 |      1 | Shriya Jain     |      4 | coding    |\n| 12 |      1 | Shriya Jain     |      3 | gaming    |\n| 13 |      4 | Shirley Setia   |      2 | fishing   |\n| 14 |      4 | Shirley Setia   |      7 | gardening |\n| 15 |      2 | Varsha Tripathi |      3 | gaming    |\n| 16 |      2 | Varsha Tripathi |      2 | fishing   |\n| 17 |      1 | Shriya Jain     |      5 | shopping  |\n| 18 |      1 | Shriya Jain     |      7 | gardening |\n| 19 |      3 | Diya Ghosh      |      1 | reading   |\n| 20 |      4 | Shirley Setia   |      5 | shopping  |\n+----+--------+-----------------+--------+-----------+\n</code></pre>\n<p>Now, a table <code>hobby_list</code> is generated having the list of all people and a list of each person's hobbies with each hobby in a new line -</p>\n<pre><code>CREATE TABLE hobby_list AS\n    -&gt; SELECT ppl_id, name,\n    -&gt; GROUP_CONCAT(hobbies ORDER BY hby_id SEPARATOR &quot;\\n&quot;)\n    -&gt; AS hobbies\n    -&gt; FROM people_hobbies\n    -&gt; GROUP BY ppl_id\n    -&gt; ORDER BY ppl_id;\n</code></pre>\n<pre><code>SELECT * FROM hobby_list;\n</code></pre>\n<p><a href=\"https://i.sstatic.net/yBqzm.png\" rel=\"nofollow noreferrer\"><img src=\"https://i.sstatic.net/yBqzm.png\" alt=\"CONCAT_GROUP()\" /></a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1623735,
+          "reputation": 923,
+          "user_id": 1499769,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/m2Ccg.jpg?s=256",
+          "display_name": "Haddock-san",
+          "link": "https://stackoverflow.com/users/1499769/haddock-san"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1657227412,
+        "creation_date": 1657227412,
+        "answer_id": 72904124,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <strong>GROUP_CONCAT</strong>:</p>\n<pre><code>SELECT GROUP_CONCAT(hobbies) FROM peoples_hobbies WHERE person_id = 5;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 539436,
+          "reputation": 1425,
+          "user_id": 907277,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/41d4acf7178b8012b52ed3fd4328df1f?s=256&d=identicon&r=PG",
+          "display_name": "AbdulBasit",
+          "link": "https://stackoverflow.com/users/907277/abdulbasit"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1676193605,
+        "creation_date": 1676193605,
+        "answer_id": 75425969,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>delete from url_rewrite where 1=1;\nALTER TABLE url_rewrite AUTO_INCREMENT = 1;\n</code></pre>\n<p>and then reindex</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9378438,
+          "reputation": 1337,
+          "user_id": 8504033,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/48c7c7f25b9c7ba3e9348f52d92eb489?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Abdul Alim Shakir",
+          "link": "https://stackoverflow.com/users/8504033/abdul-alim-shakir"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1724048282,
+        "last_edit_date": 1724048282,
+        "creation_date": 1724047754,
+        "answer_id": 78886488,
+        "question_id": 2421388,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>When using <code>GROUP BY x</code> statement, it fetches rows for each distinct value of column <code>x</code>.</p>\n<p>When using <code>GROUP BY x, y</code> statement, it fetches rows for each unique pair of values of column <code>x</code> and <code>y</code>.\nBy adding more columns in the <code>GROUP BY</code> clause, more detail and more specific subsets of the data is created in query results; therefore, gaining higher granularity.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6139987,
+          "reputation": 560,
+          "user_id": 5127913,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Hr8XE.jpg?s=256",
+          "display_name": "Richard Ball",
+          "link": "https://stackoverflow.com/users/5127913/richard-ball"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1515149511,
+        "creation_date": 1515149511,
+        "answer_id": 48112063,
+        "question_id": 7745609,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I used the below to solve a problem of my own. I first created a temp table and inserted the max rev value per unique id.</p>\n\n<pre><code>CREATE TABLE #temp1\n(\n    id varchar(20)\n    , rev int\n)\nINSERT INTO #temp1\nSELECT a.id, MAX(a.rev) as rev\nFROM \n    (\n        SELECT id, content, SUM(rev) as rev\n        FROM YourTable\n        GROUP BY id, content\n    ) as a \nGROUP BY a.id\nORDER BY a.id\n</code></pre>\n\n<p>I then joined these max values (#temp1) to all of the possible id/content combinations. By doing this, I naturally filter out the non-maximum id/content combinations, and am left with the only max rev values for each.</p>\n\n<pre><code>SELECT a.id, a.rev, content\nFROM #temp1 as a\nLEFT JOIN\n    (\n        SELECT id, content, SUM(rev) as rev\n        FROM YourTable\n        GROUP BY id, content\n    ) as b on a.id = b.id and a.rev = b.rev\nGROUP BY a.id, a.rev, b.content\nORDER BY a.id\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2508113,
+          "reputation": 5013,
+          "user_id": 2181188,
+          "user_type": "registered",
+          "accept_rate": 97,
+          "profile_image": "https://i.sstatic.net/7JwZP.jpg?s=256",
+          "display_name": "Fandango68",
+          "link": "https://stackoverflow.com/users/2181188/fandango68"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1600316926,
+        "creation_date": 1600316926,
+        "answer_id": 63931288,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had the same problem, but mine was not based of static data in the SQL code itself, but from values in the data.</p>\n<p>This code lists all the columns names and data types in my database:</p>\n<pre><code>SELECT DISTINCT QUOTENAME(COLUMN_NAME),DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS\n</code></pre>\n<p>But some column names actually have a single-quote embedded in the name of the column!, such as ...</p>\n<pre><code>[MyTable].[LEOS'DATACOLUMN]\n</code></pre>\n<p>To process these, I had to use the REPLACE function along with the suggested  QUOTED_IDENTIFIER setting. Otherwise it would be a syntax error, when the column is used in a dynamic SQL.</p>\n<pre><code>SET QUOTED_IDENTIFIER OFF;\n    SET @sql = 'SELECT DISTINCT ''' + @TableName + ''',''' + REPLACE(@ColumnName,&quot;'&quot;,&quot;''&quot;) + ...etc\nSET QUOTED_IDENTIFIER ON;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4974350,
+          "reputation": 4367,
+          "user_id": 4001177,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TEikv.jpg?s=256",
+          "display_name": "ListenSoftware Louise Ai Agent",
+          "link": "https://stackoverflow.com/users/4001177/listensoftware-louise-ai-agent"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1628877434,
+        "last_edit_date": 1628877434,
+        "creation_date": 1628876898,
+        "answer_id": 68776458,
+        "question_id": 276927,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In sql server use string_agg to pivot a row field values into a column:</p>\n<pre><code>select string_agg(field1, ', ') a FROM mytable \n\nor\n\nselect string_agg(field1, ', ') within group (order by field1 dsc) a FROM mytable group by field2\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3506652,
+          "reputation": 10442,
+          "user_id": 2932052,
+          "user_type": "registered",
+          "accept_rate": 73,
+          "profile_image": "https://www.gravatar.com/avatar/63b8d6f5ce8e33b6953812ce8f5b2d40?s=256&d=identicon&r=PG",
+          "display_name": "Wolf",
+          "link": "https://stackoverflow.com/users/2932052/wolf"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1714183849,
+        "last_edit_date": 1714183849,
+        "creation_date": 1689326811,
+        "answer_id": 76686415,
+        "question_id": 82875,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Since the questioner did not provide a minimal reproducible example, I'll include a possible one in the following steps:</p>\n<ul>\n<li><p>attach secondary <a href=\"https://www.sqlite.org/inmemorydb.html\" rel=\"nofollow noreferrer\">in-memory database</a> as <code>aux</code></p>\n</li>\n<li><p>create a table <code>numbers</code> in the attached database (with <a href=\"https://www.sqlite.org/lang_createtable.html\" rel=\"nofollow noreferrer\"><code>schema-name</code></a> set to <code>aux</code>)</p>\n</li>\n<li><p>inspect metadata of <code>numbers</code> in <code>aux</code> via <a href=\"https://www.sqlite.org/pragma.html#pragma_table_xinfo\" rel=\"nofollow noreferrer\">PRAGMA table_xinfo</a></p>\n<pre><code>ATTACH DATABASE 'file::memory:' AS aux;\nCREATE TABLE aux.numbers (v INT, name TEXT);\nPRAGMA aux.table_xinfo(numbers);\n</code></pre>\n<p>Like all pragmas, <code>pragma table_xinfo</code> can also be used in form of a <a href=\"https://www.sqlite.org/pragma.html#pragfunc\" rel=\"nofollow noreferrer\"><em>pragma function</em></a>. We select its results from <code>pragma_table_xinfo</code>. Please <em>note</em> that the table name argument must be a <em>string literal</em> here.</p>\n<pre><code>SELECT * FROM aux.pragma_table_xinfo('numbers');\n</code></pre>\n</li>\n</ul>\n<p>Here is the output of both query variants (jazzed up by <code>.mode box</code>):</p>\n<pre class=\"lang-none prettyprint-override\"><code>┌─────┬──────┬──────┬─────────┬────────────┬────┬────────┐\n│ cid │ name │ type │ notnull │ dflt_value │ pk │ hidden │\n├─────┼──────┼──────┼─────────┼────────────┼────┼────────┤\n│ 0   │ v    │ INT  │ 0       │            │ 0  │ 0      │\n│ 1   │ name │ TEXT │ 0       │            │ 0  │ 0      │\n└─────┴──────┴──────┴─────────┴────────────┴────┴────────┘\n</code></pre>\n<p><sub>You may be interested in the fact that you can get meta information about the pragma “tables” themselves, try <code>pragma table_xinfo(pragma_xinfo);</code> if you're curious.</sub></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21859577,
+          "reputation": 340,
+          "user_id": 16150529,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ppuf5.jpg?s=256",
+          "display_name": "Pavel Železn&#253;",
+          "link": "https://stackoverflow.com/users/16150529/pavel-%c5%bdelezn%c3%bd"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1720440523,
+        "creation_date": 1720440523,
+        "answer_id": 78720771,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are looking for a solution that fixes all of the auto_increment column values in all tables in the schema, the following code can help you:</p>\n<pre><code>delimiter $$\ncreate procedure fix_autoincrement(tableschema varchar(200))\nbegin\n    declare id_column varchar(200);\n\n    for tables in (\n        select\n            table_name \n        from information_schema.tables \n        where table_schema = tableschema\n        and `auto_increment` is not null\n    )\n    do\n        select\n            `column_name` into id_column\n        from information_schema.columns \n        where table_schema = tableschema\n        and table_name = tables.table_name \n        and extra = 'auto_increment';\n    \n        set @get_next_inc = concat('select @next_inc := coalesce(max(', id_column, '), 0) + 1 from ',tableschema,'.',tables.table_name,';');\n        prepare stmt from @get_next_inc;\n        execute stmt;\n        select @next_inc as result;\n        deallocate prepare stmt;\n        \n        set @alter_statement = concat('alter table ', tableschema,'.',tables.table_name, ' auto_increment = ', @next_inc, ';');\n        prepare stmt from @alter_statement;\n        execute stmt;\n        deallocate prepare stmt;\n    end for;\nend $$\ndelimiter ;\ncall fix_autoincrement('table_schema_name');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 334897,
+          "reputation": 6831,
+          "user_id": 661643,
+          "user_type": "registered",
+          "accept_rate": 99,
+          "profile_image": "https://www.gravatar.com/avatar/a0e2caa4ec39409d971cde5cba32701c?s=256&d=identicon&r=PG",
+          "display_name": "cronoklee",
+          "link": "https://stackoverflow.com/users/661643/cronoklee"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1720784895,
+        "creation_date": 1720784895,
+        "answer_id": 78740200,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>None</strong> of the answers worked for me. I had duplicated &amp; emptied my innoDB table and wanted to reset the counter back to 1. The <strong>only</strong> way I could find to solve it was:</p>\n<ol>\n<li>Convert the table to MyIsam</li>\n<li>Change the auto-increment to 1 as suggested in other answers</li>\n<li>Add a new empty row to the table (presumably this resets the internal max id counter)</li>\n<li>Change the table back to InnoDB</li>\n<li>Delete the empty row</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5315262,
+          "reputation": 141,
+          "user_id": 4240382,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/aLgeu.jpg?s=256",
+          "display_name": "Mansoor",
+          "link": "https://stackoverflow.com/users/4240382/mansoor"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1699429214,
+        "creation_date": 1699429214,
+        "answer_id": 77443615,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Just Add N before value</strong></p>\n<pre><code>insert into my_table values(N'hi, my name's tim.');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4963,
+          "reputation": 29102,
+          "user_id": 7734,
+          "user_type": "registered",
+          "accept_rate": 97,
+          "profile_image": "https://www.gravatar.com/avatar/4f8baec8a56c0e01f53175c89a294b90?s=256&d=identicon&r=PG",
+          "display_name": "EvilTeach",
+          "link": "https://stackoverflow.com/users/7734/evilteach"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1232655716,
+        "creation_date": 1232655716,
+        "answer_id": 470654,
+        "question_id": 470542,
+        "content_license": "CC BY-SA 2.5",
+        "body": "<p>(untested) something like this may do the job</p>\n\n<pre><code>WITH\nbase AS\n(\n    select *                   -- get the table\n    from sometable\n    order by name              -- in the desired order\n),\ntwenty AS\n(\n    select *                   -- get the first 30 rows\n    from base\n    where rownum &lt; 30\n    order by name              -- in the desired order\n)\nselect *                       -- then get rows 21 .. 30\nfrom twenty\nwhere rownum &gt; 20\norder by name                  -- in the desired order\n</code></pre>\n\n<p>There is also the analytic function rank, that you can use to order by.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 82785,
+          "reputation": 2293,
+          "user_id": 232519,
+          "user_type": "registered",
+          "accept_rate": 82,
+          "profile_image": "https://www.gravatar.com/avatar/ed387889d1ccc9afd898c8cc3acff1e3?s=256&d=identicon&r=PG",
+          "display_name": "Grumpy",
+          "link": "https://stackoverflow.com/users/232519/grumpy"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1628191869,
+        "last_edit_date": 1628191869,
+        "creation_date": 1496495825,
+        "answer_id": 44344363,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The best way is remove the field with AI and add it again with AI. It works for all tables.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5176270,
+          "reputation": 699,
+          "user_id": 4143285,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/IsEPF.jpg?s=256",
+          "display_name": "Craig - MSFT",
+          "link": "https://stackoverflow.com/users/4143285/craig-msft"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1617841196,
+        "creation_date": 1617841196,
+        "answer_id": 66995765,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The <a href=\"https://learn.microsoft.com/en-us/sql/t-sql/functions/string-escape-transact-sql?view=sql-server-ver15\" rel=\"nofollow noreferrer\">STRING_ESCAPE</a> funtion can be used on newer versions of SQL Server</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6792148,
+          "reputation": 49,
+          "user_id": 7720224,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-f-WC7uJGEV0/AAAAAAAAAAI/AAAAAAAADPI/HzXriDQqGEg/s256-rj/photo.jpg",
+          "display_name": "Chris Enitan",
+          "link": "https://stackoverflow.com/users/7720224/chris-enitan"
+        },
+        "is_accepted": false,
+        "score": -4,
+        "last_activity_date": 1558696285,
+        "creation_date": 1558696285,
+        "answer_id": 56291484,
+        "question_id": 1586560,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This should work: use a back slash and put a double quote</p>\n\n<pre><code>\"UPDATE my_table SET row =\\\"hi, my name's tim.\\\";\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4483347,
+          "reputation": 136,
+          "user_id": 3790025,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://www.gravatar.com/avatar/129cbeeaa7a68d4a73b5347b4c74960e?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Peter Gruppelaar",
+          "link": "https://stackoverflow.com/users/3790025/peter-gruppelaar"
+        },
+        "is_accepted": false,
+        "score": -5,
+        "last_activity_date": 1628193575,
+        "last_edit_date": 1628193575,
+        "creation_date": 1601720588,
+        "answer_id": 64183161,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You need to follow the advice from Miles M's comment and here is some <a href=\"https://en.wikipedia.org/wiki/PHP\" rel=\"nofollow noreferrer\">PHP</a> code that fixes the range in MySQL. Also you need to open up the <em>my.ini</em> file (MySQL) and change max_execution_time=60 to max_execution_time=6000; for large databases.</p>\n<p>Don’t use &quot;ALTER TABLE tablename AUTO_INCREMENT = 1&quot;. It will delete everything in your database.</p>\n<pre class=\"lang-php prettyprint-override\"><code>$con = mysqli_connect($dbhost, $dbuser, $dbpass, $database);\n$res = mysqli_query($con, &quot;select * FROM data WHERE id LIKE id ORDER BY id ASC&quot;);\n\n$count = 0;\nwhile ($row = mysqli_fetch_array($res)){\n    $count++;\n\n    mysqli_query($con, &quot;UPDATE data SET id='&quot;.$count.&quot;' WHERE id='&quot;.$row['id'].&quot;'&quot;);\n}\necho 'Done reseting id';\nmysqli_close($con);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3008747,
+          "reputation": 1,
+          "user_id": 2552675,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/9f304dd4a74ee6402f9ab48b8c5b564c?s=256&d=identicon&r=PG",
+          "display_name": "jeson",
+          "link": "https://stackoverflow.com/users/2552675/jeson"
+        },
+        "is_accepted": false,
+        "score": -6,
+        "last_activity_date": 1628188591,
+        "last_edit_date": 1628188591,
+        "creation_date": 1373006995,
+        "answer_id": 17482748,
+        "question_id": 8923114,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I suggest you to go to <a href=\"https://downloads.mysql.com/archives/query/\" rel=\"nofollow noreferrer\">Query Browser</a> and do the following:</p>\n<ol>\n<li><p>Go to schemata and find the table you want to alter.</p>\n</li>\n<li><p>Right click and select copy create statement.</p>\n</li>\n<li><p>Open a result tab and paste the create statement their.</p>\n</li>\n<li><p>Go to the last line of the create statement and look for the Auto_Increment=N,\n(Where N is a current number for auto_increment field.)</p>\n</li>\n<li><p>Replace N with 1.</p>\n</li>\n<li><p>Press <strong><kbd>Ctrl</kbd> + <kbd>Enter</kbd></strong>.</p>\n</li>\n</ol>\n<p><em>Auto_increment</em> should reset to one once you enter a new row in the table.</p>\n<p>I don't know what will happen if you try to add a row where an <em>auto_increment field</em> value already exist.</p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 127
+  }
+}

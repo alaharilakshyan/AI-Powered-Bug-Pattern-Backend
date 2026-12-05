@@ -1,0 +1,278 @@
+{
+  "fetched_at": "2026-11-11T15:05:30.319Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/221294;426258;2669690;14994391;134845;586182;400212;11832914;1129216;784929/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 5,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 7793112,
+          "reputation": 401,
+          "user_id": 5895293,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/7c00f296a70c326aa8b2a76e73b90f48?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Santiago",
+          "link": "https://stackoverflow.com/users/5895293/santiago"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1786018248,
+        "last_edit_date": 1786018248,
+        "creation_date": 1708351089,
+        "answer_id": 78021210,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use:</p>\n<pre><code>function roundToTwoDecimals(input: number): number {\n\n  // I put MAX_ROUNDING in order to have MAX_ROUNDING - 0.005 be correctly represented in JavaScript.\n  const MAX_ROUNDING = Math.trunc(Number.MAX_SAFE_INTEGER / 10000);\n  \n  const absolute = Math.abs(input); // e.g.: absolute = 1.125\n\n  if (absolute &gt; MAX_ROUNDING)\n    throw Error(`Number ${input} is too big and not safe to round to two decimals`);\n\n  const hundredths = absolute * 100;  // hundredths = 112.5\n  let result = Math.trunc(hundredths) / 100;  // result = 1.12\n  const remainder = hundredths - Math.floor(hundredths);  // remainder = 0.5\n  if (remainder &gt;= 0.5) {\n    result += 0.01; // result = 1.1300000000000001\n  }\n  result = Number(result.toFixed(2)); // result = 1.13\n\n  return input &lt; 0 ? -result : result;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 29796391,
+          "reputation": 21,
+          "user_id": 22835323,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/1d397fd31af6889d8553e1a9a32ef5ca?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Pexel",
+          "link": "https://stackoverflow.com/users/22835323/pexel"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1762049168,
+        "last_edit_date": 1762049168,
+        "creation_date": 1708964981,
+        "answer_id": 78062472,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This allows for insertion of the provided array into the original array at a specific position, maintaining the size of the original array regardless of overflow in any direction.</p>\n<pre><code>Array.prototype.insertAt = function(pos, arr) {\n\n    // Inserts array &lt;arr&gt; at position &lt;pos&gt;\n\n    // 'pos' can be negative in which case the inserted array is trimmed.\n    // Overflowing array elements will be trimmed, so that the length of\n    // original array will always be retained.\n\n    if(pos &lt; 0) {\n        if(Math.abs(pos) &gt; arr.length) {\n            return this\n        } else {\n            var del1 = arr.length - (arr.length + pos);\n            var partial = arr.slice(\n                Math.abs(arr.length - (arr.length + pos)), arr.length);\n            this.splice(0, arr.length + pos);\n            this.unshift.apply(this, partial);\n        }\n    } else {\n        if(pos &gt; this.length) {\n            return this;\n        }\n        var insertIndex = pos;\n        var insertLength = Math.min((this.length - insertIndex), arr.length);\n        var args = [insertIndex, insertLength].concat(arr.slice(0, insertLength));\n        Array.prototype.splice.apply(this, args);\n    }\n}\n</code></pre>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\" data-babel-preset-react=\"false\" data-babel-preset-ts=\"false\">\n<div class=\"snippet-code\">\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>Array.prototype.insertAt = function(pos, arr) {\n\n    // Inserts array &lt;arr&gt; at position &lt;pos&gt;\n\n    // 'pos' can be negative in which case the arr end is trimmed.\n    // Overflowing array elements will be trimmed so that the\n    // length of original array will always be retained.\n\n    if(pos &lt; 0) {\n        if(Math.abs(pos) &gt; arr.length) {\n            return this\n        } else {\n            var del1 = arr.length - (arr.length + pos);\n            var partial = arr.slice(Math.abs(arr.length - (arr.length + pos)), arr.length);\n            this.splice(0, arr.length + pos);\n            this.unshift.apply(this, partial);\n        }\n    } else {\n        if(pos &gt; this.length) {\n            return this;\n        }\n        var insertIndex = pos;\n        var insertLength = Math.min((this.length - insertIndex), arr.length);\n        var args = [insertIndex, insertLength].concat(arr.slice(0, insertLength));\n        Array.prototype.splice.apply(this, args);\n    }\n}\n\nvar b = [1, 2, 3, 4, 5];\nvar a = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];\n\nvar numIterations = a.length + b.length;\n\nfor(var j = -b.length; j &lt; numIterations; j++) {\n\n    var c = a.slice();\n\n    c.insertAt(j, b);\n\n    console.log(\"Position: \" + j + \", result: [\" + c.toString() + \"]\");\n}</code></pre>\n</div>\n</div>\n</p>\n<p><sub>I didn't find this edge case in previous answers.</sub></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23829103,
+          "reputation": 731,
+          "user_id": 17835656,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pBuUdS4f.jpg?s=256",
+          "display_name": "Mohammed almalki",
+          "link": "https://stackoverflow.com/users/17835656/mohammed-almalki"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1786018381,
+        "last_edit_date": 1786018381,
+        "creation_date": 1720886032,
+        "answer_id": 78744332,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have created this function that applies the accepted answer easily:</p>\n<p>The function called <code>round_decimal</code>, and it takes two arguments:</p>\n<ul>\n<li>the number itself. For example: 1.555569871</li>\n<li>the index of the decimal to round. For example: 5</li>\n</ul>\n<p>It will be like this: <code>round_decimal(1.555569871, 5);</code></p>\n<p>The result is: <code>1.55557</code></p>\n<pre class=\"lang-js prettyprint-override\"><code>function round_decimal($value_to_round , $the_index_of_decimal = 1){\n    let zeros = &quot;0&quot;.repeat($the_index_of_decimal);\n    let convertor = `1${zeros}`\n    let now = $value_to_round * convertor;\n    return Math.round(now) / convertor;\n}\n</code></pre>\n<h3>Results</h3>\n<pre><code>round_decimal(1.555569871, 8)\n</code></pre>\n<p>1.55556987</p>\n<pre><code>round_decimal(1.555569871, 7)\n</code></pre>\n<p>1.5555699</p>\n<pre><code>round_decimal(1.555569871, 6)\n</code></pre>\n<p>1.55557</p>\n<pre><code>round_decimal(1.555569871, 5)\n</code></pre>\n<p>1.55557</p>\n<pre><code>round_decimal(1.555569871, 4)\n</code></pre>\n<p>1.5556</p>\n<pre><code>round_decimal(1.555569871, 3)\n</code></pre>\n<p>1.556</p>\n<pre><code>round_decimal(1.555569871, 2)\n</code></pre>\n<p>1.56</p>\n<pre><code>round_decimal(1.555569871, 1)\n</code></pre>\n<p>1.6</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9795877,
+          "reputation": 1280,
+          "user_id": 7258941,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/ROoq2.jpg?s=256",
+          "display_name": "Henry",
+          "link": "https://stackoverflow.com/users/7258941/henry"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1736589934,
+        "score": 0,
+        "last_activity_date": 1736589934,
+        "creation_date": 1736589934,
+        "answer_id": 79347863,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Why not use:</p>\n<pre><code> &lt;a href=&quot;javascript:myJsFunc()&quot;&gt;Run JavaScript Code&lt;/a&gt;\n</code></pre>\n<p>Or am I missing a downfall with this method?\nI know its an old post but still people are looking for this.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11737495,
+          "reputation": 425,
+          "user_id": 8590807,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/dec69bb391997282e61db308a4e4721a?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "ajithes1",
+          "link": "https://stackoverflow.com/users/8590807/ajithes1"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1522214564,
+        "creation_date": 1522214564,
+        "answer_id": 49526664,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>function getTimeStamp() {\n    var now = new Date();\n    return ((now.getMonth() + 1) + '/' +\n            (now.getDate()) + '/' +\n             now.getFullYear() + \" \" +\n             now.getHours() + ':' +\n             ((now.getMinutes() &lt; 10)\n                 ? (\"0\" + now.getMinutes())\n                 : (now.getMinutes())) + ':' +\n             ((now.getSeconds() &lt; 10)\n                 ? (\"0\" + now.getSeconds())\n                 : (now.getSeconds())));\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5057757,
+          "reputation": 112,
+          "user_id": 4060431,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/2c2f2c3e3d94a0a61f2343233a70f501?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Ganesh",
+          "link": "https://stackoverflow.com/users/4060431/ganesh"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1583155836,
+        "creation_date": 1583155836,
+        "answer_id": 60489900,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n  <p>To get time, month, day, year separately this will work</p>\n</blockquote>\n\n<pre><code>var currentTime = new Date();\nvar month = currentTime.getMonth() + 1;\nvar day = currentTime.getDate();\nvar year = currentTime.getFullYear();\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16986243,
+          "reputation": 736,
+          "user_id": 12286965,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-2rpFY19K97s/AAAAAAAAAAI/AAAAAAAAAAA/ACHi3rfgr6z5RYnfdGEujji6Tghk1UFcGQ/s256-rj/photo.jpg",
+          "display_name": "Akif Kara",
+          "link": "https://stackoverflow.com/users/12286965/akif-kara"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1690715217,
+        "creation_date": 1690715217,
+        "answer_id": 76797452,
+        "question_id": 586182,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>const x = [3, 2, 6, 6, 2]\n\nfunction addToIndex(arr, index, val){\n  let prevArr = arr.slice(0, index)\n  let nextArr = arr.slice(index)\n  return [...prevArr, val, ...nextArr]\n}\n\nconsole.log(addToIndex(x, 2, 'hello'))\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1803856,
+          "reputation": 5133,
+          "user_id": 1641443,
+          "user_type": "registered",
+          "accept_rate": 87,
+          "profile_image": "https://i.sstatic.net/zChXL.jpg?s=256",
+          "display_name": "Aris",
+          "link": "https://stackoverflow.com/users/1641443/aris"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1724311631,
+        "last_edit_date": 1724311631,
+        "creation_date": 1724156578,
+        "answer_id": 78892431,
+        "question_id": 11832914,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had an issue with the accepted answer, for below specific case. It was still giving 0.02 instead of the expected 0.03:</p>\n<pre><code>let number = 0.024999990091023855;\nlet roundedNumber = Math.round((number + Number.EPSILON) * 100) / 100;\n\nconsole.log(roundedNumber); // -&gt; 0.02, wrong!!\n</code></pre>\n<p>It seems that Number.EPSILON is so small, that will not have any impact.</p>\n<p>A better solution was round on 3 decimals, and then round on 2 decimals in 2 steps, so we don't lose the significant third decimal,\nlike so:</p>\n<pre><code>let rounded = Math.round(number * 1000) / 1000; //[=0.025] round to 3 digits, do not lose 3rd digit\nreturn Math.round(rounded * 100) / 100; // [=0.03] round previous result for 2 digits\n</code></pre>\n<p>This will cover correctly both</p>\n<blockquote>\n<p>0.024999990091023855(result=0.03)</p>\n</blockquote>\n<p>and</p>\n<blockquote>\n<p>0.02(result=0.02)</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13046913,
+          "reputation": 159,
+          "user_id": 12225704,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rPBYy.jpg?s=256",
+          "display_name": "Gad Iradufasha",
+          "link": "https://stackoverflow.com/users/12225704/gad-iradufasha"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1726426413,
+        "creation_date": 1726426413,
+        "answer_id": 78988132,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<blockquote>\n<p>Say Less It simply means: <strong>Not Not</strong></p>\n</blockquote>\n<pre><code>console.log(!true) // false\nconsole.log(!!true) // true\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13769872,
+          "reputation": 370,
+          "user_id": 9937620,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/IqaUk.png?s=256",
+          "display_name": "Mohamed Riyad",
+          "link": "https://stackoverflow.com/users/9937620/mohamed-riyad"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1668247830,
+        "creation_date": 1668247830,
+        "answer_id": 74412005,
+        "question_id": 221294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>/**\n * Equivalent to PHP's time(), which returns\n * current Unix timestamp.\n *\n * @param  {string}  unit    - Unit of time to return.\n *                           - Use 's' for seconds and 'ms' for milliseconds.\n * @return {number}\n */\ntime(unit = 's') {\n    return unit == 's' ? Math.floor(Date.now() / 1000) : Date.now()\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 214719,
+          "reputation": 1320,
+          "user_id": 468855,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/aRrM6.jpg?s=256",
+          "display_name": "rob_james",
+          "link": "https://stackoverflow.com/users/468855/rob-james"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1335270125,
+        "creation_date": 1335270125,
+        "answer_id": 10297723,
+        "question_id": 784929,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This is a really handy way to check for undefined, \"undefined\", null, \"null\", \"\"</p>\n\n<pre><code>if (!!var1 &amp;&amp; !!var2 &amp;&amp; !!var3 &amp;&amp; !!var4 ){\n   //... some code here\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1703956,
+          "reputation": 21107,
+          "user_id": 1563422,
+          "user_type": "registered",
+          "accept_rate": 83,
+          "profile_image": "https://i.sstatic.net/SU0xt.jpg?s=256",
+          "display_name": "Danny Beckett",
+          "link": "https://stackoverflow.com/users/1563422/danny-beckett"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1733158780,
+        "score": -3,
+        "last_activity_date": 1733158780,
+        "creation_date": 1733158780,
+        "answer_id": 79244936,
+        "question_id": 134845,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Why not just completely omit the <code>href</code>? Like so:</p>\n<pre><code>&lt;a onclick=&quot;myfunction()&quot;&gt;Link&lt;/a&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1891377,
+          "reputation": 190,
+          "user_id": 1709353,
+          "user_type": "registered",
+          "accept_rate": 44,
+          "profile_image": "https://www.gravatar.com/avatar/829627625db5f0521cfc65f95af00875?s=256&d=identicon&r=PG",
+          "display_name": "eggshot",
+          "link": "https://stackoverflow.com/users/1709353/eggshot"
+        },
+        "is_accepted": false,
+        "score": -6,
+        "last_activity_date": 1379054222,
+        "creation_date": 1379054222,
+        "answer_id": 18779757,
+        "question_id": 426258,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For overall:</p>\n\n<pre><code>$(\"#checkAll\").click(function(){\n    $(\".somecheckBoxes\").prop('checked',$(this).prop('checked')?true:false);\n});\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 156
+  }
+}

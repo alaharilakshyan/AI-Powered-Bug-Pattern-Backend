@@ -1,0 +1,1960 @@
+{
+  "fetched_at": "2026-11-11T15:05:37.537Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/47012169;55840294;34130539;24502898;40714583;60618844;53688899;27991366;63124161;32782922/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 3,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 14995018,
+          "reputation": 7178,
+          "user_id": 10824697,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/19Ld4r53.png?s=256",
+          "display_name": "Sandeep Amarnath",
+          "link": "https://stackoverflow.com/users/10824697/sandeep-amarnath"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1723567077,
+        "creation_date": 1723567077,
+        "answer_id": 78867422,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><em>Combining a few answers and comments here</em>. There are several ways to type children prop in typescript-react.</p>\n<p><strong>1. Using PropsWithChildren</strong></p>\n<pre><code>import React, { PropsWithChildren } from 'react';\n\nconst MyComponent: React.FC&lt;PropsWithChildren&gt; = ({ children }) =&gt; {\n  return (\n    &lt;div&gt;\n      {children}\n    &lt;/div&gt;\n  );\n};\n\nexport default MyComponent;\n</code></pre>\n<p>This can also be written as</p>\n<pre><code>const MyComponent: React.FC&lt;PropsWithChildren&lt;{}&gt;&gt; = ({ children }) =&gt; {...}\n// here, you explicitly say there are no extra props in addition to children by defining &lt;{}&gt;, passing as generic\n</code></pre>\n<p><strong>2. Using React.ReactNode</strong></p>\n<pre><code>// can also use interface instead of type\ntype Props = {\n  children: React.ReactNode;\n};\n\nconst MyComponent: React.FC&lt;Props&gt; = ({ children }) =&gt; {\n  return (\n    &lt;div&gt;\n      {children}\n    &lt;/div&gt;\n  );\n};\n\nexport default MyComponent;\n</code></pre>\n<p><strong>3. To include additional props with children</strong></p>\n<pre><code>import React from 'react';\n\ntype Props = {\n  title: string;\n  children: React.ReactNode;\n};\n\nconst MyComponent: React.FC&lt;Props&gt; = ({ children, title }) =&gt; {\n  return (\n    &lt;div&gt;\n      &lt;h1&gt;{title}&lt;/h1&gt;\n      {children}\n    &lt;/div&gt;\n  );\n};\n\nexport default MyComponent;\n</code></pre>\n<p><strong>4. Using generics to include additional props</strong> <code>&lt;PropsWithChildren&lt;AdditionalProps&gt;</code></p>\n<p>This is possible as <code>PropsWithChildren</code> is a generic type that accepts additional type or interface.</p>\n<pre><code>import React, { PropsWithChildren } from 'react';\n\ntype AdditionalProps = {\n  title: string;\n};\n\nconst MyComponent: React.FC&lt;PropsWithChildren&lt;AdditionalProps&gt;&gt; = ({ children, title }) =&gt; {\n  return (\n    &lt;div&gt;\n      &lt;h1&gt;{title}&lt;/h1&gt;\n      {children}\n    &lt;/div&gt;\n  );\n};\n\nexport default MyComponent;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23204598,
+          "reputation": 166,
+          "user_id": 17298985,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AATXAJxoBPbCTsN8UHt8yrdC3ySwvyYrrhEGqHm_JLuO=k-s256",
+          "display_name": "Amirali Hatami",
+          "link": "https://stackoverflow.com/users/17298985/amirali-hatami"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1728317579,
+        "creation_date": 1728317579,
+        "answer_id": 79062744,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It's depend on your version '<strong>react-router-dom</strong>'. If your version is 5\nyou should use <strong>Switch</strong>, otherwise you should use <strong>Routes</strong></p>\n<p>version 5 :</p>\n<pre><code>    import {Switch} from 'react-router-dom';\n    \nconst RouterComponent = ({children}) =&gt; {\n  return(\n         &lt;Switch&gt;\n          {children}\n         &lt;/Switch&gt;\n  )\n}\n</code></pre>\n<p>version 6 :</p>\n<pre><code>    import {Routes} from 'react-router-dom';\n\nconst RouterComponent = ({children}) =&gt; {\n  return(\n         &lt;Routes&gt;\n          {children}\n         &lt;/Routes&gt;\n  )\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 256855,
+          "reputation": 2012,
+          "user_id": 537846,
+          "user_type": "registered",
+          "accept_rate": 47,
+          "profile_image": "https://www.gravatar.com/avatar/e02320571d6a0cb3e35c6f8bf5d89b4c?s=256&d=identicon&r=PG",
+          "display_name": "vinga",
+          "link": "https://stackoverflow.com/users/537846/vinga"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1479027465,
+        "creation_date": 1479027465,
+        "answer_id": 40572166,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In some cases higher order component might be useful:</p>\n\n<p>Create higher order component:</p>\n\n<pre><code>export var HidableComponent = (ComposedComponent) =&gt; class extends React.Component {\n    render() {\n        if ((this.props.shouldHide!=null &amp;&amp; this.props.shouldHide()) || this.props.hidden)\n            return null;\n        return &lt;ComposedComponent {...this.props}  /&gt;;\n    }\n};\n</code></pre>\n\n<p>Extend your own component:</p>\n\n<pre><code>export const MyComp= HidableComponent(MyCompBasic);\n</code></pre>\n\n<p>Then you can use it like this:</p>\n\n<pre><code>&lt;MyComp hidden={true} ... /&gt;\n&lt;MyComp shouldHide={this.props.useSomeFunctionHere} ... /&gt;\n</code></pre>\n\n<p>This reduces a bit boilerplate and enforces sticking to naming conventions, however please be aware of that MyComp will still be instantiated - the way to omit is was mentioned earlier:</p>\n\n<p><code>{ !hidden &amp;&amp; &lt;MyComp ... /&gt; }</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5818994,
+          "reputation": 79,
+          "user_id": 4587652,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-M4iyy5eE7XI/AAAAAAAAAAI/AAAAAAAAAD8/Z5W9k-QKKN4/s256-rj/photo.jpg",
+          "display_name": "Lucy Mac",
+          "link": "https://stackoverflow.com/users/4587652/lucy-mac"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1676024873,
+        "last_edit_date": 1676024873,
+        "creation_date": 1480932791,
+        "answer_id": 40971810,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In answer to the initial question about props being immutable, they are said to be immutable <em>as far as the child component is concerned</em> but are of course changeable in the parent that is passing these props down.\nA change in these in the parent will trigger a re-render of the child component with the updated props.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9312446,
+          "reputation": 252,
+          "user_id": 6913738,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c1377bb13ec06253d688815f2d0d3ae2?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Abhijit",
+          "link": "https://stackoverflow.com/users/6913738/abhijit"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1523947755,
+        "last_edit_date": 1523947755,
+        "creation_date": 1512546799,
+        "answer_id": 47669350,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>In general, state of one component(parent) is prop for the child component.</p>\n\n<ol>\n<li>State resides within a component where as props are passed from parent to \nchild.</li>\n<li><p>Props are generally immutable.</p>\n\n<pre><code>class Parent extends React.Component {\n    constructor() {\n        super();\n        this.state = {\n            name : \"John\",\n        }\n    }\n    render() {\n        return (\n            &lt;Child name={this.state.name}&gt;\n        )\n    }\n}\n\nclass Child extends React.Component {\n    constructor() {\n        super();\n    }\n\n    render() {\n        return(\n            {this.props.name} \n        )\n    }\n}\n</code></pre></li>\n</ol>\n\n<p>In the above code, we have a parent class(Parent) which has name as its state which is passed to the child component(Child class) as a prop and the child component renders it using {this.props.name}</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6381100,
+          "reputation": 340,
+          "user_id": 4950519,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-VhrgCsBr5N0/AAAAAAAAAAI/AAAAAAAAAP4/uJ6pkAguHlE/s256-rj/photo.jpg",
+          "display_name": "MD.ALIMUL Alrazy",
+          "link": "https://stackoverflow.com/users/4950519/md-alimul-alrazy"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1513234203,
+        "last_edit_date": 1513234203,
+        "creation_date": 1513232057,
+        "answer_id": 47806956,
+        "question_id": 40714583,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>It would be nice to be able to specify a port other than <code>3000</code>, either as a command line parameter or an environment variable.</p>\n\n<p>Right now, the process is pretty involved:</p>\n\n<ol>\n<li>Run <code>npm run eject</code></li>\n<li>Wait for that to finish</li>\n<li>Edit <code>scripts/start.js</code> and find/replace <code>3000</code> with whatever port you want to use</li>\n<li>Edit <code>config/webpack.config.dev.js</code> and do the same</li>\n<li><code>npm start</code></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1465853,
+          "reputation": 2030,
+          "user_id": 1378700,
+          "user_type": "registered",
+          "accept_rate": 18,
+          "profile_image": "https://www.gravatar.com/avatar/9a9a0f43c9d1c3baf34bfd00e2abc9dd?s=256&d=identicon&r=PG",
+          "display_name": "webmaster",
+          "link": "https://stackoverflow.com/users/1378700/webmaster"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1528815156,
+        "creation_date": 1528815156,
+        "answer_id": 50820117,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It means some of your imported Components are wrongly declared or nonexistent</p>\n\n<p>I had a similar issue, I did</p>\n\n<pre><code>import { Image } from './Shared'\n</code></pre>\n\n<p>but When I looked into the Shared file I didn't have an 'Image' component rather an 'ItemImage' Component</p>\n\n<pre><code>import { ItemImage } from './Shared';\n</code></pre>\n\n<p>This happens when you copy code from other projects ;)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15128945,
+          "reputation": 21,
+          "user_id": 10917433,
+          "user_type": "unregistered",
+          "profile_image": "https://www.gravatar.com/avatar/a5e8663ecbd2cf53bc61492571587353?s=256&d=identicon&r=PG",
+          "display_name": "Robert Rodriguez",
+          "link": "https://stackoverflow.com/users/10917433/robert-rodriguez"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1547566300,
+        "creation_date": 1547566300,
+        "answer_id": 54202000,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In React the states store the data as well as the props. Its difference with the latter is that the stored data can be modified by different changes. These are nothing more than objects written in flat JavaScript, so they can contain data or codes, represent the information you want to model. If you need more details it is recommended that you see these publications\n <a href=\"https://blog.devsun.eu/react/2019/01/12/empleo-del-state-en-react/\" rel=\"nofollow noreferrer\">Use of the State in React</a> and\n <a href=\"https://blog.devsun.eu/react/2019/01/05/empleo-de-props-en-react/\" rel=\"nofollow noreferrer\">Use of Props in React</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7841989,
+          "reputation": 284305,
+          "user_id": 5928186,
+          "user_type": "registered",
+          "accept_rate": 85,
+          "profile_image": "https://i.sstatic.net/9j9hj.jpg?s=256",
+          "display_name": "Shubham Khatri",
+          "link": "https://stackoverflow.com/users/5928186/shubham-khatri"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1549519732,
+        "creation_date": 1549519732,
+        "answer_id": 54567263,
+        "question_id": 32782922,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The example in your question is that of a <code>curried function</code> which makes use of <code>arrow function</code> and has an <code>implicit return</code> for the first argument.</p>\n\n<p>Arrow function lexically bind this i.e they do not have their own <code>this</code> argument but take the <code>this</code> value from the enclosing scope</p>\n\n<p>An equivalent of the above code would be</p>\n\n<pre><code>const handleChange = (field) {\n  return function(e) {\n     e.preventDefault();\n     /// Do something here\n  }.bind(this);\n}.bind(this);\n</code></pre>\n\n<p>One more thing to note about your example is that define <code>handleChange</code> as a const or a function. Probably you are using it as part of a class method and it uses a <code>class fields syntax</code></p>\n\n<p>so instead of binding the outer function directly, you would bind it in the class constructor</p>\n\n<pre><code>class Something{\n    constructor(props) {\n       super(props);\n       this.handleChange = this.handleChange.bind(this);\n    }\n    handleChange(field) {\n        return function(e) {\n           e.preventDefault();\n           // do something\n        }\n    }\n}\n</code></pre>\n\n<p>Another thing to note in the example is the difference between implicit and explicit return.</p>\n\n<pre><code>const abc = (field) =&gt; field * 2;\n</code></pre>\n\n<p>Above is an example of implicit return ie. it takes the value field as argument and returns the result <code>field*2</code> which explicitly specifying the function to return</p>\n\n<p>For an explicit return you would explicitly tell the method to return the value</p>\n\n<pre><code>const abc = () =&gt; { return field*2; }\n</code></pre>\n\n<p>Another thing to note about arrow functions is that they do not have their own <code>arguments</code> but inherit that from the parents scope as well.</p>\n\n<p>For example if you just define an arrow function like</p>\n\n<pre><code>const handleChange = () =&gt; {\n   console.log(arguments) // would give an error on running since arguments in undefined\n}\n</code></pre>\n\n<p>As an alternative arrow functions provide the rest parameters that you can use</p>\n\n<pre><code>const handleChange = (...args) =&gt; {\n   console.log(args);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4060161,
+          "reputation": 1566,
+          "user_id": 3336921,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Xp006.jpg?s=256",
+          "display_name": "rahulnikhare",
+          "link": "https://stackoverflow.com/users/3336921/rahulnikhare"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1551770463,
+        "creation_date": 1551770463,
+        "answer_id": 54997391,
+        "question_id": 40714583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In Windows it can be done in 2 ways.</p>\n\n<ol>\n<li><p>Under \" \\node_modules\\react-scripts\\scripts\\start.js\" , search for \n\"DEFAULT_PORT\" and add the desire port number.</p>\n\n<p>E.g : const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 9999;</p></li>\n<li><p>In package.json , appent the below line.\n\"start\": \"set PORT=9999 &amp;&amp; react-scripts start\"\nThen start the application using NPM start. It will start the application in 9999 \nport.</p></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11487207,
+          "reputation": 1635,
+          "user_id": 8419483,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/UtwlP.jpg?s=256",
+          "display_name": "Eugene Ihnatsyeu",
+          "link": "https://stackoverflow.com/users/8419483/eugene-ihnatsyeu"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1562586539,
+        "creation_date": 1562586539,
+        "answer_id": 56934270,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had an issue with <code>React.Fragment</code>, because the version of my react was <code>&lt; 16.2</code>, so I got rid of it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4394458,
+          "reputation": 6530,
+          "user_id": 3581976,
+          "user_type": "registered",
+          "accept_rate": 84,
+          "profile_image": "https://www.gravatar.com/avatar/a0edc75db72da272d377b27e0c580ccf?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Simon",
+          "link": "https://stackoverflow.com/users/3581976/simon"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1566853334,
+        "creation_date": 1566853334,
+        "answer_id": 57664903,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The problem can also be an alias used for a default export.</p>\n\n<p>Change </p>\n\n<pre><code>import { Button as ButtonTest } from \"../theme/components/Button\";\n</code></pre>\n\n<p>to</p>\n\n<pre><code>import { default as ButtonTest } from \"../theme/components/Button\";\n</code></pre>\n\n<p>solved the issue for me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8579960,
+          "reputation": 547,
+          "user_id": 6427944,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/2um5lZM6.png?s=256",
+          "display_name": "hackemate",
+          "link": "https://stackoverflow.com/users/6427944/hackemate"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1566867537,
+        "creation_date": 1566867537,
+        "answer_id": 57666504,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was the same problem because I did import incorrect library, so i checked the documentation from the library and the route was changed with the new versión, the solution was this:</p>\n\n<pre><code>import {Ionicons} from '@expo/vector-icons';\n</code></pre>\n\n<p>and I was writing the incorrect way:</p>\n\n<pre><code>import {Ionicons} from 'expo';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1804504,
+          "reputation": 39626,
+          "user_id": 1641941,
+          "user_type": "registered",
+          "accept_rate": 71,
+          "profile_image": "https://i.sstatic.net/Q8zet.png?s=256",
+          "display_name": "HMR",
+          "link": "https://stackoverflow.com/users/1641941/hmr"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1583849123,
+        "last_edit_date": 1583849123,
+        "creation_date": 1583848779,
+        "answer_id": 60619158,
+        "question_id": 60618844,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Not sure why you won't put the result in state, here is an example that calls the effect once so you must have done something in code not posted that makes it render again:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"true\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const App = () =&gt; {\r\n  const [isLoading, setLoad] = React.useState(true)\r\n  const [data, setData] = React.useState([])\r\n  React.useEffect(() =&gt; {\r\n    console.log('in effect')\r\n    fetch('https://jsonplaceholder.typicode.com/todos')\r\n      .then(result =&gt; result.json())\r\n      .then(data =&gt; {\r\n        setLoad(false)//causes re render\r\n        setData(data)//causes re render\r\n      })\r\n  },[])\r\n  //first log in console, effect happens after render\r\n  console.log('rendering:', data.length, isLoading)\r\n  return &lt;pre&gt;{JSON.stringify(data, undefined, 2)}&lt;/pre&gt;\r\n}\r\n\r\n//render app\r\nReactDOM.render(&lt;App /&gt;, document.getElementById('root'))</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/react/16.8.4/umd/react.production.min.js\"&gt;&lt;/script&gt;\r\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/react-dom/16.8.4/umd/react-dom.production.min.js\"&gt;&lt;/script&gt;\r\n&lt;div id=\"root\"&gt;&lt;/div&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p>To prevent the extra render you can combine data and loading in one state:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"true\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const useIsMounted = () =&gt; {\r\n  const isMounted = React.useRef(false);\r\n  React.useEffect(() =&gt; {\r\n    isMounted.current = true;\r\n    return () =&gt; isMounted.current = false;\r\n  }, []);\r\n  return isMounted;\r\n};\r\n\r\n\r\nconst App = () =&gt; {\r\n  const [result, setResult] = React.useState({\r\n    loading: true,\r\n    data: []\r\n  })\r\n  const isMounted = useIsMounted();\r\n  React.useEffect(() =&gt; {\r\n    console.log('in effect')\r\n    fetch('https://jsonplaceholder.typicode.com/todos')\r\n      .then(result =&gt; result.json())\r\n      .then(data =&gt; {\r\n        //before setting state in async function you should\r\n        //  alsways check if the component is still mounted or\r\n        //  react will spit out warnings\r\n        isMounted.current &amp;&amp; setResult({ loading: false, data })\r\n      })\r\n  },[isMounted])\r\n  console.log(\r\n    'rendering:',\r\n    result.data.length,\r\n    result.loading\r\n  )\r\n  return (\r\n    &lt;pre&gt;{JSON.stringify(result.data, undefined, 2)}&lt;/pre&gt;\r\n  )\r\n}\r\n\r\n//render app\r\nReactDOM.render(&lt;App /&gt;, document.getElementById('root'))</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/react/16.8.4/umd/react.production.min.js\"&gt;&lt;/script&gt;\r\n&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/react-dom/16.8.4/umd/react-dom.production.min.js\"&gt;&lt;/script&gt;\r\n&lt;div id=\"root\"&gt;&lt;/div&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8862245,
+          "reputation": 1577,
+          "user_id": 6618218,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pvev4.png?s=256",
+          "display_name": "khizerrehandev",
+          "link": "https://stackoverflow.com/users/6618218/khizerrehandev"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1594851402,
+        "creation_date": 1594851402,
+        "answer_id": 62924561,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Multiple Approch can be applied:</p>\n<ul>\n<li>Class Based Approch: use local state and define existing field with default value:</li>\n</ul>\n<pre><code>constructor(props) {\n    super(props);\n    this.state = {\n      value:''\n    }\n  }\n&lt;input type='text'\n                  name='firstName'\n                  value={this.state.value}\n                  className=&quot;col-12&quot;\n                  onChange={this.onChange}\n                  placeholder='Enter First name' /&gt;\n\n</code></pre>\n<ul>\n<li>Using Hooks React &gt; 16.8 in functional style components:</li>\n</ul>\n<pre><code>[value, setValue] = useState('');\n&lt;input type='text'\n                  name='firstName'\n                  value={value}\n                  className=&quot;col-12&quot;\n                  onChange={this.onChange}\n                  placeholder='Enter First name' /&gt;\n\n</code></pre>\n<ul>\n<li>If Using propTypes and providing Default Value for propTypes in case of HOC component in functional style.</li>\n</ul>\n<pre><code> HOC.propTypes = {\n    value       : PropTypes.string\n  }\n  HOC.efaultProps = {\n    value: ''\n  }\n\nfunction HOC (){\n\n  return (&lt;input type='text'\n                  name='firstName'\n                  value={this.props.value}\n                  className=&quot;col-12&quot;\n                  onChange={this.onChange}\n                  placeholder='Enter First name' /&gt;)\n\n}\n\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16654154,
+          "reputation": 397,
+          "user_id": 12036071,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mCHfQckcvxK9ZZy0kj7QdO9SdT2-e9-u3NFZJdRzaM=k-s256",
+          "display_name": "Desarrollalab",
+          "link": "https://stackoverflow.com/users/12036071/desarrollalab"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1601837591,
+        "creation_date": 1601837591,
+        "answer_id": 64198633,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Change this</p>\n<pre><code>  const [values, setValues] = useState({intialStateValues});\n</code></pre>\n<p>for this</p>\n<pre><code>  const [values, setValues] = useState(intialStateValues);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 139877,
+          "reputation": 1409,
+          "user_id": 345759,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a950351cf53223d8b16b8e94a058876d?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Gunnar Forsgren - Mobimation",
+          "link": "https://stackoverflow.com/users/345759/gunnar-forsgren-mobimation"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1617275104,
+        "last_edit_date": 1617275104,
+        "creation_date": 1617274798,
+        "answer_id": 66903295,
+        "question_id": 40714583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In Powershell on Windows (Run as Administrator):</p>\n<p>(cd to your CRA app root folder)</p>\n<p>$env:PORT=3002 ; npm start</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4303596,
+          "reputation": 3009,
+          "user_id": 3700119,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/jQmyA.jpg?s=256",
+          "display_name": "Sigex",
+          "link": "https://stackoverflow.com/users/3700119/sigex"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1620584446,
+        "creation_date": 1620584446,
+        "answer_id": 67461026,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was getting this issue too. My imports look fine, I could copy the contents of my copy and paste it where it was being used and that worked. But it was the reference to the component that was going wrong.</p>\n<p>For me I just had to shut down expo and restart it.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16144440,
+          "reputation": 41,
+          "user_id": 11654591,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-k3wBXgjpjAI/AAAAAAAAAAI/AAAAAAAABEU/wNhJ3ctGlQo/s256-rj/photo.jpg",
+          "display_name": "عبد الحميد مرعي",
+          "link": "https://stackoverflow.com/users/11654591/%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d8%ad%d9%85%d9%8a%d8%af-%d9%85%d8%b1%d8%b9%d9%8a"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1629371875,
+        "creation_date": 1629371875,
+        "answer_id": 68846841,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ol>\n<li><p>you should know that any react component <strong>should</strong> return <code>null</code> or <code>React.Element</code>, but the type of <code>props.children</code> is <code>React.ReactNode</code>, so you need to use the <code>props.children</code> inside an <code>Element</code> to make the babel configure the constructor of the <code>Element</code>.</p>\n</li>\n<li><p>the second rule of any react component is that the first letter of the naming <strong>should</strong> be a capital letter to let the react recognize that the component isn't a html tag.</p>\n</li>\n</ol>\n<p>so the code should be like this.</p>\n<pre class=\"lang-js prettyprint-override\"><code>const Aux = (props: AuxProps) =&gt; &lt;&gt;props.children&lt;/&gt;;\n</code></pre>\n<hr />\n<p>another hint if you still using typescript, the functional component should be type of <code>React.FC</code> like this</p>\n<pre class=\"lang-js prettyprint-override\"><code>type Props = {\n   title: string;\n}\n\nconst Aux:React.FC&lt;Props&gt; = (props) =&gt;\n(\n    &lt;div&gt;\n        &lt;h3&gt;{props.title}&lt;/h3&gt;\n        { props.children }\n        {/* children is exist by default in type React.FC */}\n    &lt;/div&gt;\n)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1076839,
+          "reputation": 468,
+          "user_id": 1074797,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/AAYEK.gif?s=256",
+          "display_name": "MocXi",
+          "link": "https://stackoverflow.com/users/1074797/mocxi"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1630166389,
+        "creation_date": 1630166389,
+        "answer_id": 68966042,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just want to add a case to this question. I walked around this issue by swapping the order of import, for example in my mixed of imports before:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import { Label } from 'components/forms/label';\nimport Loader from 'components/loader/loader';\n...\nimport Select from 'components/select/select'; // &lt;----- the error happen\n</code></pre>\n<p>After the change:</p>\n<pre class=\"lang-js prettyprint-override\"><code>import Select from 'components/select/select'; // &lt;----- Fixed\nimport { Label } from 'components/forms/label';\nimport Loader from 'components/loader/loader';\n...\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17733759,
+          "reputation": 21,
+          "user_id": 12875662,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mB_eHsr2FIMRgm-SNedc9hHxF-qBii4x-QhJqgImw=k-s256",
+          "display_name": "dinesh s",
+          "link": "https://stackoverflow.com/users/12875662/dinesh-s"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1631275726,
+        "creation_date": 1631275726,
+        "answer_id": 69131980,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The key difference between props and state is that state is internal and controlled by the component itself while props are external and controlled by whatever renders the component.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19982961,
+          "reputation": 389,
+          "user_id": 14645672,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/UE4E2.png?s=256",
+          "display_name": "Erick",
+          "link": "https://stackoverflow.com/users/14645672/erick"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1643926629,
+        "last_edit_date": 1643926629,
+        "creation_date": 1631977427,
+        "answer_id": 69235824,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you installed <em>react-router</em> and <em>react-router-dom v6 beta</em>, just uninstall like this:</p>\n<pre><code>npm uninstall --save react-router react-router-dom\n</code></pre>\n<p>And install it with this:</p>\n<pre><code>npm install --save react-router react-router-dom\n</code></pre>\n<p>It is going to install the latest version that is not beta.</p>\n<p>Then we just need to restart Visual Studio Code or whichever text editor you handle it with.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17054148,
+          "reputation": 117,
+          "user_id": 12339115,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AAuE7mCc5ne1ov__jGMJjnLTr_1ihqLJ0WEBQEDfnt-3=k-s256",
+          "display_name": "Muhammad Farhan",
+          "link": "https://stackoverflow.com/users/12339115/muhammad-farhan"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1632230999,
+        "creation_date": 1632230999,
+        "answer_id": 69269737,
+        "question_id": 55840294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can get rid of this Es-lint warning by passing a reference to it:</p>\n<p>Example mentioned below, however you can watch the solution on this link: <a href=\"https://www.youtube.com/watch?v=r4A46oBIwZk&amp;t=8s\" rel=\"nofollow noreferrer\">https://www.youtube.com/watch?v=r4A46oBIwZk&amp;t=8s</a></p>\n<p>Warning:\nLine 13:8:  React Hook React.useEffect has missing dependencies: 'history' and 'currentUser?.role'. Either include them or remove the dependency array  react-hooks/exhaustive-deps</p>\n<pre><code>React.useEffect(() =&gt; {\n    if (currentUser?.role !== &quot;Student&quot;) {\n        return history.push(&quot;/&quot;)\n    }\n}, [])\n</code></pre>\n<p>Resolution:\nStep 1: Move business logic it to separate const.</p>\n<p>Now the warning is: React Hook React.useEffect has a missing dependency: 'roleChecking'.</p>\n<pre><code>const roleChecking = () =&gt;{\n   if (currentUser?.role !== &quot;Student&quot;) {\n        return history.push(&quot;/&quot;)\n    }\n}\n\nReact.useEffect(() =&gt; {\n    roleChecking()\n}, [])\n</code></pre>\n<p>Last step is to create a reference to the function:</p>\n<pre><code>  const roleRef = React.useRef();\n\n  const roleChecking = () =&gt; {\n    if (currentUser?.role !== &quot;Student&quot;) {\n      return history.push(&quot;/&quot;);\n    }\n  };\n  roleRef.current = roleChecking;\n\n  React.useEffect(() =&gt; {\n   return roleRef.current();\n  }, [currentUser?.role]);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12608504,
+          "reputation": 472,
+          "user_id": 9168533,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/24505678ccc313c29a072ba369289814?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "yaach",
+          "link": "https://stackoverflow.com/users/9168533/yaach"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1636932904,
+        "creation_date": 1636932904,
+        "answer_id": 69968055,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I got this error after installing <strong>react-router-dom v6.0.2.</strong></p>\n<p>Replacing <em>Switch</em> with <em>Routes</em> solved the issue:</p>\n<pre><code>import {BrowserRouter as Router, Route, Routes} from &quot;react-router-dom&quot;;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9758916,
+          "reputation": 505,
+          "user_id": 7234626,
+          "user_type": "registered",
+          "accept_rate": 0,
+          "profile_image": "https://www.gravatar.com/avatar/66d32c2fc990ccc22ab0a91b24d0f6b5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "srigu",
+          "link": "https://stackoverflow.com/users/7234626/srigu"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1643039394,
+        "creation_date": 1643039394,
+        "answer_id": 70836586,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I also faced the same issue. The solution in my case was I missed adding 'name' attribute to the element.</p>\n<pre><code>&lt;div className=&quot;col-12&quot;&gt;\n   &lt;label htmlFor=&quot;username&quot; className=&quot;form-label&quot;&gt;Username&lt;/label&gt;\n        &lt;div className=&quot;input-group has-validation&quot;&gt;\n             &lt;span className=&quot;input-group-text&quot;&gt;@&lt;/span&gt;\n                  &lt;input \n                      type=&quot;text&quot; \n                      className=&quot;form-control&quot; \n                      id=&quot;username&quot;\n                      placeholder=&quot;Username&quot; \n                      required=&quot;&quot;\n                      value={values.username}\n                      onChange={handleChange}\n                  /&gt;\n                  &lt;div className=&quot;invalid-feedback&quot;&gt;\n                      Your username is required.\n                  &lt;/div&gt;\n        &lt;/div&gt;\n&lt;/div&gt;\n</code></pre>\n<p>After I introduced name = username in the input list of attributes it worked fine.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 439320,
+          "reputation": 8844,
+          "user_id": 828184,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://i.sstatic.net/Drsll.png?s=256",
+          "display_name": "CodingYourLife",
+          "link": "https://stackoverflow.com/users/828184/codingyourlife"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1643269576,
+        "creation_date": 1643269576,
+        "answer_id": 70874932,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For me @Sibren's answer was not clear enough but I found <a href=\"https://stackoverflow.com/a/56026992/828184\">this SO anwer</a> and made it all inline (that's maybe not the shortest way but the one I find the easiest to grasp).</p>\n<pre><code>function MyComponentWithChildren({\n    customProp,\n    children, /*notice the children are implicit*/\n}: React.PropsWithChildren&lt;{ customProp: any }&gt;) {\n    return &lt;div&gt;{children}&lt;/div&gt;;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19651647,
+          "reputation": 21,
+          "user_id": 17967553,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-qdRAqdTXekk/AAAAAAAAAAI/AAAAAAAAAAA/AMZuuclsVi5WVuVOi1khfcnbLw0bKP1Qlw/s256-rj/photo.jpg",
+          "display_name": "Alexej Holad",
+          "link": "https://stackoverflow.com/users/17967553/alexej-holad"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1643621037,
+        "creation_date": 1643621037,
+        "answer_id": 70923607,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For functional component:</p>\n<pre><code>const SignIn = () =&gt; {\n\n  const [formData, setFormData] = useState({\n    email: &quot;&quot;,\n    password: &quot;&quot;\n  });\n\n  \n  const handleChange = (event) =&gt; {\n    const { value, name } = event.target;\n    setFormData({...formData, [name]: value });\n  };\n\n\n  const handleSubmit = (e) =&gt; {\n    e.preventDefault();\n    console.log(&quot;Signed in&quot;);\n    setFormData({\n      email: &quot;&quot;,\n      password: &quot;&quot;\n    });\n  };\n\n\n  return (\n    &lt;div className=&quot;sign-in-container&quot;&gt;\n      &lt;form onSubmit={handleSubmit}&gt;\n        &lt;FormInput\n          name=&quot;email&quot;\n          type=&quot;email&quot;\n          value={formData.email}\n          handleChange={handleChange}\n          label=&quot;email&quot;\n          required\n        /&gt;\n        &lt;FormInput\n          name=&quot;password&quot;\n          type=&quot;password&quot;\n          value={formData.password}\n          handleChange={handleChange}\n          label=&quot;password&quot;\n          required\n        /&gt;\n        &lt;CustomButton type=&quot;submit&quot;&gt;Sign in&lt;/CustomButton&gt;\n      &lt;/form&gt;\n    &lt;/div&gt;\n  );\n};\n\nexport default SignIn;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11299340,
+          "reputation": 7097,
+          "user_id": 8285811,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/C38qo.jpg?s=256",
+          "display_name": "Akaisteph7",
+          "link": "https://stackoverflow.com/users/8285811/akaisteph7"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1645662934,
+        "creation_date": 1645662934,
+        "answer_id": 71245685,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>While this might sound crazy, the thing that fixed this issue for me was to add an extra div. A portion of the code as an example:</p>\n<pre><code>  ... [Other code] ...\n  const [brokerLink, setBrokerLink] = useState('');\n  ... [Other code] ...\n\n  return (\n    ... [Other code] ...\n              &lt;div styleName=&quot;advanced-form&quot; style={{ margin: '0 auto', }}&gt;\n                {/* NOTE: This div */}\n                &lt;div&gt;\n                  &lt;div styleName=&quot;form-field&quot;&gt;\n                    &lt;div&gt;Broker Link&lt;/div&gt;\n                    &lt;input\n                      type=&quot;text&quot;\n                      name=&quot;brokerLink&quot;\n                      value={brokerLink}\n                      placeholder=&quot;&quot;\n                      onChange={e =&gt; setBrokerLink(e.target.value)}\n                    /&gt;\n                  &lt;/div&gt;\n                &lt;/div&gt;\n              &lt;/div&gt;\n    ... [Other code] ...\n  );\n... [Other code] ...\n</code></pre>\n<p>Was very strange. Without this extra div, it seems react initially rendered the input element with no value attribute but with an empty style attribute for some reason. You could see that by looking at the html. And this led to the console warning..</p>\n<p>What was even weirder was that adding a default value that is not an empty string or doing something like <code>value={brokerLink || ''}</code> would result in the exact same problem..</p>\n<p>Another weird thing was I had 30 other elements that were almost exactly the same but did not cause this problem. Only difference was this brokerLink one did not have that outer div..\nAnd moving it to other parts of the code without changing anything removed the warning for some reason..</p>\n<p>Probably close to impossible to replicate without my exact code. If this is not a bug in react or something, I don't know what is.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8126950,
+          "reputation": 5302,
+          "user_id": 6121568,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rLuNu.jpg?s=256",
+          "display_name": "Emeeus",
+          "link": "https://stackoverflow.com/users/6121568/emeeus"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1648818646,
+        "creation_date": 1648818646,
+        "answer_id": 71707451,
+        "question_id": 40714583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In case you run <code>npm start</code> in a Dockerfile, and you can't map ports in a <code>docker run</code>, like doing something like <code>-p 3001:3000</code>, this works:</p>\n<pre><code>FROM node\n\nENV PORT=3001\n\n# whatever here, COPY .. etc.\n\nCMD npm start\n</code></pre>\n<p>Or you can pass the port number as an argument in a <code>docker buid</code>:</p>\n<pre><code>FROM node\n\nARG PORT=${PORT}\nENV PORT=${PORT}\n\n# whatever here, COPY .. etc.\n\nCMD npm start\n</code></pre>\n<p>using <code>--build-arg</code> in <code>docker buid</code></p>\n<pre><code>docker build --build-arg PORT=3001 .\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10067401,
+          "reputation": 665,
+          "user_id": 7442169,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4445V.jpg?s=256",
+          "display_name": "Shubham Kushwah",
+          "link": "https://stackoverflow.com/users/7442169/shubham-kushwah"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1672852517,
+        "creation_date": 1672852517,
+        "answer_id": 75008962,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There has been a breaking change in the <code>react-router-dom</code> package recently. <a href=\"https://reactrouter.com/en/main/upgrading/v5#upgrade-all-switch-elements-to-routes\" rel=\"nofollow noreferrer\">React Router v6 Changelog Permalink</a></p>\n<p>So all you need is to rename the import like so...</p>\n<pre><code>import { Routes as Switch, Route } from 'react-router-dom';\n</code></pre>\n<p>Cheers!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6085509,
+          "reputation": 1170,
+          "user_id": 4749712,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/nnUBB.jpg?s=256",
+          "display_name": "Yogesh G",
+          "link": "https://stackoverflow.com/users/4749712/yogesh-g"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1698735345,
+        "last_edit_date": 1698735345,
+        "creation_date": 1685772758,
+        "answer_id": 76394774,
+        "question_id": 60618844,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As mentioned, StrictMode is there for a purpose, and it may not always be correct to just disable strictMode to get rid of the issue.</p>\n<p><code>useEffect's</code> callback should ideally return a cleanup function, which gets called before executing the useEffect next time. With respect to the posted question, We can easily clean the array in the cleanup task, so that the array does not contain duplicate data.</p>\n<pre><code> useEffect(()=&gt;{\n      // Fill the array here.\n      \n      // Return a cleanup callback\n      return () =&gt; {\n          // At this point, We can clean the array.\n      } \n    \n },[]);\n</code></pre>\n<p>Providing a more concrete example from a coding project, where i am raising a setInterval call and registering for some notitification.</p>\n<pre><code> useEffect(() =&gt; {\n    let notificationId = StoreManager.registerForUpdateNotification(() =&gt; {\n      setStore(StoreManager.getInstance());\n    });\n    let syncIntervalId = setInterval(() =&gt; {\n      StoreManager.syncStoreWithCloudInstance();\n    }, 1 * 30 * 1000);\n\n\n    return () =&gt; {\n      StoreManager.deregisterForUpdateNotification(notificationId);\n      clearInterval(syncIntervalId);\n    }\n  }, []);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2511254,
+          "reputation": 1827,
+          "user_id": 2183687,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://i.sstatic.net/JcLh2.jpg?s=256",
+          "display_name": "Jadam",
+          "link": "https://stackoverflow.com/users/2183687/jadam"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1510169591,
+        "creation_date": 1510169591,
+        "answer_id": 47188174,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>For me it was that my <a href=\"https://www.styled-components.com/\" rel=\"nofollow noreferrer\">styled-components</a> were defined after my functional component definition. It was only happening in staging and not locally for me. Once I moved my styled-components above my component definition the error went away.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2428497,
+          "reputation": 4706,
+          "user_id": 2119946,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/rElMy.jpg?s=256",
+          "display_name": "Faris Rayhan",
+          "link": "https://stackoverflow.com/users/2119946/faris-rayhan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1518066275,
+        "creation_date": 1518066275,
+        "answer_id": 48677922,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This is my current point of view regarding the explanation between state and props</p>\n\n<ol>\n<li><p>State is like your local variable inside your component. You can manipulate\nthe value of state by using set state. You can then pass the value of state\nto your child component for example.</p></li>\n<li><p>Props is the value that exactly located inside your redux store, this actually \ncomes from state that's originated from reducer. Your component\nshould be connected to redux to get the value from props. You can also pass\nyour props value to your child component</p></li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4661292,
+          "reputation": 218,
+          "user_id": 3775501,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://graph.facebook.com/643455073/picture?type=large",
+          "display_name": "user3775501",
+          "link": "https://stackoverflow.com/users/3775501/user3775501"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1535727401,
+        "creation_date": 1535727401,
+        "answer_id": 52118077,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You have some data that is being entered by users somewhere in the application.  </p>\n\n<ol>\n<li><p>the component in which the data is being entered should have this data in its <strong>state</strong> because it needs to manipulate and change it during data entry</p></li>\n<li><p>anywhere else in the application the data should be passed down as <strong>props</strong> to all the other components</p></li>\n</ol>\n\n<p>So yes the props are changing but they are changed at the 'source' and will then simply flow down from there.  So props are immutable <strong>in the context of the component receiving them</strong>.  </p>\n\n<p>E.g. a reference data screen where users edit a list of suppliers would manage this in state, which would then have an action cause the updated data to be saved in ReferenceDataState which could be one level below AppState and then this supplier list would be passed as props to all the components that needed to use it.  </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4733651,
+          "reputation": 5045,
+          "user_id": 3828581,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/cc4b6c40ce01cbbd1dc9f76496dd202b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "t0mpl",
+          "link": "https://stackoverflow.com/users/3828581/t0mpl"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1544159019,
+        "creation_date": 1544159019,
+        "answer_id": 53663552,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you use bootstrap 4, you can hide element that way</p>\n\n<pre><code>className={this.state.hideElement ? \"invisible\" : \"visible\"}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10037085,
+          "reputation": 11,
+          "user_id": 7421299,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-pqddQGMUR5M/AAAAAAAAAAI/AAAAAAAAACA/rwiEc6l7kS4/s256-rj/photo.jpg",
+          "display_name": "qinyuanbin",
+          "link": "https://stackoverflow.com/users/7421299/qinyuanbin"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1551267017,
+        "last_edit_date": 1551267017,
+        "creation_date": 1551266349,
+        "answer_id": 54904288,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use <a href=\"https://www.npmjs.com/package/rc-if-else\" rel=\"nofollow noreferrer\">rc-if-else</a> module</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>npm install --save rc-if-else\n</code></pre>\n\n<pre class=\"lang-js prettyprint-override\"><code>import React from 'react';\nimport { If } from 'rc-if-else';\n\nclass App extends React.Component {\n    render() {\n        return (\n            &lt;If condition={this.props.showResult}&gt;\n                Some Results\n            &lt;/If&gt;\n        );\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16184714,
+          "reputation": 11,
+          "user_id": 11685211,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/fcZN8.jpg?s=256",
+          "display_name": "Naqibullah",
+          "link": "https://stackoverflow.com/users/11685211/naqibullah"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1561231052,
+        "creation_date": 1561231052,
+        "answer_id": 56718426,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Some differences between “state” and “props” in react.</p>\n\n<p>React controls and renders DOM based on state. There are two types of component states: props is the state that transfers between components, and state is internal state of components. Props is used for data transfer from the parent component to the child component. The components also have their own state inside: state which can only be modified inside the component.</p>\n\n<p>Generally the state of certain component could be the props of the child component ,props will be passed to children which is stated inside the rendering method of the parent component</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1584230,
+          "reputation": 7274,
+          "user_id": 8584904,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/WAHCS.jpg?s=256",
+          "display_name": "H S W",
+          "link": "https://stackoverflow.com/users/8584904/h-s-w"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1564155163,
+        "creation_date": 1564155163,
+        "answer_id": 57223101,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>From:  Andrea Chiarelli book “Beginning React: Simplify your frontend development workflow and enhance the user experience of your applications with React” :</p>\n\n<p>Every React component has a <strong>props</strong> property. The purpose of this property is to collect data input passed to the component itself. <strong>JSX</strong> attribute is attached to a React element, a property with the same name is attached to the <strong>props</strong> object. So, we can access the passed data by using the attached property. In addition, the immutability of <strong>props</strong> allows us to think of <strong>components</strong> as <strong>pure functions</strong>, which are functions that have no side effects (since they don't change their input data). We can think of data passing from one component to another as a unidirectional data flow, from the parent component toward the child components. This gives us a more controllable system.</p>\n\n<p>React provides a mechanism to support the automatic rendering of a component when data changes. Such a mechanism is based on the concept of <strong>state</strong>. React <strong>state</strong> is a property that represents data that changes over time. Every component supports the <strong>state</strong> property, but it should be used carefully. Components that store data that can change over time are said to be <strong>stateful components</strong>. A <strong>stateful component</strong> stores the <strong>state</strong> in the <strong>this.state</strong> property. To inform a component that the state has changed, you must use the <strong>setState()</strong> method. <strong>State</strong> initialization is the only case where you can assign a value to the <strong>this.state</strong> property without using <strong>setState()</strong>. </p>\n\n<p><strong>setState()</strong> merges new data with old data already contained in the state, and overwrites the previous state\n<strong>setState()</strong> triggers the execution of the <strong>render()</strong> method, so you should never call <strong>render()</strong> explicitly</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16406284,
+          "reputation": 751,
+          "user_id": 11850760,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c9c8d31565ea4a5e870bbca3bddb9aff?s=256&d=identicon&r=PG",
+          "display_name": "Zayn",
+          "link": "https://stackoverflow.com/users/11850760/zayn"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1564404073,
+        "creation_date": 1564404073,
+        "answer_id": 57254092,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use this lean and short syntax:</p>\n\n<pre><code>{ this.state.show &amp;&amp; &lt;MyCustomComponent /&gt; }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13543698,
+          "reputation": 51,
+          "user_id": 9770666,
+          "user_type": "registered",
+          "profile_image": "https://graph.facebook.com/1711702342252234/picture?type=large",
+          "display_name": "Remi Prasanna",
+          "link": "https://stackoverflow.com/users/9770666/remi-prasanna"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1574234038,
+        "creation_date": 1574234038,
+        "answer_id": 58948691,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here comes the simple, effective and  best solution with a Classless React Component for show/hide the elements. Use of <strong>React-Hooks</strong> which is available in the latest <strong>create-react-app</strong> project  that uses <strong>React 16</strong></p>\n\n<pre><code>import React, {useState} from 'react';\nfunction RenderPara(){\nconst [showDetail,setShowDetail] = useState(false);\n\nconst handleToggle = () =&gt; setShowDetail(!showDetail);\n\nreturn (\n&lt;React.Fragment&gt;\n    &lt;h3&gt;\n        Hiding some stuffs \n    &lt;/h3&gt;\n    &lt;button onClick={handleToggle}&gt;Toggle View&lt;/button&gt;\n   {showDetail &amp;&amp; &lt;p&gt;\n        There are lot of other stuffs too\n    &lt;/p&gt;}\n&lt;/React.Fragment&gt;)\n\n}  \nexport default RenderPara;\n</code></pre>\n\n<p>Happy Coding :)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 452871,
+          "reputation": 3696,
+          "user_id": 849552,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/69vOn.jpg?s=256",
+          "display_name": "newbreedofgeek",
+          "link": "https://stackoverflow.com/users/849552/newbreedofgeek"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1627653144,
+        "creation_date": 1627653144,
+        "answer_id": 68592089,
+        "question_id": 60618844,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I've had this issue where something like:</p>\n<pre><code>const [onChainNFTs, setOnChainNFTs] = useState([]);\n</code></pre>\n<p>would trigger this useEffect twice:</p>\n<pre><code>useEffect(() =&gt; {\n    console.log('do something as initial state of onChainNFTs changed'); // triggered 2 times\n}, [onChainNFTs]);\n</code></pre>\n<p>I confirmed that the component MOUNTED ONLY ONCE and setOnChainNFTs was NOT called more than once - so this was not the issue.</p>\n<p>I fixed it by converting the initial state of onChainNFTs to <code>null</code> and doing a null check.</p>\n<p>e.g.</p>\n<pre><code>const [onChainNFTs, setOnChainNFTs] = useState(null);\n</code></pre>\n<pre><code>useEffect(() =&gt; {\nif (onChainNFTs !== null) {\n    console.log('do something as initial state of onChainNFTs changed'); // triggered 1 time!\n}\n}, [onChainNFTs]);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11178690,
+          "reputation": 9127,
+          "user_id": 8203357,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/c7WIdDgY.jpg?s=256",
+          "display_name": "Kiran Maniya",
+          "link": "https://stackoverflow.com/users/8203357/kiran-maniya"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1630000241,
+        "creation_date": 1630000241,
+        "answer_id": 68943261,
+        "question_id": 60618844,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Here is the custom hook for your purpose. It might help in your case.</p>\n<pre><code>import {\n  useRef,\n  EffectCallback,\n  DependencyList,\n  useEffect\n} from 'react';\n\n/**\n * \n * @param effect \n * @param dependencies\n * @description Hook to prevent running the useEffect on the first render\n *  \n */\nexport default function useNoInitialEffect(\n  effect: EffectCallback,\n  dependancies?: DependencyList\n) {\n  //Preserving the true by default as initial render cycle\n  const initialRender = useRef(true);\n\n  useEffect(() =&gt; {\n   \n    let effectReturns: void | (() =&gt; void) = () =&gt; {};\n    \n    /**\n     * Updating the ref to false on the first render, causing\n     * subsequent render to execute the effect\n     * \n     */\n    if (initialRender.current) {\n      initialRender.current = false;\n    } else {\n      effectReturns = effect();\n    }\n\n    /**\n     * Preserving and allowing the Destructor returned by the effect\n     * to execute on component unmount and perform cleanup if\n     * required.\n     * \n     */\n    if (effectReturns &amp;&amp; typeof effectReturns === 'function') {\n      return effectReturns;\n    } \n    return undefined;\n  }, dependancies);\n}\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13103964,
+          "reputation": 207,
+          "user_id": 9467416,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-GLkCNjl3Jps/AAAAAAAAAAI/AAAAAAAAABQ/VzDopK5Y8Ro/s256-rj/photo.jpg",
+          "display_name": "ahmed mersal",
+          "link": "https://stackoverflow.com/users/9467416/ahmed-mersal"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1631892380,
+        "creation_date": 1631892380,
+        "answer_id": 69225904,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just figure out a new and magic way with using(useReducer) for functional  components</p>\n<p>const [state, handleChangeState] = useReducer((state) =&gt; !state, false);\n change state </p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20200499,
+          "reputation": 204,
+          "user_id": 14816332,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/NcHGI.jpg?s=256",
+          "display_name": "Vignesh Saravanan",
+          "link": "https://stackoverflow.com/users/14816332/vignesh-saravanan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1638712535,
+        "creation_date": 1638712535,
+        "answer_id": 70235018,
+        "question_id": 55840294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>using UseEffect <code>fetchBusinesses</code> calling function declare in <code>useEffect()</code> by declaring a const variable after that calling the name of the function,</p>\n<pre><code>useEffect(()=&gt;{\nconst fetchBusinesses=()=&gt;{\n   console.log(useeffect fetchbussinesses functions)\n}\n fetchBusinesses();\n},[declare the variable used in useeffect hooks ])\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23831667,
+          "reputation": 391,
+          "user_id": 17837863,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/KNvWm.jpg?s=256",
+          "display_name": "bitbuoy",
+          "link": "https://stackoverflow.com/users/17837863/bitbuoy"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1643881420,
+        "creation_date": 1643881420,
+        "answer_id": 70968961,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Error?</strong> its definitely an import or export issue , you are reffering to a component or container that either you haven't exported from its defining script or when importing it u have used the wrong format.</p>\n<p><strong>Solution?</strong></p>\n<ol>\n<li>Go through all your component/container definitions and make sure you have exported them at the end of the script i.e &quot;export default 'yourcomponentname';&quot; or at the beginning of the component definition i.e\nexport const 'yourcomponentname'=() =&gt;{\n.......\n}</li>\n<li>At your import statements make sure you have not mixed up named and default imports based on your corresponding export statements</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19917244,
+          "reputation": 155,
+          "user_id": 14593907,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/qM8Me.jpg?s=256",
+          "display_name": "amir behrouzi",
+          "link": "https://stackoverflow.com/users/14593907/amir-behrouzi"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1646933152,
+        "creation_date": 1646933152,
+        "answer_id": 71428332,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The error was fixed when I changed this code</p>\n<pre><code>AppRegistry.registerComponent(appName, App );\n</code></pre>\n<p>to this code :</p>\n<pre><code>AppRegistry.registerComponent(appName, () =&gt; App);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3837220,
+          "reputation": 1300,
+          "user_id": 3181258,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/MiNU8.jpg?s=256",
+          "display_name": "CyberMessiah",
+          "link": "https://stackoverflow.com/users/3181258/cybermessiah"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1648811826,
+        "creation_date": 1648811826,
+        "answer_id": 71706066,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Under similar case, I had the same nasty error and I concentrated on the code but nothing above seemed to improve the situation. I was transferring from Javascript to Typescript but encountered that for some weird reason I had BOTH files at the same time. Removing the JS version solved it, that may save somebody's time.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 937212,
+          "reputation": 6647,
+          "user_id": 965921,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/2VIHW.jpg?s=256",
+          "display_name": "Kivylius",
+          "link": "https://stackoverflow.com/users/965921/kivylius"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1650560943,
+        "creation_date": 1650560943,
+        "answer_id": 71958343,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can create a simple component that outputs just <code>children</code> prop without <code>type</code> or <code>interface</code> with <code>FC</code> (functional component). You have to wrap with empty jsx tags <code>&lt;&gt;</code>, as children can be <code>undefined</code> or <code>null</code>:</p>\n<pre><code>import { FC } from &quot;react&quot;;\n\nexport const Layout: FC = (props) =&gt; {\n  return &lt;&gt;{props.children}&lt;/&gt;;\n};\n</code></pre>\n<p>-- or --</p>\n<pre><code>import { FC } from &quot;react&quot;;\n\nexport const Layout: FC = ({ children }) =&gt; &lt;&gt;{children}&lt;/&gt;;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12781664,
+          "reputation": 29,
+          "user_id": 9508613,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-vcprnBTEqIk/AAAAAAAAAAI/AAAAAAAAAmU/qa5doSpI5Tc/s256-rj/photo.jpg",
+          "display_name": "its_me_krish",
+          "link": "https://stackoverflow.com/users/9508613/its-me-krish"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1650607450,
+        "creation_date": 1650607450,
+        "answer_id": 71964074,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>State</strong> is a special variable in react and is used to re-render component whenever it updates</p>\n<p><strong>State</strong> is private to the component itself. I.e, it cannot be accessed or modified outside of component. setState/hook used to update state. Whenever state update, component re renders</p>\n<p><strong>State</strong> is mutable</p>\n<p><strong>Props</strong> are inputs to component and render content using props data</p>\n<p><strong>Props</strong> are immutable(Object.Frozen= true)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24858964,
+          "reputation": 19,
+          "user_id": 18734967,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b05c6227250c0c4c7ffc4dd49bf0c7ce?s=256&d=identicon&r=PG",
+          "display_name": "Akhilesh Kumbhkar",
+          "link": "https://stackoverflow.com/users/18734967/akhilesh-kumbhkar"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1650862940,
+        "creation_date": 1650862940,
+        "answer_id": 71994692,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>we can change states value but we can not change props value , or we can say props is immutable and states is mutable</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15691200,
+          "reputation": 2424,
+          "user_id": 11322237,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/--uBPYPAT-rE/AAAAAAAAAAI/AAAAAAAAAMg/e6mvU0lQ6Jo/s256-rj/photo.jpg",
+          "display_name": "Gabriel Arghire",
+          "link": "https://stackoverflow.com/users/11322237/gabriel-arghire"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1660923302,
+        "creation_date": 1660923302,
+        "answer_id": 73419128,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h3>Make sure you only return one PARENT CHILD</h3>\n<p>This will work</p>\n<pre><code>&lt;div&gt;\n    &lt;p&gt; Something here &lt;/p&gt;\n&lt;/div&gt;\n</code></pre>\n<p>This won't work</p>\n<pre><code>&lt;div&gt;\n    &lt;p&gt; Something here &lt;/p&gt;\n&lt;/div&gt;\n&lt;div&gt;\n    &lt;p&gt; Something else here &lt;/p&gt;\n&lt;/div&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25505195,
+          "reputation": 398,
+          "user_id": 19297784,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a-/AOh14GjNaE_X_dcHofX0IqqmLmBWKWtoIMZCmMbcm59K=k-s256",
+          "display_name": "erff-on",
+          "link": "https://stackoverflow.com/users/19297784/erff-on"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1662283788,
+        "creation_date": 1662283788,
+        "answer_id": 73598233,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I want to explain <strong>state</strong> and <strong>props</strong> in a simple way to you:</p>\n<h2>state</h2>\n<p>we use <em>states</em> to store some data. it's also like a variable that when you change it, your component will render again.</p>\n<p>to use states you need to import <code>useState</code> hook:</p>\n<pre><code>import { useState } from 'react';\nconst [state_name,function_name] = useState(initial_value);\n</code></pre>\n<p>you can access your state by <code>state_name</code> and you can change it and set a new value to it by <code>function_name</code>.</p>\n<p><strong>more info:</strong> <a href=\"https://reactjs.org/docs/state-and-lifecycle.html\" rel=\"nofollow noreferrer\">https://reactjs.org/docs/state-and-lifecycle.html</a></p>\n<h2>props</h2>\n<p>It is a mechanism to send data from one component to other. it also looks like properties in CSS. for example:</p>\n<pre><code>&lt;Component props_value={custom_function} /&gt;\n</code></pre>\n<p>you can send a custom function to Component and receive it to be manipulate.</p>\n<p><strong>more info:</strong> <a href=\"https://reactjs.org/docs/components-and-props.html\" rel=\"nofollow noreferrer\">https://reactjs.org/docs/components-and-props.html</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17332781,
+          "reputation": 1383,
+          "user_id": 12555423,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/OWcC4.jpg?s=256",
+          "display_name": "Adnan",
+          "link": "https://stackoverflow.com/users/12555423/adnan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1662831719,
+        "creation_date": 1662831719,
+        "answer_id": 73673971,
+        "question_id": 47012169,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For me, this was the mistake:</p>\n<pre><code>&lt;input onChange={onClickUpdateAnswer} value={answer.text}&gt;\n  {answer.text}\n&lt;/input&gt;\n</code></pre>\n<p>As you see, I have passes string into the body of the <code>Input</code> tag,</p>\n<p>Fix:</p>\n<pre><code>&lt;input onChange={onClickUpdateAnswer} value={answer.text}&gt;&lt;/input&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 21454610,
+          "reputation": 19,
+          "user_id": 15806432,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/IraQ4.png?s=256",
+          "display_name": "Alexandr Chazov",
+          "link": "https://stackoverflow.com/users/15806432/alexandr-chazov"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1669797135,
+        "creation_date": 1669797135,
+        "answer_id": 74624831,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The problem might be in using an SVG as a component. <br></p>\n<pre><code>import { ReactComponent as HeaderLogo } from &quot;../../assets/logoHeader.svg&quot;;\n    \n    const Header = () =&gt; {\n        return (\n            &lt;div&gt;\n                &lt;HeaderLogo /&gt;\n            &lt;/div&gt;\n        );\n    };\n</code></pre>\n<p>You can display an image this way: <br></p>\n<pre><code>import HeaderLogo from &quot;../../assets/logoHeader.svg&quot;;\n\nconst Header = () =&gt; {\n    return (\n        &lt;div&gt;\n            &lt;img src={HeaderLogo} alt=&quot;React Logo&quot; /&gt;\n        &lt;/div&gt;\n    );\n};\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11093063,
+          "reputation": 1271,
+          "user_id": 8144224,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TkPqA.png?s=256",
+          "display_name": "Raad Altaie",
+          "link": "https://stackoverflow.com/users/8144224/raad-altaie"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1670301559,
+        "creation_date": 1670301559,
+        "answer_id": 74697362,
+        "question_id": 55840294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To disable this warning in your project</p>\n<p>add this <code>&quot;react-hooks/exhaustive-deps&quot;: &quot;off&quot;</code> to <code>.eslintrc.js</code> file</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3506435,
+          "reputation": 187,
+          "user_id": 2931889,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/250558f451a45e6c337add4bf7df2b8b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "honzzyk",
+          "link": "https://stackoverflow.com/users/2931889/honzzyk"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1681467943,
+        "creation_date": 1681467943,
+        "answer_id": 76014106,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case was problem with npm-workspaces. I have imported badly something from different workspace.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 28307616,
+          "reputation": 31,
+          "user_id": 21645364,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AGNmyxYT3Bh6FMxpr6ETWtVIGym6aAWUgGEZTZX01O5O=k-s256",
+          "display_name": "Sepehr Codcup",
+          "link": "https://stackoverflow.com/users/21645364/sepehr-codcup"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1681933335,
+        "creation_date": 1681933335,
+        "answer_id": 76058257,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In version 6 of react-router-dom, switch is no longer used and instead you can use the following example:\nimport { BrowserRouter as Router, Routes, Route } from 'react-router-dom'</p>\n<pre><code>import { store } from './redux/store.js'\nimport { Provider } from 'react-redux'\n\nimport { Form } from &quot;./component/Form/Form&quot;\nimport { Navbar } from &quot;./component/Navbar/Navbar&quot;\n\nimport { Home } from &quot;./pages/Home/Home&quot;\nimport { AboutUs } from &quot;./pages/AboutUs/AboutUs&quot;\nimport { Products } from &quot;./pages/Products/Products&quot;\nimport { NotFound } from &quot;./pages/NotFound/NotFound&quot;\nimport { Dashboard } from &quot;./pages/Dashboard/Dashboard&quot;\nimport { PrivateRoute } from &quot;./pages/PrivateRoute&quot;\n\nconst App = () =&gt; {\n    return (\n        &lt;Provider store={store}&gt;\n            &lt;Router&gt;\n                &lt;Navbar /&gt;\n                &lt;Routes&gt;\n                    &lt;Route path=&quot;/&quot; element={&lt;Home /&gt;} /&gt;\n                    &lt;Route path=&quot;/login&quot; element={&lt;Form /&gt;} /&gt;\n                    &lt;Route path=&quot;/&quot; element={&lt;Form /&gt;} /&gt;\n                    &lt;Route path=&quot;/products&quot; element={&lt;Products /&gt;} /&gt;\n                    &lt;Route path=&quot;/about-us&quot; element={&lt;AboutUs /&gt;} /&gt;\n                    &lt;Route element={&lt;PrivateRoute /&gt;}&gt;\n                        &lt;Route path=&quot;/dashboard&quot; element={&lt;Dashboard /&gt;} /&gt;\n                    &lt;/Route&gt;\n                    &lt;Route path=&quot;/*&quot; element={&lt;NotFound /&gt;} /&gt;\n                &lt;/Routes&gt;\n            &lt;/Router&gt;\n        &lt;/Provider&gt;\n    )\n}\nexport default App\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17952266,
+          "reputation": 449,
+          "user_id": 13045151,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/416bbba441e7e80816e7039065417216?s=256&d=identicon&r=PG",
+          "display_name": "Flavio Oliveira",
+          "link": "https://stackoverflow.com/users/13045151/flavio-oliveira"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1687434469,
+        "creation_date": 1687434469,
+        "answer_id": 76531565,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is how I did this:</p>\n<pre><code>import React, { ReactNode } from &quot;react&quot;;\n\ntype Props = {\n  children: ReactNode;\n};\n\nexport default function Outline({ children }: Props) {\n  return (\n    &lt;div&gt;\n      &lt;h3&gt;Top&lt;/h3&gt;\n      {children}\n      &lt;h3&gt;Botton&lt;/h3&gt;\n    &lt;/div&gt;\n  );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 26340788,
+          "reputation": 51,
+          "user_id": 19999905,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b99af74e072b544a684022fda75132b9?s=256&d=identicon&r=PG",
+          "display_name": "Lakshani",
+          "link": "https://stackoverflow.com/users/19999905/lakshani"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1704178110,
+        "creation_date": 1704178110,
+        "answer_id": 77744510,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In 'react-dom V6' Switch is not exist. Instead of 'Switch' , 'Routes' should use<code>import { Routes } from &quot;react-router-dom&quot;;</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15034099,
+          "reputation": 19,
+          "user_id": 10851108,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/01ada8cc493fb2e175a16ba780358c0f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Er. Bharat Jograna",
+          "link": "https://stackoverflow.com/users/10851108/er-bharat-jograna"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1707725330,
+        "creation_date": 1707725330,
+        "answer_id": 77980053,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There is problem in return of Aux component because children can be string, null, array or element but layout component must need react element, so you have to cover up your <code>props.children</code> with div or React.Fragment. Then after every time layout component will get react element from aux component something like below.</p>\n<pre><code>import * as React from 'react';\n\nexport interface AuxProps  { \n    children: React.ReactNode\n }\n\n\nconst aux = (props: AuxProps) =&gt; &lt;React.Fragment&gt;{props.children}&lt;/React.Fragment&gt;;\n\nexport default aux;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15602894,
+          "reputation": 251,
+          "user_id": 11256510,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a97e8da14dc2ef481f0cedb9a574d0c5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Adrian",
+          "link": "https://stackoverflow.com/users/11256510/adrian"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1711953721,
+        "creation_date": 1711953721,
+        "answer_id": 78254016,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Try this</p>\n<pre><code>npm install react-router-dom@5.3.3\n</code></pre>\n<p>that works for me.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9073451,
+          "reputation": 4371,
+          "user_id": 6755791,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/f4ariA6t.png?s=256",
+          "display_name": "Gagandeep Gambhir",
+          "link": "https://stackoverflow.com/users/6755791/gagandeep-gambhir"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1717592019,
+        "creation_date": 1717592019,
+        "answer_id": 78581129,
+        "question_id": 60618844,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Updated</strong></p>\n<p>Given that the issue has been previously identified within this thread, it is imperative to provide an update on the details regarding StrictMode. , StrictMode also offers the flexibility of partial utilization, enabling developers to apply it selectively to certain components, thereby enhancing the development process.</p>\n<pre><code>import { StrictMode } from 'react';\n\nfunction App() {\n  return (\n    &lt;&gt;\n      &lt;Header /&gt;\n      &lt;StrictMode&gt;\n        &lt;main&gt;\n          &lt;Sidebar /&gt;\n          &lt;Content /&gt;\n        &lt;/main&gt;\n      &lt;/StrictMode&gt;\n      &lt;Footer /&gt;\n    &lt;/&gt;\n  );\n}\n</code></pre>\n<p>In this example, Strict Mode checks will not run against the Header and Footer components. However, they will run on Sidebar and Content, as well as all of the components inside them, no matter how deep.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13493770,
+          "reputation": 476,
+          "user_id": 9735196,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/def64ebc37176321a301ae1b031c7005?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Mayank Jain",
+          "link": "https://stackoverflow.com/users/9735196/mayank-jain"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1736763781,
+        "creation_date": 1736763781,
+        "answer_id": 79351849,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simply do this</p>\n<pre><code>import { Routes as Switch } from 'react-router-dom';\n</code></pre>\n<p>In this way there is no need to make change to multiple places.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1312837,
+          "reputation": 7650,
+          "user_id": 1260448,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://i.sstatic.net/qU8RS.jpg?s=256",
+          "display_name": "Native Dev",
+          "link": "https://stackoverflow.com/users/1260448/native-dev"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1741993334,
+        "creation_date": 1741993334,
+        "answer_id": 79510382,
+        "question_id": 55840294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>For those who want it to run <em>more than once</em> but have the same issue:</strong></p>\n<p>Find the React component <code>props</code> or <code>useState</code> variables you're referencing inside your function, and pass them in as parameters instead.</p>\n<p>Example:</p>\n<pre><code>const fetchBusinesses = (iChange) =&gt; {\n  return fetch(&quot;theURL&quot;, {method: &quot;GET&quot;})\n  .then(res =&gt; normalizeResponseErrors(iChange.errors));\n};\n\nuseEffect(() =&gt; {\n  fetchBusinesses(iChange);\n}, [iChange]);\n</code></pre>\n<p>Explanation: React wants control of component variables for performance and proper reactivity and doesn't want to regenerate that function each render time. Now the <code>fetchBusinesses</code> function is no longer concerned with the latest state since it's being passed those variables only as needed (when called).</p>\n<p>Last Resort:</p>\n<pre><code>const fetchBusinesses = () =&gt; {\n  return fetch(&quot;theURL&quot;, {method: &quot;GET&quot;})\n  .then(res =&gt; normalizeResponseErrors(iChange.errors));\n};\n\nuseEffect(() =&gt; {\n  fetchBusinesses();\n  // eslint-disable-next-line react-hooks/exhaustive-deps\n}, [iChange]);\n</code></pre>\n<p>Explanation: Someone more knowledgeable than me can explain the negative side effects better and more accurately, but as I understand it, React is likely to need to regenerate this function each state change since those variables are used inside the function, and caching is impossible because the state will change and React's <code>useEffect</code> wrapping or closure doesn't play nice like you'd expect with a raw function. So ignoring that only makes the compiler/linter happy, but not React and its reactive flows or performance.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12644362,
+          "reputation": 260,
+          "user_id": 9190647,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-JDdraZjDqsA/AAAAAAAAAAI/AAAAAAAAADw/0NaVkVQOYMI/s256-rj/photo.jpg",
+          "display_name": "Juraj",
+          "link": "https://stackoverflow.com/users/9190647/juraj"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1516241285,
+        "last_edit_date": 1516241285,
+        "creation_date": 1516239776,
+        "answer_id": 48312600,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>React Components use state to READ/WRITE the internal variables that can be changed/mutated by for example:</p>\n\n<pre><code>this.setState({name: 'Lila'})\n</code></pre>\n\n<p>React props is special object that allow programmer to get variables and methods from Parent Component into Child Component.</p>\n\n<p>It's something like a Windows and doors of the house. Props are also immutable Child Component can not change/update them.</p>\n\n<p>There are couple of the methods that help to listen when props are changed by Parent Component.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 916582,
+          "reputation": 6197,
+          "user_id": 949255,
+          "user_type": "registered",
+          "accept_rate": 61,
+          "profile_image": "https://www.gravatar.com/avatar/1cc9a3ad6d93c54e31ab5636980f3c63?s=256&d=identicon&r=PG",
+          "display_name": "Kyle Pennell",
+          "link": "https://stackoverflow.com/users/949255/kyle-pennell"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1532188060,
+        "creation_date": 1532188060,
+        "answer_id": 51457702,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>@Balasubramani M saved me here. Wanted to add one more to help people. This is the problem when you're gluing too many things together and being cavalier with versions. I updated a version of material-ui and need to change</p>\n\n<pre><code>import Card, {CardContent, CardMedia, CardActions } from \"@material-ui/core/Card\"; \n</code></pre>\n\n<p>to this:</p>\n\n<pre><code>import Card from '@material-ui/core/Card';\nimport CardActions from '@material-ui/core/CardActions';\nimport CardContent from '@material-ui/core/CardContent';\nimport CardMedia from '@material-ui/core/CardMedia';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3318362,
+          "reputation": 41,
+          "user_id": 2790107,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/0122e44e94f7c1413c004c9f24f2eb41?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Jason",
+          "link": "https://stackoverflow.com/users/2790107/jason"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1532917600,
+        "last_edit_date": 1532917600,
+        "creation_date": 1532916331,
+        "answer_id": 51586135,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had the same issue and the issue was some js files were not included in the bundling of that specific page. Try including those file and problem might be fixed.\n I did this:</p>\n\n<pre><code>.Include(\"~/js/\" + jsFolder + \"/yourjsfile\")\n</code></pre>\n\n<p>and it fixed up the issue for me.</p>\n\n<p>This was while I was using React in Dot NEt MVC</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9664821,
+          "reputation": 1924,
+          "user_id": 7171619,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/i0Lab.jpg?s=256",
+          "display_name": "codeinaire",
+          "link": "https://stackoverflow.com/users/7171619/codeinaire"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1536130993,
+        "creation_date": 1536130993,
+        "answer_id": 52179009,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I've discovered another reason for this error. It has to do with the CSS-in-JS returning a null value to the top-level JSX of the return function in a React component.</p>\n\n<p>For example:</p>\n\n<pre><code>const Css = styled.div`\n&lt;whatever css&gt;\n`;\nexport function exampleFunction(args1) {\n  ...\n  return null;\n}\n\nexport default class ExampleComponent extends Component {\n...\nrender() {\nconst CssInJs = exampleFunction(args1);\n  ...\n  return (\n    &lt;CssInJs&gt;\n      &lt;OtherCssInJs /&gt;\n      ...\n    &lt;/CssInJs&gt;\n  );\n}\n</code></pre>\n\n<p>I would get this warning:</p>\n\n<blockquote>\n  <p>Warning: React.createElement: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: null.</p>\n</blockquote>\n\n<p>Followed by this error:</p>\n\n<blockquote>\n  <p>Uncaught Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: null.</p>\n</blockquote>\n\n<p>I discovered it was because there was no CSS with the CSS-in-JS component that I was trying to render. I fixed it by making sure there was CSS being returned and not a null value. </p>\n\n<p>For example:</p>\n\n<pre><code>const Css = styled.div`\n&lt;whatever css&gt;\n`;\nexport function exampleFunction(args1) {\n  ...\n  return Css;\n}\n\nexport default class ExampleComponent extends Component {\n...\nrender() {\nconst CssInJs = exampleFunction(args1);\n  ...\n  return (\n    &lt;CssInJs&gt;\n      &lt;OtherCssInJs /&gt;\n      ...\n    &lt;/CssInJs&gt;\n  );\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5223366,
+          "reputation": 1437,
+          "user_id": 4176104,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-o-4sBN7VIvg/AAAAAAAAAAI/AAAAAAAAAPI/6l5cohiBifY/s256-rj/photo.jpg",
+          "display_name": "Patrick",
+          "link": "https://stackoverflow.com/users/4176104/patrick"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1540915271,
+        "creation_date": 1540915271,
+        "answer_id": 53068357,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I'm getting almost the same error:</p>\n\n<blockquote>\n  <p>Uncaught (in promise) Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object.</p>\n</blockquote>\n\n<p>I was trying to import a pure functional component from another node library my team has developed. To fix it, I had to change to an absolute import (referencing the path to the component inside <code>node_modules</code>) from</p>\n\n<blockquote>\n  <p>import FooBarList from 'team-ui';</p>\n</blockquote>\n\n<p>to</p>\n\n<blockquote>\n  <p>import FooBarList from 'team-ui/lib/components/foo-bar-list/FooBarList';</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 9200784,
+          "reputation": 9,
+          "user_id": 6837817,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-1A2wOdGYs9Y/AAAAAAAAAAI/AAAAAAAACq0/OJloDURe-os/s256-rj/photo.jpg",
+          "display_name": "ASHISH BHARDWAJ",
+          "link": "https://stackoverflow.com/users/6837817/ashish-bhardwaj"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1541507429,
+        "creation_date": 1541507429,
+        "answer_id": 53171954,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Simple explanation is :\nSTATE is local state of component for example colour = \"blue\" or animation=true etc . Use this.setState to change state of component.\nPROPS is how components talk to each other (send data from parent to child) and make components reusable .</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13774916,
+          "reputation": 1,
+          "user_id": 9941487,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/IbRSS.jpg?s=256",
+          "display_name": "Aneudy Adames",
+          "link": "https://stackoverflow.com/users/9941487/aneudy-adames"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1544547667,
+        "creation_date": 1544547667,
+        "answer_id": 53728938,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>State is your data, is mutable, you can do anything you need with it, props is read only data, usually when you pass props you have already work with your data and you need the child component to render it or if your props is a function u call it to perform a task</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4121614,
+          "reputation": 947,
+          "user_id": 3381761,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://i.sstatic.net/3yENm.png?s=256",
+          "display_name": "krayzk",
+          "link": "https://stackoverflow.com/users/3381761/krayzk"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1544821143,
+        "creation_date": 1544821143,
+        "answer_id": 53786803,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case it ended up being the outer component imported like this:</p>\n\n<p><code>import React, { Component } from 'react';</code></p>\n\n<p>and then declared like:</p>\n\n<p><code>export default class MyOuterComponent extends Component {</code></p>\n\n<p>where an inner component imported the React bare:</p>\n\n<p><code>import React from 'react';</code></p>\n\n<p>and dotted into it for declaration:</p>\n\n<p><code>export default class MyInnerComponent extends ReactComponent {</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8960301,
+          "reputation": 6155,
+          "user_id": 6683217,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-ROvHL1SXZJY/AAAAAAAAAAI/AAAAAAAAAIE/33jEf16_A38/s256-rj/photo.jpg",
+          "display_name": "Bar Horing",
+          "link": "https://stackoverflow.com/users/6683217/bar-horing"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1547336240,
+        "creation_date": 1547336240,
+        "answer_id": 54164872,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>The state is the origin of truth, where your data lives.</strong>\nYou can say the state manifests itself via props.</p>\n\n<p>Providing props to components is what keeps your UI in sync with your data.\nA component is really just a function that returns markup. </p>\n\n<p>Given <strong>the same props</strong> (data for it to display) it will always produce the <strong>same markup</strong>.</p>\n\n<p>So the props are like the pipelines that carry the data from the origin to the functional components.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 975359,
+          "reputation": 6733,
+          "user_id": 996787,
+          "user_type": "registered",
+          "accept_rate": 33,
+          "profile_image": "https://i.sstatic.net/TNXsv.jpg?s=256",
+          "display_name": "Rajesh N",
+          "link": "https://stackoverflow.com/users/996787/rajesh-n"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1548311958,
+        "creation_date": 1548311958,
+        "answer_id": 54340699,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I got this error while upgrading all libs to latest version</p>\n\n<p>in older version following are imports</p>\n\n<pre><code>import { TabViewAnimated, TabViewPagerPan } from 'react-native-tab-view';\n</code></pre>\n\n<p>but in new version they are replaced with following</p>\n\n<pre><code>import { TabView, PagerPan } from \"react-native-tab-view\";\n</code></pre>\n\n<p>So be check proper all your import are available by using control click</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11226451,
+          "reputation": 1874,
+          "user_id": 8235940,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-tNPd3mC4h3U/AAAAAAAAAAI/AAAAAAAAAE0/3wlpLUb32is/s256-rj/photo.jpg",
+          "display_name": "Snivio",
+          "link": "https://stackoverflow.com/users/8235940/snivio"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1549736360,
+        "creation_date": 1549736360,
+        "answer_id": 54609216,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>this example shows how you can switch between components by using a toggle which switches after every 1sec </p>\n\n<pre><code>import React ,{Fragment,Component} from \"react\";\nimport ReactDOM from \"react-dom\";\n\nimport \"./styles.css\";\n\nconst Component1 = () =&gt;(\n  &lt;div&gt;\n    &lt;img \nsrc=\"https://i.pinimg.com/originals/58/df/1d/58df1d8bf372ade04781b8d4b2549ee6.jpg\" /&gt;\n   &lt;/div&gt;\n)\n\nconst Component2 = () =&gt; {\n  return (\n    &lt;div&gt;\n       &lt;img \nsrc=\"http://www.chinabuddhismencyclopedia.com/en/images/thumb/2/2e/12ccse.jpg/250px- \n12ccse.jpg\" /&gt;\n  &lt;/div&gt;\n   )\n\n }\n\n class App extends Component {\n   constructor(props) {\n     super(props);\n    this.state = { \n      toggleFlag:false\n     }\n   }\n   timer=()=&gt; {\n    this.setState({toggleFlag:!this.state.toggleFlag})\n  }\n  componentDidMount() {\n    setInterval(this.timer, 1000);\n   }\n  render(){\n     let { toggleFlag} = this.state\n    return (\n      &lt;Fragment&gt;\n        {toggleFlag ? &lt;Component1 /&gt; : &lt;Component2 /&gt;}\n       &lt;/Fragment&gt;\n    )\n  }\n}\n\n\nconst rootElement = document.getElementById(\"root\");\nReactDOM.render(&lt;App /&gt;, rootElement);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14723842,
+          "reputation": 1,
+          "user_id": 10633558,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-XdUIqdMkCWA/AAAAAAAAAAI/AAAAAAAAAAA/4252rscbv5M/s256-rj/photo.jpg",
+          "display_name": "Amaan Salheen",
+          "link": "https://stackoverflow.com/users/10633558/amaan-salheen"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1550756362,
+        "creation_date": 1550756362,
+        "answer_id": 54808457,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The main difference is that state are private to a component  and can be changed inside that component only while props are just static value and key for child component which is passed through parent component and can't be changed inside the child component</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14077634,
+          "reputation": 318,
+          "user_id": 10169459,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-Wdxz1uOw7Rs/AAAAAAAAAAI/AAAAAAAAAAA/AAnnY7rOZJ9hTslLnxMnY8hHHLTpN6LdPg/mo/s256-rj/photo.jpg",
+          "display_name": "Changyuan Chen",
+          "link": "https://stackoverflow.com/users/10169459/changyuan-chen"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1551268763,
+        "last_edit_date": 1551268763,
+        "creation_date": 1551265867,
+        "answer_id": 54904143,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><strong>props</strong>  --- you can not change its value.</li>\n<li><strong>states</strong> --- you can change its value in your code, but it would be active when a render happens.</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3428911,
+          "reputation": 506,
+          "user_id": 2873923,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://i.sstatic.net/NzJKA.jpg?s=256",
+          "display_name": "Sathesh",
+          "link": "https://stackoverflow.com/users/2873923/sathesh"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1554409637,
+        "creation_date": 1554409637,
+        "answer_id": 55524386,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case, it was the meta tags.</p>\n\n<p>I was using </p>\n\n<pre><code>const MetaTags = require('react-meta-tags');\n</code></pre>\n\n<p>I guess MetaTags is a default export, So changing to this solved it for me, took hours to figure out which one was causing it.</p>\n\n<pre><code>const { MetaTags } = require('react-meta-tags');\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13450716,
+          "reputation": 21,
+          "user_id": 9705629,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b8022cf913ef78e563188b946a3e0ed6?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Todd Bauman",
+          "link": "https://stackoverflow.com/users/9705629/todd-bauman"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1568541666,
+        "last_edit_date": 1568541666,
+        "creation_date": 1562939529,
+        "answer_id": 57008386,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>React Components use state to READ/WRITE the internal variables that can be changed/mutated by for example:</p>\n\n<pre><code>this.setState({name: 'Lila'})\n</code></pre>\n\n<p>React props is special object that allow programmer to get variables and methods from Parent Component into Child Component.</p>\n\n<p>It's something like a Windows and doors of the house. Props are also immutable Child Component can not change/update them.</p>\n\n<p>There are couple of the methods that help to listen when props are changed by Parent Component.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16292771,
+          "reputation": 1,
+          "user_id": 11765855,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/H75Uj.jpg?s=256",
+          "display_name": "Teodor Malinas",
+          "link": "https://stackoverflow.com/users/11765855/teodor-malinas"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1562939820,
+        "creation_date": 1562939820,
+        "answer_id": 57008481,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>State resides within a component where as props are passed from parent to child.\nProps are generally immutable.</p>\n\n<pre><code>class Parent extends React.Component {\n    constructor() {\n        super();\n        this.state = {\n            name : \"John\",\n        }\n    }\n    render() {\n        return (\n            &lt;Child name={this.state.name}&gt;\n        )\n    }\n}\n\nclass Child extends React.Component {\n    constructor() {\n        super();\n    }\n\n    render() {\n        return(\n            {this.props.name} \n        )\n    }\n}\n</code></pre>\n\n<p>In the above code, we have a parent class(Parent) which has name as its state which is passed to the child component(Child class) as a prop and the child component renders it using {this.props.name}</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10740193,
+          "reputation": 11,
+          "user_id": 7903574,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-tnvdsMJM2Ps/AAAAAAAAAAI/AAAAAAAAAfE/8u9Fd2JD0e4/s256-rj/photo.jpg",
+          "display_name": "Noimang",
+          "link": "https://stackoverflow.com/users/7903574/noimang"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1568519971,
+        "last_edit_date": 1568519971,
+        "creation_date": 1564320950,
+        "answer_id": 57241413,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>exporting at the bottom of the file might solve it.</p>\n\n<pre><code>const IndicatorCloak = (props) =&gt; { ... }\nexport default IndicatorCloak;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1737157,
+          "reputation": 2964,
+          "user_id": 1589447,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/85658bc2ce619b3069f7ba12ea0c67f1?s=256&d=identicon&r=PG",
+          "display_name": "Sudheer Kumar Palchuri",
+          "link": "https://stackoverflow.com/users/1589447/sudheer-kumar-palchuri"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1574738586,
+        "creation_date": 1574738586,
+        "answer_id": 59043289,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>By mistake i tried to import Container and Content from react-native instead of native-base.</p>\n\n<p>Error because of this line:</p>\n\n<pre><code>import { ActivityIndicator, RefreshControl,  StyleSheet, View, Keyboard, Container, Content } from 'react-native';\n</code></pre>\n\n<p>Below is the code fix:</p>\n\n<pre><code>import { ActivityIndicator, RefreshControl,  StyleSheet, View, Keyboard } from 'react-native';\nimport { Container, Content} from 'native-base';\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12917759,
+          "reputation": 77,
+          "user_id": 9341377,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4a41b4506f76092c6e887f076e28694f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Malsha Madushani",
+          "link": "https://stackoverflow.com/users/9341377/malsha-madushani"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1598849548,
+        "creation_date": 1598849548,
+        "answer_id": 63664973,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The main difference is states can be only be handled inside of components and props are handled outside of the components.If we are getting data from outside and handled ,in that case we should use states.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 16864710,
+          "reputation": 186,
+          "user_id": 12194678,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/a4iHd.jpg?s=256",
+          "display_name": "fxnoob",
+          "link": "https://stackoverflow.com/users/12194678/fxnoob"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1599675484,
+        "creation_date": 1599675484,
+        "answer_id": 63817388,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Both props and states are the same in a way that both triggers the rerendering. the difference is that props come from parent components and states are managed in the current component. so states are mutable and props are immutable</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10668576,
+          "reputation": 531,
+          "user_id": 7854303,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-jueqZN7jntI/AAAAAAAAAAI/AAAAAAAAAF0/ibZUUxsNJ2Q/s256-rj/photo.jpg",
+          "display_name": "Manish",
+          "link": "https://stackoverflow.com/users/7854303/manish"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1602283797,
+        "creation_date": 1602283797,
+        "answer_id": 64288247,
+        "question_id": 55840294,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Just pass the function as the argument in the array of useEffect...</p>\n<pre><code>useEffect(() =&gt; {\n   functionName()\n}, [functionName])\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12835141,
+          "reputation": 1,
+          "user_id": 9285032,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-MWC3JmWmZlo/AAAAAAAAAAI/AAAAAAAAAQY/6AKFpSxScTU/s256-rj/photo.jpg",
+          "display_name": "Shilpa Rai",
+          "link": "https://stackoverflow.com/users/9285032/shilpa-rai"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1603528278,
+        "creation_date": 1603528278,
+        "answer_id": 64511452,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li>props are the JavaScript object, passed into a Component, that holds the configuration properties.</li>\n<li>props are immutable by the receiving Component</li>\n<li>state is the JavaScript object, managed within the Component, that holds its internal state.</li>\n<li>Updates to either trigger a re-render</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2324770,
+          "reputation": 514,
+          "user_id": 2039550,
+          "user_type": "registered",
+          "accept_rate": 29,
+          "profile_image": "https://www.gravatar.com/avatar/de90528d6d86a93fc6e657bce64e9370?s=256&d=identicon&r=PG",
+          "display_name": "RonH",
+          "link": "https://stackoverflow.com/users/2039550/ronh"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1606572447,
+        "creation_date": 1606572447,
+        "answer_id": 65050462,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In my case I had written <code>const Tab = createBottomTabNavigator</code> instead of <code>const Tab = createBottomTabNavigator()</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19361090,
+          "reputation": 114,
+          "user_id": 14156332,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SbiBs.png?s=256",
+          "display_name": "Shriyacodes",
+          "link": "https://stackoverflow.com/users/14156332/shriyacodes"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1616125270,
+        "last_edit_date": 1616125270,
+        "creation_date": 1616119474,
+        "answer_id": 66701592,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Put simply:</p>\n<ul>\n<li><p>State is managed by a component on its own. It is reusable, private to the component and modifiable.</p>\n</li>\n<li><p>Props are passed from parent to child. It is a unidirectional flow and readonly for child component. State of the parent component can be passed as props to a child component.</p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18367525,
+          "reputation": 441,
+          "user_id": 13378266,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/82ef582b8dfab2e2a8ae757e870991de?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Aqib Naeem",
+          "link": "https://stackoverflow.com/users/13378266/aqib-naeem"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1619245719,
+        "creation_date": 1619245719,
+        "answer_id": 67239921,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>React props</strong> are used to send information to the child component, Most of the time, your child components are stateless, which means they represent data/information which its parent gives to it,</p>\n<p>On the other hand, <strong>the state</strong> deals with handling the component itself, the state can be changed within a component with the help of setState and useState hooks.</p>\n<p><strong>For example</strong></p>\n<pre><code>class Parent extends Component{\n  constructor(props){\n    super(props);\n    this.state = {\n      fruit: 'apple'\n    }\n    this.handleChange = this.handleChange.bind(this)\n  }\n\n  handleChange(){\n    this.setState({fruit: 'mango'})\n  }\n  render(){\n    return (\n      &lt;div&gt;\n      &lt;Child  fruit={this.state.fruit} /&gt;\n      &lt;button onClick={this.handleChange}&gt;Change state&lt;/button&gt;\n      &lt;/div&gt;\n    )\n  }\n}\n</code></pre>\n<p>This parent class is changing its state from apple to mango when the button is clicked and passing its state as a prop to the child component. Now the child component without even having a state is showing different heading depending upon the state of the parent.</p>\n<pre><code>class Child extends Component{\n\n  render(){\n    return(\n      &lt;h1&gt;I have received a prop {this.props.fruit}&lt;/h1&gt;\n    )\n  }\n}\n</code></pre>\n<p>So on the root level, props are the parent communicating to its child while the state is to describe the parent situation etc.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12944864,
+          "reputation": 1,
+          "user_id": 9359510,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-NxbZA3lsivw/AAAAAAAAAAI/AAAAAAAADjQ/hxvaWoliw30/s256-rj/photo.jpg",
+          "display_name": "hadi Ghafouri",
+          "link": "https://stackoverflow.com/users/9359510/hadi-ghafouri"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1620204154,
+        "creation_date": 1620204154,
+        "answer_id": 67397891,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>state</strong>: is internally valuable which means only valid in that class component, so you can not pass it to another component.</p>\n<p><strong>props</strong>: On the other hand, you can pass props from parent to child or from child to parent.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7711042,
+          "reputation": 368,
+          "user_id": 9476814,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/b24a224ab43f96f8e291eff0325ce3d3?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "saran",
+          "link": "https://stackoverflow.com/users/9476814/saran"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1632076435,
+        "last_edit_date": 1632076435,
+        "creation_date": 1632074994,
+        "answer_id": 69245893,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>To give the simplest explanation, complementary to the above comments:</p>\n<p>According to React's <a href=\"https://reactjs.org/tutorial/tutorial.html#storing-a-history-of-moves\" rel=\"nofollow noreferrer\">official documentation</a>, they treat &quot;state&quot; as</p>\n<pre><code>To “remember” things, components use state.\n</code></pre>\n<p>and props can be understood as a variable passing around from parent component to child.</p>\n<p>If you want to remember something in your app, you would use state and if you want to pass around data, you will use props.</p>\n<p>Let me give you another analogy, let's say you are trying to add the sequence of the first 25 Natural numbers in your head.</p>\n<pre><code>1+2+3+4.....\n</code></pre>\n<p>You will start with 1, and then you add 2 into it, you will at 3 now and then you will add to your current total(6 now), and then you will add 4 to your current total (6) and so new current total is 10.</p>\n<p>The current total is the <code>state</code> of your program and let's say you need to find the average of your total sum. You will take that sum and put it into an equation, you will pass around your sum as <code>props</code>.</p>\n<p>Hope that makes some sense.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 336157,
+          "reputation": 5110,
+          "user_id": 663660,
+          "user_type": "registered",
+          "accept_rate": 89,
+          "profile_image": "https://i.sstatic.net/vMsSv.jpg?s=256",
+          "display_name": "Anand Soni",
+          "link": "https://stackoverflow.com/users/663660/anand-soni"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1643926758,
+        "last_edit_date": 1643926758,
+        "creation_date": 1634137773,
+        "answer_id": 69557975,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I have faced the same issue and I have removed <code>react-router-dom</code> and then reinstalled it.</p>\n<p>The issue occurred because I have upgraded it to the latest version, i.e., react-router-dom v6 and then wanted to downgrade to the previous version, i.e., v5.</p>\n<p>I was on Ruby on Rails project and using yarn to manage dependency you can use this command to remove and reinstall it:</p>\n<p><code>yarn remove react-router-dom</code></p>\n<p><code>yarn add react-router-dom</code></p>\n<p>This should solve the issue.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22626775,
+          "reputation": 91,
+          "user_id": 16804767,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5649b4ae32e3e7e02b6d40a4feea4a19?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sridhar Rajaram",
+          "link": "https://stackoverflow.com/users/16804767/sridhar-rajaram"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1643930070,
+        "last_edit_date": 1643930070,
+        "creation_date": 1637150071,
+        "answer_id": 70003931,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was facing the same issue as the issue poster. I tried all things like below:</p>\n<ul>\n<li>uninstall and install react-router-dom</li>\n<li>separately imported Switch from react-router-dom</li>\n</ul>\n<p>But nothing really worked for me.</p>\n<p>Kindly follow the below instructions. I am sure you will not get the error again.</p>\n<p>Correct code:</p>\n<pre><code>import React from &quot;react&quot;;\nimport &quot;./App.css&quot;;\nimport NavBar from &quot;./components/navbar.js&quot;;\nimport Footer from &quot;./components/footer.js&quot;;\nimport Home from &quot;./components/pages/homepage/home.js&quot;;\nimport { BrowserRouter as Router, Routes, Route, Link } from &quot;react-router-dom&quot;;\n\nfunction App() {\n  return (\n    &lt;Router&gt;\n      &lt;div className=&quot;app-container&quot;&gt;\n        &lt;NavBar /&gt;\n        &lt;Routes&gt;\n          &lt;Route path=&quot;/home&quot; element={&lt;Home/&gt;} /&gt;\n        &lt;/Routes&gt;\n        &lt;Footer /&gt;\n      &lt;/div&gt;\n    &lt;/Router&gt;\n  );\n}\n\nexport default App;\n</code></pre>\n<p>Note: Switch have been replaced with Routes and instead of using component, we need to use <em>element</em>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3312042,
+          "reputation": 1047,
+          "user_id": 2785315,
+          "user_type": "registered",
+          "accept_rate": 87,
+          "profile_image": "https://i.sstatic.net/6o2nT.jpg?s=256",
+          "display_name": "Engr Saddam Zardari",
+          "link": "https://stackoverflow.com/users/2785315/engr-saddam-zardari"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1643930489,
+        "last_edit_date": 1643930489,
+        "creation_date": 1637778979,
+        "answer_id": 70101317,
+        "question_id": 63124161,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was also facing that issue and finally solved it, by arranging code. I am very new in React.</p>\n<p>Following is my <em>App.js</em> code (class base component):</p>\n<pre><code>import logo from './logo.svg';\nimport './App.css';\n\nimport React, { Component } from 'react'\nimport PropTypes from 'prop-types'\nimport Navbar from './components/Navbar';\nimport News from './components/News';\nimport { BrowserRouter as Router, Route, Routes,Link } from 'react-router-dom'\n\nexport class App extends Component {\n  static propTypes = {\n\n  }\n\n  render() {\n    return (\n      &lt;&gt;\n        &lt;Navbar/&gt;\n        &lt;Router&gt;\n          &lt;Routes&gt;\n            &lt;Route path=&quot;/general&quot;&gt;&lt;News pageSize={3} country={'us'} category={'general'}/&gt;&lt;/Route&gt;\n          &lt;/Routes&gt;\n        &lt;/Router&gt;\n      &lt;/&gt;\n    )\n  }\n}\n\nexport default App\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15424156,
+          "reputation": 10962,
+          "user_id": 11127383,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/FulXc.jpg?s=256",
+          "display_name": "Daniel Danielecki",
+          "link": "https://stackoverflow.com/users/11127383/daniel-danielecki"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1637925195,
+        "creation_date": 1637925195,
+        "answer_id": 70123525,
+        "question_id": 34130539,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Are you tired of naive import/export answers while you're nesting components?</strong></p>\n<p>Well, I've been, too, when trying to pass in <code>props</code> from <code>parent</code> to <code>child</code>, and the <code>child</code> was supposed to render <code>sibling</code> component.</p>\n<p>Let say, you have a <code>BaseDialog</code> (parent) component, in which you want to have another component <code>SettingsDialog</code> (child) in which you want to render its independent component.</p>\n<p><strong>BaseDialog.tsx</strong></p>\n<pre><code>import BaseButton from &quot;./../BaseButton&quot;;\n...\n&lt;SettingsDialog\n  BaseButton={&lt;BaseButton title=&quot;Connect Wallet&quot; /&gt;}\n/&gt;\n</code></pre>\n<p>and you're trying to render in somewhere in <strong>Settings.Dialog.tsx</strong> the</p>\n<pre><code>const SettingsDialog = (props: {\n  BaseButton: any;\n}) =&gt; {\n  const { BaseButton } = props;\n\n  return(\n    &lt;div&gt;\n      {BaseButton}\n    &lt;/div&gt;\n  );\n}\n</code></pre>\n<p>(yes, it's a handy way to pass components parent-&gt;child, especially when they grow, but here it breaks), but it'll cause the <code>Uncaught Error: Invariant Violation: Element type is invalid: expected a string (for built-in components) or a class/function but got: object</code> error.</p>\n<p>What you can do, to fix it, and still use the <code>BaseButton</code>, is to simply import it separately.</p>\n<p><strong>Settings.Dialog.tsx</strong></p>\n<pre><code>import BaseButton from &quot;./../BaseButton&quot;;\n\nconst SettingsDialog = () =&gt; {\n  return(\n    &lt;div&gt;\n      &lt;BaseButton title=&quot;Connect Wallet&quot; /&gt;\n    &lt;/div&gt;\n  );\n}\n</code></pre>\n<p>and in <code>parent</code> simply</p>\n<p><strong>BaseDialog.tsx</strong></p>\n<pre><code>&lt;SettingsDialog /&gt;\n</code></pre>\n<p>What you're trying to achieve will be the same, and will fix this unintuitive, in this scenario, error.</p>\n<p>In my examples, I've assumed that <code>BaseDialog</code> has a required <code>prop</code> with a name <code>title</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10424148,
+          "reputation": 89,
+          "user_id": 7685984,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JJSzH.jpg?s=256",
+          "display_name": "Pankaj Negi",
+          "link": "https://stackoverflow.com/users/7685984/pankaj-negi"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1641472540,
+        "creation_date": 1641472540,
+        "answer_id": 70607186,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The major difference between React <code>props</code> and <code>state</code> is that <code>props</code> are immutable, once a component received a <code>props</code> it can not change its value, while in on the other hand React <code>state</code> are mutable and Component is free to change its value as many time is required.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6747492,
+          "reputation": 164,
+          "user_id": 5198649,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-2pwvEwVyH9A/AAAAAAAAAAI/AAAAAAAAAIg/HsZcYtfSARg/s256-rj/photo.jpg",
+          "display_name": "Jorge Pirela",
+          "link": "https://stackoverflow.com/users/5198649/jorge-pirela"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1643376961,
+        "last_edit_date": 1643376961,
+        "creation_date": 1643373794,
+        "answer_id": 70893970,
+        "question_id": 24502898,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The application of states and effects has and must be encapsulated in the same component, for this reason, there is nothing better than creating a custom component as a hook to solve in this case whether to make particular blocks or elements visible or invisible.</p>\n<pre><code>// hooks/useOnScreen.js\n\nimport { useState, useEffect } from &quot;react&quot;\n\nconst useOnScreen = (ref, rootMargin = &quot;0px&quot;) =&gt; {\n\n  const [isVisible, setIsVisible] = useState(false)\n\n  useEffect(() =&gt; {\n    const observer = new IntersectionObserver(\n      ([entry]) =&gt; {\n        setIsVisible(entry.isIntersecting)\n      },\n      {\n        rootMargin\n      }\n    );\n\n    const currentElement = ref?.current\n\n    if (currentElement) {\n      observer.observe(currentElement)\n    }\n\n    return () =&gt; {\n      observer.unobserve(currentElement)\n    }\n  }, [])\n\n  return isVisible\n}\n\nexport default useOnScreen\n</code></pre>\n<p>Then the custom hook is embedded inside the component</p>\n<pre><code>import React, { useRef } from &quot;react&quot;;\nimport useOnScreen from &quot;hooks/useOnScreen&quot;;\n\nconst MyPage = () =&gt; {\n\n  const ref = useRef(null)\n\n  const isVisible = useOnScreen(ref)\n\n  const onClick = () =&gt; {\n    console.log(&quot;isVisible&quot;, isVisible)\n  }\n  \n  return (\n    &lt;div ref={ref}&gt;\n      &lt;p isVisible={isVisible}&gt;\n        Something is visible\n      &lt;/p&gt;\n      &lt;a\n        href=&quot;#&quot;\n        onClick={(e) =&gt; {\n          e.preventDefault();\n          onClick(onClick)\n        }}\n      &gt;\n        Review\n      &lt;/a&gt;\n    &lt;/div&gt;\n  )\n}\n\nexport default MyPage\n</code></pre>\n<p>The ref variable, controlled by the useRef hook, allows us to capture the location in the DOM of the  block that we want to control, then the isVisible variable, controlled by the useOnScreen hook, allows us to make the  inside the block I signal by the useRef hook.\nI believe that this implementation of the useState, useEfect, and useRef hooks allows you to avoid component rendering by separating them using custom hooks.</p>\n<p>Hoping that this knowledge will be of use to you.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13123126,
+          "reputation": 65,
+          "user_id": 9479964,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/i43qx.jpg?s=256",
+          "display_name": "Champignon",
+          "link": "https://stackoverflow.com/users/9479964/champignon"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1657184524,
+        "last_edit_date": 1657184524,
+        "creation_date": 1650371934,
+        "answer_id": 71925108,
+        "question_id": 53688899,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>this solution works perfectly fine for me</p>\n<pre><code>interface Props {\n    children: Array&lt;ReactElement&lt;ChildProps, JSXElementConstructor&lt;ChildType&gt;&gt;&gt;;\n}\n</code></pre>\n<p><strong>update</strong>: a comprehensive example so that it is easier to understand.</p>\n<pre><code>interface ChildProps {}\n\nclass ChildComponent extends React.Component&lt;ChildProps&gt; {}\n\ninterface ParentProps {\n    children: Array&lt;ReactElement&lt;ChildProps, JSXElementConstructor&lt;ChildComponent&gt;&gt;&gt;;\n}\n\nclass ParentComponent extends React.Component&lt;ParentProps&gt; {}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5553643,
+          "reputation": 851,
+          "user_id": 4405866,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3120268a6c12c808f609acd3715b45a5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "prakash krishnan",
+          "link": "https://stackoverflow.com/users/4405866/prakash-krishnan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1651400167,
+        "creation_date": 1651400167,
+        "answer_id": 72075811,
+        "question_id": 40714583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Edit the webpack.config.js and add the port you want to run this on. This is what you are looking for:</p>\n<blockquote>\n<p>'devServer:\n{ port: 3005,\nhistoryApiFallback: true,\n},</p>\n</blockquote>\n<p>and</p>\n<blockquote>\n<p>output: {\npublicPath: &quot;http://localhost:3005/&quot;,\n},</p>\n</blockquote>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1489474,
+          "reputation": 1038,
+          "user_id": 1396928,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/dnfLN.png?s=256",
+          "display_name": "tony",
+          "link": "https://stackoverflow.com/users/1396928/tony"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1651601995,
+        "creation_date": 1651601995,
+        "answer_id": 72103763,
+        "question_id": 27991366,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>&quot;Props&quot;</strong> are external inputs passed a component (<a href=\"https://reactjs.org/docs/components-and-props.html,\" rel=\"nofollow noreferrer\" title=\"From reactjs.org: Conceptually, components are like JavaScript functions. They accept arbitrary inputs (called “props”) and return React elements describing what should appear on the screen.\">1</a>), <strong>&quot;state&quot;</strong> is internal, private data managed by the component (<a href=\"https://reactjs.org/docs/state-and-lifecycle.html,\" rel=\"nofollow noreferrer\" title=\"From reactjs.org: State is similar to props, but it is private and fully controlled by the component.\">2</a>).</p>\n"
+      }
+    ],
+    "has_more": true,
+    "quota_max": 300,
+    "quota_remaining": 143
+  }
+}

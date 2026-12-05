@@ -1,0 +1,1119 @@
+{
+  "fetched_at": "2026-11-11T15:07:19.903Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/5767325;178325;1335851;503093;336859;111102;208105;1789945;14220321;762011/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 5,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 5694442,
+          "reputation": 9678,
+          "user_id": 4501354,
+          "user_type": "registered",
+          "accept_rate": 65,
+          "profile_image": "https://www.gravatar.com/avatar/8622b80c205b74d219ad2d0fee76c562?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Daniel Viglione",
+          "link": "https://stackoverflow.com/users/4501354/daniel-viglione"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1550074042,
+        "creation_date": 1550074042,
+        "answer_id": 54674571,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I want to link these keywords to the Execution Context, because the Execution Context is important in all of this. The Execution Context has two phases: a Creation Phase and Execution Phase. In addition, each Execution Context has a Variable Environment and Outer Environment (its Lexical Environment). </p>\n\n<p>During the Creation Phase of an Execution Context, var, let and const will still store its variable in memory with an undefined value in the Variable Environment of the given Execution Context. The difference is in the Execution Phase. If you use reference a variable defined with var before it is assigned a value, it will just be undefined. No exception will be raised. </p>\n\n<p>However, you cannot reference the variable declared with let or const until it is declared. If you try to use it before it is declared, then an exception will be raised during the Execution Phase of the Execution Context. Now the variable will still be in memory, courtesy of the Creation Phase of the Execution Context, but the Engine will not allow you to use it:</p>\n\n<pre><code>function a(){\n    b;\n    let b;\n}\na();\n&gt; Uncaught ReferenceError: b is not defined\n</code></pre>\n\n<p>With a variable defined with var, if the Engine cannot find the variable in the current Execution Context's Variable Environment, then it will go up the scope chain (the Outer Environment) and check the Outer Environment's Variable Environment for the variable. If it cannot find it there, it will continue searching the Scope Chain. This is not the case with let and const. </p>\n\n<p>The second feature of let is it introduces block scope. Blocks are defined by curly braces. Examples include function blocks, if blocks, for blocks, etc. When you declare a variable with let inside of a block, the variable is only available inside of the block. In fact, each time the block is run, such as within a for loop, it will create a new variable in memory.</p>\n\n<p>ES6 also introduces the const keyword for declaring variables. const is also block scoped. The difference between let and const is that const variables need to be declared using an initializer, or it will generate an error.</p>\n\n<p>And, finally, when it comes to the Execution Context, variables defined with var will be attached to the 'this' object. In the global Execution Context, that will be the window object in browsers. This is not the case for let or const.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5732872,
+          "reputation": 4373,
+          "user_id": 4527878,
+          "user_type": "registered",
+          "profile_image": "https://lh6.googleusercontent.com/-2Xf8iNcWL1Y/AAAAAAAAAAI/AAAAAAAAAGc/UUSRGDEXvXg/s256-rj/photo.jpg",
+          "display_name": "Murtaza Hussain",
+          "link": "https://stackoverflow.com/users/4527878/murtaza-hussain"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1617980171,
+        "last_edit_date": 1617980171,
+        "creation_date": 1555431196,
+        "answer_id": 55712497,
+        "question_id": 14220321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use of <code>async/await</code> with a transpilers like <a href=\"https://en.wikipedia.org/wiki/Babel_(transcompiler)\" rel=\"nofollow noreferrer\">Babel</a> to get it working in older browsers. You’ll also have to install this Babel preset and polyfill from npm: <code>npm i -D babel-preset-env babel-polyfill</code>.</p>\n<pre><code>function getData(ajaxurl) { \n  return $.ajax({\n    url: ajaxurl,\n    type: 'GET',\n  });\n};\n\nasync test() {\n  try {\n    const res = await getData('https://api.icndb.com/jokes/random')\n    console.log(res)\n  } catch(err) {\n    console.log(err);\n  }\n}\n\ntest();\n</code></pre>\n<p>Or the <code>.then</code> callback is just another way to write the same logic.</p>\n<pre><code>getData(ajaxurl).then(function(res) {\n    console.log(res)\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10839540,
+          "reputation": 261,
+          "user_id": 7971315,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6853f08dd6e8b57d811afb313cc51d27?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Yohannes Kristiawan",
+          "link": "https://stackoverflow.com/users/7971315/yohannes-kristiawan"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1612087239,
+        "last_edit_date": 1612087239,
+        "creation_date": 1568804277,
+        "answer_id": 57991166,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I would like to suggest to remove one array item using delete and filter:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var arr = [1,2,3,4,5,5,6,7,8,9];\ndelete arr[5];\narr = arr.filter(function(item){ return item != undefined; });\n//result: [1,2,3,4,5,6,7,8,9]\n\nconsole.log(arr)</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>So, we can remove only one specific array item instead of all items with the same value.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10788900,
+          "reputation": 820,
+          "user_id": 7937073,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-LaqXDvPjbfA/AAAAAAAAAAI/AAAAAAAAABI/LxQKLhoLnGQ/s256-rj/photo.jpg",
+          "display_name": "Swift",
+          "link": "https://stackoverflow.com/users/7937073/swift"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1687540960,
+        "last_edit_date": 1687540960,
+        "creation_date": 1575961547,
+        "answer_id": 59261903,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The below code checks if an element is hidden in jQuery or visible:</p>\n<pre class=\"lang-js prettyprint-override\"><code>$(&quot;button&quot;).click(function () {\n    // show hide paragraph on button click\n    $(&quot;p&quot;).toggle(&quot;slow&quot;, function () {\n        // check paragraph once toggle effect is completed\n        if ($(&quot;p&quot;).is(&quot;:visible&quot;)) {\n            alert(&quot;The paragraph  is visible.&quot;);\n        } else {\n            alert(&quot;The paragraph  is hidden.&quot;);\n        }\n    });\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13642254,
+          "reputation": 759,
+          "user_id": 9842075,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/TMeDxnWJ.png?s=256",
+          "display_name": "Amin Azimi",
+          "link": "https://stackoverflow.com/users/9842075/amin-azimi"
+        },
+        "is_accepted": false,
+        "score": 4,
+        "last_activity_date": 1655764580,
+        "creation_date": 1655764580,
+        "answer_id": 72693634,
+        "question_id": 1335851,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>strict mode enables strict features in the v8 engine. Short example of some features:</p>\n<p>You can enable it globally by writing:</p>\n<pre><code>'use strict'; // strict mode enabled!\n</code></pre>\n<p>Per function you just include in function:</p>\n<pre><code>let myfunc = () =&gt; {\n  'use strict'; // strict mode enabled\n  \n   b = 0; // broke\n}\n</code></pre>\n<ul>\n<li>You MUST declare a variable before using it (sane imo):</li>\n</ul>\n<pre><code>  var x;\n  x = '0'; // ok\n  y = '';  // not ok\n</code></pre>\n<ul>\n<li><p>es6 features are enabled (this is browser dependent), for node v4+ this is important.</p>\n</li>\n<li><p>Performance, in some cases, is better.</p>\n</li>\n</ul>\n<p>There are more features as well, check <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode\" rel=\"nofollow noreferrer\">here</a> for more!</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1403300,
+          "reputation": 4188,
+          "user_id": 1331672,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/4d4f081c9bc06954b7cf541834982b93?s=256&d=identicon&r=PG",
+          "display_name": "Gerard ONeill",
+          "link": "https://stackoverflow.com/users/1331672/gerard-oneill"
+        },
+        "is_accepted": false,
+        "community_owned_date": 1446669386,
+        "score": 3,
+        "last_activity_date": 1446669386,
+        "creation_date": 1446669386,
+        "answer_id": 33531512,
+        "question_id": 111102,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>A closure is a function that has access to information from the environment it was defined in.</p>\n\n<p>For some, the information is the <em>value</em> in the environment at the time of creation.  For others, the information is the variables in the environment at the time of creation.</p>\n\n<p>If the lexical environment that the closure refers to belongs to a function that has exited, then (in the case of a closure referring to the variables in the environment) those lexical variables will continue to exist for reference by the closure.</p>\n\n<p>A closure can be thought of a special case of global variables -- with a private copy created just for the function.</p>\n\n<p>Or it can be thought of as a method where the environment is a specific instance of an object whose properties are the variables in the environment.</p>\n\n<p>The former (closure as environment) similar to the latter where the environment copy is a context variable passed to each function in the former, and the instance variables form a context variable in the latter.</p>\n\n<p>So a closure is a way to call a function without having to specify the context explicitly as a parameter or as the object in a method invocation.</p>\n\n<pre><code>var closure = createclosure(varForClosure);\nclosure(param1);  // closure has access to whatever createclosure gave it access to,\n                  // including the parameter storing varForClosure.\n</code></pre>\n\n<p>vs</p>\n\n<pre><code>var contextvar = varForClosure; // use a struct for storing more than one..\ncontextclosure(contextvar, param1);\n</code></pre>\n\n<p>vs</p>\n\n<pre><code>var contextobj = new contextclass(varForClosure);\ncontextobj-&gt;objclosure(param1);\n</code></pre>\n\n<p>For maintainable code, I recommend the object oriented way.  However for a quick and easy set of tasks (for example creating a callback), a closure can become natural and more clear, especially in the context of lamda or anonymous functions.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3332246,
+          "reputation": 423,
+          "user_id": 2800900,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6640491845de60189996a12d4919faa3?s=256&d=identicon&r=PG",
+          "display_name": "cbertelegni",
+          "link": "https://stackoverflow.com/users/2800900/cbertelegni"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1458740997,
+        "last_edit_date": 1458740997,
+        "creation_date": 1458739302,
+        "answer_id": 36179368,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>if($(\"h1\").is(\":hidden\")){\n    // your code..\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4741551,
+          "reputation": 209,
+          "user_id": 3834128,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/287135c3273a5dde4df1da9167053360?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "swaraj patil",
+          "link": "https://stackoverflow.com/users/3834128/swaraj-patil"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1480178033,
+        "last_edit_date": 1480178033,
+        "creation_date": 1467361355,
+        "answer_id": 38140498,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Now I think there is better scoping of variables to a block of statements using <code>let</code>:</p>\n\n<pre><code>function printnums()\n{\n    // i is not accessible here\n    for(let i = 0; i &lt;10; i+=)\n    {\n       console.log(i);\n    }\n    // i is not accessible here\n\n    // j is accessible here\n    for(var j = 0; j &lt;10; j++)\n    {\n       console.log(j);\n    }\n    // j is accessible here\n}\n</code></pre>\n\n<p>I think people will start using let here after so that they will have similar scoping in JavaScript like other languages, Java, C#, etc.</p>\n\n<p>People with not a clear understanding about scoping in JavaScript used to make the mistake earlier.</p>\n\n<p>Hoisting is not supported using <code>let</code>.</p>\n\n<p>With this approach errors present in JavaScript are getting removed. </p>\n\n<p>Refer to <em><a href=\"https://hacks.mozilla.org/2015/07/es6-in-depth-let-and-const/\" rel=\"nofollow noreferrer\">ES6 In Depth: let and const</a></em> to understand it better.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1564965,
+          "reputation": 6470,
+          "user_id": 1453965,
+          "user_type": "registered",
+          "accept_rate": 9,
+          "profile_image": "https://www.gravatar.com/avatar/470d135494424d6e87fd730754b158dc?s=256&d=identicon&r=PG",
+          "display_name": "anandharshan",
+          "link": "https://stackoverflow.com/users/1453965/anandharshan"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1493572301,
+        "last_edit_date": 1493572301,
+        "creation_date": 1482831895,
+        "answer_id": 41342735,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>This article clearly defines the difference between var, let and const</p>\n\n<blockquote>\n  <p><code>const</code> is a signal that the identifier won’t be reassigned.</p>\n  \n  <p><code>let</code>, is a signal that the variable may be reassigned, such as a\n  counter in a loop, or a value swap in an algorithm. It also signals\n  that the variable will be used only in the block it’s defined in,\n  which is not always the entire containing function.</p>\n  \n  <p><code>var</code> is now the weakest signal available when you define a variable\n  in JavaScript. The variable may or may not be reassigned, and the\n  variable may or may not be used for an entire function, or just for\n  the purpose of a block or loop.</p>\n</blockquote>\n\n<p><a href=\"https://medium.com/javascript-scene/javascript-es6-var-let-or-const-ba58b8dcde75#.esmkpbg9b\" rel=\"nofollow noreferrer\">https://medium.com/javascript-scene/javascript-es6-var-let-or-const-ba58b8dcde75#.esmkpbg9b</a></p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user2693928"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1520509772,
+        "creation_date": 1520509772,
+        "answer_id": 49172390,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>I prefer defining function as variable:</p>\n\n<pre><code>let first = function(x){\n   return x[0];\n}\n</code></pre>\n\n<p>Instead of:</p>\n\n<pre><code>function first(){\n    ....\n}\n</code></pre>\n\n<p>Because i can use expressions and decorators when defining the function. For example:</p>\n\n<pre><code>let safe = function(f){\n  try {f()...}\n}\nlet last = safe(function(x){return x[0]}).\n</code></pre>\n\n<p>Also with ES6 its much shorter:</p>\n\n<pre><code> let last = x =&gt; x[0]\n ...........\n function last(x){\n     return x[0];\n }\n......\n\nlet last = safe(x =&gt; x[0]);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4993259,
+          "reputation": 824,
+          "user_id": 4014778,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/3576d4e9c5266a3e18a9dbef0b99d215?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Lucian",
+          "link": "https://stackoverflow.com/users/4014778/lucian"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1674940481,
+        "last_edit_date": 1674940481,
+        "creation_date": 1552323165,
+        "answer_id": 55106737,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As I am currently trying to get an in depth understanding of JavaScript I will share my brief research which contains some of the great pieces already discussed plus some other details in a different perspective.</p>\n<p>Understanding the difference between <strong>var</strong> and <strong>let</strong> can be easier if we understand the difference between <em>function</em> and <em>block scope</em>.</p>\n<p>Let's consider the following cases:</p>\n<pre><code>(function timer() {\n    for(var i = 0; i &lt;= 5; i++) {\n        setTimeout(function notime() { console.log(i); }, i * 1000);\n    }\n})();\n\n\n   Stack            VariableEnvironment //one VariablEnvironment for timer();\n                                       // when the timer is out - the value will be the same for each iteration\n5. [setTimeout, i]  [i=5] \n4. [setTimeout, i]  \n3. [setTimeout, i]\n2. [setTimeout, i]\n1. [setTimeout, i]\n0. [setTimeout, i]\n\n####################    \n\n(function timer() {\n    for (let i = 0; i &lt;= 5; i++) {\n        setTimeout(function notime() { console.log(i); }, i * 1000);\n    }\n})();\n\n   Stack           LexicalEnvironment - each iteration has a new lexical environment\n5. [setTimeout, i]  [i=5]       \n                      LexicalEnvironment \n4. [setTimeout, i]    [i=4]     \n                        LexicalEnvironment \n3. [setTimeout, i]      [i=3]       \n                         LexicalEnvironment \n2. [setTimeout, i]       [i=2]\n                           LexicalEnvironment \n1. [setTimeout, i]         [i=1]\n                             LexicalEnvironment \n0. [setTimeout, i]           [i=0]\n</code></pre>\n<p>when <code>timer()</code> gets called an <strong>ExecutionContext</strong> is created which will contain both the <strong>VariableEnvironment</strong> and all the <strong>LexicalEnvironments</strong> corresponding to each iteration.</p>\n<p>And a simpler example</p>\n<p>Function Scope</p>\n<pre><code>function test() {\n    for(var z = 0; z &lt; 69; z++) {\n        //todo\n    }\n    //z is visible outside the loop\n}\n</code></pre>\n<p>Block Scope</p>\n<pre><code>function test() {\n    for(let z = 0; z &lt; 69; z++) {\n        //todo\n    }\n    //z is not defined :(\n}\n</code></pre>\n<p>Briefly the difference between let and var is that var is function scoped and let is block scoped.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 459552,
+          "reputation": 94165,
+          "user_id": 860099,
+          "user_type": "registered",
+          "accept_rate": 72,
+          "profile_image": "https://i.sstatic.net/WfG1n.jpg?s=256",
+          "display_name": "Kamil Kiełczewski",
+          "link": "https://stackoverflow.com/users/860099/kamil-kie%c5%82czewski"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1636885002,
+        "last_edit_date": 1636885002,
+        "creation_date": 1560322004,
+        "answer_id": 56556127,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>content.style.display != 'none'\n</code></pre>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function toggle() {\n  $(content).toggle();\n  let visible= content.style.display != 'none'\n  console.log('visible:', visible);\n}</code></pre>\r\n<pre class=\"snippet-code-html lang-html prettyprint-override\"><code>&lt;script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js\"&gt;&lt;/script&gt;\n\n&lt;button onclick=\"toggle()\"&gt;Show/hide&lt;/button&gt;\n&lt;div id=\"content\"&gt;ABC&lt;/div&gt;</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10968388,
+          "reputation": 37316,
+          "user_id": 8059459,
+          "user_type": "registered",
+          "accept_rate": 90,
+          "profile_image": "https://www.gravatar.com/avatar/7a02411ebd47ea5e79243941d722057f?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Willem van der Veen",
+          "link": "https://stackoverflow.com/users/8059459/willem-van-der-veen"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1561025196,
+        "creation_date": 1561025196,
+        "answer_id": 56683631,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>Difference function declaration and function expression:</h2>\n\n<p>Javascript has first class functions. This means that they can be treated just like any other variable. Functions can be passed as arguments in a function, be returned from a function, <strong>and can be stored in variables</strong>.</p>\n\n<p>However storing function in a variable (<strong>function expression</strong>) isn't the only way to create a function, this can also be done via a <strong>function declaration</strong>. Here are the key differences:</p>\n\n<ol>\n<li>Function expressions can be anonymous whereas a function declaration must have a name. </li>\n<li>Both have a name property which is used to identify the function. A function expression's name property is the name of the variable which it is bound to, whereas the name of a function declaration is simply the given name.</li>\n<li>Function declarations are hoisted whereas, function expressions are not. Only the variable is hoisted to have the value of <code>undefined</code>.</li>\n</ol>\n\n<p>Here is an example:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>try {\r\n  functionOne();\r\n} catch (e) {\r\n  console.log('i cant run because im not hoisted');\r\n}\r\n\r\nfunctionTwo();\r\n\r\n// function expression, does not get hoisted\r\nlet functionOne = function randomName() {\r\n    // Some code\r\n};\r\n\r\n// function declaration, gets hoisted\r\nfunction functionTwo() {\r\n   console.log('I get hoisted');\r\n}\r\n\r\ntry {\r\n  randomName(); // this isn't the proper name, it is functionOne\r\n} catch (e) {\r\n  console.log('You cant call me with randomName my name is function one');\r\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p>:</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4405765,
+          "reputation": 2689,
+          "user_id": 3590237,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/EsWLO.jpg?s=256",
+          "display_name": "Aravinda Meewalaarachchi",
+          "link": "https://stackoverflow.com/users/3590237/aravinda-meewalaarachchi"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1588774227,
+        "last_edit_date": 1588774227,
+        "creation_date": 1563446222,
+        "answer_id": 57092600,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can use jQuery's <code>is()</code> function to check the selected element visible or hidden. This method traverses along the DOM elements to find a match, which satisfies the passed parameter. It will return true if there is a match otherwise returns false.</p>\n\n<pre><code>&lt;script&gt;\n    ($(\"#myelement\").is(\":visible\"))? alert(\"#myelement is visible\") : alert(\"#myelement is hidden\");\n&lt;/script&gt;\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1811758,
+          "reputation": 2485,
+          "user_id": 1647658,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/c4d804f0b06b8ac7cb8aa4a911fa7d40?s=256&d=identicon&r=PG",
+          "display_name": "guogangj",
+          "link": "https://stackoverflow.com/users/1647658/guogangj"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1641139703,
+        "last_edit_date": 1641139703,
+        "creation_date": 1640163289,
+        "answer_id": 70446431,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><a href=\"https://en.wikipedia.org/wiki/Lodash\" rel=\"nofollow noreferrer\">Lodash</a>:</p>\n<pre><code>let a1 = {name:'a1'}\nlet a2 = {name:'a2'}\nlet a3 = {name:'a3'}\nlet list = [a1, a2, a3]\n_.remove(list, a2)\n//list now is [{name: &quot;a1&quot;}, {name: &quot;a3&quot;}]\n</code></pre>\n<p>Check this for details: <em><a href=\"https://lodash.com/docs/4.17.15#remove\" rel=\"nofollow noreferrer\"><em>.remove(array, [predicate=</em>.identity])</a></em></p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user17087887"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1687539618,
+        "last_edit_date": 1687539618,
+        "creation_date": 1656335139,
+        "answer_id": 72772615,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can try this:</p>\n<pre class=\"lang-js prettyprint-override\"><code>$(document).ready(function () {\n    var view = $(this).is(&quot;:visible&quot;);\n    if (view) {\n        alert(&quot;view&quot;);\n        // Code\n    } else {\n        alert(&quot;hidden&quot;);\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4533841,
+          "reputation": 117,
+          "user_id": 3683589,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XNr0z.jpg?s=256",
+          "display_name": "Amarkant Kumar",
+          "link": "https://stackoverflow.com/users/3683589/amarkant-kumar"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1689939895,
+        "last_edit_date": 1689939895,
+        "creation_date": 1672155689,
+        "answer_id": 74931302,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can easily remove any property of an object by using the delete operator.</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"true\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>const object = {\n  prop1: 10,\n  prop2: 20,\n  prop3: 30,\n  \"test prop\": \"This is test props\"\n}\nconsole.log(object); // will print all 4 props\n\ndelete object.prop1;\ndelete object[\"test prop\"];\n\nconsole.log(object); // it will print only prop2 and prop3</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>See docs : <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete\" rel=\"nofollow noreferrer\">MDN</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11726648,
+          "reputation": 26901,
+          "user_id": 8583692,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/Z3K8JJmS.png?s=256",
+          "display_name": "Mahozad",
+          "link": "https://stackoverflow.com/users/8583692/mahozad"
+        },
+        "is_accepted": false,
+        "score": 3,
+        "last_activity_date": 1739375245,
+        "last_edit_date": 1739375245,
+        "creation_date": 1702044933,
+        "answer_id": 77627169,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre class=\"lang-js prettyprint-override\"><code>// One element\nlet isVisible = $(&quot;#myButton&quot;)[0].checkVisibility(); // Returns true or false\n</code></pre>\n<pre class=\"lang-js prettyprint-override\"><code>// Multiple elements\n$(&quot;div&quot;).each((i, el) =&gt; if (el.checkVisibility()) { /* el is visible... */ });\n</code></pre>\n<p>The new <a href=\"https://caniuse.com/mdn-api_element_checkvisibility\" rel=\"nofollow noreferrer\"><code>Element.checkVisibility()</code></a> checks a variety of factors for visibility, including <code>display:none</code>, <code>visibility</code>, <code>content-visibility</code>, and <code>opacity</code>. You can specify those options:</p>\n<pre class=\"lang-js prettyprint-override\"><code>let isVisible = $(&quot;#myButton&quot;)[0].checkVisibility({\n    opacityProperty: true,   // Check CSS opacity property too\n    visibilityProperty: true // Check CSS visibility property too\n});\n</code></pre>\n<p>See <a href=\"https://stackoverflow.com/a/72717388/8583692\">the answer for plain/vanilla JavaScript</a> for more information.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user4109793"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1463950549,
+        "last_edit_date": 1463950549,
+        "creation_date": 1463803724,
+        "answer_id": 37358787,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<pre><code>Array.prototype.remove = function(x) {\n    var y=this.slice(x+1);\n    var z=[];\n    for(i=0;i&lt;=x-1;i++) {\n        z[z.length] = this[i];\n    }\n\n    for(i=0;i&lt;y.length;i++){\n        z[z.length]=y[i];\n    }\n\n    return z;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4682631,
+          "reputation": 328,
+          "user_id": 3790949,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/JGq5G.jpg?s=256",
+          "display_name": "Partial Science",
+          "link": "https://stackoverflow.com/users/3790949/partial-science"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1500076724,
+        "creation_date": 1500076724,
+        "answer_id": 45113099,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>There are already a lot of answers, but because no one has done it with a one liner yet, I figured I'd show my method. It takes advantage of the fact that the string.split() function will remove all of the specified characters when creating an array. Here is an example: </p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var ary = [1,2,3,4,1234,10,4,5,7,3];\r\nout = ary.join(\"-\").split(\"-4-\").join(\"-\").split(\"-\");\r\nconsole.log(out);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n\n<p>In this example, all of the 4's are being removed from the array ary. However, it is important to note that any array containing the character \"-\" will cause issues with this example. In short, it will cause the join(\"-\") function to piece your string together improperly. In such a situation, all of the the \"-\" strings in the above snipet can be replaced with any string that will not be used in the original array. Here is another example: </p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var ary = [1,2,3,4,'-',1234,10,'-',4,5,7,3];\r\nout = ary.join(\"!@#\").split(\"!@#4!@#\").join(\"!@#\").split(\"!@#\");\r\nconsole.log(out);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14797402,
+          "reputation": 1150,
+          "user_id": 10686697,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SHFbh.jpg?s=256",
+          "display_name": "alejoko",
+          "link": "https://stackoverflow.com/users/10686697/alejoko"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1567415255,
+        "last_edit_date": 1567415255,
+        "creation_date": 1549118519,
+        "answer_id": 54494086,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Take profit of reduce method as follows:</p>\n\n<p>Case a) if you need to remove an element by index:</p>\n\n<pre><code>function remove(arr, index) {\n  return arr.reduce((prev, x, i) =&gt; prev.concat(i !== index ? [x] : []), []);\n}\n</code></pre>\n\n<p>case b) if you need to remove an element by the value of the element (int):</p>\n\n<pre><code>function remove(arr, value) {\n  return arr.reduce((prev, x, i) =&gt; prev.concat(x !== value ? [x] : []), []);\n}\n</code></pre>\n\n<p>So in this way we can return a new array (will be in a cool functional way - much better than using push or splice) with the element removed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 278271,
+          "reputation": 17182,
+          "user_id": 572771,
+          "user_type": "registered",
+          "accept_rate": 93,
+          "profile_image": "https://i.sstatic.net/IlO8g.jpg?s=256",
+          "display_name": "Rafael Herscovici",
+          "link": "https://stackoverflow.com/users/572771/rafael-herscovici"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1556418073,
+        "creation_date": 1556418073,
+        "answer_id": 55886493,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I think the terms and most of the examples are a bit overwhelming,\nThe main issue i had personally with the difference is understanding what a \"Block\" is.\nAt some point i realized, a block would be any curly brackets except for <code>IF</code> statement.\nan opening bracket <code>{</code> of a function or loop will define a new block, anything defined with <code>let</code> within it, will not be available after the closing bracket <code>}</code> of the same thing (function or loop);\nWith that in mind, it was easier to understand:</p>\n\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let msg = \"Hello World\";\r\n\r\nfunction doWork() { // msg will be available since it was defined above this opening bracket!\r\n  let friends = 0;\r\n  console.log(msg);\r\n\r\n  // with VAR though:\r\n  for (var iCount2 = 0; iCount2 &lt; 5; iCount2++) {} // iCount2 will be available after this closing bracket!\r\n  console.log(iCount2);\r\n  \r\n    for (let iCount1 = 0; iCount1 &lt; 5; iCount1++) {} // iCount1 will not be available behind this closing bracket, it will return undefined\r\n  console.log(iCount1);\r\n  \r\n} // friends will no be available after this closing bracket!\r\ndoWork();\r\nconsole.log(friends);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14007002,
+          "reputation": 908,
+          "user_id": 10116812,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/RLdFH.jpg?s=256",
+          "display_name": "Mojtaba Nava",
+          "link": "https://stackoverflow.com/users/10116812/mojtaba-nava"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1636884935,
+        "last_edit_date": 1636884935,
+        "creation_date": 1599032171,
+        "answer_id": 63700797,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>   hideShow(){\n  $(&quot;#accordionZiarat&quot;).hide();\n  // Checks CSS content for display:[none|block], ignores visibility:[true|false]\n  if ($(&quot;#accordionZiarat&quot;).is(&quot;:visible&quot;)) {\n    $(&quot;#accordionZiarat&quot;).hide();\n  }\n\n  \n  else if ($(&quot;#accordionZiarat&quot;).is(&quot;:hidden&quot;)) {\n    $(&quot;#accordionZiarat&quot;).show();\n  }\n\n  else{\n\n  }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15548506,
+          "reputation": 1271,
+          "user_id": 11216947,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/-iksnC1-Aiok/AAAAAAAAAAI/AAAAAAAAArU/z7853jmaM7Q/s256-rj/photo.jpg",
+          "display_name": "Rashid Iqbal",
+          "link": "https://stackoverflow.com/users/11216947/rashid-iqbal"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1624480606,
+        "last_edit_date": 1624480606,
+        "creation_date": 1614006908,
+        "answer_id": 66318382,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Two ways to delete an object</p>\n<ol>\n<li><p>using <em>for</em> ... <em>in</em></p>\n<pre><code> function deleteUser(key) {\n\n     const newUsers = {};\n     for (const uid in users) {\n         if (uid !== key) {\n             newUsers[uid] = users[uid];\n         }\n\n     return newUsers\n }\n</code></pre>\n</li>\n</ol>\n<p>or</p>\n<pre><code>delete users[key]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19453900,
+          "reputation": 2646,
+          "user_id": 14229690,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-hzje7r_dsjU/AAAAAAAAAAI/AAAAAAAAAKQ/AMZuucn7cG1X8y0o9RzGIVGqxelRUiho-Q/s256-rj/photo.jpg",
+          "display_name": "Sahil Thummar",
+          "link": "https://stackoverflow.com/users/14229690/sahil-thummar"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1646290356,
+        "creation_date": 1646290356,
+        "answer_id": 71333136,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>We can remove using</p>\n<ol>\n<li>using delete object.property</li>\n<li>using delete object['property']</li>\n<li>using rest, remove multiple property</li>\n</ol>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>let myObject = {\n  \"ircEvent\": \"PRIVMSG\",\n  \"method\": \"newURI\",\n  \"regex\": \"^http://.*\",\n  \"regex1\": \"^http://.*\",\n  \"regex2\": \"^http://.*\",\n  \"regex3\": \"^http://.*\",\n  \"regex4\": \"^http://.*\"\n};\n\ndelete myObject.regex; // using delete object.property\n\n// Or \n\ndelete myObject['regex1']; // using delete object['property']\n\nconst { regex2, regex3, regex4, ...newMyObject } = myObject;\n\nconsole.log(newMyObject);</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2694517,
+          "reputation": 8524,
+          "user_id": 2326961,
+          "user_type": "registered",
+          "accept_rate": 70,
+          "profile_image": "https://i.sstatic.net/MBqNLWcp.png?s=256",
+          "display_name": "G&#233;ry Ogam",
+          "link": "https://stackoverflow.com/users/2326961/g%c3%a9ry-ogam"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1688819740,
+        "creation_date": 1688819740,
+        "answer_id": 76642978,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you want to create a new array instead of modifying the original array in place, use <a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSpliced\" rel=\"nofollow noreferrer\"><code>Array.prototype.toSpliced()</code></a>:</p>\n<pre class=\"lang-js prettyprint-override\"><code>const index = array.indexOf(value);\nconst newArray = array.toSpliced(index, 1);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8037461,
+          "reputation": 1002,
+          "user_id": 6060168,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://i.sstatic.net/NxIUm.png?s=256",
+          "display_name": "Manish Singh",
+          "link": "https://stackoverflow.com/users/6060168/manish-singh"
+        },
+        "is_accepted": false,
+        "score": 2,
+        "last_activity_date": 1720000442,
+        "creation_date": 1720000442,
+        "answer_id": 78701314,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>$(&quot;.item&quot;).each(function() {\n\n    if ($(element).css('display') == 'none' ||\n        $(element).css(&quot;visibility&quot;) == &quot;hidden&quot;) {\n        // 'element' is hidden\n\n    } else {\n        // 'element' is visibile\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5575319,
+          "reputation": 8731,
+          "user_id": 4418897,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/3692c23858e44b4f279158dc67fadb16?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Santosh Pillai",
+          "link": "https://stackoverflow.com/users/4418897/santosh-pillai"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1526343743,
+        "creation_date": 1526343743,
+        "answer_id": 50340725,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><strong>Expression in JS</strong>:  Something that returns a value <br>\nExample: Try out following in chrome console:</p>\n\n<pre><code>a = 10\noutput : 10\n\n(1 + 3)\noutput = 4\n</code></pre>\n\n<p><strong>Declaration/Statement</strong>: Something that does not return a value <br>\nExample:</p>\n\n<pre><code>if (1 &gt; 2) {\n // do something. \n}\n</code></pre>\n\n<p>here (1>2) is an expression but the 'if' statament is not. Its not returning anything. </p>\n\n<p><br></p>\n\n<p>Similarly, we have Function Declaration/Statement vs Function Expression <br>\nLets take an example:</p>\n\n<pre><code>// test.js\n\nvar a = 10;\n\n// function expression\nvar fun_expression = function() {\n   console.log(\"Running function Expression\");\n}\n\n// funciton expression\n\nfunction fun_declaration() {\n   console.log(\"Running function Statement\");\n}\n</code></pre>\n\n<p><strong>Important:</strong> \nWhat happens when JavaScript engines runs the above js file.</p>\n\n<ul>\n<li><p>When this js runs following things will happen:</p>\n\n<ol>\n<li>Memory will be created variable 'a' and 'fun_expression'. And memory will be created for function statement 'fun_declaration'</li>\n<li>'a' will be assigned 'undefined'. 'fun_expression' will be assigned 'undefined'. 'fun_declaration' will be in the memory in its entirety. <br> \n<strong>Note: Step 1 and 2 above are called 'Execution Context - Creation Phase'</strong>. </li>\n</ol></li>\n</ul>\n\n<p>Now suppose we update the js to.</p>\n\n<pre><code>// test.js\n\nconsole.log(a)  //output: udefined (No error)\nconsole.log(fun_expression)  // output: undefined (No error)\nconsole.log(fun_expression()) // output: Error. As we trying to invoke undefined. \nconsole.log(fun_declaration()) // output: running function statement  (As fun_declaration is already hoisted in the memory). \n\nvar a = 10;\n\n// function expression\nvar fun_expression = function() {\n   console.log('Running function expression')\n}\n\n// function declaration\n\nfunction fun_declaration() {\n   console.log('running function declaration')\n}\n\nconsole.log(a)   // output: 10\nconsole.log(fun_expression()) //output: Running function expression\nconsole.log(fun_declaration()) //output: running function declaration\n</code></pre>\n\n<p>The output mentioned above in the comments, should be useful to understand the different between function expression and function statement/declaration.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user10145552"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1588773774,
+        "last_edit_date": 1588773774,
+        "creation_date": 1532898442,
+        "answer_id": 51584576,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Instead of writing an <code>event</code> for every single <code>element</code>, do this:</p>\n\n<pre><code>$('div').each(function(){\n  if($(this).css('display') === 'none'){\n    $(this).css({'display':'block'});\n  }\n});\n</code></pre>\n\n<p>Also you can use it on the inputs:</p>\n\n<pre><code>$('input').each(function(){\n  if($(this).attr('type') === 'hidden'){\n    $(this).attr('type', 'text');\n  }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12494645,
+          "reputation": 1339,
+          "user_id": 9095122,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/e1c6650d2abe75310ae810081a5fcf53?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Nitesh Ranjan",
+          "link": "https://stackoverflow.com/users/9095122/nitesh-ranjan"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1553787858,
+        "last_edit_date": 1553787858,
+        "creation_date": 1539889027,
+        "answer_id": 52880785,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>One important point to note is :-</p>\n\n<p>let there are two functions :-</p>\n\n<pre><code>sum(1,2);\n\nconst sum = function(first, second) {\n  return first + second;\n}\n</code></pre>\n\n<p>In above case, it will give error that sum is not defined, but</p>\n\n<pre><code>sum(1,2);\n\nfunction sum(first, second) {\n  return first + second;\n}\n</code></pre>\n\n<p>This function will not any error as <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/Hoisting\" rel=\"nofollow noreferrer\">Hoisting</a> will take place in this case.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 17874009,
+          "reputation": 2912,
+          "user_id": 12984567,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/03ERT.jpg?s=256",
+          "display_name": "shreyasm-dev",
+          "link": "https://stackoverflow.com/users/12984567/shreyasm-dev"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1599601150,
+        "creation_date": 1599601150,
+        "answer_id": 63801906,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can't use the <code>.bind()</code> method on function declarations, but you can on function expressions.</p>\n<p>Function declaration:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>function x() {\n  console.log(this)\n}.bind('string')\n\nx()</code></pre>\r\n</div>\r\n</div>\r\n</p>\n<p>Function expression:</p>\n<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>var x = function() {\n  console.log(this)\n}.bind('string')\n\nx()</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6795719,
+          "reputation": 3233,
+          "user_id": 5231110,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/5b81643c8ba316533f9bd88d2e271082?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "root",
+          "link": "https://stackoverflow.com/users/5231110/root"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1702638482,
+        "last_edit_date": 1702638482,
+        "creation_date": 1627741561,
+        "answer_id": 68602977,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h1>Debugger / DevTools</h1>\n<p>During a breakpoint in the debugger/DevTools, if you use the format <code>function functionName() {}</code> in the console, you can't use <code>functionName()</code> in the console subsequently (it says &quot;not defined&quot;), whereas after <code>var functionName = function() {}</code>, you can use the function.</p>\n<p>See <a href=\"https://stackoverflow.com/a/68602479/5231110\">this question</a>.</p>\n<h1>Hoisting</h1>\n<p>More generally, the chosen notation might affect <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/Hoisting\" rel=\"nofollow noreferrer\">hoisting</a> behavior (i.e. from where the function can be called, depending on where it is defined).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22517997,
+          "reputation": 186,
+          "user_id": 16711980,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/XewOT.jpg?s=256",
+          "display_name": "Enrico K&#246;nig",
+          "link": "https://stackoverflow.com/users/16711980/enrico-k%c3%b6nig"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1641397410,
+        "creation_date": 1641397410,
+        "answer_id": 70595690,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The easiest answer to this question is this:</p>\n<pre><code>function checkUIElementVisible(element) {\n    return ((element.css('display') !== 'none') &amp;&amp; (element.css('visibility') !== 'hidden'));\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23902580,
+          "reputation": 202,
+          "user_id": 17900551,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/49iyf.jpg?s=256",
+          "display_name": "Hangover Sound Sound",
+          "link": "https://stackoverflow.com/users/17900551/hangover-sound-sound"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1643802720,
+        "creation_date": 1643802720,
+        "answer_id": 70955119,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Beside all this solutions it can also be done with array.reduce...</p>\n<pre><code>const removeItem = \n    idx =&gt; \n    arr =&gt; \n    arr.reduce((acc, a, i) =&gt;  idx === i ? acc : acc.concat(a), [])\n\nconst array = [1, 2, 3]\nconst index = 1\n\nconst newArray = removeItem(index)(array) \n\nconsole.log(newArray) // logs the following array to the console : [1, 3]\n</code></pre>\n<p>... or a recursive function (which is to be honest not that elegant...has maybe someone a better recursive solution ??)...</p>\n<pre><code>const removeItemPrep = \n    acc =&gt; \n    i =&gt; \n    idx =&gt; \n    arr =&gt; \n\n    // If the index equals i, just feed in the unchanged accumulator(acc) else...\n    i === idx ? removeItemPrep(acc)(i + 1)(idx)(arr) :\n\n    // If the array length + 1 of the accumulator is smaller than the array length of the original array concatenate the array element at index i else... \n    acc.length + 1 &lt; arr.length ? removeItemPrep(acc.concat(arr[i]))(i + 1)(idx)(arr) : \n\n    // return the accumulator\n    acc \n\nconst removeItem = removeItemPrep([])(0)\n\nconst array = [1, 2, 3]\nconst index = 1\n\nconst newArray = removeItem(index)(array) \n\nconsole.log(newArray) // logs the following array to the console : [1, 3]\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 25127425,
+          "reputation": 151,
+          "user_id": 18975067,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/d8e4351ed474db8114dd2e3c2461302b?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Sana",
+          "link": "https://stackoverflow.com/users/18975067/sana"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1651274224,
+        "creation_date": 1651274224,
+        "answer_id": 72064516,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can delete property from object using\nDelete property[key]</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24524348,
+          "reputation": 1045,
+          "user_id": 18436980,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/FoOVf.jpg?s=256",
+          "display_name": "rohithpoya",
+          "link": "https://stackoverflow.com/users/18436980/rohithpoya"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1656135249,
+        "creation_date": 1656135249,
+        "answer_id": 72751498,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In JavaScript, there are 2 common ways to remove properties from an object.</p>\n<p>The first mutable approach is to use the <code>delete object.property</code> operator.</p>\n<p>The second approach, which is immutable since it doesn't modify the original object, is to invoke the object destructuring and spread syntax:\n<code>const {property, ...rest} = object</code></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 6871126,
+          "reputation": 1155,
+          "user_id": 6070546,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/dYVvf.jpg?s=256",
+          "display_name": "Yusuf Ganiyu",
+          "link": "https://stackoverflow.com/users/6070546/yusuf-ganiyu"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1661985827,
+        "creation_date": 1661985827,
+        "answer_id": 73562633,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Short answer</p>\n<pre><code>var obj = {\n  data: 1,\n  anotherData: 'sample'    \n}\ndelete obj.data //this removes data from the obj\n</code></pre>\n<p>You are left with</p>\n<pre><code>var obj = {\n  anotherData: 'sample'    \n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12244316,
+          "reputation": 725,
+          "user_id": 8936389,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/P3nEp.jpg?s=256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/8936389/zia"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1681787332,
+        "creation_date": 1681787332,
+        "answer_id": 76040806,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This is how I do.</p>\n<pre><code>const obj = {\n  name: 'John',\n  age: 30,\n  gender: 'male'\n};\n\ndelete obj.age;\n\nconsole.log(obj); // { name: 'John', gender: 'male' }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 28309256,
+          "reputation": 262,
+          "user_id": 21646759,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AGNmyxa1bc-wmgZiwSK6Q5x2eX-Xt7gIfKtvAvxlwPPC=k-s256",
+          "display_name": "moaz ahmad",
+          "link": "https://stackoverflow.com/users/21646759/moaz-ahmad"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1686506881,
+        "creation_date": 1686506881,
+        "answer_id": 76451871,
+        "question_id": 1335851,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This mode was first implemented in E S5 and it is used to enable strict mode in javascript.</p>\n<ol>\n<li>It catches common coding mistakes and promotes better code quality</li>\n<li>Some error are converted into exceptions. So code doesn't get crashed.</li>\n<li>The value of 'this' remains unchanged if the function is not called likely as a method or a constructor</li>\n<li>It obstructs duplicate parameter names like function (ax,de,ax). This is not allowed in strict mode.</li>\n</ol>\n<p>Apart from that there are many features of strict mode and using it is necessary for creating complex codes.</p>\n"
+      },
+      {
+        "owner": {
+          "user_type": "does_not_exist",
+          "display_name": "user6119825"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1687539562,
+        "last_edit_date": 1687539562,
+        "creation_date": 1493461522,
+        "answer_id": 43694490,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre class=\"lang-js prettyprint-override\"><code>$(&quot;someElement&quot;).on(&quot;click&quot;, function () {\n    $(&quot;elementToToggle&quot;).is(&quot;:visible&quot;);\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10516745,
+          "reputation": 341,
+          "user_id": 7750626,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/def4d8b77fb8c0a1694d4bb3692acadd?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "H.Ostwal",
+          "link": "https://stackoverflow.com/users/7750626/h-ostwal"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1546411844,
+        "creation_date": 1546411844,
+        "answer_id": 54002344,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Another difference between both function is functionOne can be used as a variable that can hold multiple functions within and functionTwo holds some block of code that gets executed all when called. Please check below :</p>\n\n<pre><code>   var functionOne = (function() {\n      return {\n\n         sayHello: function(){\n                console.log('say hello')\n\n         },\n         redirectPage:function(_url){\n                window.location.href = _url;\n         }\n\n      }\n})();\n</code></pre>\n\n<p>You have a choice which function to be called. e.g functionOne.sayHello or functionOne. redirectPage. And if you call functionTwo then whole block of code will get executed.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4319627,
+          "reputation": 745,
+          "user_id": 3528282,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/a109f626456d9f8c14b0eab8630aad89?s=256&d=identicon&r=PG",
+          "display_name": "Md Robin Mia",
+          "link": "https://stackoverflow.com/users/3528282/md-robin-mia"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1591640158,
+        "last_edit_date": 1591640158,
+        "creation_date": 1583225036,
+        "answer_id": 60503227,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The <code>var functionOne = function() {}</code> defines at run-time and the <code>function functionTwo() {}</code> defines at parse-time.</p>\n\n<pre class=\"lang-js prettyprint-override\"><code>// Run-Time function declaration \nfunctionOne(); // Calling functionOne function here will give an Error\nvar functionOne = function () {\n  // Some code\n};\n\n// Parse-Time function declaration \nfunctionTwo(); // Calling functionTwo function will not give an Error\nfunction functionTwo() {\n  // Some code...\n}\n</code></pre>\n\n<p>The explanation between Run-time vs Parse-time\n<a href=\"http://khaidoan.wikidot.com/javascript-difference-between-runtime-and-parse-time\" rel=\"nofollow noreferrer\">javascript run-time vs parse-time</a></p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 981805,
+          "reputation": 2946,
+          "user_id": 1001342,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/622722cb1dd01d034deb979c23cc22e2?s=256&d=identicon&r=PG",
+          "display_name": "video-reviews.net",
+          "link": "https://stackoverflow.com/users/1001342/video-reviews-net"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1687539394,
+        "last_edit_date": 1687539394,
+        "creation_date": 1611315133,
+        "answer_id": 65844339,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre class=\"lang-js prettyprint-override\"><code>if ($(element).is(&quot;:visible&quot;)) {\n    console.log(&quot;element is visible&quot;);\n} else {\n    console.log(&quot;element is not visible&quot;);\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22090626,
+          "reputation": 127,
+          "user_id": 16348733,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/901f6085e8e145d9116bac483f0cbd96?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "S.G",
+          "link": "https://stackoverflow.com/users/16348733/s-g"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1634819607,
+        "creation_date": 1634819607,
+        "answer_id": 69662058,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><div class=\"snippet\" data-lang=\"js\" data-hide=\"false\" data-console=\"true\" data-babel=\"false\">\r\n<div class=\"snippet-code\">\r\n<pre class=\"snippet-code-js lang-js prettyprint-override\"><code>try {\n  console.log(\"Success: \", add(1, 1));\n} catch(e) {\n  console.log(\"ERROR: \" + e);\n}\n\nvar add=function(a, b){\n  return a + b;\n}</code></pre>\r\n</div>\r\n</div>\r\n</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23514114,
+          "reputation": 54,
+          "user_id": 17562304,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/CuJlK.jpg?s=256",
+          "display_name": "Hammad khan",
+          "link": "https://stackoverflow.com/users/17562304/hammad-khan"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1708084131,
+        "creation_date": 1708084131,
+        "answer_id": 78007125,
+        "question_id": 1335851,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In short and simple wordings for beginners, the <code>use strict</code> in javaScript applies stricter <strong>Rules</strong> to improve code quality and security.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 20044998,
+          "reputation": 425,
+          "user_id": 14694891,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/8Ke9u.png?s=256",
+          "display_name": "shuhat36",
+          "link": "https://stackoverflow.com/users/14694891/shuhat36"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1709964760,
+        "creation_date": 1709964760,
+        "answer_id": 78131402,
+        "question_id": 336859,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>There are some differences between arrow function and normal function. In case of an arrow function, you are going to store a function inside a variable. I'm assuming that you have got your concepts clear for hoisting and execution context of JS. If not, please go through <a href=\"https://www.youtube.com/watch?v=Fnlnw8uY6jo&amp;list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP&amp;index=4\" rel=\"nofollow noreferrer\">this tutorial</a> . Now, let me explain the execution context a bit.</p>\n<p>The total execution of your code happens in two phases-</p>\n<ol>\n<li>Memory allocation</li>\n<li>Code execution</li>\n</ol>\n<p>In case of memory allocation, you just need to assign the memory spaces. Like if you do have <code>var x = 4</code> in your code, after completing <strong>phase 1</strong> your program will know, <code>x = undefined</code>. So, it allocates a memory space for <code>x</code> but no values in it. Just like a house with no people.</p>\n<p>Now, when the code execution phase starts, it will assign the value <code>4</code> in <code>x</code>. Same will happen if you store an arrow function in <code>x</code> instead of <code>4</code>. So that, you can get <code>undefined</code> if you try to call the arrow function on top of your program.</p>\n<p>Now for the conventional function declaration, it will take place in phase one (Memory allocation) of the execution context. So, when the phase two starts, your program already knows what the function is and therefore you can console your function even before declaring it.</p>\n<p>Hope it helps.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3534052,
+          "reputation": 5115,
+          "user_id": 2952809,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/77rB9.jpg?s=256",
+          "display_name": "Philip Bijker",
+          "link": "https://stackoverflow.com/users/2952809/philip-bijker"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1728562264,
+        "creation_date": 1728562264,
+        "answer_id": 79074340,
+        "question_id": 208105,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The following is a simple typescript safe function which returns a clone of a supplied object with an arbitrary number of properties removed:</p>\n<pre><code>function removePropertiesFromObject&lt;T, K extends keyof T&gt;(obj: T, ...properties: K[]) {\n  const result = { ...obj };\n  for (const prop of properties) {\n    delete result[prop];\n  }\n  return result as Omit&lt;T, K&gt;;\n}\n</code></pre>\n<p><strong>Usage:</strong></p>\n<pre><code>const original = { a: 1, b: 2, c: 3 };\nconst clone = removePropertiesFromObject(original, &quot;a&quot;, &quot;b&quot;);\nconsole.log(clone); // { c: 3 }\n</code></pre>\n<p><strong>Explanation:</strong></p>\n<p>The function has an object parameter (of type <strong>T</strong>) and a rest parameter for the properties to be removed (each of type <strong>K</strong> which is restricted to be a key of type <strong>T</strong>). When multiple properties are passed then <strong>K</strong> will be the union type of the properties provided. In the example above <strong>K</strong> will be of type <code>&quot;a&quot; | &quot;b&quot;</code>.</p>\n<p>The function then first clones the original object and subsequently removes the properties provided. This clone is still of type <strong>T</strong> though, so a cast is applied to re-align the type with the created object. In the example above this would lead to <code>Omit&lt;T, &quot;a&quot; | &quot;b&quot;&gt;</code> leaving &quot;c&quot; as the only resulting property of the return type.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1371618,
+          "reputation": 396,
+          "user_id": 1306645,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/17b98f2390e542b5df68e9cedebcd7ba?s=256&d=identicon&r=PG",
+          "display_name": "paradigm111",
+          "link": "https://stackoverflow.com/users/1306645/paradigm111"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1667374368,
+        "last_edit_date": 1667374368,
+        "creation_date": 1667373587,
+        "answer_id": 74285599,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>&quot;var&quot; is function scoped and &quot;let&quot; is block scoped</p>\n<p>You can use var when you want to use a variable anywhere in a function and let when you want to use a variable only in that block.</p>\n<p>Or you can just use var all the time since you are unlikely to ever get into a scope conflict inside a function and then you don't need to keep track of which variables you defined as let or var.</p>\n<p>Some people recommend to use let all the time but it isn't my preference because in many other programming languages local variables are function scoped and if you use others then you may find it easier to think in that pattern all the time than switch when using JavaScript. If you use let all the time you will need to remember to define variables at a higher scope to be able to use them outside of just that 'if' or 'while' block for example and it takes more work to keep track of the scope of all variables and also transition their scope if you decide you want to use it later at the function level for instance which I think is more likely to cause an issue than having a variable conflict by accidently choosing the same name for a variable twice in the same function.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 14004637,
+          "reputation": 1093,
+          "user_id": 10115166,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/5ScZG.jpg?s=256",
+          "display_name": "Ali Raza",
+          "link": "https://stackoverflow.com/users/10115166/ali-raza"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1679742501,
+        "creation_date": 1679742501,
+        "answer_id": 75841292,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In JavaScript, let and var are both used for variable declaration, but there are some important differences between them:</p>\n<p><strong>Scope</strong>: The main difference between let and var is their scope. var declarations are function-scoped, whereas let declarations are block-scoped.</p>\n<p><strong>Hoisting</strong>: var declarations are hoisted to the top of their scope, while let declarations are not hoisted.</p>\n<p><strong>Re-assignment</strong>: let allows you to re-assign a value to a variable, whereas var can be re-assigned as well but it can also be re-declared.</p>\n<p><strong>Temporal dead zone</strong>: let declarations have a &quot;temporal dead zone&quot; (TDZ), which means that if you try to access a let variable before it has been declared, you will get a ReferenceError.</p>\n<pre><code>function example() {\n  var x = 10;\n  if (true) {\n    var x = 20; // re-declares x in the same scope\n    let y = 30; // y is block-scoped to the if statement\n    console.log(x); // outputs 20\n    console.log(y); // outputs 30\n  }\n  console.log(x); // outputs 20 (re-assignment)\n  console.log(y); // ReferenceError: y is not defined (block-scoped)\n}\n</code></pre>\n<p>Overall, let is generally preferred over var in modern JavaScript development because of its block-scoping and TDZ behavior, which can help catch errors and make code more predictable.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12244316,
+          "reputation": 725,
+          "user_id": 8936389,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/P3nEp.jpg?s=256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/8936389/zia"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1690585441,
+        "last_edit_date": 1690585441,
+        "creation_date": 1686375985,
+        "answer_id": 76444898,
+        "question_id": 14220321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I follow these two ways <code>Promises</code> and <code> async/await</code></p>\n<p>Promises:</p>\n<pre><code>function makeAsyncCall() {\n  return new Promise((resolve, reject) =&gt; {\n    setTimeout(() =&gt; {\n      const response = 'Async response';\n      resolve(response);\n    }, 2000);\n  });\n}\n\nmakeAsyncCall()\n  .then(response =&gt; {\n    console.log(response); \n  })\n  .catch(error =&gt; {\n    console.error(error); \n  });\n</code></pre>\n<p>And async/await:</p>\n<pre><code>async function makeAsyncCall() {\n  return new Promise((resolve, reject) =&gt; {\n    setTimeout(() =&gt; {\n      const response = 'Async response';\n      resolve(response);\n    }, 2000);\n  });\n}\n\nasync function handleAsyncCall() {\n  try {\n    const response = await makeAsyncCall();\n    console.log(response); \n  } catch (error) {\n    console.error(error); \n  }\n}\n\nhandleAsyncCall();\n\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12244316,
+          "reputation": 725,
+          "user_id": 8936389,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/P3nEp.jpg?s=256",
+          "display_name": "Zia",
+          "link": "https://stackoverflow.com/users/8936389/zia"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1705285233,
+        "creation_date": 1705285233,
+        "answer_id": 77817400,
+        "question_id": 14220321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>In JS, when an asynchronous function is called, it returns a Promise. If you want to return a value from the function, you need to ensure you are properly handling this Promise.</p>\n<p>There is an example:</p>\n<pre><code>async function foo() {\n  var res;\n  await asyncRequest().then(function(response) {\n    res = response;\n  });\n  return res;\n}\n</code></pre>\n<p>// Call the function and handle it's result:</p>\n<pre><code>foo().then(function(res) {\n  console.log(res);\n});\n</code></pre>\n<p>In the above code, foo is an asynchronous function which makes an asynchronous request. The await keyword is used to pause the execution of the function until the Promise is resolved 🤚. Once the Promise is resolved, the response is assigned to the result variable, that then returned by the function.</p>\n<p>When calling the function, since it returns a Promise, you need to use <code>.then()</code> to handle the result after the Promise is resolved.</p>\n<pre><code>async function bar() {\n  var res = await foo();\n  console.log(res);\n}\n</code></pre>\n<p>Remember, you can only use await inside an async <code>function()</code>. If you’re not in an async function and want to use await, you will get a syntax error.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 24307048,
+          "reputation": 9,
+          "user_id": 18249644,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AATXAJy7EceIkD0VDRPiAelFLCkDG4hI9NkzuRIW8ayo=k-s256",
+          "display_name": "Sayaib Sarkar",
+          "link": "https://stackoverflow.com/users/18249644/sayaib-sarkar"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1729757296,
+        "creation_date": 1729757296,
+        "answer_id": 79120943,
+        "question_id": 14220321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Async/await provides a cleaner syntax for handling asynchronous code, making it look more synchronous. Here’s how you can implement it:</p>\n<pre><code>const fetch = require('node-fetch');\n\napp.get('/data', async function (req, res) {\n    try {\n        const response = await fetch('https://api.example.com/data');\n        const data = await response.json();\n        res.send(data);\n    } catch (error) {\n        res.status(500).send(&quot;Error fetching data&quot;);\n    }\n});\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5078613,
+          "reputation": 37,
+          "user_id": 4075368,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/pNaUi.jpg?s=256",
+          "display_name": "Thunder",
+          "link": "https://stackoverflow.com/users/4075368/thunder"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1736333805,
+        "creation_date": 1736333805,
+        "answer_id": 79338857,
+        "question_id": 14220321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>It has become more simpler:</p>\n<pre><code>async function dostuff() {const [err, res] ?= await fetch('https://codingbeautydev.com');}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4985107,
+          "reputation": 925,
+          "user_id": 4008968,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/V3DMo.jpg?s=256",
+          "display_name": "Gurucharan M K",
+          "link": "https://stackoverflow.com/users/4008968/gurucharan-m-k"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1672247684,
+        "last_edit_date": 1672247684,
+        "creation_date": 1463658070,
+        "answer_id": 37322132,
+        "question_id": 762011,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p><a href=\"https://en.wikipedia.org/wiki/ECMAScript#6th_Edition_-_ECMAScript_2015\" rel=\"nofollow noreferrer\">ECMAScript 6</a> added one more keyword to declare variables other the &quot;const&quot; other than &quot;let&quot;.</p>\n<p>The primary goal of introduction of &quot;let&quot; and &quot;const&quot; over &quot;var&quot; is to have block scoping instead of traditional lexical scoping.\n<a href=\"https://medium.com/@charan4u/ecmascript-6-beginner-guide-part-3-block-level-bindings-2b3cd5c5d408#.ev9gwp2jb\" rel=\"nofollow noreferrer\">My article explains very briefly difference between &quot;var&quot; and &quot;let&quot; and it also covers the discussion on &quot;const&quot;</a>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 11418021,
+          "reputation": 5717,
+          "user_id": 8370334,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/3GsTQeTl.png?s=256",
+          "display_name": "Abd Abughazaleh",
+          "link": "https://stackoverflow.com/users/8370334/abd-abughazaleh"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1617981980,
+        "last_edit_date": 1617981980,
+        "creation_date": 1604830631,
+        "answer_id": 64736930,
+        "question_id": 14220321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<h2>async: false</h2>\n<p>I solved it by setting <code>async</code> to false and restructure my Ajax call:</p>\n<p>I set a global function called <code>sendRequest(type, url, data)</code> with three parameters to be called every time everywhere:</p>\n<pre><code>function sendRequest(type, url, data) {\n    let returnValue = null;\n    $.ajax({\n        url: url,\n        type: type,\n        async: false,\n        data: data,\n        dataType: 'json',\n        success: function (resp) {\n            returnValue = resp;\n        }\n    });\n    return returnValue;\n}\n</code></pre>\n<p>Now call the function:</p>\n<pre><code>let password = $(&quot;#password&quot;).val();\n        let email = $(&quot;#email&quot;).val();\n        let data = {\n            email: email,\n            password: password,\n        };\n        let  resp =  sendRequest('POST', 'http://localhost/signin')}}&quot;, data);\n        console.log(resp);\n</code></pre>\n<blockquote>\n<p>Important <strong>Note</strong> in code is :  <code>async: false</code></p>\n</blockquote>\n<p>If this solution is not working with you, please note this may not working in some of browsers or <a href=\"https://en.wikipedia.org/wiki/JQuery\" rel=\"nofollow noreferrer\">jQuery</a> versions.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3845301,
+          "reputation": 77,
+          "user_id": 3187047,
+          "user_type": "registered",
+          "accept_rate": 75,
+          "profile_image": "https://www.gravatar.com/avatar/bd32b02e387b39534516642978c05850?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rudi",
+          "link": "https://stackoverflow.com/users/3187047/rudi"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1772333292,
+        "last_edit_date": 1772333292,
+        "creation_date": 1763031107,
+        "answer_id": 79818760,
+        "question_id": 5767325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>If you are restricted to <a href=\"https://en.wikipedia.org/wiki/ExtendScript\" rel=\"nofollow noreferrer\">ExtendScript</a> as an <a href=\"https://en.wikipedia.org/wiki/Adobe_InDesign\" rel=\"nofollow noreferrer\">Adobe InDesign</a> scripter, then you could use the following function. Please keep in mind that InDesign has only ExtendScript dd. from the late 1990s incorporated where many &quot;modern&quot; JavaScript function aren't available, so the vast majority of the suggested solutions in previous answers won't work in InDesign, unfortunately.</p>\n<p>Also keep in mind that really &quot;global&quot;/&quot;local&quot; variables were not part of ECMAScript at that time.</p>\n<pre class=\"lang-js prettyprint-override\"><code>function removeItemOnce(arr, value) {\n    for (i in arr) {\n        if (arr[i] == value) {\n            arr = arr.splice(i, 1);\n            break;\n        }\n    }\n    return arr;\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5683161,
+          "reputation": 139,
+          "user_id": 4493560,
+          "user_type": "registered",
+          "profile_image": "https://lh5.googleusercontent.com/-XS5iDQGlo14/AAAAAAAAAAI/AAAAAAAAFxw/sB-SShYzFUM/s256-rj/photo.jpg",
+          "display_name": "udorb b",
+          "link": "https://stackoverflow.com/users/4493560/udorb-b"
+        },
+        "is_accepted": false,
+        "score": -7,
+        "last_activity_date": 1687539502,
+        "last_edit_date": 1687539502,
+        "creation_date": 1640332852,
+        "answer_id": 70470760,
+        "question_id": 178325,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You can hide any element with class <code>d-none</code> if you're using <a href=\"https://getbootstrap.com\" rel=\"nofollow noreferrer\">Bootstrap</a>.</p>\n<pre class=\"lang-js prettyprint-override\"><code>if (!$(&quot;#ele&quot;).hasClass(&quot;d-none&quot;)) {\n    $(&quot;#ele&quot;).addClass(&quot;d-none&quot;); //hide\n}\n</code></pre>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 102
+  }
+}

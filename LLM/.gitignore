@@ -1,0 +1,8 @@
+.env
+*.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.zip
+*.exe

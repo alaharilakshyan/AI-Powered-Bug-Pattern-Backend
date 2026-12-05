@@ -1,0 +1,451 @@
+{
+  "fetched_at": "2026-11-11T15:05:39.821Z",
+  "source": "Stack Exchange API v2.3",
+  "site": "stackoverflow",
+  "endpoint": "/questions/7625783;1099025;25486583;16232833;27405713;5673260;12505141;4093504;25242321;13715811/answers",
+  "parameters": {
+    "site": "stackoverflow",
+    "order": "desc",
+    "sort": "votes",
+    "pagesize": 100,
+    "page": 2,
+    "filter": "withbody"
+  },
+  "response": {
+    "items": [
+      {
+        "owner": {
+          "account_id": 8436352,
+          "reputation": 992,
+          "user_id": 6330442,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/4p2aU.png?s=256",
+          "display_name": "J.Wincewicz",
+          "link": "https://stackoverflow.com/users/6330442/j-wincewicz"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1590317070,
+        "creation_date": 1590317070,
+        "answer_id": 61984783,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Combining all answers above, you can write reusable code with BaseEntity:</p>\n\n<pre><code>@Data\n@NoArgsConstructor\n@MappedSuperclass\npublic abstract class BaseEntity {\n\n  @Transient\n  public static final Sort SORT_BY_CREATED_AT_DESC = \n                        Sort.by(Sort.Direction.DESC, \"createdAt\");\n\n  @Id\n  private Long id;\n  private LocalDateTime createdAt;\n  private LocalDateTime updatedAt;\n\n  @PrePersist\n  void prePersist() {\n    this.createdAt = LocalDateTime.now();\n  }\n\n  @PreUpdate\n  void preUpdate() {\n    this.updatedAt = LocalDateTime.now();\n  }\n}\n</code></pre>\n\n<p>DAO object overloads findAll method - basically, still uses <code>findAll()</code></p>\n\n<pre><code>public interface StudentDAO extends CrudRepository&lt;StudentEntity, Long&gt; {\n\n  Iterable&lt;StudentEntity&gt; findAll(Sort sort);\n\n}\n</code></pre>\n\n<p><code>StudentEntity</code> extends <code>BaseEntity</code> which contains repeatable fields (maybe you want to sort by ID, as well)</p>\n\n<pre><code>@Getter\n@Setter\n@FieldDefaults(level = AccessLevel.PRIVATE)\n@Entity\nclass StudentEntity extends BaseEntity {\n\n  String firstName;\n  String surname;\n\n}\n</code></pre>\n\n<p>Finally, the service and usage of <code>SORT_BY_CREATED_AT_DESC</code> which probably will be used not only in the <code>StudentService</code>. </p>\n\n<pre><code>@Service\nclass StudentService {\n\n  @Autowired\n  StudentDAO studentDao;\n\n  Iterable&lt;StudentEntity&gt; findStudents() {\n    return this.studentDao.findAll(SORT_BY_CREATED_AT_DESC);\n  }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2152996,
+          "reputation": 2404,
+          "user_id": 1908827,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/uu0tM.jpg?s=256",
+          "display_name": "Akash Yellappa",
+          "link": "https://stackoverflow.com/users/1908827/akash-yellappa"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1593360482,
+        "creation_date": 1593360482,
+        "answer_id": 62625065,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Add default constructors to all the entity classes</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13258666,
+          "reputation": 346,
+          "user_id": 9573943,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-XdUIqdMkCWA/AAAAAAAAAAI/AAAAAAAAAAA/4252rscbv5M/s256-rj/photo.jpg",
+          "display_name": "Inanc Cakil",
+          "link": "https://stackoverflow.com/users/9573943/inanc-cakil"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1637606055,
+        "creation_date": 1637606055,
+        "answer_id": 70070761,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I had to add this to download any file</p>\n<pre><code>    response.setContentType(&quot;application/octet-stream&quot;);\n    response.setHeader(&quot;Content-Disposition&quot;,\n            &quot;attachment;filename=&quot;+&quot;file.txt&quot;);\n</code></pre>\n<p>all code:</p>\n<pre><code>@Controller\npublic class FileController {\n\n@RequestMapping(value = &quot;/file&quot;, method =RequestMethod.GET)\n@ResponseBody\npublic FileSystemResource getFile(HttpServletResponse response) {\n\n    final File file = new File(&quot;file.txt&quot;);\n    response.setContentType(&quot;application/octet-stream&quot;);\n    response.setHeader(&quot;Content-Disposition&quot;,\n            &quot;attachment;filename=&quot;+&quot;file.txt&quot;);\n    return new FileSystemResource(file);\n }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 475533,
+          "reputation": 7722,
+          "user_id": 885922,
+          "user_type": "registered",
+          "accept_rate": 86,
+          "profile_image": "https://www.gravatar.com/avatar/2971dd5c919991b08f12849961bd4f0a?s=256&d=identicon&r=PG",
+          "display_name": "xlm",
+          "link": "https://stackoverflow.com/users/885922/xlm"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1655642567,
+        "last_edit_date": 1655642567,
+        "creation_date": 1639008537,
+        "answer_id": 70283232,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The simplest and cleanest way to handle exceptions in your controller without having to explicitly return <code>ResponseEntity</code> is to just add <code>@ExceptionHandler</code> methods.</p>\n<p>Example snippet using Spring Boot 2.0.3.RELEASE:</p>\n<pre class=\"lang-java prettyprint-override\"><code>// Prefer static import of HttpStatus constants as it's cleaner IMHO\n\n// Handle with no content returned\n@ExceptionHandler(IllegalArgumentException.class)\n@ResponseStatus(BAD_REQUEST)\nvoid onIllegalArgumentException() {}\n\n// Return 404 when JdbcTemplate does not return a single row\n@ExceptionHandler(IncorrectResultSizeDataAccessException.class)\n@ResponseStatus(NOT_FOUND)\nvoid onIncorrectResultSizeDataAccessException() {}\n\n// Catch all handler with the exception as content\n@ExceptionHandler(Exception.class)\n@ResponseStatus(I_AM_A_TEAPOT)\n@ResponseBody Exception onException(Exception e) {\n  return e;\n}\n</code></pre>\n<p>As an aside:</p>\n<ul>\n<li><p>If in all contexts/usages, <code>matchService.getMatchJson(matchId) == null</code> is invalid, then my suggestion would be to have <code>getMatchJson</code> throw an exception, e.g., <code>IllegalArgumentException</code> instead of returning <code>null</code> and let it bubble up to the controller's <code>@ExceptionHandler</code>.</p>\n</li>\n<li><p>If <code>null</code> is used to test other conditions then I would have a specific method, e.g., <code>matchService.hasMatchJson(matchId)</code>. In general, I avoid <code>null</code> if possible in order to avoid an unexpected <code>NullPointerException</code>.</p>\n</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 7577263,
+          "reputation": 2610,
+          "user_id": 5749217,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/paU1M.jpg?s=256",
+          "display_name": "Collin Krawll",
+          "link": "https://stackoverflow.com/users/5749217/collin-krawll"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1650482475,
+        "creation_date": 1650482475,
+        "answer_id": 71945156,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>I was looking for something similar. I still wanted my property serialized but wanted to alter the value using a different getter. In the below example, I'm deserializing the real password but serializing to a masked password. Here's how to do it:</p>\n<pre><code>public class User() {\n\n    private static final String PASSWORD_MASK = &quot;*********&quot;;\n\n    @JsonIgnore\n    private String password;\n\n    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)\n    public String setPassword(String password) {\n        if (!password.equals(PASSWORD_MASK) {\n            this.password = password;\n        }\n    }\n\n    public String getPassword() {\n        return password;\n    }\n\n    @JsonProperty(&quot;password&quot;)\n    public String getPasswordMasked() {\n        return PASSWORD_MASK;\n    }\n}\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 15763432,
+          "reputation": 183,
+          "user_id": 11374561,
+          "user_type": "registered",
+          "profile_image": "https://lh4.googleusercontent.com/--UTalD0fe4k/AAAAAAAAAAI/AAAAAAAAAt8/3yglTKqDApU/s256-rj/photo.jpg",
+          "display_name": "Vikcen",
+          "link": "https://stackoverflow.com/users/11374561/vikcen"
+        },
+        "is_accepted": false,
+        "score": 1,
+        "last_activity_date": 1679508369,
+        "creation_date": 1679508369,
+        "answer_id": 75815827,
+        "question_id": 25486583,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<pre><code>Sort sortBy = Sort.by(new Sort.Order(Sort.Direction.ASC, &quot;name&quot;).ignoreCase());\n\nrepository.findAll(sortBy);\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 202467,
+          "reputation": 10490,
+          "user_id": 449553,
+          "user_type": "registered",
+          "accept_rate": 54,
+          "profile_image": "https://i.sstatic.net/CChOK.jpg?s=256",
+          "display_name": "msangel",
+          "link": "https://stackoverflow.com/users/449553/msangel"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1371489122,
+        "creation_date": 1371489122,
+        "answer_id": 17153098,
+        "question_id": 4093504,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>As a note here:\n<code>SpringBeanAutowiringSupport.processInjectionBasedOnCurrentContext</code> and <code>SpringBeanAutowiringSupport.processInjectionBasedOnServletContext</code> <strong>DOES NOT</strong> work with <code>@Resource</code>  annotation. So, there are difference.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 3352991,
+          "reputation": 4737,
+          "user_id": 2816631,
+          "user_type": "registered",
+          "accept_rate": 50,
+          "profile_image": "https://lh3.googleusercontent.com/-NUMWJqfUr2c/AAAAAAAAAAI/AAAAAAAAAMg/4sGgpeITA5o/s256-rj/photo.jpg",
+          "display_name": "Artem Novikov",
+          "link": "https://stackoverflow.com/users/2816631/artem-novikov"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1452726218,
+        "creation_date": 1452726218,
+        "answer_id": 34778729,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Failing custom jackson Serializers/Deserializers could also be the problem. Though it's not your case, it's worth mentioning.</p>\n\n<p>I faced the same exception and that was the case.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 151394,
+          "reputation": 53893,
+          "user_id": 365237,
+          "user_type": "registered",
+          "accept_rate": 96,
+          "profile_image": "https://www.gravatar.com/avatar/fb9385b7f1a792d5159eca8bbb2c34f8?s=256&d=identicon&r=PG",
+          "display_name": "eis",
+          "link": "https://stackoverflow.com/users/365237/eis"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1528488439,
+        "creation_date": 1528488439,
+        "answer_id": 50767748,
+        "question_id": 7625783,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>For me, this used to work, but upgrading libraries caused this issue to appear. Problem was having a class like this:</p>\n\n<pre><code>package example.counter;\n\nimport javax.validation.constraints.NotNull;\n\nimport lombok.Data;\n\n@Data\npublic class CounterRequest {\n    @NotNull\n    private final Integer int1;\n\n    @NotNull\n    private final Integer int2;\n}\n</code></pre>\n\n<p>Using lombok:</p>\n\n<pre><code>&lt;dependency&gt;\n    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;\n    &lt;artifactId&gt;lombok&lt;/artifactId&gt;\n    &lt;version&gt;1.18.0&lt;/version&gt;\n&lt;/dependency&gt;\n</code></pre>\n\n<p>Falling back to</p>\n\n<pre><code>&lt;dependency&gt;\n    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;\n    &lt;artifactId&gt;lombok&lt;/artifactId&gt;\n    &lt;version&gt;1.16.10&lt;/version&gt;\n&lt;/dependency&gt;\n</code></pre>\n\n<p>Fixed the issue. Not sure why, but wanted to document it for future.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10827633,
+          "reputation": 175,
+          "user_id": 7963079,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/361b6c86c2ea0572d631468461b98df5?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Prashant Goswami",
+          "link": "https://stackoverflow.com/users/7963079/prashant-goswami"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1535019594,
+        "last_edit_date": 1535019594,
+        "creation_date": 1535017728,
+        "answer_id": 51982924,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<ul>\n<li><code>@Controller</code>: This annotation is just a specialized version of <code>@Component</code> and it allows the controller classes to be auto-detected based on classpath scanning.</li>\n<li><code>@RestController</code>: This annotation is a specialized version of <code>@Controller</code> which adds <code>@Controller</code> and <code>@ResponseBody</code> annotation automatically so we do not have to add <code>@ResponseBody</code> to our mapping methods.</li>\n</ul>\n"
+      },
+      {
+        "owner": {
+          "account_id": 1836023,
+          "reputation": 2645,
+          "user_id": 1666398,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/43ae4ec72bd77cb06855a5564a7c18fe?s=256&d=identicon&r=PG",
+          "display_name": "dtk",
+          "link": "https://stackoverflow.com/users/1666398/dtk"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1655641963,
+        "last_edit_date": 1655641963,
+        "creation_date": 1562709444,
+        "answer_id": 56961000,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>You also could just <a href=\"https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/http/converter/HttpMessageNotReadableException.html\" rel=\"nofollow noreferrer\"><code>throw new HttpMessageNotReadableException(&quot;error description&quot;)</code></a> to benefit from Spring's <a href=\"https://docs.spring.io/spring/docs/4.3.x/spring-framework-reference/html/mvc.html#mvc-ann-rest-spring-mvc-exceptions\" rel=\"nofollow noreferrer\">default error handling</a>.</p>\n<p>However, just as is the case with those default errors, no response body will be set.</p>\n<p>I find these useful when rejecting requests that could reasonably only have been handcrafted, potentially indicating a malevolent intent, since they obscure the fact that the request was rejected based on a deeper, custom validation and its criteria.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 12444350,
+          "reputation": 131,
+          "user_id": 9061048,
+          "user_type": "registered",
+          "accept_rate": 100,
+          "profile_image": "https://www.gravatar.com/avatar/e3369b1e7b825d26471a4d95480e88fe?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "theNextBigThing",
+          "link": "https://stackoverflow.com/users/9061048/thenextbigthing"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1580718186,
+        "creation_date": 1580718186,
+        "answer_id": 60035475,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>This can be a useful answer.</p>\n\n<p><a href=\"https://stackoverflow.com/questions/60034234/is-it-ok-to-export-data-as-pdf-format-in-frontend/\">Is it ok to export data as pdf format in frontend?</a></p>\n\n<p>Extending to this, adding content-disposition as an attachment(default) will download the file. If you want to view it, you need to set it to inline.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 18033506,
+          "reputation": 37,
+          "user_id": 13107483,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/6671e67b8969120bd853c0fdbea50b08?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "Rushi Vanga",
+          "link": "https://stackoverflow.com/users/13107483/rushi-vanga"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1592623423,
+        "creation_date": 1592623423,
+        "answer_id": 62481246,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Best way you use CommandLineRunner or ApplicationRunner\nThe only difference between is run() method\nCommandLineRunner accepts array of string and ApplicationRunner accepts  ApplicationArugument.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 8876564,
+          "reputation": 11,
+          "user_id": 6628492,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/c84deca0562a5faa60f03df7f6c019c9?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "KiranKumar",
+          "link": "https://stackoverflow.com/users/6628492/kirankumar"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1600183063,
+        "creation_date": 1600183063,
+        "answer_id": 63904935,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The @Controller annotation indicates that the class is a &quot;Controller&quot; like a web controller while @RestController annotation indicates that the class is a controller where @RequestMapping methods assume @ResponseBody semantics by default i.e. servicing REST API</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 23468675,
+          "reputation": 1,
+          "user_id": 17522464,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/a/AATXAJyECKSQgrqRV3TqBII_prN80G9g7ncjtZ3ouHmF=k-s256",
+          "display_name": "sachin dhembre",
+          "link": "https://stackoverflow.com/users/17522464/sachin-dhembre"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1638014657,
+        "creation_date": 1638014657,
+        "answer_id": 70134603,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>@RequestParam:We can say it is query param like a key value pair\n@PathVariable:-It is came from URI</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 19940863,
+          "reputation": 1,
+          "user_id": 14612631,
+          "user_type": "registered",
+          "profile_image": "https://lh3.googleusercontent.com/-Z1yFtbQP2gA/AAAAAAAAAAI/AAAAAAAAAsI/AMZuucnREjkF02jNoI_XqSWoEY5dS64lIg/s96-c/s256-rj/photo.jpg",
+          "display_name": "Manoj A R",
+          "link": "https://stackoverflow.com/users/14612631/manoj-a-r"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1699170954,
+        "last_edit_date": 1699170954,
+        "creation_date": 1699166063,
+        "answer_id": 77424950,
+        "question_id": 13715811,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>As per my understanding</p>\n<p><strong>Case 1 (@RequestParam) :</strong>\nAssume if url like key value pairs</p>\n<p><a href=\"http://localhost:8080/getStudent?aid=101\" rel=\"nofollow noreferrer\">http://localhost:8080/getStudent?aid=101</a></p>\n<p>Here we will use @RequestParam annotation for getting values.</p>\n<p>Example :</p>\n<pre><code> @RequestMapping(&quot;/getStudent&quot;) \n @ResponseBody \n public String getStudentById(@RequestParam(&quot;aid&quot;) int aid) {\n     String res=repo.findById(aid).toString();\n     return res; \n }\n</code></pre>\n<p><strong>Case 2 (@PathVariable):</strong>\nAssume if url like</p>\n<p><a href=\"http://localhost:8080/getStudent/101\" rel=\"nofollow noreferrer\">http://localhost:8080/getStudent/101</a></p>\n<p>Here we will use @PathVariable annotation for getting values.</p>\n<p>Example:</p>\n<pre><code> @RequestMapping(&quot;/getStudent/{aid}&quot;) \n @ResponseBody \n public String getStudentById(@PathVariable(&quot;aid&quot;) int aid) {\n     String res=repo.findById(aid).toString();\n     return res; \n }\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 10368273,
+          "reputation": 823,
+          "user_id": 10195307,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/zxwg9.png?s=256",
+          "display_name": "BugsForBreakfast",
+          "link": "https://stackoverflow.com/users/10195307/bugsforbreakfast"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1699470691,
+        "last_edit_date": 1699470691,
+        "creation_date": 1699469747,
+        "answer_id": 77448240,
+        "question_id": 5673260,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Very simple way to do it with SpringBoot:</p>\n<pre><code>import org.springframework.http.ContentDisposition;\nimport org.springframework.http.HttpHeaders;\nimport org.springframework.http.MediaType;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.PathVariable;    \n\n@GetMapping(&quot;/file/{fileName}&quot;)\npublic ResponseEntity&lt;byte[]&gt; getFile(@PathVariable String fileName) {\n        // Create Headers for &quot;forcing download&quot;\n        HttpHeaders httpHeaders = new HttpHeaders();\n        httpHeaders.set(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_OCTET_STREAM_VALUE);\n        // Headers for giving a custom name to the file and also the file extension, in this example .zip\n        httpHeaders.set(HttpHeaders.CONTENT_DISPOSITION,\n            ContentDisposition.attachment().filename(String.format(&quot;%s.%s&quot;, fileName, &quot;zip&quot;)).build().toString());\n        // Get the bytes from your service (for example an aws bucket)\n        return ResponseEntity.ok().headers(httpHeaders).body(service.getFile(fileName));\n    }\n</code></pre>\n<p>the above code works, but its only for showing you how simple and easy it can be, but you should first check if the file exists before doing anything, then create the headers in another method and finally return (for clean code).</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 13265395,
+          "reputation": 2033,
+          "user_id": 9578419,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/IKoQf.jpg?s=256",
+          "display_name": "S.Daineko",
+          "link": "https://stackoverflow.com/users/9578419/s-daineko"
+        },
+        "is_accepted": false,
+        "score": 0,
+        "last_activity_date": 1720516682,
+        "creation_date": 1720516682,
+        "answer_id": 78724727,
+        "question_id": 27405713,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The problem with using events or asynchronous methods is that they are launched from the main thread and control is transferred to these child thread(s).</p>\n<p>If you have a readyness probe configured on /actuator/health, then until the logic is executed in the ApplicationReadyEvent or @PostConstruct processing method, the probe will not work and the application will restart when the readiness probe attempts timeout expires.</p>\n<p>If you have a lot of logic (for example, warming up the cache, initializing databases, synchronizing databases based on initial data, etc.), then you can use one the following two methods for example.</p>\n<ol>\n<li><p>Using a scheduler that will be launched once(this is achieved through using the fixedDelay parameter as Long.MAX_VALUE):</p>\n<pre><code>@Scheduled(fixedDelay = Long.MAX_VALUE)\npublic void onStartup() {\n  logger.info(&quot;Your logic here&quot;);\n}\n</code></pre>\n</li>\n<li><p>After starting the application, receiving a bean where you run the method:</p>\n<pre><code>@SpringBootApplication\npublic class YourApplication {\n\n private static ConfigurableApplicationContext context;\n\n public static void main(String[] args) {\n     YourApplication.context = SpringApplication.run(RwplanApplication.class, args);\n\n     context.getBean(ServiceWithOnStarupMethod.class).onStartUp();\n }\n}\n</code></pre>\n</li>\n</ol>\n"
+      },
+      {
+        "owner": {
+          "account_id": 2662708,
+          "reputation": 1061,
+          "user_id": 2302006,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/DEkhL.png?s=256",
+          "display_name": "SMEW Technology",
+          "link": "https://stackoverflow.com/users/2302006/smew-technology"
+        },
+        "is_accepted": false,
+        "score": -1,
+        "last_activity_date": 1655642429,
+        "last_edit_date": 1655642429,
+        "creation_date": 1624868734,
+        "answer_id": 68159987,
+        "question_id": 16232833,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>Use a custom response with the status code.</p>\n<p>Like this:</p>\n<pre><code>class Response&lt;T&gt;(\n    val timestamp: String = DateTimeFormatter\n            .ofPattern(&quot;yyyy-MM-dd HH:mm:ss.SSSSSS&quot;)\n            .withZone(ZoneOffset.UTC)\n            .format(Instant.now()),\n    val code: Int = ResultCode.SUCCESS.code,\n    val message: String? = ResultCode.SUCCESS.message,\n    val status: HttpStatus = HttpStatus.OK,\n    val error: String? = &quot;&quot;,\n    val token: String? = null,\n    val data: T? = null\n) : : ResponseEntity&lt;Response.CustomResponseBody&gt;(status) {\n\ndata class CustomResponseBody(\n    val timestamp: String = DateTimeFormatter\n            .ofPattern(&quot;yyyy-MM-dd HH:mm:ss.SSSSSS&quot;)\n            .withZone(ZoneOffset.UTC)\n            .format(Instant.now()),\n    val code: Int = ResultCode.SUCCESS.code,\n    val message: String? = ResultCode.SUCCESS.message,\n    val error: String? = &quot;&quot;,\n    val token: String? = null,\n    val data: Any? = null\n)\n\noverride fun getBody(): CustomResponseBody? = CustomResponseBody(timestamp, code, message, error, token, data)\n</code></pre>\n"
+      },
+      {
+        "owner": {
+          "account_id": 22542631,
+          "reputation": 380,
+          "user_id": 17172579,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/SHTeC.png?s=256",
+          "display_name": "vi0",
+          "link": "https://stackoverflow.com/users/17172579/vi0"
+        },
+        "is_accepted": false,
+        "score": -2,
+        "last_activity_date": 1674219583,
+        "creation_date": 1674219583,
+        "answer_id": 75184353,
+        "question_id": 12505141,
+        "content_license": "CC BY-SA 4.0",
+        "body": "<p>The ideal solution would be to use DTO (data transfer object)</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 5599169,
+          "reputation": 121,
+          "user_id": 4435902,
+          "user_type": "registered",
+          "profile_image": "https://i.sstatic.net/srpjh.jpg?s=256",
+          "display_name": "sambhu",
+          "link": "https://stackoverflow.com/users/4435902/sambhu"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1478104050,
+        "last_edit_date": 1478104050,
+        "creation_date": 1422454376,
+        "answer_id": 28194393,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p><code>@RestController</code> is composition of <code>@Controller</code> and <code>@ResponseBody</code>, if we are not using the <code>@ResponseBody</code> in Method signature then we need to use the <code>@Restcontroller</code>.</p>\n"
+      },
+      {
+        "owner": {
+          "account_id": 4220426,
+          "reputation": 1,
+          "user_id": 3455347,
+          "user_type": "registered",
+          "profile_image": "https://www.gravatar.com/avatar/fb9120a1059b5ea8caf227426ef0ca57?s=256&d=identicon&r=PG&f=y&so-version=2",
+          "display_name": "CoffeeBeanie",
+          "link": "https://stackoverflow.com/users/3455347/coffeebeanie"
+        },
+        "is_accepted": false,
+        "score": -3,
+        "last_activity_date": 1489027461,
+        "creation_date": 1489027461,
+        "answer_id": 42685724,
+        "question_id": 25242321,
+        "content_license": "CC BY-SA 3.0",
+        "body": "<p>Instead of using @Controller and @ResponseBody, @RestController let's you expose Rest APIs in Spring 4.0 and above.</p>\n"
+      }
+    ],
+    "has_more": false,
+    "quota_max": 300,
+    "quota_remaining": 138
+  }
+}
