@@ -356,7 +356,7 @@ async function callLocalBridge(type, payload) {
 export async function solveError(payload) {
   const client = getApiClient();
   try {
-    const res = await client.post('/api/debug/solve', payload, { timeout: 5000 });
+    const res = await client.post('/api/debug/solve', payload, { timeout: 30000 });
     return res.data;
   } catch (err) {
     const bridgeResult = await callLocalBridge('solve', payload);
@@ -371,7 +371,7 @@ export async function solveError(payload) {
 export async function explainError(payload) {
   const client = getApiClient();
   try {
-    const res = await client.post('/api/debug/explain', payload, { timeout: 5000 });
+    const res = await client.post('/api/debug/explain', payload, { timeout: 30000 });
     return res.data;
   } catch (err) {
     const bridgeResult = await callLocalBridge('explain', payload);
@@ -386,7 +386,7 @@ export async function explainError(payload) {
 export async function generateFix(payload) {
   const client = getApiClient();
   try {
-    const res = await client.post('/api/debug/fix', payload, { timeout: 5000 });
+    const res = await client.post('/api/debug/fix', payload, { timeout: 30000 });
     return res.data;
   } catch (err) {
     const bridgeResult = await callLocalBridge('fix', payload);
@@ -401,7 +401,7 @@ export async function generateFix(payload) {
 export async function sendDebugSession(payload) {
   const client = getApiClient();
   try {
-    const res = await client.post('/api/debug/session', payload, { timeout: 5000 });
+    const res = await client.post('/api/debug/session', payload, { timeout: 30000 });
     return res.data;
   } catch (err) {
     const bridgeResult = await callLocalBridge('session', payload);

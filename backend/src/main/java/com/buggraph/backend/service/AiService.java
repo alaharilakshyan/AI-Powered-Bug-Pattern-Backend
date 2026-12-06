@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 import java.util.*;
@@ -15,7 +16,14 @@ public class AiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
-    private final RestClient restClient = RestClient.create();
+    private final RestClient restClient = buildRestClient();
+
+    private static RestClient buildRestClient() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(java.time.Duration.ofSeconds(8));
+        factory.setReadTimeout(java.time.Duration.ofSeconds(8));
+        return RestClient.builder().requestFactory(factory).build();
+    }
     private final ObjectMapper mapper = new ObjectMapper();
 
     private static final List<String> MODEL_CANDIDATES = List.of(
