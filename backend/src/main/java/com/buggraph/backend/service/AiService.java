@@ -115,13 +115,15 @@ public class AiService {
             String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
-                    String rawResponse = restClient.post()
+                    byte[] rawBytes = restClient.post()
                             .uri(endpoint)
                             .header("X-goog-api-key", trimmedKey)
                             .contentType(MediaType.APPLICATION_JSON)
-                            .body(requestBody)
+                            .accept(MediaType.APPLICATION_JSON)
+                            .body(mapper.writeValueAsString(requestBody))
                             .retrieve()
-                            .body(String.class);
+                            .body(byte[].class);
+                    String rawResponse = rawBytes != null ? new String(rawBytes, java.nio.charset.StandardCharsets.UTF_8) : "";
 
                     JsonNode root = mapper.readTree(rawResponse);
                     String aiText = root.path("candidates")
