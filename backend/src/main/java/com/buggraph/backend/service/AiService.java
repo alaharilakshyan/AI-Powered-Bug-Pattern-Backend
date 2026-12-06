@@ -110,7 +110,7 @@ public class AiService {
         Exception lastException = null;
 
         for (String model : MODEL_CANDIDATES) {
-            String endpoint = "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)" + model + ":generateContent";
+            String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
                     String jsonPayload = mapper.writeValueAsString(requestBody);
