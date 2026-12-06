@@ -3,12 +3,14 @@ package com.buggraph.backend.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.web.client.RestClient;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.*;
 
 @Service
@@ -17,14 +19,10 @@ public class AiService {
     @Value("${gemini.api.key}")
     private String apiKey;
 
-    private final RestClient restClient = buildRestClient();
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
 
-    private static RestClient buildRestClient() {
-        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(java.time.Duration.ofSeconds(8));
-        factory.setReadTimeout(java.time.Duration.ofSeconds(8));
-        return RestClient.builder().requestFactory(factory).build();
-    }
     private final ObjectMapper mapper = new ObjectMapper();
 
     private static final List<String> MODEL_CANDIDATES = List.of(
@@ -112,20 +110,25 @@ public class AiService {
         Exception lastException = null;
 
         for (String model : MODEL_CANDIDATES) {
-            String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+            String endpoint = "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)" + model + ":generateContent";
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
-                    byte[] rawBytes = restClient.post()
-                            .uri(endpoint)
+                    String jsonPayload = mapper.writeValueAsString(requestBody);
+                    HttpRequest request = HttpRequest.newBuilder()
+                            .uri(URI.create(endpoint))
+                            .timeout(Duration.ofSeconds(12))
+                            .header("Content-Type", "application/json")
+                            .header("Accept", "application/json")
                             .header("X-goog-api-key", trimmedKey)
-                            .contentType(MediaType.APPLICATION_JSON)
-                            .accept(MediaType.APPLICATION_JSON)
-                            .body(mapper.writeValueAsString(requestBody))
-                            .retrieve()
-                            .body(byte[].class);
-                    String rawResponse = rawBytes != null ? new String(rawBytes, java.nio.charset.StandardCharsets.UTF_8) : "";
+                            .POST(HttpRequest.BodyPublishers.ofString(jsonPayload, StandardCharsets.UTF_8))
+                            .build();
 
-                    JsonNode root = mapper.readTree(rawResponse);
+                    HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+                    if (response.statusCode() >= 400) {
+                        throw new RuntimeException("HTTP " + response.statusCode() + ": " + response.body());
+                    }
+
+                    JsonNode root = mapper.readTree(response.body());
                     String aiText = root.path("candidates")
                             .get(0)
                             .path("content")
